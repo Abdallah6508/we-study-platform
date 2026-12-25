@@ -1,8 +1,14 @@
 import { notFound } from "next/navigation";
-import { getSubjectMeta, getSubjectUnits } from "@/lib/subjects";
+import {
+  getAllSubjectIds,
+  getSubjectMeta,
+  getSubjectUnits,
+} from "@/lib/subjects";
 import { SubjectDashboardClient } from "@/components/SubjectDashboardClient";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return getAllSubjectIds().map((subjectId) => ({ subjectId }));
+}
 
 export default async function SubjectPage({
   params,

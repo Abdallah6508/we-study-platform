@@ -15,7 +15,11 @@ import {
   Check,
 } from "lucide-react";
 import { getStoredGeminiKey, setStoredGeminiKey } from "@/lib/progress";
+import { runClientTutorQuery } from "@/lib/clientRag";
 import type { TrackId } from "@/types/curriculum";
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 
 interface TutorSource {
   id: string;
@@ -126,17 +130,24 @@ export function TutorChatPanel({
     setLoading(true);
 
     try {
-      const res = await fetch("/api/tutor", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question: q,
-          subjectId: subjectId || undefined,
-          track: track || undefined,
-          apiKey: apiKey.trim() || undefined,
-        }),
-      });
-      const data = await res.json();
+      const data = IS_STATIC
+        ? await runClientTutorQuery({
+            question: q,
+            subjectId: subjectId || undefined,
+            track: track || undefined,
+            apiKey: apiKey.trim() || undefined,
+            basePath: BASE_PATH,
+          })
+        : await fetch("/api/tutor", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              question: q,
+              subjectId: subjectId || undefined,
+              track: track || undefined,
+              apiKey: apiKey.trim() || undefined,
+            }),
+          }).then((r) => r.json());
       setMessages((prev) => [
         ...prev,
         {

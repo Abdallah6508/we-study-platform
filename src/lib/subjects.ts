@@ -24,6 +24,9 @@ function safeReadJson<T>(filePath: string): T | null {
 function toBookApiUrl(url: string | null | undefined): string | undefined {
   if (!url) return undefined;
   if (url.startsWith("/books/")) {
+    if (process.env.GITHUB_PAGES === "1") {
+      return `/we-study-platform${url}`;
+    }
     return `/api${url}`;
   }
   return url;

@@ -1,9 +1,29 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getLessonById, getSubjectMeta } from "@/lib/subjects";
+import {
+  getAllSubjectIds,
+  getLessonById,
+  getSubjectMeta,
+  getSubjectUnits,
+} from "@/lib/subjects";
 import { LessonStudio } from "@/components/LessonStudio";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  const params: { subjectId: string; unitId: string; lessonId: string }[] = [];
+  for (const subjectId of getAllSubjectIds()) {
+    const units = getSubjectUnits(subjectId);
+    for (const unit of units) {
+      for (const lesson of unit.lessons) {
+        params.push({
+          subjectId,
+          unitId: unit.id,
+          lessonId: lesson.id,
+        });
+      }
+    }
+  }
+  return params;
+}
 
 export default async function LessonPage({
   params,

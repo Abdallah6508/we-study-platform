@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Bot } from "lucide-react";
-import { getSubjectMeta } from "@/lib/subjects";
+import { getAllSubjectIds, getSubjectMeta } from "@/lib/subjects";
 import { TutorChatPanel } from "@/components/TutorDrawer";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return getAllSubjectIds().map((subjectId) => ({ subjectId }));
+}
 
 export default async function TutorPage({
   params,

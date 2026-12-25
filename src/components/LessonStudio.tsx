@@ -19,6 +19,9 @@ import type { LessonData, UnitData } from "@/types/curriculum";
 import { useStudyProgress } from "@/lib/progress";
 import { NotebookMarkdown } from "@/components/NotebookMarkdown";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
+
 function cleanSectionHeading(raw: string): string {
   return raw
     .trim()
@@ -86,8 +89,9 @@ export function LessonStudio({
     recordVisit,
   ]);
 
-  // Dynamically refresh video status in case a video was newly added
+  // Dynamically refresh video status in case a video was newly added (local server mode only)
   useEffect(() => {
+    if (IS_STATIC) return;
     let active = true;
     fetch(`/api/videos/status?subjectId=${encodeURIComponent(subjectId)}`)
       .then((r) => r.json())
@@ -209,7 +213,11 @@ export function LessonStudio({
                 playsInline
                 preload="metadata"
                 className="aspect-video w-full"
-                src={`/api/videos/${subjectId}/${lesson.id}.mp4`}
+                src={
+                  IS_STATIC
+                    ? `${BASE_PATH}/videos/${subjectId}/${lesson.id}.mp4`
+                    : `/api/videos/${subjectId}/${lesson.id}.mp4`
+                }
               >
                 متصفحك لا يدعم تشغيل الفيديو.
               </video>

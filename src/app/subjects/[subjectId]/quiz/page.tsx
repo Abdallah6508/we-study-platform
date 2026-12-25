@@ -1,9 +1,15 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getSubjectMeta, getSubjectUnits } from "@/lib/subjects";
+import {
+  getAllSubjectIds,
+  getSubjectMeta,
+  getSubjectUnits,
+} from "@/lib/subjects";
 import { QuizEngine } from "@/components/QuizEngine";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return getAllSubjectIds().map((subjectId) => ({ subjectId }));
+}
 
 export default async function QuizPage({
   params,
