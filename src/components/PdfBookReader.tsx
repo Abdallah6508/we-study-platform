@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   AlertCircle,
   BookOpen,
@@ -189,6 +190,9 @@ const LazyPdfPage = React.memo(function LazyPdfPage({
         canvas.width = Math.floor(renderViewport.width);
         canvas.height = Math.floor(renderViewport.height);
 
+        // Critical: PDF.js always positions glyphs in LTR canvas space; inheriting
+        // document dir="rtl" causes Chromium canvas fillText to scramble kerning!
+        ctx.direction = "ltr";
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -227,6 +231,7 @@ const LazyPdfPage = React.memo(function LazyPdfPage({
   return (
     <div
       ref={(el) => registerEl(pageNumber, el)}
+      dir="ltr"
       data-page-number={pageNumber}
       className="relative overflow-hidden rounded-lg border border-black/12 bg-white shadow-[0_6px_22px_rgba(15,23,42,0.14)]"
       style={{
@@ -237,6 +242,7 @@ const LazyPdfPage = React.memo(function LazyPdfPage({
       {isNearViewport ? (
         <canvas
           ref={canvasRef}
+          dir="ltr"
           className="block h-full w-full select-none"
         />
       ) : null}
@@ -290,7 +296,12 @@ export function PdfBookReader({
 
   const [zoom, setZoom] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(initialFullscreen);
+  const [mounted, setMounted] = useState(false);
   const [stageWidth, setStageWidth] = useState(520);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   // Debounced width used for crisp HiDPI re-renders after pane drag/resize finishes
   const [settledStageWidth, setSettledStageWidth] = useState(520);
   const [pageInput, setPageInput] = useState(String(page));
@@ -508,6 +519,15 @@ export function PdfBookReader({
     }
   }, [page, pdfDoc, loading, scrollToPage]);
 
+  // Preserve current page scroll position when toggling fullscreen portal
+  useEffect(() => {
+    if (!pdfDoc || loading || !initialJumpDoneRef.current) return;
+    const raf = requestAnimationFrame(() => {
+      scrollToPage(lastReportedPageRef.current, false);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [isFullscreen, pdfDoc, loading, scrollToPage]);
+
   // Track which page is currently visible as the user scrolls down naturally
   const handleStageScroll = useCallback(() => {
     if (isProgrammaticScrollRef.current) return;
@@ -611,14 +631,15 @@ export function PdfBookReader({
   const renderPageWidth = Math.floor(baseRenderWidth * zoom);
 
   const containerClass = isFullscreen
-    ? "fixed inset-0 z-50 flex flex-col bg-[var(--bg-page)]"
+    ? "fixed inset-0 z-[100] flex flex-col bg-[var(--bg-page)]"
     : "calm-card flex h-[calc(100vh-6rem)] flex-col overflow-hidden";
 
   const pagesArray = Array.from({ length: numPages }, (_, i) => i + 1);
 
-  return (
+  const readerNode = (
     <aside
       data-book-reader
+      dir="rtl"
       tabIndex={0}
       className={`${containerClass} outline-none`}
     >
@@ -857,4 +878,10 @@ export function PdfBookReader({
       </div>
     </aside>
   );
+
+  if (isFullscreen && mounted) {
+    return createPortal(readerNode, document.body);
+  }
+
+  return readerNode;
 }
