@@ -1,0 +1,13 @@
+{
+  "id": "telecom",
+  "nameAr": "الاتصالات",
+  "nameEn": "Telecommunications",
+  "gradeAr": "الصف الثالث الثانوي التكنولوجي",
+  "schoolAr": "مدارس WE للتكنولوجيا التطبيقية",
+  "descriptionAr": "مادة التخصص لقسم الاتصالات — جاري تجهيز الشروحات والكتب والاختبارات من مجلد Google Drive.",
+  "accentColor": "indigo",
+  "icon": "radio",
+  "track": "telecom",
+  "language": "bilingual_en",
+  "order": 1
+}

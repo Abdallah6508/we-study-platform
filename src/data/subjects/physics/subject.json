@@ -1,0 +1,13 @@
+{
+  "id": "physics",
+  "nameAr": "الفيزياء",
+  "nameEn": "Physics",
+  "gradeAr": "الصف الثالث الثانوي التكنولوجي",
+  "schoolAr": "مدارس WE للتكنولوجيا التطبيقية",
+  "descriptionAr": "منهج الفيزياء للصف الثالث — شرح مبسّط 100% من الكتب الرسمية مع تقسيم الشاشة والاختبارات وبوت المنهج.",
+  "accentColor": "indigo",
+  "icon": "atom",
+  "track": "common",
+  "language": "bilingual_en",
+  "order": 2
+}

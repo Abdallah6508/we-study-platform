@@ -1,0 +1,13 @@
+{
+  "id": "programming",
+  "nameAr": "البرمجة وتطوير المواقع",
+  "nameEn": "Programming & Web Development",
+  "gradeAr": "الصف الثالث الثانوي التكنولوجي",
+  "schoolAr": "مدارس WE للتكنولوجيا التطبيقية",
+  "descriptionAr": "مادة التخصص لقسم البرمجة وتطوير المواقع — جاري تجهيز الشروحات والكتب والاختبارات من مجلد Google Drive.",
+  "accentColor": "indigo",
+  "icon": "code",
+  "track": "programming",
+  "language": "bilingual_en",
+  "order": 1
+}

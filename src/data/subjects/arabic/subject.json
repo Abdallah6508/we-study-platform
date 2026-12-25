@@ -1,0 +1,13 @@
+{
+  "id": "arabic",
+  "nameAr": "اللغة العربية",
+  "nameEn": "Arabic Language",
+  "gradeAr": "الصف الثالث الثانوي التكنولوجي",
+  "schoolAr": "مدارس WE للتكنولوجيا التطبيقية",
+  "descriptionAr": "منهج اللغة العربية للصف الثالث (قراءة، نصوص، أدب، نحو، بلاغة) — شرح مبسّط من الكتب الرسمية مع التدريبات.",
+  "accentColor": "indigo",
+  "icon": "book",
+  "track": "common",
+  "language": "ar",
+  "order": 4
+}

@@ -1,0 +1,333 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  BookOpen,
+  Bot,
+  CheckCircle2,
+  ClipboardCheck,
+  Columns2,
+  Download,
+  FileText,
+  PlayCircle,
+  Video,
+} from "lucide-react";
+import type { SubjectMeta, UnitData } from "@/types/curriculum";
+import { useStudyProgress } from "@/lib/progress";
+import { useAppShell } from "@/components/AppShell";
+
+export function SubjectDashboardClient({
+  subject,
+  units,
+}: {
+  subject: SubjectMeta;
+  units: UnitData[];
+}) {
+  const [termFilter, setTermFilter] = useState<"all" | 1 | 2>("all");
+  const { isLessonCompleted, hydrated } = useStudyProgress();
+  const { openTutor } = useAppShell();
+
+  const hasTerm1 = units.some((u) => u.term === 1);
+  const hasTerm2 = units.some((u) => u.term === 2);
+  const visibleUnits =
+    termFilter === "all"
+      ? units
+      : units.filter((u) => u.term === termFilter);
+
+  const totalLessons = units.reduce((a, u) => a + u.lessons.length, 0);
+  const totalQuestions = units.reduce((a, u) => a + u.questions.length, 0);
+  const completedLessons = hydrated
+    ? units.reduce(
+        (a, u) =>
+          a + u.lessons.filter((l) => isLessonCompleted(subject.id, l.id)).length,
+        0
+      )
+    : 0;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      {/* Subject Header */}
+      <section className="calm-card p-6">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div>
+            <Link
+              href="/"
+              className="text-xs text-[var(--text-muted)] hover:text-[var(--accent)]"
+            >
+              ← كل المواد
+            </Link>
+            <h1 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
+              {subject.nameAr}
+            </h1>
+            <p dir="ltr" className="text-left text-xs text-[var(--text-muted)]">
+              {subject.nameEn} • {subject.schoolAr}
+            </p>
+            <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
+              {subject.descriptionAr}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href={`/subjects/${subject.id}/quiz`}
+              className="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
+            >
+              <ClipboardCheck className="h-4 w-4" />
+              <span>امتحان شامل ({totalQuestions} سؤال)</span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => openTutor(subject.id)}
+              className="btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium"
+            >
+              <Bot className="h-4 w-4 text-[var(--accent)]" />
+              <span>اسأل البوت في المادة</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Term Tabs & Progress */}
+        {units.length > 0 && (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-soft)] pt-4">
+            <div className="flex items-center gap-1.5">
+              {(
+                [
+                  { id: "all" as const, label: `الكل (${units.length} وحدات)` },
+                  ...(hasTerm1
+                    ? [{ id: 1 as const, label: "الترم الأول" }]
+                    : []),
+                  ...(hasTerm2
+                    ? [{ id: 2 as const, label: "الترم الثاني" }]
+                    : []),
+                ]
+              ).map((tab) => (
+                <button
+                  key={String(tab.id)}
+                  type="button"
+                  onClick={() => setTermFilter(tab.id)}
+                  className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                    termFilter === tab.id
+                      ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="text-xs text-[var(--text-muted)]">
+              أنجزت{" "}
+              <strong className="text-[var(--text-primary)]">
+                {completedLessons} / {totalLessons}
+              </strong>{" "}
+              درس
+            </div>
+          </div>
+        )}
+      </section>
+
+      {units.length === 0 && (
+        <section className="calm-card mt-6 p-8 text-center">
+          <BookOpen className="mx-auto mb-3 h-10 w-10 text-[var(--accent)] opacity-70" />
+          <h2 className="text-base font-bold text-[var(--text-primary)]">
+            جاري استخراج وتجهيز كتب {subject.nameAr}
+          </h2>
+          <p className="mx-auto mt-1.5 max-w-md text-xs leading-6 text-[var(--text-secondary)]">
+            أول ما نخلص قراءة وتلخيص ملفات المادة من Google Drive هتظهر هنا كل الوحدات والدروس والكتب المقسومة والاختبارات تلقائياً.
+          </p>
+          <Link
+            href="/"
+            className="btn-secondary mt-5 inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-medium"
+          >
+            الرجوع لباقي مواد قسمك
+          </Link>
+        </section>
+      )}
+
+      {/* Units List */}
+      <div className="mt-6 space-y-5">
+        {visibleUnits.map((unit) => {
+          const unitCompleted = hydrated
+            ? unit.lessons.filter((l) => isLessonCompleted(subject.id, l.id)).length
+            : 0;
+          const unitPct =
+            unit.lessons.length > 0
+              ? Math.round((unitCompleted / unit.lessons.length) * 100)
+              : 0;
+
+          return (
+            <section
+              key={unit.id}
+              id={`unit-${unit.unitNumber}`}
+              className="calm-card overflow-hidden"
+            >
+              {/* Unit Header */}
+              <div className="border-b border-[var(--border-soft)] bg-[var(--bg-surface)] p-5">
+                <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent)]">
+                        Unit {unit.unitNumber}
+                      </span>
+                      <span className="calm-pill rounded-lg px-2 py-0.5 text-[11px]">
+                        {unit.term === 1 ? "الترم الأول" : "الترم الثاني"}
+                      </span>
+                      <span className="text-xs text-[var(--text-muted)]">
+                        {unit.lessons.length} دروس • {unit.questions.length} سؤال • {unit.totalPages} صفحة
+                      </span>
+                    </div>
+                    <h2 className="mt-2 text-lg font-bold text-[var(--text-primary)]">
+                      {unit.titleAr}
+                    </h2>
+                    <p dir="ltr" className="text-left text-xs text-[var(--text-muted)]">
+                      {unit.titleEn}
+                    </p>
+                    <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
+                      {unit.descriptionAr}
+                    </p>
+                  </div>
+
+                  {/* Unit Direct Actions */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`/subjects/${subject.id}/quiz?unit=${unit.unitNumber}`}
+                      className="btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+                    >
+                      <ClipboardCheck className="h-3.5 w-3.5" />
+                      <span>اختبار الوحدة ({unit.questions.length})</span>
+                    </Link>
+
+                    <a
+                      href={unit.guidePdfUrl}
+                      download
+                      className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium"
+                      title="تحميل كتاب الشرح PDF"
+                    >
+                      <Download className="h-3.5 w-3.5 text-[var(--accent)]" />
+                      <span>كتاب الشرح</span>
+                    </a>
+
+                    {unit.qbPdfUrl && (
+                      <a
+                        href={unit.qbPdfUrl}
+                        download
+                        className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium"
+                        title="تحميل بنك الأسئلة PDF"
+                      >
+                        <FileText className="h-3.5 w-3.5 text-[var(--accent)]" />
+                        <span>بنك الأسئلة PDF</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                {/* Unit progress bar */}
+                <div className="mt-4 flex items-center gap-3">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                    <div
+                      className="h-full rounded-full bg-[var(--success)] transition-all"
+                      style={{ width: `${unitPct}%` }}
+                    />
+                  </div>
+                  <span className="text-[11px] font-medium text-[var(--text-muted)]">
+                    {unitCompleted}/{unit.lessons.length}
+                  </span>
+                </div>
+              </div>
+
+              {/* Lessons List */}
+              <div className="divide-y divide-[var(--border-soft)] bg-[var(--bg-page)]/40">
+                {unit.lessons.map((lesson) => {
+                  const done = hydrated && isLessonCompleted(subject.id, lesson.id);
+                  const qCount = unit.questions.filter(
+                    (q) => q.lessonId === lesson.id
+                  ).length;
+
+                  return (
+                    <div
+                      key={lesson.id}
+                      className="flex flex-col justify-between gap-3 px-5 py-3.5 transition hover:bg-[var(--bg-subtle)]/50 sm:flex-row sm:items-center"
+                    >
+                      <Link
+                        href={`/subjects/${subject.id}/units/${unit.id}/lessons/${lesson.id}`}
+                        className="flex flex-1 items-start gap-3"
+                      >
+                        <div
+                          className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
+                            done
+                              ? "bg-[var(--success-soft)] text-[var(--success)]"
+                              : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-soft)]"
+                          }`}
+                        >
+                          {done ? (
+                            <CheckCircle2 className="h-4 w-4" />
+                          ) : (
+                            lesson.lessonNumber
+                          )}
+                        </div>
+                        <div>
+                          <p className="text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent)]">
+                            {lesson.titleAr}
+                          </p>
+                          <p
+                            dir="ltr"
+                            className="text-left text-xs text-[var(--text-muted)]"
+                          >
+                            {lesson.titleEn}
+                          </p>
+                          <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-muted)]">
+                            <span className="inline-flex items-center gap-1">
+                              <BookOpen className="h-3 w-3" />ص {lesson.startPage}–{lesson.endPage}
+                            </span>
+                            {lesson.hasVideo && (
+                              <span className="inline-flex items-center gap-1 rounded bg-[var(--success-soft)] px-1.5 py-0.5 font-medium text-[var(--success)]">
+                                <Video className="h-3 w-3" /> فيديو جاهز
+                              </span>
+                            )}
+                            {qCount > 0 && (
+                              <span>• {qCount} سؤال</span>
+                            )}
+                          </div>
+                        </div>
+                      </Link>
+
+                      <div className="flex shrink-0 items-center gap-2">
+                        {qCount > 0 && (
+                          <Link
+                            href={`/subjects/${subject.id}/quiz?unit=${unit.unitNumber}&lesson=${lesson.id}`}
+                            className="btn-secondary inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-medium"
+                            title="اختبر نفسك في كل أنواع أسئلة الدرس"
+                          >
+                            <ClipboardCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
+                            <span>أسئلة ({qCount})</span>
+                          </Link>
+                        )}
+                        <Link
+                          href={`/subjects/${subject.id}/units/${unit.id}/lessons/${lesson.id}?pdf=1&page=${lesson.startPage}`}
+                          className="btn-secondary inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-medium"
+                          title="افتح الدرس مع الكتاب مقسوم"
+                        >
+                          <Columns2 className="h-3.5 w-3.5 text-[var(--accent)]" />
+                          <span>مع الكتاب</span>
+                        </Link>
+                        <Link
+                          href={`/subjects/${subject.id}/units/${unit.id}/lessons/${lesson.id}`}
+                          className="btn-primary inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[11px] font-semibold"
+                        >
+                          <PlayCircle className="h-3.5 w-3.5" />
+                          <span>ابدأ الدرس</span>
+                        </Link>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

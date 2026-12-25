@@ -1,0 +1,13 @@
+{
+  "id": "networks-cybersecurity",
+  "nameAr": "الشبكات وأمن المعلومات",
+  "nameEn": "Networks & Cybersecurity",
+  "gradeAr": "الصف الثالث الثانوي التكنولوجي",
+  "schoolAr": "مدارس WE للتكنولوجيا التطبيقية (NASS Academy)",
+  "descriptionAr": "مادة التخصص لقسم الشبكات: الوحدات 17 إلى 24 (الأمن السيبراني، تأمين الشبكات، VPN و MikroTik، الحوسبة السحابية، Microsoft Azure، و Cisco DevNet) — شرح 100% من الكتب الرسمية مع 677 سؤال.",
+  "accentColor": "indigo",
+  "icon": "shield",
+  "track": "networks",
+  "language": "bilingual_en",
+  "order": 1
+}

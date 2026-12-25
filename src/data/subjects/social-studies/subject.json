@@ -1,0 +1,13 @@
+{
+  "id": "social-studies",
+  "nameAr": "الدراسات الاجتماعية",
+  "nameEn": "Social Studies",
+  "gradeAr": "الصف الثالث الثانوي التكنولوجي",
+  "schoolAr": "مدارس WE للتكنولوجيا التطبيقية",
+  "descriptionAr": "منهج الدراسات الاجتماعية للصف الثالث — شرح منظم وملتزم بالكامل بالكتاب المدرسي مع الأسئلة والمراجعات.",
+  "accentColor": "indigo",
+  "icon": "globe",
+  "track": "common",
+  "language": "ar",
+  "order": 6
+}

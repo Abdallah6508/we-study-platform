@@ -1,0 +1,13 @@
+{
+  "id": "math",
+  "nameAr": "الرياضيات (Math)",
+  "nameEn": "Mathematics",
+  "gradeAr": "الصف الثالث الثانوي التكنولوجي",
+  "schoolAr": "مدارس WE للتكنولوجيا التطبيقية",
+  "descriptionAr": "منهج الرياضيات (Math) للصف الثالث — شرح خطوة بخطوة من الكتاب مع القوانين والأمثلة والاختبارات.",
+  "accentColor": "indigo",
+  "icon": "calculator",
+  "track": "common",
+  "language": "bilingual_en",
+  "order": 3
+}

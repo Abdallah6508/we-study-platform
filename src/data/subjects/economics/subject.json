@@ -1,0 +1,13 @@
+{
+  "id": "economics",
+  "nameAr": "الاقتصاد",
+  "nameEn": "Economics",
+  "gradeAr": "الصف الثالث الثانوي التكنولوجي",
+  "schoolAr": "مدارس WE للتكنولوجيا التطبيقية",
+  "descriptionAr": "منهج الاقتصاد للصف الثالث — شرح مبسّط للمفاهيم والوحدات من الكتاب الرسمي مع أسئلة وتدريبات.",
+  "accentColor": "indigo",
+  "icon": "trending",
+  "track": "common",
+  "language": "ar",
+  "order": 7
+}

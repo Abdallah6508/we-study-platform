@@ -1,0 +1,13 @@
+{
+  "id": "english",
+  "nameAr": "اللغة الإنجليزية",
+  "nameEn": "English Language",
+  "gradeAr": "الصف الثالث الثانوي التكنولوجي",
+  "schoolAr": "مدارس WE للتكنولوجيا التطبيقية",
+  "descriptionAr": "منهج اللغة الإنجليزية للصف الثالث — شرح القواعد والكلمات والنصوص من الكتاب مع أسئلة وتدريبات شاملة.",
+  "accentColor": "indigo",
+  "icon": "languages",
+  "track": "common",
+  "language": "bilingual_en",
+  "order": 5
+}

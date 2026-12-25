@@ -1,0 +1,13 @@
+{
+  "id": "religion",
+  "nameAr": "التربية الدينية",
+  "nameEn": "Religious Education",
+  "gradeAr": "الصف الثالث الثانوي التكنولوجي",
+  "schoolAr": "مدارس WE للتكنولوجيا التطبيقية",
+  "descriptionAr": "منهج التربية الدينية للصف الثالث — شرح مبسّط وواضح 100% من الكتاب الرسمي مع الأسئلة.",
+  "accentColor": "indigo",
+  "icon": "moon",
+  "track": "common",
+  "language": "ar",
+  "order": 8
+}
