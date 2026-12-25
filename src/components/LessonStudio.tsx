@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -12,6 +12,7 @@ import {
   Columns2,
   Download,
   FileText,
+  GripVertical,
 } from "lucide-react";
 import type { LessonData, UnitData } from "@/types/curriculum";
 import { useStudyProgress } from "@/lib/progress";
@@ -20,6 +21,7 @@ import { PdfBookReader } from "@/components/PdfBookReader";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
+const SPLIT_STORAGE_KEY = "we_split_book_width_pct";
 
 function cleanSectionHeading(raw: string): string {
   return raw
@@ -64,6 +66,82 @@ export function LessonStudio({
   const [splitPdf, setSplitPdf] = useState(initialPdfOpen);
   const [pdfPage, setPdfPage] = useState(initialPage);
   const [hasVideo, setHasVideo] = useState(Boolean(lesson.hasVideo));
+  const [bookWidthPct, setBookWidthPct] = useState<number>(50);
+  const [isResizing, setIsResizing] = useState(false);
+
+  const splitContainerRef = useRef<HTMLDivElement | null>(null);
+  const latestBookPctRef = useRef<number>(50);
+
+  // Restore saved split-screen width preference
+  useEffect(() => {
+    try {
+      const saved = Number(window.localStorage.getItem(SPLIT_STORAGE_KEY));
+      if (saved >= 25 && saved <= 75) {
+        setBookWidthPct(saved);
+        latestBookPctRef.current = saved;
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const updateBookWidthPct = useCallback((pct: number, persist = true) => {
+    const clamped = Math.max(25, Math.min(75, Math.round(pct)));
+    latestBookPctRef.current = clamped;
+    setBookWidthPct(clamped);
+    if (persist) {
+      try {
+        window.localStorage.setItem(SPLIT_STORAGE_KEY, String(clamped));
+      } catch {
+        // ignore
+      }
+    }
+  }, []);
+
+  const handleResizeStart = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      e.preventDefault();
+      const container = splitContainerRef.current;
+      if (!container) return;
+
+      setIsResizing(true);
+      const isRtl = window.getComputedStyle(container).direction === "rtl";
+      const prevCursor = document.body.style.cursor;
+      const prevSelect = document.body.style.userSelect;
+      document.body.style.cursor = "col-resize";
+      document.body.style.userSelect = "none";
+
+      const onMove = (ev: PointerEvent) => {
+        const rect = container.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const bookPx = isRtl ? ev.clientX - rect.left : rect.right - ev.clientX;
+        const pct = (bookPx / rect.width) * 100;
+        updateBookWidthPct(pct, false);
+      };
+
+      const onUp = () => {
+        setIsResizing(false);
+        document.body.style.cursor = prevCursor;
+        document.body.style.userSelect = prevSelect;
+        try {
+          window.localStorage.setItem(
+            SPLIT_STORAGE_KEY,
+            String(latestBookPctRef.current)
+          );
+        } catch {
+          // ignore
+        }
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+      };
+
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    },
+    [updateBookWidthPct]
+  );
 
   const { isLessonCompleted, toggleLessonComplete, recordVisit, hydrated } =
     useStudyProgress();
@@ -168,6 +246,48 @@ export function LessonStudio({
             </span>
           </button>
 
+          {/* Quick Split-Ratio Presets (Desktop when Split-Screen is open) */}
+          {splitPdf && (
+            <div className="hidden items-center gap-0.5 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] p-0.5 text-[11px] lg:inline-flex">
+              <button
+                type="button"
+                onClick={() => updateBookWidthPct(35)}
+                className={`rounded-lg px-2 py-1 font-semibold transition ${
+                  bookWidthPct <= 40
+                    ? "bg-[var(--accent)] text-white"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+                }`}
+                title="تكبير مساحة الشرح (65% شرح / 35% كتاب)"
+              >
+                شرح أكبر
+              </button>
+              <button
+                type="button"
+                onClick={() => updateBookWidthPct(50)}
+                className={`rounded-lg px-2 py-1 font-mono font-semibold transition ${
+                  bookWidthPct > 40 && bookWidthPct < 60
+                    ? "bg-[var(--accent)] text-white"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+                }`}
+                title="تقسيم متساوي 50 / 50"
+              >
+                50/50
+              </button>
+              <button
+                type="button"
+                onClick={() => updateBookWidthPct(65)}
+                className={`rounded-lg px-2 py-1 font-semibold transition ${
+                  bookWidthPct >= 60
+                    ? "bg-[var(--accent)] text-white"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+                }`}
+                title="تكبير مساحة الكتاب (65% كتاب / 35% شرح)"
+              >
+                كتاب أكبر
+              </button>
+            </div>
+          )}
+
           <a
             href={unit.guidePdfUrl}
             download
@@ -192,16 +312,31 @@ export function LessonStudio({
         </div>
       </div>
 
-      {/* Main Workspace (Single Column OR Split Screen with PDF) */}
+      {/* Main Workspace (Single Column OR Resizable Split Screen with Book Reader) */}
       <div
+        ref={splitContainerRef}
+        style={
+          splitPdf
+            ? ({
+                "--lesson-w": `calc(${100 - bookWidthPct}% - 10px)`,
+                "--book-w": `calc(${bookWidthPct}% - 10px)`,
+              } as React.CSSProperties)
+            : undefined
+        }
         className={
           splitPdf
-            ? "grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start"
+            ? "flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-0"
             : "space-y-6"
         }
       >
         {/* Lesson Study Content Pane */}
-        <div className={splitPdf ? "space-y-6 lg:col-span-6" : "space-y-6"}>
+        <div
+          className={
+            splitPdf
+              ? "w-full min-w-0 space-y-6 lg:w-[var(--lesson-w)] lg:shrink-0"
+              : "space-y-6"
+          }
+        >
           {/* Video Player — Rendered ONLY when video file exists */}
           {hasVideo && (
             <section className="calm-card overflow-hidden bg-black">
@@ -348,9 +483,62 @@ export function LessonStudio({
           </nav>
         </div>
 
-        {/* Split-Screen Built-in Book Reader Pane (Renders pages natively, no browser PDF viewer) */}
+        {/* Draggable Split-Screen Resizer Handle (Desktop) */}
         {splitPdf && (
-          <div className="lg:sticky lg:top-20 lg:col-span-6">
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="اسحب لتغيير عرض الكتاب والشرح"
+            aria-valuenow={bookWidthPct}
+            aria-valuemin={25}
+            aria-valuemax={75}
+            tabIndex={0}
+            onPointerDown={handleResizeStart}
+            onDoubleClick={() => updateBookWidthPct(50)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight") {
+                e.preventDefault();
+                updateBookWidthPct(bookWidthPct + 5);
+              } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                updateBookWidthPct(bookWidthPct - 5);
+              }
+            }}
+            title="اسحب يمين أو شمال لتغيير العرض • ضغطتين للرجوع 50/50"
+            className="group relative hidden w-5 shrink-0 cursor-col-resize select-none items-center justify-center lg:sticky lg:top-20 lg:flex lg:h-[calc(100vh-6rem)]"
+          >
+            {/* Full-height subtle vertical divider rail */}
+            <div
+              className={`h-full w-[3px] rounded-full transition-colors ${
+                isResizing
+                  ? "bg-[var(--accent)]"
+                  : "bg-[var(--border-soft)] group-hover:bg-[var(--accent)]"
+              }`}
+            />
+
+            {/* Center tactile grip pill */}
+            <div
+              className={`absolute flex h-14 w-5 items-center justify-center rounded-full border shadow-sm transition ${
+                isResizing
+                  ? "scale-110 border-[var(--accent)] bg-[var(--accent)] text-white"
+                  : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-muted)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]"
+              }`}
+            >
+              <GripVertical className="h-4 w-4" />
+            </div>
+
+            {/* Live width percentage indicator while dragging */}
+            {isResizing && (
+              <div className="pointer-events-none absolute top-3 z-30 whitespace-nowrap rounded-lg border border-[var(--accent)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] shadow-lg">
+                الكتاب {bookWidthPct}% • الشرح {100 - bookWidthPct}%
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Split-Screen Built-in Book Reader Pane (Renders pages natively, continuous scroll) */}
+        {splitPdf && (
+          <div className="w-full min-w-0 lg:sticky lg:top-20 lg:w-[var(--book-w)] lg:shrink-0">
             <PdfBookReader
               url={unit.guidePdfUrl}
               title={`الكتاب الأصلي — Unit ${unit.unitNumber}`}
