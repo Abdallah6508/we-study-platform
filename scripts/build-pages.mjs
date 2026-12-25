@@ -117,6 +117,7 @@ function main() {
       "subjects/arabic/units/unit-01/lessons/u1_l1/index.html",
       "books/networks-cybersecurity/unit-17-guide.pdf",
       "videos/networks-cybersecurity/u17_l1.mp4",
+      "pdfjs/pdf.worker.min.mjs",
     ];
     for (const rel of checks) {
       const full = path.join(OUT_DIR, rel);

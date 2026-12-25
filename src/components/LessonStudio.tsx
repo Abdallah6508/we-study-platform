@@ -11,13 +11,12 @@ import {
   ClipboardCheck,
   Columns2,
   Download,
-  ExternalLink,
   FileText,
-  X,
 } from "lucide-react";
 import type { LessonData, UnitData } from "@/types/curriculum";
 import { useStudyProgress } from "@/lib/progress";
 import { NotebookMarkdown } from "@/components/NotebookMarkdown";
+import { PdfBookReader } from "@/components/PdfBookReader";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
@@ -109,17 +108,15 @@ export function LessonStudio({
   }, [subjectId, lesson.id, lesson.hasVideo]);
 
   function openPdfAtPage(page: number) {
-    setPdfPage(Math.max(1, Math.min(unit.totalPages || 100, page)));
+    setPdfPage(Math.max(1, Math.min(unit.totalPages || 999, page)));
     setSplitPdf(true);
   }
-
-  const pdfViewerSrc = `${unit.guidePdfUrl}#page=${pdfPage}&view=FitH`;
 
   return (
     <div
       className={
         splitPdf
-          ? "mx-auto max-w-[1600px] px-4 py-5 sm:px-6"
+          ? "mx-auto max-w-[1680px] px-4 py-5 sm:px-6"
           : "mx-auto max-w-5xl px-4 py-6 sm:px-6"
       }
     >
@@ -204,7 +201,7 @@ export function LessonStudio({
         }
       >
         {/* Lesson Study Content Pane */}
-        <div className={splitPdf ? "space-y-6 lg:col-span-7" : "space-y-6"}>
+        <div className={splitPdf ? "space-y-6 lg:col-span-6" : "space-y-6"}>
           {/* Video Player — Rendered ONLY when video file exists */}
           {hasVideo && (
             <section className="calm-card overflow-hidden bg-black">
@@ -351,72 +348,20 @@ export function LessonStudio({
           </nav>
         </div>
 
-        {/* Split-Screen Original PDF Book Pane */}
+        {/* Split-Screen Built-in Book Reader Pane (Renders pages natively, no browser PDF viewer) */}
         {splitPdf && (
-          <aside className="calm-card sticky top-20 flex h-[calc(100vh-6.5rem)] flex-col overflow-hidden lg:col-span-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-soft)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs">
-              <div className="flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-[var(--accent)]" />
-                <span className="font-bold text-[var(--text-primary)]">
-                  الكتاب الأصلي — Unit {unit.unitNumber}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => openPdfAtPage(pdfPage - 1)}
-                  disabled={pdfPage <= 1}
-                  className="btn-secondary rounded-lg px-2 py-1 text-[11px] disabled:opacity-40"
-                >
-                  السابق
-                </button>
-                <span className="rounded-lg bg-[var(--bg-surface)] px-2 py-1 font-mono text-[11px] text-[var(--text-primary)]">
-                  ص {pdfPage} / {unit.totalPages}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => openPdfAtPage(pdfPage + 1)}
-                  disabled={pdfPage >= unit.totalPages}
-                  className="btn-secondary rounded-lg px-2 py-1 text-[11px] disabled:opacity-40"
-                >
-                  التالي
-                </button>
-                <a
-                  href={pdfViewerSrc}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-secondary rounded-lg p-1.5"
-                  title="فتح في تاب جديد"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={unit.guidePdfUrl}
-                  download
-                  className="btn-secondary rounded-lg p-1.5"
-                  title="تحميل الكتاب PDF"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setSplitPdf(false)}
-                  className="btn-secondary rounded-lg p-1.5"
-                  title="إغلاق الكتاب"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
-
-            <iframe
-              key={`${unit.guidePdfUrl}#page=${pdfPage}`}
-              src={pdfViewerSrc}
-              title={`Student Guide Unit ${unit.unitNumber}`}
-              className="h-full w-full flex-1 bg-white"
+          <div className="lg:sticky lg:top-20 lg:col-span-6">
+            <PdfBookReader
+              url={unit.guidePdfUrl}
+              title={`الكتاب الأصلي — Unit ${unit.unitNumber}`}
+              page={pdfPage}
+              totalPagesHint={unit.totalPages}
+              isArabicBook={!isEnglishSubject}
+              onPageChange={(p) => setPdfPage(p)}
+              onClose={() => setSplitPdf(false)}
+              downloadUrl={unit.guidePdfUrl}
             />
-          </aside>
+          </div>
         )}
       </div>
     </div>

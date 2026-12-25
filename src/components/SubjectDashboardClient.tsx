@@ -16,6 +16,14 @@ import {
 import type { SubjectMeta, UnitData } from "@/types/curriculum";
 import { useStudyProgress } from "@/lib/progress";
 import { useAppShell } from "@/components/AppShell";
+import { PdfBookReader } from "@/components/PdfBookReader";
+
+interface ActiveBookModal {
+  url: string;
+  title: string;
+  totalPages: number;
+  page: number;
+}
 
 export function SubjectDashboardClient({
   subject,
@@ -25,8 +33,10 @@ export function SubjectDashboardClient({
   units: UnitData[];
 }) {
   const [termFilter, setTermFilter] = useState<"all" | 1 | 2>("all");
+  const [activeBook, setActiveBook] = useState<ActiveBookModal | null>(null);
   const { isLessonCompleted, hydrated } = useStudyProgress();
   const { openTutor } = useAppShell();
+  const isArabicBook = subject.language === "ar";
 
   const hasTerm1 = units.some((u) => u.term === 1);
   const hasTerm2 = units.some((u) => u.term === 2);
@@ -199,27 +209,50 @@ export function SubjectDashboardClient({
                       <span>اختبار الوحدة ({unit.questions.length})</span>
                     </Link>
 
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveBook({
+                          url: unit.guidePdfUrl,
+                          title: `كتاب الشرح — Unit ${unit.unitNumber}: ${unit.titleAr}`,
+                          totalPages: unit.totalPages || 1,
+                          page: 1,
+                        })
+                      }
+                      className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium"
+                      title="تصفح كتاب الشرح مباشرة داخل المنصة"
+                    >
+                      <BookOpen className="h-3.5 w-3.5 text-[var(--accent)]" />
+                      <span>تصفح الكتاب</span>
+                    </button>
+
+                    {unit.qbPdfUrl && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveBook({
+                            url: unit.qbPdfUrl!,
+                            title: `بنك الأسئلة — Unit ${unit.unitNumber}: ${unit.titleAr}`,
+                            totalPages: 1,
+                            page: 1,
+                          })
+                        }
+                        className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium"
+                        title="تصفح بنك الأسئلة مباشرة داخل المنصة"
+                      >
+                        <FileText className="h-3.5 w-3.5 text-[var(--accent)]" />
+                        <span>بنك الأسئلة</span>
+                      </button>
+                    )}
+
                     <a
                       href={unit.guidePdfUrl}
                       download
-                      className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium"
+                      className="btn-secondary inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-medium"
                       title="تحميل كتاب الشرح PDF"
                     >
-                      <Download className="h-3.5 w-3.5 text-[var(--accent)]" />
-                      <span>كتاب الشرح</span>
+                      <Download className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                     </a>
-
-                    {unit.qbPdfUrl && (
-                      <a
-                        href={unit.qbPdfUrl}
-                        download
-                        className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium"
-                        title="تحميل بنك الأسئلة PDF"
-                      >
-                        <FileText className="h-3.5 w-3.5 text-[var(--accent)]" />
-                        <span>بنك الأسئلة PDF</span>
-                      </a>
-                    )}
                   </div>
                 </div>
 
@@ -328,6 +361,23 @@ export function SubjectDashboardClient({
           );
         })}
       </div>
+
+      {/* Fullscreen In-App Book Reader Modal */}
+      {activeBook && (
+        <PdfBookReader
+          url={activeBook.url}
+          title={activeBook.title}
+          page={activeBook.page}
+          totalPagesHint={activeBook.totalPages}
+          isArabicBook={isArabicBook}
+          initialFullscreen
+          onPageChange={(p) =>
+            setActiveBook((prev) => (prev ? { ...prev, page: p } : null))
+          }
+          onClose={() => setActiveBook(null)}
+          downloadUrl={activeBook.url}
+        />
+      )}
     </div>
   );
 }

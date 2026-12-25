@@ -5,6 +5,13 @@ const repoBasePath = isGithubPages ? "/we-study-platform" : "";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  webpack: (config) => {
+    config.resolve.alias = {
+      ...(config.resolve.alias || {}),
+      canvas: false,
+    };
+    return config;
+  },
   ...(isGithubPages
     ? {
         output: "export",
