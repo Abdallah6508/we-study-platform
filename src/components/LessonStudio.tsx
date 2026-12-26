@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -18,6 +18,10 @@ import type { LessonData, UnitData } from "@/types/curriculum";
 import { useStudyProgress } from "@/lib/progress";
 import { NotebookMarkdown } from "@/components/NotebookMarkdown";
 import { PdfBookReader } from "@/components/PdfBookReader";
+import {
+  SectionQuestionBank,
+  assignLessonQuestionsToSections,
+} from "@/components/SectionQuestionBank";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
@@ -147,6 +151,18 @@ export function LessonStudio({
     useStudyProgress();
 
   const completed = hydrated && isLessonCompleted(subjectId, lesson.id);
+
+  // Map every question in this lesson to its matching textbook section
+  const questionsBySection = useMemo(() => {
+    const lessonQuestions = (unit.questions || []).filter(
+      (q) => q.lessonId === lesson.id
+    );
+    return assignLessonQuestionsToSections(
+      lesson.sections,
+      lessonQuestions,
+      lesson.endPage
+    );
+  }, [unit.questions, lesson.id, lesson.sections, lesson.endPage]);
 
   useEffect(() => {
     recordVisit({
@@ -427,6 +443,12 @@ export function LessonStudio({
 
                     <NotebookMarkdown
                       content={md}
+                      isArabic={!isEnglishSubject}
+                      hideFocusCallout
+                    />
+
+                    <SectionQuestionBank
+                      questions={questionsBySection[sec.id] || []}
                       isArabic={!isEnglishSubject}
                     />
                   </section>

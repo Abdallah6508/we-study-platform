@@ -406,9 +406,11 @@ function renderInline(text: string): React.ReactNode[] {
 export function NotebookMarkdown({
   content,
   isArabic = false,
+  hideFocusCallout = false,
 }: {
   content: string;
   isArabic?: boolean;
+  hideFocusCallout?: boolean;
 }) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const blocks = parseBlocks(content);
@@ -468,6 +470,7 @@ export function NotebookMarkdown({
         }
 
         if (block.type === "focus") {
+          if (hideFocusCallout) return null;
           return (
             <div
               key={key}
