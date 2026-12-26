@@ -18,6 +18,10 @@ import {
 } from "lucide-react";
 import type { QuestionItem, QuestionType, UnitData } from "@/types/curriculum";
 import { useStudyProgress } from "@/lib/progress";
+import {
+  gradeShortAnswer,
+  type ShortAnswerGradeResult,
+} from "@/lib/shortAnswerGrader";
 
 const TYPE_LABELS: Record<QuestionType | "all", string> = {
   all: "كل الأنواع",
@@ -111,6 +115,9 @@ export function QuizEngine({
   const [activeLeftMatch, setActiveLeftMatch] = useState<string | null>(null);
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [results, setResults] = useState<Record<string, boolean>>({});
+  const [shortGrades, setShortGrades] = useState<
+    Record<string, ShortAnswerGradeResult>
+  >({});
   const [showHint, setShowHint] = useState<Record<string, boolean>>({});
 
   const allQuestions = useMemo(
@@ -182,6 +189,7 @@ export function QuizEngine({
     setActiveLeftMatch(null);
     setChecked({});
     setResults({});
+    setShortGrades({});
     setShowHint({});
     setFinished(false);
     setSecondsLeft(examMinutes * 60);
@@ -205,13 +213,29 @@ export function QuizEngine({
       const sel = matchSelections[q.id] || {};
       return q.matchPairs.every((p) => sel[p.left] === p.right);
     }
-    // short answer uses self-grading in practice or non-empty check
-    return results[q.id] === true;
+    if (q.type === "short") {
+      return gradeShortAnswer(
+        answers[q.id] || "",
+        q.correctAnswer,
+        q.promptEn,
+        q.acceptedAnswers || []
+      ).isCorrect;
+    }
+    return false;
   }
 
   function checkCurrentPractice(q: QuestionItem) {
     if (q.type === "short") {
+      const grade = gradeShortAnswer(
+        answers[q.id] || "",
+        q.correctAnswer,
+        q.promptEn,
+        q.acceptedAnswers || []
+      );
+      setShortGrades((prev) => ({ ...prev, [q.id]: grade }));
       setChecked((prev) => ({ ...prev, [q.id]: true }));
+      setResults((prev) => ({ ...prev, [q.id]: grade.isCorrect }));
+      recordAnswer(subjectId, q.unit, q.lessonId, q.id, grade.isCorrect);
       return;
     }
     const isCorrect = evaluateQuestion(q);
@@ -220,21 +244,25 @@ export function QuizEngine({
     recordAnswer(subjectId, q.unit, q.lessonId, q.id, isCorrect);
   }
 
-  function selfGradeShort(q: QuestionItem, isCorrect: boolean) {
-    setResults((prev) => ({ ...prev, [q.id]: isCorrect }));
-    setChecked((prev) => ({ ...prev, [q.id]: true }));
-    recordAnswer(subjectId, q.unit, q.lessonId, q.id, isCorrect);
-  }
-
   function finishExam() {
     const nextChecked: Record<string, boolean> = { ...checked };
     const nextResults: Record<string, boolean> = { ...results };
+    const nextShortGrades: Record<string, ShortAnswerGradeResult> = {
+      ...shortGrades,
+    };
     for (const q of activeQuestions) {
       if (!nextChecked[q.id]) {
         nextChecked[q.id] = true;
         if (q.type === "short") {
-          const hasAns = (answers[q.id] || "").trim().length >= 3;
-          nextResults[q.id] = hasAns;
+          const grade = gradeShortAnswer(
+            answers[q.id] || "",
+            q.correctAnswer,
+            q.promptEn,
+            q.acceptedAnswers || []
+          );
+          nextShortGrades[q.id] = grade;
+          nextResults[q.id] = grade.isCorrect;
+          recordAnswer(subjectId, q.unit, q.lessonId, q.id, grade.isCorrect);
         } else {
           const ok = evaluateQuestion(q);
           nextResults[q.id] = ok;
@@ -244,6 +272,7 @@ export function QuizEngine({
     }
     setChecked(nextChecked);
     setResults(nextResults);
+    setShortGrades(nextShortGrades);
     setFinished(true);
   }
 
@@ -296,8 +325,8 @@ export function QuizEngine({
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {[
                 { id: "all", label: "المادة كاملة" },
-                { id: "term1", label: "الترم الأول (17–20)" },
-                { id: "term2", label: "الترم الثاني (21–24)" },
+                { id: "term1", label: "الترم الأول" },
+                { id: "term2", label: "الترم الثاني" },
                 {
                   id: "mistakes",
                   label: `بنك الأخطاء (${mistakeIds.size})`,
@@ -550,6 +579,37 @@ export function QuizEngine({
                 >
                   {q.promptEn}
                 </p>
+                {q.type === "short" && (
+                  <div className="mt-2 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-page)] px-3 py-2 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-semibold text-[var(--text-secondary)]">
+                        إجابتك:
+                      </span>
+                      {shortGrades[q.id] && (
+                        <span
+                          className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-bold ${
+                            ok
+                              ? "bg-[var(--success-soft)] text-[var(--success)]"
+                              : "bg-[var(--danger-soft)] text-[var(--danger)]"
+                          }`}
+                        >
+                          نسبة التطابق: {shortGrades[q.id].score}%
+                        </span>
+                      )}
+                    </div>
+                    <p
+                      dir={rRtl ? "rtl" : "ltr"}
+                      className={`mt-1 ${rRtl ? "text-right" : "text-left"} text-[var(--text-primary)]`}
+                    >
+                      {(answers[q.id] || "").trim() || "لم تُكتب إجابة"}
+                    </p>
+                    {shortGrades[q.id] && (
+                      <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+                        {shortGrades[q.id].feedbackAr}
+                      </p>
+                    )}
+                  </div>
+                )}
                 <p className="mt-2 text-xs text-[var(--success)]">
                   <strong>الإجابة الصحيحة:</strong>{" "}
                   <span dir={rRtl ? "rtl" : "ltr"} className="inline-block">
@@ -845,18 +905,19 @@ export function QuizEngine({
             <textarea
               dir={qRtl ? "rtl" : "ltr"}
               rows={3}
+              disabled={mode === "practice" && isChecked}
               value={answers[currentQ.id] || ""}
               onChange={(e) =>
                 setAnswers((prev) => ({ ...prev, [currentQ.id]: e.target.value }))
               }
               placeholder={
                 qRtl
-                  ? "اكتب إجابتك هنا (أو اضغط إظهار الإجابة النموذجية)..."
-                  : "Write your short answer in English (or click 'إظهار الإجابة النموذجية')..."
+                  ? "اكتب إجابتك بوضوح هنا وسيتم تصحيحها ذكياً مقارنة بالكتاب..."
+                  : "Write your answer in English — it will be graded automatically against the textbook..."
               }
               className={`w-full rounded-xl border border-[var(--border-soft)] bg-[var(--bg-page)] p-3.5 ${
                 qRtl ? "text-right" : "text-left"
-              } text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]`}
+              } text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)] disabled:opacity-75`}
             />
           </div>
         )}
@@ -869,7 +930,7 @@ export function QuizEngine({
               onClick={() => checkCurrentPractice(currentQ)}
               className="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold"
             >
-              {currentQ.type === "short" ? "إظهار الإجابة النموذجية" : "تأكيد الإجابة"}
+              {currentQ.type === "short" ? "تصحيح الإجابة" : "تأكيد الإجابة"}
             </button>
           </div>
         )}
@@ -878,35 +939,101 @@ export function QuizEngine({
         {mode === "practice" && isChecked && (
           <div className="mt-5 space-y-3 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-page)] p-4">
             {currentQ.type === "short" ? (
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-[var(--accent)]">
-                  الإجابة النموذجية من الكتاب / بنك الأسئلة:
-                </p>
-                <p dir="ltr" className="text-left text-sm font-medium text-[var(--text-primary)]">
-                  {currentQ.correctAnswer}
-                </p>
-                {results[currentQ.id] === undefined && (
-                  <div className="flex flex-wrap items-center gap-2 pt-2">
-                    <span className="text-xs text-[var(--text-muted)]">
-                      قيّم إجابتك:
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => selfGradeShort(currentQ, true)}
-                      className="rounded-lg bg-[var(--success-soft)] px-3 py-1 text-xs font-semibold text-[var(--success)]"
-                    >
-                      إجابتي صح ✓
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => selfGradeShort(currentQ, false)}
-                      className="rounded-lg bg-[var(--danger-soft)] px-3 py-1 text-xs font-semibold text-[var(--danger)]"
-                    >
-                      محتاج أراجعه (احفظه في بنك الأخطاء)
-                    </button>
+              (() => {
+                const grade = shortGrades[currentQ.id];
+                return (
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 text-sm font-bold ${
+                          isCorrect ? "text-[var(--success)]" : "text-[var(--danger)]"
+                        }`}
+                      >
+                        {isCorrect ? (
+                          <>
+                            <CheckCircle2 className="h-4 w-4" /> إجابة صحيحة!
+                          </>
+                        ) : grade?.tier === "partial" ? (
+                          <>
+                            <XCircle className="h-4 w-4" /> إجابة ناقصة (اتحفظت في بنك الأخطاء)
+                          </>
+                        ) : (
+                          <>
+                            <XCircle className="h-4 w-4" /> إجابة غير صحيحة (اتحفظت في بنك الأخطاء)
+                          </>
+                        )}
+                      </span>
+
+                      <div className="flex items-center gap-2">
+                        {grade && (
+                          <span
+                            className={`rounded-lg px-2.5 py-0.5 font-mono text-xs font-bold ${
+                              isCorrect
+                                ? "bg-[var(--success-soft)] text-[var(--success)]"
+                                : "bg-[var(--danger-soft)] text-[var(--danger)]"
+                            }`}
+                          >
+                            التطابق: {grade.score}%
+                          </span>
+                        )}
+                        {scope === "mistakes" && isCorrect && (
+                          <button
+                            type="button"
+                            onClick={() => removeMistake(subjectId, currentQ.id)}
+                            className="text-xs text-[var(--success)] underline"
+                          >
+                            شيل من بنك الأخطاء
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {grade && (
+                      <p className="text-xs text-[var(--text-secondary)]">
+                        {grade.feedbackAr}
+                      </p>
+                    )}
+
+                    {grade &&
+                      (grade.matchedKeywords.length > 0 ||
+                        grade.missingKeywords.length > 0) && (
+                        <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px]">
+                          {grade.matchedKeywords.map((kw, i) => (
+                            <span
+                              key={`m_${i}`}
+                              className="rounded-md bg-[var(--success-soft)] px-2 py-0.5 font-medium text-[var(--success)]"
+                            >
+                              ✓ {kw}
+                            </span>
+                          ))}
+                          {!isCorrect &&
+                            grade.missingKeywords.map((kw, i) => (
+                              <span
+                                key={`x_${i}`}
+                                className="rounded-md bg-[var(--warn-soft)] px-2 py-0.5 font-medium text-[var(--warn)]"
+                              >
+                                ناقص: {kw}
+                              </span>
+                            ))}
+                        </div>
+                      )}
+
+                    <div className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-surface)] p-3">
+                      <p className="mb-1 text-xs font-bold text-[var(--accent)]">
+                        الإجابة النموذجية من الكتاب / بنك الأسئلة:
+                      </p>
+                      <p
+                        dir={qRtl ? "rtl" : "ltr"}
+                        className={`${
+                          qRtl ? "text-right" : "text-left"
+                        } text-sm font-medium text-[var(--text-primary)]`}
+                      >
+                        {currentQ.correctAnswer}
+                      </p>
+                    </div>
                   </div>
-                )}
-              </div>
+                );
+              })()
             ) : (
               <div className="flex items-center justify-between gap-2">
                 <span
@@ -939,7 +1066,10 @@ export function QuizEngine({
             {currentQ.type !== "short" && (
               <div className="text-xs text-[var(--text-primary)]">
                 <strong>الإجابة الصحيحة: </strong>
-                <span dir="ltr" className="inline-block font-semibold text-[var(--success)]">
+                <span
+                  dir={qRtl ? "rtl" : "ltr"}
+                  className="inline-block font-semibold text-[var(--success)]"
+                >
                   {currentQ.type === "mcq" && currentQ.options
                     ? `${currentQ.correctAnswer}) ${
                         currentQ.options[currentQ.correctAnswer.charCodeAt(0) - 65] || ""

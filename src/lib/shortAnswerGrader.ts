@@ -1,0 +1,653 @@
+export interface ShortAnswerGradeResult {
+  isCorrect: boolean;
+  score: number; // 0..100
+  tier: "correct" | "partial" | "wrong" | "empty";
+  matchedKeywords: string[];
+  missingKeywords: string[];
+  feedbackAr: string;
+}
+
+const EN_STOP_WORDS = new Set([
+  "a", "an", "the", "is", "are", "was", "were", "be", "been", "being",
+  "am", "to", "of", "in", "on", "at", "for", "from", "by", "with", "as",
+  "about", "into", "through", "during", "before", "after", "above", "below",
+  "between", "under", "over", "and", "or", "but", "if", "then", "else",
+  "when", "where", "while", "that", "this", "these", "those", "it", "its",
+  "they", "them", "their", "we", "us", "our", "you", "your", "he", "him",
+  "his", "she", "her", "who", "whom", "which", "what", "whose", "how", "why",
+  "can", "could", "will", "would", "shall", "should", "may", "might", "must",
+  "do", "does", "did", "have", "has", "had", "also", "very", "just", "only",
+  "such", "more", "most", "other", "some", "any", "each", "every", "both",
+  "all", "many", "much", "than", "so", "too", "often", "used", "using",
+  "called", "known", "means", "mean", "refers", "refer", "stands", "stand",
+  "because", "since", "therefore", "thus", "hence", "example", "like", "etc",
+]);
+
+const AR_STOP_WORDS = new Set([
+  "في", "من", "الي", "علي", "عن", "مع", "او", "و", "ف", "ثم", "بل", "لكن",
+  "ان", "انها", "انه", "انهم", "لان", "لانها", "لانه", "بسبب", "نظرا", "حيث",
+  "التي", "الذي", "الذين", "اللاتي", "اللواتي", "هذا", "هذه", "ذلك", "تلك",
+  "هؤلاء", "هو", "هي", "هم", "هن", "نحن", "انت", "انا", "كان", "كانت",
+  "يكون", "تكون", "اصبح", "صار", "ليس", "ليست", "غير", "بين", "عند", "بعد",
+  "قبل", "خلال", "حول", "تحت", "فوق", "امام", "خلف", "داخل", "خارج", "كل",
+  "بعض", "اي", "ما", "ماذا", "كيف", "لماذا", "متي", "اين", "كم", "هل",
+  "قد", "لقد", "سوف", "حتي", "منذ", "مما", "عبر", "نحو", "ضد", "وفق",
+  "كما", "مثل", "مثلا", "اما", "فان", "وهو", "وهي", "وهم", "التي", "اليه",
+  "عليها", "عليه", "فيها", "فيه", "منها", "منه", "لها", "له", "بها", "به",
+  "عنها", "عنه", "جدا", "فقط", "اكثر", "اقل", "ايضا", "كذلك", "تعالي",
+  "ولكن", "لكنها", "لكنه", "كلها", "كله", "جميعها", "جميعه", "اليوم", "غدا",
+  "مرت", "يمر", "نفسه", "نفسها", "انما", "فقد", "وقد", "وكان", "وكانت",
+  "الامر", "شيء", "اشياء", "بشكل", "بطريقه", "اللازم", "اللازمه",
+]);
+
+const GIBBERISH_ANSWERS = new Set([
+  "idk", "i dont know", "dont know", "no idea", "nothing", "none", "null",
+  "na", "n a", "test", "testing", "asdf", "qwerty", "abc", "abcd", "xyz",
+  "hello", "hi", "ok", "yes", "no", "maybe", "anything", "something", "bla",
+  "blah", "lmao", "lol", "haha", "xxx", "zzz", "123", "1234", "12345",
+  "لا اعرف", "معرفش", "مش عارف", "ما اعرف", "لا ادري", "اي حاجه", "اي كلام",
+  "لا شيء", "لا شي", "ولا حاجه", "مش فاكر", "نسيت", "تجربه", "اختبار",
+  "سلام", "مرحبا", "نعم", "لا", "اه", "اوك", "تمام", "ههه", "هههه",
+]);
+
+// Domain-curated synonym groups (stemmed canonical ID -> equivalent terms)
+const SYNONYM_GROUPS: string[][] = [
+  ["confidential", "secret", "secrecy", "private", "privacy", "hidden", "سر", "سريه", "خصوصيه"],
+  ["integrit", "accurat", "accurac", "unmodif", "unalter", "intact", "tamper", "سلامه", "دقه"],
+  ["availab", "accessib", "access", "reachab", "uptime", "توافر", "اتاحه", "وصول"],
+  ["protect", "secur", "safeguard", "defend", "shield", "guard", "حمايه", "تامين", "حفظ"],
+  ["handl", "respond", "respons", "manag", "deal", "address", "تعامل", "استجابه", "اداره"],
+  ["recover", "restor", "repair", "تعافي", "استعاده"],
+  ["unauthoriz", "illeg", "unapprov", "forbidd", "unlaw", "غير مصرح", "غير قانوني"],
+  ["attack", "threat", "breach", "intrus", "hack", "هجوم", "تهديد", "اختراق"],
+  ["vulnerab", "weakness", "flaw", "bug", "loophol", "ثغره", "ضعف"],
+  ["educat", "train", "aware", "teach", "تدريب", "توعيه", "تعليم"],
+  ["employe", "staff", "worker", "personnel", "موظف", "عامل"],
+  ["organ", "compan", "busi", "enterpris", "firm", "شركه", "مؤسسه", "منظمه"],
+  ["increas", "rise", "grow", "higher", "larger", "greater", "يزداد", "زياده", "ارتفاع", "يرتفع", "اكبر"],
+  ["decreas", "drop", "lower", "reduc", "smaller", "less", "يقل", "انخفاض", "ينخفض", "تقل", "اصغر"],
+  ["orbit", "orbital", "revolut", "مداري", "يدور"],
+  ["spin", "rotat", "محور", "مغزلي"],
+  ["fail", "failur", "فشل", "اخفاق"],
+  ["profit", "gain", "revenu", "ربح", "مكسب", "عائد"],
+  ["loss", "lose", "خسار", "فقدان"],
+  ["encrypt", "cipher", "تشفير"],
+  ["authent", "verif", "identit", "مصادقه", "تحقق"],
+  ["monitor", "watch", "track", "observ", "مراقبه", "متابعه"],
+  ["competit", "rival", "منافسه", "تنافس"],
+  ["privac", "private", "خصوصيه", "خاصه"],
+  ["public", "collectiv", "عامه", "جماعيه"],
+  ["easi", "simple", "facilit", "سهل", "سهوله", "يسر"],
+  ["difficult", "hard", "complex", "صعب", "صعوبه", "عسر"],
+  ["near", "close", "proxim", "قرب", "قريب"],
+  ["far", "distant", "بعيد", "بعد"],
+  ["justic", "fair", "equit", "عداله", "عدل"],
+  ["effici", "suffici", "كفايه", "كفاءه"],
+  ["pray", "salah", "صلاه", "صلوات", "يقيم"],
+  ["zaka", "charit", "زكاه", "صدقه"],
+  ["shirk", "polytheis", "شرك", "اشراك"],
+  ["injustic", "oppress", "ظلم"],
+];
+
+// Direct antonym pairs that flip meaning if user writes the opposite of the model answer
+const OPPOSITE_PAIRS: [string, string][] = [
+  ["increas", "decreas"],
+  ["higher", "lower"],
+  ["larger", "smaller"],
+  ["intern", "extern"],
+  ["privat", "public"],
+  ["legal", "illeg"],
+  ["ethic", "unethic"],
+  ["authoriz", "unauthoriz"],
+  ["posit", "negat"],
+  ["max", "min"],
+  ["maximum", "minimum"],
+  ["true", "false"],
+  ["easi", "difficult"],
+  ["near", "far"],
+  ["يزداد", "يقل"],
+  ["زياده", "نقص"],
+  ["ارتفاع", "انخفاض"],
+  ["يرتفع", "ينخفض"],
+  ["سهل", "صعب"],
+  ["سهوله", "صعوبه"],
+  ["قريب", "بعيد"],
+  ["قرب", "بعد"],
+  ["خاص", "عام"],
+  ["فرد", "جماع"],
+  ["موجب", "سالب"],
+  ["داخلي", "خارجي"],
+  ["صح", "خطا"],
+  ["ناجح", "فشل"],
+  ["نجاح", "فشل"],
+  ["مكسب", "خسار"],
+  ["ربح", "خسار"],
+];
+
+const ARABIC_DIGITS: Record<string, string> = {
+  "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4",
+  "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9",
+};
+
+function convertArabicDigits(str: string): string {
+  return str.replace(/[٠-٩]/g, (d) => ARABIC_DIGITS[d] || d);
+}
+
+export function normalizeText(str: string): string {
+  return convertArabicDigits(str)
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "") // Arabic diacritics & tatweel
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/[−–—]/g, "-")
+    .replace(/[×·]/g, "*")
+    .replace(/[÷]/g, "/")
+    .replace(/[²]/g, "2")
+    .replace(/[³]/g, "3")
+    .replace(/[⁴]/g, "4")
+    .replace(/[^a-z0-9\u0621-\u064a+\-*/.=%\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isArabicWord(w: string): boolean {
+  return /[\u0621-\u064a]/.test(w);
+}
+
+function stemArabic(word: string): string {
+  let w = word;
+  if (w.length <= 3) return w;
+
+  // Strip common Arabic prefixes (longest first, preserving at least 3 chars)
+  const prefixes = ["وال", "فال", "بال", "كال", "ولل", "فلل", "لل", "ال", "وب", "ول", "و", "ف", "ب", "ك", "ل"];
+  for (const p of prefixes) {
+    if (w.startsWith(p) && w.length - p.length >= 3) {
+      w = w.slice(p.length);
+      break;
+    }
+  }
+
+  // Strip common Arabic suffixes (longest first, preserving at least 3 chars)
+  const suffixes = [
+    "هما", "كم", "كن", "هم", "هن", "ها", "نا", "ون", "ين", "ات", "ان",
+    "يه", "تي", "تم", "تن", "وا", "ه", "ي", "ت", "ك",
+  ];
+  for (const s of suffixes) {
+    if (w.endsWith(s) && w.length - s.length >= 3) {
+      w = w.slice(0, -s.length);
+      break;
+    }
+  }
+
+  return w;
+}
+
+function stemEnglish(word: string): string {
+  let w = word;
+  if (w.length <= 3) return w;
+
+  if (w.endsWith("ies") && w.length > 4) return w.slice(0, -3) + "y";
+  if (w.endsWith("ation") && w.length > 7) return w.slice(0, -5);
+  if (w.endsWith("tion") && w.length > 6) return w.slice(0, -4);
+  if (w.endsWith("ment") && w.length > 6) return w.slice(0, -4);
+  if (w.endsWith("ness") && w.length > 6) return w.slice(0, -4);
+  if (w.endsWith("ing") && w.length > 5) return w.slice(0, -3);
+  if (w.endsWith("ied") && w.length > 4) return w.slice(0, -3) + "y";
+  if (w.endsWith("ed") && w.length > 4) return w.slice(0, -2);
+  if (w.endsWith("es") && w.length > 4) return w.slice(0, -2);
+  if (w.endsWith("ly") && w.length > 4) return w.slice(0, -2);
+  if (w.endsWith("s") && !w.endsWith("ss") && w.length > 3) return w.slice(0, -1);
+
+  return w;
+}
+
+function stemWord(word: string): string {
+  if (isArabicWord(word)) return stemArabic(word);
+  return stemEnglish(word);
+}
+
+// Map any stem/prefix to a canonical synonym cluster ID if it belongs to one
+function getCanonicalGroup(stem: string): number {
+  for (let i = 0; i < SYNONYM_GROUPS.length; i++) {
+    for (const term of SYNONYM_GROUPS[i]) {
+      const tStem = stemWord(normalizeText(term));
+      if (
+        stem === tStem ||
+        (stem.length >= 4 && tStem.length >= 4 && (stem.startsWith(tStem) || tStem.startsWith(stem)))
+      ) {
+        return i;
+      }
+    }
+  }
+  return -1;
+}
+
+function levenshtein(a: string, b: string): number {
+  if (a === b) return 0;
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  const m = a.length;
+  const n = b.length;
+  const dp: number[] = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    let prev = dp[0];
+    dp[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const temp = dp[j];
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + cost);
+      prev = temp;
+    }
+  }
+  return dp[n];
+}
+
+interface TokenInfo {
+  raw: string;
+  norm: string;
+  stem: string;
+  group: number;
+}
+
+function extractContentTokens(text: string): TokenInfo[] {
+  // Strip list numbering like "1)" or "(1)" before tokenizing
+  const cleaned = text.replace(/(?:^|\s)\(?\d{1,2}\)\s*/g, " ");
+  const norm = normalizeText(cleaned);
+  const rawWords = norm.match(/[a-z\u0621-\u064a]+/g) || [];
+  const seen = new Set<string>();
+  const out: TokenInfo[] = [];
+
+  for (const w of rawWords) {
+    if (w.length < 2) continue;
+    if (isArabicWord(w)) {
+      if (AR_STOP_WORDS.has(w)) continue;
+      if (w.length < 3 && !["يد", "حق", "بر", "دم", "اب", "ام"].includes(w)) continue;
+    } else {
+      if (EN_STOP_WORDS.has(w)) continue;
+      if (w.length < 3 && !["ip", "os", "io", "id", "ai", "dc", "ac", "em", "ph"].includes(w)) {
+        continue;
+      }
+    }
+    const stem = stemWord(w);
+    if (stem.length < 2) continue;
+    if (seen.has(stem)) continue;
+    seen.add(stem);
+    out.push({
+      raw: w,
+      norm: w,
+      stem,
+      group: getCanonicalGroup(stem),
+    });
+  }
+
+  return out;
+}
+
+function extractMeaningfulNumbers(text: string): string[] {
+  // Strip list markers like "1)" or "(2)" so they are never treated as math answers
+  const cleaned = convertArabicDigits(text)
+    .replace(/(?:^|\s)\(?\d{1,2}\)(?=\s|$)/g, " ")
+    .replace(/[−–—]/g, "-");
+  const matches = cleaned.match(/-?\d+(?:\.\d+)?/g) || [];
+  return Array.from(new Set(matches.map((n) => String(Number(n)))));
+}
+
+function tokensMatch(a: TokenInfo, b: TokenInfo): boolean {
+  if (a.stem === b.stem || a.norm === b.norm) return true;
+  if (a.group !== -1 && a.group === b.group) return true;
+
+  // Prefix containment for long stems (e.g. "cybersecur" vs "cybersecurity", "اقتصاد" vs "اقتصادي")
+  const minLen = Math.min(a.stem.length, b.stem.length);
+  if (minLen >= 4 && (a.stem.startsWith(b.stem) || b.stem.startsWith(a.stem))) {
+    const diff = Math.abs(a.stem.length - b.stem.length);
+    if (diff <= 3) return true;
+  }
+
+  // Typo tolerance via edit distance (same script only)
+  if (isArabicWord(a.stem) === isArabicWord(b.stem)) {
+    if (minLen >= 5 && levenshtein(a.stem, b.stem) <= 1) return true;
+    if (minLen >= 8 && levenshtein(a.stem, b.stem) <= 2) return true;
+  }
+
+  return false;
+}
+
+function detectPolarityContradiction(
+  userTokens: TokenInfo[],
+  modelTokens: TokenInfo[]
+): boolean {
+  const hasWord = (list: TokenInfo[], target: string) =>
+    list.some(
+      (t) =>
+        t.stem === target ||
+        t.norm === target ||
+        (target.length >= 4 && t.stem.startsWith(target))
+    );
+
+  for (const [a, b] of OPPOSITE_PAIRS) {
+    const modelHasA = hasWord(modelTokens, a) && !hasWord(modelTokens, b);
+    const modelHasB = hasWord(modelTokens, b) && !hasWord(modelTokens, a);
+    const userHasA = hasWord(userTokens, a) && !hasWord(userTokens, b);
+    const userHasB = hasWord(userTokens, b) && !hasWord(userTokens, a);
+
+    if ((modelHasA && userHasB) || (modelHasB && userHasA)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function looksLikeGibberish(raw: string, norm: string): boolean {
+  if (!norm || norm.replace(/\s+/g, "").length < 2) return true;
+  if (GIBBERISH_ANSWERS.has(norm)) return true;
+
+  const compact = norm.replace(/\s+/g, "");
+  // Repeated single character like "aaaaa", "11111", "هههههه"
+  if (/^(.)\1{2,}$/.test(compact)) return true;
+  // Repeated 2-char keyboard mash like "ababab" or "هخهخهخ"
+  if (compact.length >= 6 && /^(..)\1{2,}$/.test(compact)) return true;
+  // Purely Latin consonant mash with zero vowels (excluding valid acronyms <= 4 chars like "cpr", "dns", "ssh")
+  if (
+    /^[a-z]+$/.test(compact) &&
+    compact.length >= 6 &&
+    !/[aeiouy]/.test(compact)
+  ) {
+    return true;
+  }
+  // Keyboard home-row mashing
+  if (/^[asdfghjklzxcvbnmqwertyuiop]{6,}$/.test(compact) && /(asdf|sdfg|dfgh|fghj|ghjk|qwer|wert|zxcv|xcvb)/.test(compact)) {
+    return true;
+  }
+  void raw;
+  return false;
+}
+
+/**
+ * Smart bilingual (English + Arabic) grader for short-answer / essay questions.
+ * Strict against gibberish, prompt echoing, wrong numbers, and opposite claims,
+ * while smartly accepting valid paraphrases, stems, synonyms, and minor typos.
+ */
+export function gradeShortAnswer(
+  userAnswerRaw: string,
+  modelAnswerRaw: string,
+  questionPromptRaw = "",
+  acceptedAnswers: string[] = []
+): ShortAnswerGradeResult {
+  const trimmed = (userAnswerRaw || "").trim();
+  const normUser = normalizeText(trimmed);
+
+  if (!trimmed || !normUser) {
+    return {
+      isCorrect: false,
+      score: 0,
+      tier: "empty",
+      matchedKeywords: [],
+      missingKeywords: [],
+      feedbackAr: "لم تكتب إجابة — اكتب إجابتك أولاً ثم اضغط تصحيح الإجابة.",
+    };
+  }
+
+  if (looksLikeGibberish(trimmed, normUser)) {
+    return {
+      isCorrect: false,
+      score: 0,
+      tier: "wrong",
+      matchedKeywords: [],
+      missingKeywords: [],
+      feedbackAr: "إجابة غير صحيحة — الكلام المكتوب لا يطابق الإجابة المطلوبة من الكتاب.",
+    };
+  }
+
+  const candidateModels = [modelAnswerRaw, ...acceptedAnswers].filter(
+    (s) => Boolean(s && s.trim())
+  );
+
+  let bestResult: ShortAnswerGradeResult | null = null;
+
+  for (const modelText of candidateModels) {
+    const res = gradeAgainstSingleModel(trimmed, normUser, modelText, questionPromptRaw);
+    if (!bestResult || res.score > bestResult.score) {
+      bestResult = res;
+    }
+    if (res.isCorrect && res.score >= 95) break;
+  }
+
+  return (
+    bestResult || {
+      isCorrect: false,
+      score: 0,
+      tier: "wrong",
+      matchedKeywords: [],
+      missingKeywords: [],
+      feedbackAr: "إجابة غير صحيحة — راجع الإجابة النموذجية من الكتاب.",
+    }
+  );
+}
+
+function gradeAgainstSingleModel(
+  userRaw: string,
+  normUser: string,
+  modelRaw: string,
+  promptRaw: string
+): ShortAnswerGradeResult {
+  const normModel = normalizeText(modelRaw);
+
+  // 1. Direct normalized exact match
+  if (normUser === normModel) {
+    return {
+      isCorrect: true,
+      score: 100,
+      tier: "correct",
+      matchedKeywords: [],
+      missingKeywords: [],
+      feedbackAr: "ممتاز! إجابة مطابقة تماماً للإجابة النموذجية (100%).",
+    };
+  }
+
+  const userTokens = extractContentTokens(userRaw);
+  const modelTokens = extractContentTokens(modelRaw);
+  const promptTokens = extractContentTokens(promptRaw);
+
+  // 2. Check critical numbers (essential for Physics & Math calculation problems!)
+  const promptNums = new Set(extractMeaningfulNumbers(promptRaw));
+  const modelNums = extractMeaningfulNumbers(modelRaw);
+  const requiredNums = modelNums.filter((n) => !promptNums.has(n));
+  const userNums = extractMeaningfulNumbers(userRaw);
+  const userNumSet = new Set(userNums);
+
+  // Purely numeric / formula short answer (e.g. "0.25 A", "10 and 10", "(-2, 6) and (0, 2)")
+  const isPrimarilyNumeric =
+    requiredNums.length > 0 && modelTokens.length <= 4;
+
+  if (isPrimarilyNumeric) {
+    const matchedNums = requiredNums.filter((n) => userNumSet.has(n));
+    const numCoverage = matchedNums.length / requiredNums.length;
+    const wrongExtraNums = userNums.filter(
+      (n) => !modelNums.includes(n) && !promptNums.has(n)
+    );
+
+    if (numCoverage >= 0.99 && wrongExtraNums.length === 0) {
+      return {
+        isCorrect: true,
+        score: 95,
+        tier: "correct",
+        matchedKeywords: matchedNums,
+        missingKeywords: [],
+        feedbackAr: "إجابة صحيحة! القيمة العددية مطابقة للإجابة النموذجية.",
+      };
+    }
+
+    const score = Math.max(0, Math.round(numCoverage * 60) - wrongExtraNums.length * 20);
+    return {
+      isCorrect: false,
+      score,
+      tier: score >= 30 ? "partial" : "wrong",
+      matchedKeywords: matchedNums,
+      missingKeywords: requiredNums.filter((n) => !userNumSet.has(n)),
+      feedbackAr:
+        "إجابة غير صحيحة — القيم العددية أو الناتج غير مطابق للإجابة النموذجية.",
+    };
+  }
+
+  // 3. Separate model concepts into "new core answer concepts" vs "words already in prompt"
+  // Use direct stem/norm equality (not broad synonym groups) so genuine answer words aren't misclassified as prompt echo
+  const isPromptToken = (tok: TokenInfo) =>
+    promptTokens.some((pt) => tok.stem === pt.stem || tok.norm === pt.norm);
+
+  const coreModelTokens = modelTokens.filter((t) => !isPromptToken(t));
+  const effectiveModelTokens =
+    coreModelTokens.length >= 2 ? coreModelTokens : modelTokens;
+
+  // Match user tokens against model tokens
+  const matchedCore: string[] = [];
+  const missingCore: string[] = [];
+  let matchedWeight = 0;
+  let totalWeight = 0;
+
+  for (const mTok of modelTokens) {
+    const isCore = coreModelTokens.length < 2 || !isPromptToken(mTok);
+    const weight = isCore ? 1.0 : 0.15;
+    totalWeight += weight;
+
+    const hit = userTokens.some((uTok) => tokensMatch(mTok, uTok));
+    if (hit) {
+      matchedWeight += weight;
+      if (isCore) matchedCore.push(mTok.raw);
+    } else if (isCore) {
+      missingCore.push(mTok.raw);
+    }
+  }
+
+  // Also credit matched required numbers in mixed text+number answers (e.g. dates, percentages)
+  let numPenalty = 0;
+  if (requiredNums.length > 0) {
+    const matchedNums = requiredNums.filter((n) => userNumSet.has(n));
+    const numMissRatio = 1 - matchedNums.length / requiredNums.length;
+    totalWeight += requiredNums.length * 0.8;
+    matchedWeight += matchedNums.length * 0.8;
+    // If user typed a conflicting wrong number, penalize
+    const conflictingNums = userNums.filter(
+      (n) => !modelNums.includes(n) && !promptNums.has(n)
+    );
+    if (conflictingNums.length > 0 && numMissRatio > 0.5) {
+      numPenalty = 0.25;
+    }
+  }
+
+  // Anti-prompt-echo guard: if user literally echoed the question without adding core answer words
+  if (matchedCore.length === 0 && effectiveModelTokens.length > 0) {
+    return {
+      isCorrect: false,
+      score: 0,
+      tier: "wrong",
+      matchedKeywords: [],
+      missingKeywords: missingCore.slice(0, 6),
+      feedbackAr:
+        "إجابة غير صحيحة — إجابتك لا تحتوي على العناصر الأساسية المطلوبة من الكتاب.",
+    };
+  }
+
+  let recall = totalWeight > 0 ? matchedWeight / totalWeight : 0;
+
+  // Anti-keyword-stuffing precision check (if user pastes 50 random unrelated words)
+  let userRelevantCount = 0;
+  for (const uTok of userTokens) {
+    if (
+      modelTokens.some((mTok) => tokensMatch(uTok, mTok)) ||
+      promptTokens.some((pTok) => tokensMatch(uTok, pTok))
+    ) {
+      userRelevantCount++;
+    }
+  }
+  const precision = userTokens.length > 0 ? userRelevantCount / userTokens.length : 0;
+  if (userTokens.length >= 12 && precision < 0.18) {
+    recall *= 0.45;
+  }
+
+  // Polarity contradiction check (e.g., answering "decreases" when model says "increases")
+  const contradicted = detectPolarityContradiction(userTokens, modelTokens);
+  if (contradicted) {
+    recall *= 0.35;
+  }
+
+  recall = Math.max(0, recall - numPenalty);
+
+  // Adaptive pass threshold based on how many core concepts exist in the model answer
+  const coreCount = effectiveModelTokens.length;
+  let requiredRecall: number;
+  let minCoreHits: number;
+
+  if (coreCount <= 2) {
+    requiredRecall = 0.7;
+    minCoreHits = coreCount;
+  } else if (coreCount <= 5) {
+    requiredRecall = 0.58;
+    minCoreHits = Math.min(2, coreCount);
+  } else if (coreCount <= 12) {
+    requiredRecall = 0.42;
+    minCoreHits = 2;
+  } else {
+    requiredRecall = 0.32;
+    minCoreHits = 3;
+  }
+
+  const scorePct = Math.min(100, Math.round(recall * 100));
+  // Concise, high-precision answers that nail >= 3 core terms (e.g. answering the core clause cleanly without extra elaboration)
+  const conciseCoreHit =
+    coreCount >= 6 &&
+    matchedCore.length >= 3 &&
+    precision >= 0.75 &&
+    recall >= 0.28;
+
+  const isCorrect =
+    !contradicted &&
+    ((recall >= requiredRecall && matchedCore.length >= minCoreHits) ||
+      conciseCoreHit);
+
+  if (isCorrect) {
+    return {
+      isCorrect: true,
+      score: Math.max(scorePct, 70),
+      tier: "correct",
+      matchedKeywords: matchedCore.slice(0, 8),
+      missingKeywords: missingCore.slice(0, 4),
+      feedbackAr:
+        missingCore.length === 0
+          ? `إجابة ممتازة ومكتملة! (${Math.max(scorePct, 90)}%)`
+          : `إجابة صحيحة! ذكرت النقاط الأساسية المطلوبة (${Math.max(scorePct, 70)}%).`,
+    };
+  }
+
+  if (contradicted) {
+    return {
+      isCorrect: false,
+      score: Math.min(scorePct, 30),
+      tier: "wrong",
+      matchedKeywords: matchedCore.slice(0, 6),
+      missingKeywords: missingCore.slice(0, 6),
+      feedbackAr:
+        "إجابة غير صحيحة — فيها عكس للمعنى المقصود في الكتاب، راجع الإجابة النموذجية.",
+    };
+  }
+
+  if (matchedCore.length >= 1 && scorePct >= 20) {
+    return {
+      isCorrect: false,
+      score: scorePct,
+      tier: "partial",
+      matchedKeywords: matchedCore.slice(0, 6),
+      missingKeywords: missingCore.slice(0, 6),
+      feedbackAr: `إجابة ناقصة (${scorePct}%) — ذكرت جزء من الفكرة لكن لسه ناقص عناصر أساسية من الكتاب.`,
+    };
+  }
+
+  return {
+    isCorrect: false,
+    score: scorePct,
+    tier: "wrong",
+    matchedKeywords: matchedCore.slice(0, 6),
+    missingKeywords: missingCore.slice(0, 6),
+    feedbackAr:
+      "إجابة غير صحيحة — لا تطابق العناصر الأساسية في الإجابة النموذجية من الكتاب.",
+  };
+}
