@@ -10,12 +10,185 @@ const NEXT_DIR = path.join(ROOT, ".next");
 const OUT_DIR = path.join(ROOT, "out");
 const SEARCH_INDEX_PATH = path.join(ROOT, "public", "search-index.json");
 
-function stripMarkdown(md = "") {
+function stripFocusFooter(md = "") {
   return md
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/[#*_`|>-]/g, " ")
-    .replace(/\s+/g, " ")
+    .replace(/\r\n/g, "\n")
+    .replace(
+      /^\s*(?:[*•-]\s*)?(?:🎯\s*)?\*{0,2}(?:Question Bank Focus|تركيز بنك الأسئلة)\*{0,2}:?[\s\S]*$/gim,
+      ""
+    )
+    .replace(/\n+(?:---+|\*\*\*+)\s*$/, "")
     .trim();
+}
+
+function cleanHeading(raw = "") {
+  return raw
+    .replace(/^#{1,6}\s*/, "")
+    .replace(/^\d+\\?\.\s*/, "")
+    .replace(/^[A-Z]\.\s*/, "")
+    .replace(/\*\*/g, "")
+    .trim();
+}
+
+function parseMarkdownTable(lines) {
+  const rows = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("|")) continue;
+    const cells = trimmed
+      .replace(/^\|/, "")
+      .replace(/\|$/, "")
+      .split("|")
+      .map((c) => c.replace(/\*\*/g, "").trim());
+    if (cells.length === 0) continue;
+    // Skip separator row like | --- | --- |
+    if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+    rows.push(cells);
+  }
+  if (rows.length < 2) return null;
+  return { headers: rows[0], rows: rows.slice(1) };
+}
+
+/**
+ * Parse NotebookLM markdown (Arabic or English) into structured concept blocks,
+ * tables, and fenced code/formula blocks so every subtopic, rule, experiment,
+ * and vocabulary entry inside every lesson is individually indexed and searchable.
+ */
+function parseNotebookMarkdown(md = "") {
+  const cleaned = stripFocusFooter(md);
+  if (!cleaned) return { blocks: [], tables: [], codeBlocks: [] };
+
+  const blocks = [];
+  const allTables = [];
+  const allCodeBlocks = [];
+
+  // Split by #### or ### subheadings; if none exist, treat whole markdown as 1 block
+  const lines = cleaned.split("\n");
+  let currentTitle = "";
+  let currentLines = [];
+
+  const flushBlock = () => {
+    if (currentLines.length === 0) return;
+    const bullets = [];
+    const tables = [];
+    const codeBlocks = [];
+
+    let i = 0;
+    while (i < currentLines.length) {
+      const line = currentLines[i];
+      const trimmed = line.trim();
+
+      // Fenced code / math / CLI block
+      if (trimmed.startsWith("```")) {
+        const lang = trimmed.slice(3).trim();
+        const codeLines = [];
+        i++;
+        while (i < currentLines.length && !currentLines[i].trim().startsWith("```")) {
+          codeLines.push(currentLines[i]);
+          i++;
+        }
+        const codeText = codeLines.join("\n").trim();
+        if (codeText) {
+          const cb = {
+            label: currentTitle || (lang ? `${lang.toUpperCase()} Box` : "Formula / Code"),
+            code: codeText.slice(0, 650),
+            noteAr: "",
+          };
+          codeBlocks.push(cb);
+          allCodeBlocks.push(cb);
+        }
+        i++;
+        continue;
+      }
+
+      // Markdown table
+      if (trimmed.startsWith("|")) {
+        const tblLines = [];
+        while (i < currentLines.length && currentLines[i].trim().startsWith("|")) {
+          tblLines.push(currentLines[i]);
+          i++;
+        }
+        const parsedTbl = parseMarkdownTable(tblLines);
+        if (parsedTbl) {
+          tables.push(parsedTbl);
+          allTables.push(parsedTbl);
+        }
+        continue;
+      }
+
+      // Horizontal rule or blank line
+      if (!trimmed || /^[-*_]{3,}$/.test(trimmed)) {
+        i++;
+        continue;
+      }
+
+      // Bullet or numbered point or prose paragraph
+      const bulletText = trimmed
+        .replace(/^(?:[*•-]|\d+\.)\s+/, "")
+        .replace(/\[(\d+)\]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (bulletText.length >= 6) {
+        bullets.push(bulletText);
+      }
+      i++;
+    }
+
+    if (bullets.length > 0 || tables.length > 0 || codeBlocks.length > 0) {
+      blocks.push({
+        title: currentTitle,
+        bullets,
+        tables,
+        codeBlocks,
+      });
+    }
+  };
+
+  for (const line of lines) {
+    if (/^#{2,4}\s+/.test(line.trim())) {
+      flushBlock();
+      currentTitle = cleanHeading(line.trim());
+      currentLines = [];
+    } else {
+      currentLines.push(line);
+    }
+  }
+  flushBlock();
+
+  return { blocks, tables: allTables, codeBlocks: allCodeBlocks };
+}
+
+function dedupeTables(tables) {
+  const out = [];
+  const seen = new Set();
+  for (const t of tables) {
+    if (!t || !Array.isArray(t.rows) || t.rows.length === 0) continue;
+    const key = `${(t.headers || []).join("|")}__${t.rows.length}__${(t.rows[0] || []).join("|").slice(0, 40)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      headers: (t.headers || []).map((h) => String(h).trim()),
+      rows: t.rows.map((r) => r.map((c) => String(c).trim())),
+    });
+  }
+  return out;
+}
+
+function dedupeCommands(cmds) {
+  const out = [];
+  const seen = new Set();
+  for (const c of cmds) {
+    if (!c || !c.code || !c.code.trim()) continue;
+    const key = c.code.replace(/\s+/g, " ").trim().slice(0, 80);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      label: (c.label || "").trim(),
+      code: c.code.trim().slice(0, 650),
+      noteAr: (c.noteAr || "").trim().slice(0, 260),
+    });
+  }
+  return out;
 }
 
 function resolveMcqAnswerText(q) {
@@ -38,6 +211,15 @@ function resolveMcqAnswerText(q) {
 
 function buildSearchIndex() {
   const docs = [];
+  const counts = {
+    unit_overview: 0,
+    lesson_overview: 0,
+    lesson_section: 0,
+    lesson_concept: 0,
+    key_term: 0,
+    question: 0,
+  };
+
   const dirs = fs
     .readdirSync(SUBJECTS_ROOT, { withFileTypes: true })
     .filter((d) => d.isDirectory());
@@ -47,6 +229,8 @@ function buildSearchIndex() {
     const metaPath = path.join(SUBJECTS_ROOT, subjectId, "subject.json");
     if (!fs.existsSync(metaPath)) continue;
     const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8"));
+    const subjectNameAr = meta.nameAr || subjectId;
+    const subjectLang = meta.language || "bilingual_en";
     const track = meta.track || "common";
     const unitsDir = path.join(SUBJECTS_ROOT, subjectId, "units");
     if (!fs.existsSync(unitsDir)) continue;
@@ -60,92 +244,197 @@ function buildSearchIndex() {
       const unit = JSON.parse(
         fs.readFileSync(path.join(unitsDir, uf), "utf-8")
       );
-      const lessonMap = new Map(
-        (unit.lessons || []).map((l) => [l.id, l])
-      );
+      const lessons = unit.lessons || [];
+      const lessonMap = new Map(lessons.map((l) => [l.id, l]));
 
-      for (const lesson of unit.lessons || []) {
-        for (const sec of lesson.sections || []) {
+      // 1. Unit Overview doc — enables "إيه دروس الوحدة X؟" / "لخصلي الوحدة X"
+      docs.push({
+        id: `unit_${subjectId}_${unit.id}`,
+        subjectId,
+        subjectNameAr,
+        subjectLang,
+        track,
+        unitNumber: unit.unitNumber,
+        unitId: unit.id,
+        unitTitleAr: unit.titleAr,
+        unitTitleEn: unit.titleEn,
+        sourceType: "unit_overview",
+        title: `الوحدة ${unit.unitNumber}: ${unit.titleAr}${
+          unit.titleEn && unit.titleEn !== unit.titleAr ? ` (${unit.titleEn})` : ""
+        }`,
+        excerptAr: (unit.descriptionAr || "").trim(),
+        unitLessons: lessons.map((l) => ({
+          lessonId: l.id,
+          lessonNumber: l.lessonNumber,
+          titleAr: l.titleAr,
+          titleEn: l.titleEn,
+          startPage: l.startPage,
+          endPage: l.endPage,
+        })),
+      });
+      counts.unit_overview++;
+
+      for (const lesson of lessons) {
+        const secs = lesson.sections || [];
+
+        // 2. Lesson Overview doc — enables "اشرحلي درس X" / "اشرحلي الدرس التاني في الوحدة 17" / "اشرحلي الدرس ده"
+        docs.push({
+          id: `lesson_${subjectId}_${lesson.id}`,
+          subjectId,
+          subjectNameAr,
+          subjectLang,
+          track,
+          unitNumber: unit.unitNumber,
+          unitId: unit.id,
+          unitTitleAr: unit.titleAr,
+          unitTitleEn: unit.titleEn,
+          lessonId: lesson.id,
+          lessonNumber: lesson.lessonNumber,
+          lessonTitleAr: lesson.titleAr,
+          lessonTitleEn: lesson.titleEn,
+          page: lesson.startPage,
+          endPage: lesson.endPage,
+          sourceType: "lesson_overview",
+          title: `الدرس ${lesson.lessonNumber}: ${lesson.titleAr}${
+            lesson.titleEn && lesson.titleEn !== lesson.titleAr
+              ? ` (${lesson.titleEn})`
+              : ""
+          }`,
+          excerptAr: (lesson.overviewAr || "").trim(),
+          excerptEn: (lesson.overviewEn || "").trim(),
+          ...(lesson.objectivesAr?.length
+            ? { keyPoints: lesson.objectivesAr.slice(0, 6) }
+            : {}),
+          sectionHeadings: secs.map((s) => ({
+            id: `sec_${subjectId}_${s.id}`,
+            heading: s.heading,
+            ...(s.headingEn && s.headingEn !== s.heading
+              ? { headingEn: s.headingEn }
+              : {}),
+            page: s.pageRef,
+          })),
+        });
+        counts.lesson_overview++;
+
+        for (const sec of secs) {
           const explAr = (sec.explanationAr || "").trim();
-          const nbAr = stripMarkdown(sec.notebookMarkdownAr || "");
-          const arFull = explAr || nbAr;
-          const enFull = stripMarkdown(
-            sec.englishSummary || sec.explanationEn || sec.notebookMarkdownEn || ""
-          );
+          const explEn = (sec.explanationEn || sec.englishSummary || "").trim();
           const kpAr = (sec.keyPoints || [])
             .map((p) => String(p).trim())
-            .filter(Boolean)
-            .slice(0, 8);
-          const cmds = (sec.codeOrCommands || [])
-            .slice(0, 5)
-            .map((c) => ({
-              label: c.label || "",
-              code: (c.code || "").slice(0, 260),
-              noteAr: (c.noteAr || c.noteEn || "").slice(0, 220),
-            }));
-          const tbl = sec.table || sec.tableEn;
-          const tableSummary =
-            tbl && Array.isArray(tbl.rows)
-              ? tbl.rows
-                  .slice(0, 6)
-                  .map((r) => r.join(" — "))
-                  .filter(Boolean)
-              : [];
+            .filter(Boolean);
+          const kpEn = (sec.keyPointsEn || [])
+            .map((p) => String(p).trim())
+            .filter(Boolean);
 
-          const bodyParts = [
-            lesson.titleEn || "",
-            lesson.titleAr || "",
-            sec.headingEn || "",
-            sec.heading || "",
-            arFull.slice(0, 900),
-            enFull.slice(0, 650),
-            kpAr.join(" "),
-            cmds.map((c) => `${c.label} ${c.code} ${c.noteAr}`).join(" "),
-          ];
+          const rawNb =
+            (sec.notebookMarkdownAr || "").trim() ||
+            (sec.notebookMarkdownEn || "").trim();
+          const parsedNb = parseNotebookMarkdown(rawNb);
 
+          const structuredCmds = (sec.codeOrCommands || []).map((c) => ({
+            label: c.label || "",
+            code: c.code || "",
+            noteAr: c.noteAr || c.noteEn || "",
+          }));
+          const allCmds = dedupeCommands([
+            ...structuredCmds,
+            ...parsedNb.codeBlocks,
+          ]);
+
+          const rawTables = [];
+          if (sec.table) rawTables.push(sec.table);
+          if (sec.tableEn) rawTables.push(sec.tableEn);
+          // Only keep section-level tables not already emitted inside lesson_concept blocks
+          const nbTableKeys = new Set(
+            parsedNb.tables.map(
+              (t) =>
+                `${(t.headers || []).join("|")}__${t.rows.length}__${(t.rows[0] || []).join("|").slice(0, 40)}`
+            )
+          );
+          const extraSecTables = dedupeTables(rawTables).filter((t) => {
+            const k = `${(t.headers || []).join("|")}__${t.rows.length}__${(t.rows[0] || []).join("|").slice(0, 40)}`;
+            return !nbTableKeys.has(k);
+          });
+
+          const secDocId = `sec_${subjectId}_${sec.id}`;
+
+          // 3. Full Untruncated Lesson Section doc
           docs.push({
-            id: `sec_${sec.id}`,
+            id: secDocId,
             subjectId,
             track,
             unitNumber: unit.unitNumber,
             unitId: unit.id,
-            unitTitleAr: unit.titleAr,
             lessonId: lesson.id,
-            lessonTitleAr: lesson.titleAr,
+            lessonNumber: lesson.lessonNumber,
             page: sec.pageRef,
             sourceType: "lesson_section",
-            title: `${sec.heading}${sec.headingEn && sec.headingEn !== sec.heading ? ` (${sec.headingEn})` : ""}`,
-            excerptAr: arFull.slice(0, 1100),
-            excerptEn: enFull.slice(0, 480),
+            title: `${sec.heading}${
+              sec.headingEn && sec.headingEn !== sec.heading
+                ? ` (${sec.headingEn})`
+                : ""
+            }`,
+            excerptAr: explAr,
+            ...(explEn ? { excerptEn: explEn } : {}),
             ...(kpAr.length > 0 ? { keyPoints: kpAr } : {}),
-            ...(cmds.length > 0 ? { commands: cmds } : {}),
-            ...(tableSummary.length > 0 ? { tableSummary } : {}),
-            body: bodyParts.join(" ").replace(/\s+/g, " ").trim().slice(0, 1800),
+            ...(kpEn.length > 0 ? { keyPointsEn: kpEn } : {}),
+            ...(allCmds.length > 0 ? { commands: allCmds } : {}),
+            ...(extraSecTables.length > 0 ? { tables: extraSecTables } : {}),
+          });
+          counts.lesson_section++;
+
+          // 4. Individual NotebookLM Subtopic / Concept Blocks — unlocks every sub-concept, experiment, formula, and vocab table!
+          parsedNb.blocks.forEach((blk, bIdx) => {
+            const subTitle =
+              blk.title ||
+              (sec.headingEn && sec.headingEn !== sec.heading
+                ? `${sec.heading} (${sec.headingEn})`
+                : sec.heading);
+
+            docs.push({
+              id: `sub_${subjectId}_${sec.id}_${bIdx + 1}`,
+              subjectId,
+              track,
+              unitNumber: unit.unitNumber,
+              unitId: unit.id,
+              lessonId: lesson.id,
+              lessonNumber: lesson.lessonNumber,
+              sectionId: secDocId,
+              page: sec.pageRef,
+              sourceType: "lesson_concept",
+              title: subTitle,
+              ...(blk.bullets.length > 0 ? { bullets: blk.bullets } : {}),
+              ...(blk.tables.length > 0 ? { tables: dedupeTables(blk.tables) } : {}),
+              ...(blk.codeBlocks.length > 0
+                ? { commands: dedupeCommands(blk.codeBlocks) }
+                : {}),
+            });
+            counts.lesson_concept++;
           });
         }
 
-        for (const kt of lesson.keyTerms || []) {
+        // 5. Key Terms
+        (lesson.keyTerms || []).forEach((kt, ktIdx) => {
           docs.push({
-            id: `kt_${lesson.id}_${kt.term}`,
+            id: `kt_${subjectId}_${lesson.id}_${ktIdx + 1}`,
             subjectId,
             track,
             unitNumber: unit.unitNumber,
             unitId: unit.id,
-            unitTitleAr: unit.titleAr,
             lessonId: lesson.id,
-            lessonTitleAr: lesson.titleAr,
+            lessonNumber: lesson.lessonNumber,
             page: kt.pageRef,
             sourceType: "key_term",
             title: `مصطلح: ${kt.term}`,
             term: kt.term,
             excerptAr: (kt.definitionAr || "").trim(),
-            excerptEn: (kt.definitionEn || "").trim(),
-            body: `${kt.term} ${kt.term} ${kt.definitionAr || ""} ${kt.definitionEn || ""}`.trim(),
+            ...(kt.definitionEn ? { excerptEn: kt.definitionEn.trim() } : {}),
           });
-        }
+          counts.key_term++;
+        });
       }
 
-      // Index all Question Bank items with their exact answers & Arabic "why" explanations!
+      // 6. All Question Bank items with exact answers & Arabic "why" explanations
       for (const q of unit.questions || []) {
         const lObj = lessonMap.get(q.lessonId);
         const ansDisplay = resolveMcqAnswerText(q);
@@ -154,27 +443,22 @@ function buildSearchIndex() {
         if (!promptClean || !explAr) continue;
 
         docs.push({
-          id: `q_${q.id}`,
+          id: `q_${subjectId}_${q.id}`,
           subjectId,
           track,
           unitNumber: unit.unitNumber,
           unitId: unit.id,
-          unitTitleAr: unit.titleAr,
           lessonId: q.lessonId,
-          lessonTitleAr: lObj?.titleAr,
+          lessonNumber: lObj?.lessonNumber,
           page: q.pageRef || lObj?.startPage,
           sourceType: "question",
-          title: promptClean.slice(0, 120),
           qPrompt: promptClean,
           qAnswer: ansDisplay,
           qType: q.type,
           ...(q.tpkCode ? { tpkCode: q.tpkCode } : {}),
           excerptAr: explAr,
-          body: `${promptClean} ${ansDisplay} ${explAr} ${q.tpkCode || ""}`
-            .replace(/\s+/g, " ")
-            .trim()
-            .slice(0, 900),
         });
+        counts.question++;
       }
     }
   }
@@ -182,11 +466,16 @@ function buildSearchIndex() {
   fs.writeFileSync(SEARCH_INDEX_PATH, JSON.stringify(docs), "utf-8");
   const sizeKb = Math.round(fs.statSync(SEARCH_INDEX_PATH).size / 1024);
   console.log(
-    `Generated public/search-index.json (${docs.length} docs, ${sizeKb} KB)`
+    `Generated public/search-index.json (${docs.length} docs, ${sizeKb} KB) — breakdown: ${JSON.stringify(counts)}`
   );
 }
 
 function main() {
+  if (process.argv.includes("--index-only")) {
+    buildSearchIndex();
+    return;
+  }
+
   if (fs.existsSync(API_BACKUP)) {
     throw new Error(".tmp_api_backup already exists; please resolve before building.");
   }

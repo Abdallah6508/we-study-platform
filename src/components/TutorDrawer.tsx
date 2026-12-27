@@ -43,17 +43,82 @@ interface ChatMessage {
   sources?: TutorSource[];
 }
 
-const SUGGESTED_QUESTIONS = [
-  "إيه هو الـ CIA Triad؟",
-  "إيه الفرق بين Type 1 و Type 2 Hypervisor؟",
-  "يعني إيه DHCP Snooping وبيشتغل إزاي؟",
-  "إيه الفرق بين Static NAT و Dynamic NAT و PAT؟",
-  "إيه هي خدمات التخزين في Azure Storage؟",
-  "يعني إيه RESTful API في Cisco DevNet؟",
+const SUBJECT_SUGGESTED_QUESTIONS: Record<string, string[]> = {
+  "networks-cybersecurity": [
+    "اشرحلي درس Introduction to Cybersecurity",
+    "إيه الفرق بين Information Security و Cybersecurity؟",
+    "يعني إيه DHCP Snooping وبيشتغل إزاي؟",
+    "إيه أوامر Static NAT و Dynamic NAT و PAT؟",
+    "إيه الفرق بين Type 1 و Type 2 Hypervisor؟",
+    "إيه دروس الوحدة 18؟",
+  ],
+  physics: [
+    "اشرحلي تجربة أورستد والاستنتاج منها",
+    "اشرحلي درس قانون فاراداي وقاعدة لنز",
+    "إيه الفرق بين المحول الرافع والخافض للجهد؟",
+    "إيه قوانين عزم الازدواج والجلفانومتر؟",
+    "يعني إيه التأثير الكهروضوئي ودالة الشغل؟",
+    "إيه دروس الوحدة 9؟",
+  ],
+  math: [
+    "اشرحلي درس المشتقات العليا للدالة",
+    "إيه هي قاعدة حاصل الضرب Product Rule وحاصل القسمة؟",
+    "إزاي بنحل التكامل بالتجزيء؟",
+    "إيه الفرق بين التباديل والتوافيق؟",
+    "إيه قوانين التباين والانحراف المعياري؟",
+    "إيه دروس الوحدة 9؟",
+  ],
+  english: [
+    "اشرحلي درس 1 في الوحدة 1",
+    "اشرحلي قاعدة Passive Voice",
+    "إيه الفرق بين Past Simple و Past Continuous؟",
+    "اشرحلي قاعدة Reported Speech",
+    "إيه هي الـ Causative Verbs؟",
+    "إيه دروس الوحدة 1؟",
+  ],
+  arabic: [
+    "اشرحلي درس المواطنة والانتماء",
+    "معنى كلمة أواصر ومفردها إيه؟",
+    "لخصلي الدرس الأول في الوحدة 1",
+    "إيه دروس الوحدة 1؟",
+  ],
+  "social-studies": [
+    "اشرحلي درس التوزيع الجغرافي للمعادن في مصر",
+    "إيه هي المناطق التعدينية الطولية الثلاث في مصر؟",
+    "لخصلي الدرس الأول في الوحدة 5",
+    "إيه دروس الوحدة 5؟",
+  ],
+  economics: [
+    "اشرحلي درس مدخل إلى علم الاقتصاد",
+    "إيه هي المشكلة الاقتصادية والندرة؟",
+    "لخصلي الدرس الأول في الوحدة 1",
+    "إيه دروس الوحدة 1؟",
+  ],
+  religion: [
+    "اشرحلي درس من وصايا لقمان الحكيم",
+    "إيه هي وصايا لقمان لابنه؟",
+    "لخصلي الدرس الأول في الوحدة 1",
+    "إيه دروس الوحدة 1؟",
+  ],
+};
+
+const CURRENT_LESSON_SUGGESTIONS = [
+  "اشرحلي الدرس ده بالكامل",
+  "لخصلي أهم نقاط الدرس ده",
+  "إيه القوانين أو الأوامر والمصطلحات في الدرس ده؟",
+  "هاتلي أسئلة من البنك على الدرس ده",
 ];
 
+function getSuggestedQuestions(subjectId?: string, hasCurrentLesson?: boolean): string[] {
+  if (hasCurrentLesson) return CURRENT_LESSON_SUGGESTIONS;
+  if (subjectId && SUBJECT_SUGGESTED_QUESTIONS[subjectId]) {
+    return SUBJECT_SUGGESTED_QUESTIONS[subjectId];
+  }
+  return SUBJECT_SUGGESTED_QUESTIONS["networks-cybersecurity"];
+}
+
 function renderInlineTokens(line: string) {
-  const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g);
   return parts.map((part, j) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
@@ -71,6 +136,13 @@ function renderInlineTokens(line: string) {
         >
           {part.slice(1, -1)}
         </code>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <em key={j} className="text-xs not-italic text-[var(--text-muted)]">
+          {part.slice(1, -1)}
+        </em>
       );
     }
     return <React.Fragment key={j}>{part}</React.Fragment>;
@@ -119,6 +191,8 @@ const FOLLOW_UP_CHIPS = [
 export function TutorChatPanel({
   subjectId,
   track,
+  currentUnitId,
+  currentLessonId,
   compact = false,
   onNavigate,
   initialQuestion,
@@ -126,6 +200,8 @@ export function TutorChatPanel({
 }: {
   subjectId?: string;
   track?: TrackId | null;
+  currentUnitId?: string;
+  currentLessonId?: string;
   compact?: boolean;
   onNavigate?: () => void;
   initialQuestion?: string;
@@ -135,8 +211,9 @@ export function TutorChatPanel({
     {
       id: "welcome",
       role: "assistant",
-      content:
-        "أهلاً بيك! أنا **بوت المنهج الذكي**.\nاسألني أي سؤال في الكتب، وهبحث جوه كل صفحات المنهج وبنوك الأسئلة وأجاوبك ببساطة **من الكتاب فقط** مع رقم الوحدة والصفحة.",
+      content: currentLessonId
+        ? "أهلاً بيك! أنا **بوت المنهج الذكي** ومدرّب على **كل الدروس والوحدات وبنوك الأسئلة**.\nبما إنك فاتح درس دلوقتي، تقدر تقولي **«اشرحلي الدرس ده بالكامل»** أو تسألني عن أي نقطة أو مصطلح أو قانون في المنهج!"
+        : "أهلاً بيك! أنا **بوت المنهج الذكي** ومدرّب على **كل الدروس والوحدات وبنوك الأسئلة**.\nاطلب مني أشرحلك أي درس بالكامل، أو قارن بين مفهومين، أو اسألني عن أي قانون أو أمر أو مفردة من الكتاب فقط.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -198,17 +275,25 @@ export function TutorChatPanel({
             apiKey: apiKey.trim() || undefined,
             basePath: BASE_PATH,
             previousTopic,
+            currentLessonId,
+            currentUnitId,
           })
         : await fetch("/api/tutor", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              question: previousTopic ? `${previousTopic} — ${q}` : q,
+              question: q,
+              previousTopic,
               subjectId: subjectId || undefined,
               track: track || undefined,
+              currentLessonId,
+              currentUnitId,
               apiKey: apiKey.trim() || undefined,
             }),
           }).then((r) => r.json());
+      if (data.resolvedTopic) {
+        lastTopicRef.current = String(data.resolvedTopic);
+      }
       setMessages((prev) => [
         ...prev,
         {
@@ -406,19 +491,23 @@ export function TutorChatPanel({
         {messages.length <= 1 && (
           <div className="pt-2">
             <p className="mb-2 text-xs text-[var(--text-muted)]">
-              جرّب تسألني مثلاً:
+              {currentLessonId
+                ? "أسئلة سريعة على الدرس المفتوح حالياً:"
+                : "جرّب تسألني مثلاً:"}
             </p>
             <div className="flex flex-wrap gap-1.5">
-              {SUGGESTED_QUESTIONS.slice(0, compact ? 4 : 6).map((sq) => (
-                <button
-                  key={sq}
-                  type="button"
-                  onClick={() => ask(sq)}
-                  className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] px-3 py-1.5 text-right text-xs text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                >
-                  {sq}
-                </button>
-              ))}
+              {getSuggestedQuestions(subjectId, Boolean(currentLessonId))
+                .slice(0, compact ? 4 : 6)
+                .map((sq) => (
+                  <button
+                    key={sq}
+                    type="button"
+                    onClick={() => ask(sq)}
+                    className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] px-3 py-1.5 text-right text-xs text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  >
+                    {sq}
+                  </button>
+                ))}
             </div>
           </div>
         )}
@@ -460,6 +549,8 @@ export function TutorDrawer({
   onClose,
   subjectId,
   track,
+  currentUnitId,
+  currentLessonId,
   initialQuestion,
   promptNonce,
 }: {
@@ -467,6 +558,8 @@ export function TutorDrawer({
   onClose: () => void;
   subjectId?: string;
   track?: TrackId | null;
+  currentUnitId?: string;
+  currentLessonId?: string;
   initialQuestion?: string;
   promptNonce?: number;
 }) {
@@ -486,7 +579,9 @@ export function TutorDrawer({
               </h2>
               <p className="flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
                 <Sparkles className="h-3 w-3" />
-                إجابات مجانية 100% من الكتب فقط
+                {currentLessonId
+                  ? "مرتبط بالدرس المفتوح + كل دروس المنهج"
+                  : "مدرّب على كل الدروس وبنوك الأسئلة 100%"}
               </p>
             </div>
           </div>
@@ -504,6 +599,8 @@ export function TutorDrawer({
           <TutorChatPanel
             subjectId={subjectId}
             track={track}
+            currentUnitId={currentUnitId}
+            currentLessonId={currentLessonId}
             compact
             onNavigate={onClose}
             initialQuestion={initialQuestion}

@@ -29,7 +29,7 @@ export default async function TutorPage({
               بوت المنهج الذكي — {subject.nameAr}
             </h1>
             <p className="text-xs text-[var(--text-muted)]">
-              مجاني بالكامل — بيبحث في كل صفحات الكتب ويشرحلك الإجابة ببساطة من المنهج فقط
+              مدرّب على كل دروس المادة والوحدات وبنوك الأسئلة — مجاني 100% ومن الكتاب فقط
             </p>
           </div>
         </div>

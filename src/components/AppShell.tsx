@@ -88,6 +88,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   const subjectMatch = pathname?.match(/^\/subjects\/([^/]+)/);
+  const lessonRouteMatch = pathname?.match(
+    /^\/subjects\/([^/]+)\/units\/([^/]+)\/lessons\/([^/]+)/
+  );
+  const currentUnitId = lessonRouteMatch?.[2];
+  const currentLessonId = lessonRouteMatch?.[3];
   const activeSubjectId =
     subjectMatch?.[1] || trackInfo?.specialtySubjectId || "networks-cybersecurity";
   const mistakesCount = hydrated ? Object.keys(progress.mistakes).length : 0;
@@ -308,8 +313,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <TutorDrawer
         open={tutorOpen}
         onClose={() => setTutorOpen(false)}
-        subjectId={tutorSubject}
+        subjectId={tutorSubject ?? subjectMatch?.[1]}
         track={track}
+        currentUnitId={currentUnitId}
+        currentLessonId={currentLessonId}
         initialQuestion={tutorPrompt}
         promptNonce={tutorPromptNonce}
       />
