@@ -18,9 +18,29 @@ function stripMarkdown(md = "") {
     .trim();
 }
 
+function resolveMcqAnswerText(q) {
+  const raw = (q.correctAnswer || "").trim();
+  const opts = q.options || [];
+  if (q.type === "mcq" && opts.length > 0) {
+    const letters = raw.toUpperCase().match(/[A-G]/g);
+    if (letters && letters.length > 0) {
+      const resolved = letters
+        .map((ch) => {
+          const t = opts[ch.charCodeAt(0) - 65];
+          return t ? `${ch}) ${t}` : ch;
+        })
+        .filter(Boolean);
+      if (resolved.length > 0) return resolved.join(" • ");
+    }
+  }
+  return raw;
+}
+
 function buildSearchIndex() {
   const docs = [];
-  const dirs = fs.readdirSync(SUBJECTS_ROOT, { withFileTypes: true }).filter((d) => d.isDirectory());
+  const dirs = fs
+    .readdirSync(SUBJECTS_ROOT, { withFileTypes: true })
+    .filter((d) => d.isDirectory());
 
   for (const d of dirs) {
     const subjectId = d.name;
@@ -31,13 +51,58 @@ function buildSearchIndex() {
     const unitsDir = path.join(SUBJECTS_ROOT, subjectId, "units");
     if (!fs.existsSync(unitsDir)) continue;
 
-    const unitFiles = fs.readdirSync(unitsDir).filter((f) => f.endsWith(".json")).sort();
+    const unitFiles = fs
+      .readdirSync(unitsDir)
+      .filter((f) => f.endsWith(".json"))
+      .sort();
+
     for (const uf of unitFiles) {
-      const unit = JSON.parse(fs.readFileSync(path.join(unitsDir, uf), "utf-8"));
+      const unit = JSON.parse(
+        fs.readFileSync(path.join(unitsDir, uf), "utf-8")
+      );
+      const lessonMap = new Map(
+        (unit.lessons || []).map((l) => [l.id, l])
+      );
+
       for (const lesson of unit.lessons || []) {
         for (const sec of lesson.sections || []) {
-          const arText = stripMarkdown(sec.notebookMarkdownAr || sec.explanationAr || "");
-          const enText = stripMarkdown(sec.notebookMarkdownEn || sec.explanationEn || sec.englishSummary || "");
+          const explAr = (sec.explanationAr || "").trim();
+          const nbAr = stripMarkdown(sec.notebookMarkdownAr || "");
+          const arFull = explAr || nbAr;
+          const enFull = stripMarkdown(
+            sec.englishSummary || sec.explanationEn || sec.notebookMarkdownEn || ""
+          );
+          const kpAr = (sec.keyPoints || [])
+            .map((p) => String(p).trim())
+            .filter(Boolean)
+            .slice(0, 8);
+          const cmds = (sec.codeOrCommands || [])
+            .slice(0, 5)
+            .map((c) => ({
+              label: c.label || "",
+              code: (c.code || "").slice(0, 260),
+              noteAr: (c.noteAr || c.noteEn || "").slice(0, 220),
+            }));
+          const tbl = sec.table || sec.tableEn;
+          const tableSummary =
+            tbl && Array.isArray(tbl.rows)
+              ? tbl.rows
+                  .slice(0, 6)
+                  .map((r) => r.join(" — "))
+                  .filter(Boolean)
+              : [];
+
+          const bodyParts = [
+            lesson.titleEn || "",
+            lesson.titleAr || "",
+            sec.headingEn || "",
+            sec.heading || "",
+            arFull.slice(0, 900),
+            enFull.slice(0, 650),
+            kpAr.join(" "),
+            cmds.map((c) => `${c.label} ${c.code} ${c.noteAr}`).join(" "),
+          ];
+
           docs.push({
             id: `sec_${sec.id}`,
             subjectId,
@@ -49,12 +114,16 @@ function buildSearchIndex() {
             lessonTitleAr: lesson.titleAr,
             page: sec.pageRef,
             sourceType: "lesson_section",
-            title: `${sec.heading}${sec.headingEn ? ` (${sec.headingEn})` : ""}`,
-            excerptAr: arText.slice(0, 420),
-            excerptEn: enText.slice(0, 420),
-            body: `${lesson.titleEn || ""} ${lesson.titleAr || ""} ${arText.slice(0, 900)} ${enText.slice(0, 900)}`,
+            title: `${sec.heading}${sec.headingEn && sec.headingEn !== sec.heading ? ` (${sec.headingEn})` : ""}`,
+            excerptAr: arFull.slice(0, 1100),
+            excerptEn: enFull.slice(0, 480),
+            ...(kpAr.length > 0 ? { keyPoints: kpAr } : {}),
+            ...(cmds.length > 0 ? { commands: cmds } : {}),
+            ...(tableSummary.length > 0 ? { tableSummary } : {}),
+            body: bodyParts.join(" ").replace(/\s+/g, " ").trim().slice(0, 1800),
           });
         }
+
         for (const kt of lesson.keyTerms || []) {
           docs.push({
             id: `kt_${lesson.id}_${kt.term}`,
@@ -68,18 +137,53 @@ function buildSearchIndex() {
             page: kt.pageRef,
             sourceType: "key_term",
             title: `مصطلح: ${kt.term}`,
-            excerptAr: kt.definitionAr || "",
-            excerptEn: kt.definitionEn || "",
-            body: `${kt.term} ${kt.definitionAr || ""} ${kt.definitionEn || ""}`,
+            term: kt.term,
+            excerptAr: (kt.definitionAr || "").trim(),
+            excerptEn: (kt.definitionEn || "").trim(),
+            body: `${kt.term} ${kt.term} ${kt.definitionAr || ""} ${kt.definitionEn || ""}`.trim(),
           });
         }
+      }
+
+      // Index all Question Bank items with their exact answers & Arabic "why" explanations!
+      for (const q of unit.questions || []) {
+        const lObj = lessonMap.get(q.lessonId);
+        const ansDisplay = resolveMcqAnswerText(q);
+        const explAr = (q.explanationAr || "").trim();
+        const promptClean = (q.promptEn || "").trim();
+        if (!promptClean || !explAr) continue;
+
+        docs.push({
+          id: `q_${q.id}`,
+          subjectId,
+          track,
+          unitNumber: unit.unitNumber,
+          unitId: unit.id,
+          unitTitleAr: unit.titleAr,
+          lessonId: q.lessonId,
+          lessonTitleAr: lObj?.titleAr,
+          page: q.pageRef || lObj?.startPage,
+          sourceType: "question",
+          title: promptClean.slice(0, 120),
+          qPrompt: promptClean,
+          qAnswer: ansDisplay,
+          qType: q.type,
+          ...(q.tpkCode ? { tpkCode: q.tpkCode } : {}),
+          excerptAr: explAr,
+          body: `${promptClean} ${ansDisplay} ${explAr} ${q.tpkCode || ""}`
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, 900),
+        });
       }
     }
   }
 
   fs.writeFileSync(SEARCH_INDEX_PATH, JSON.stringify(docs), "utf-8");
   const sizeKb = Math.round(fs.statSync(SEARCH_INDEX_PATH).size / 1024);
-  console.log(`Generated public/search-index.json (${docs.length} docs, ${sizeKb} KB)`);
+  console.log(
+    `Generated public/search-index.json (${docs.length} docs, ${sizeKb} KB)`
+  );
 }
 
 function main() {

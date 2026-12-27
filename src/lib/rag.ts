@@ -358,36 +358,53 @@ export function buildOfflineAnswer(
   sources: RetrievedSource[]
 ): string {
   if (sources.length === 0) {
-    return `ملقتش حاجة مطابقة مباشرة لسؤالك ("${query}") جوه كتب المنهج الحالية.\n\nجرّب تكتب المصطلح بالإنجليزي زي ما هو في الكتاب (مثلاً: SSH، NAT، Hypervisor، Azure Monitor، REST API) أو تسأل باسم الوحدة أو الدرس.`;
+    return `ملقتش شرح مطابق مباشرة لسؤالك ("${query}") جوه كتب المنهج الحالية.\n\nجرّب تكتب المصطلح زي ما هو في الكتاب (مثلاً: \`SSH\`، \`NAT\`، \`DAI\`، \`Hypervisor\`، \`قانون فاراداي\`) أو تسأل باسم الوحدة أو الدرس.`;
   }
 
   const lines: string[] = [];
-  lines.push("لقيتلك الإجابة مباشرة من كتب المنهج:");
-  lines.push("");
+  const qHits = sources.filter((s) => s.sourceType === "question");
+  const termHits = sources.filter((s) => s.sourceType === "key_term");
+  const secHits = sources.filter((s) => s.sourceType === "lesson_section");
+  const isWhy = /ليه|علل|بم تفسر|مش فاهم|السؤال:|why/i.test(query);
 
-  const arabicMatches = sources.filter((s) => s.excerptAr);
-  const rawBookMatches = sources.filter((s) => !s.excerptAr && s.excerptEn);
+  if (isWhy && qHits[0]) {
+    lines.push("🎯 **ليه الإجابة دي هي الصح؟ (الشرح من الكتاب):**");
+    lines.push(qHits[0].excerptAr || "");
+    lines.push("");
+  }
 
-  for (const s of arabicMatches.slice(0, 3)) {
-    lines.push(`**${s.title}** (Unit ${s.unitNumber}${s.page ? ` • صفحة ${s.page}` : ""})`);
-    lines.push(s.excerptAr || "");
-    if (s.excerptEn && s.sourceType !== "question") {
-      lines.push(`> النص من الكتاب: ${s.excerptEn.slice(0, 260)}`);
+  if (termHits[0]) {
+    lines.push(`📘 **المعنى ببساطة (${termHits[0].title}):**`);
+    lines.push(termHits[0].excerptAr || "");
+    if (termHits[0].excerptEn) {
+      lines.push(`> بالتعريف الإنجليزي: ${termHits[0].excerptEn}`);
     }
     lines.push("");
   }
 
-  if (arabicMatches.length === 0 && rawBookMatches.length > 0) {
-    for (const s of rawBookMatches.slice(0, 2)) {
-      lines.push(`**${s.title}**`);
-      lines.push(s.excerptEn?.slice(0, 480) || "");
-      lines.push("");
-    }
+  if (secHits[0]) {
+    lines.push(
+      `💡 **الشرح المبسط من الدرس (${secHits[0].title} — Unit ${secHits[0].unitNumber}${secHits[0].page ? ` • ص ${secHits[0].page}` : ""}):**`
+    );
+    const sents = (secHits[0].excerptAr || "")
+      .split(/(?<=[.!؟\n])\s+/)
+      .filter((s) => s.trim().length > 15)
+      .slice(0, 3);
+    for (const s of sents) lines.push(`• ${s.trim()}`);
+    lines.push("");
   }
 
-  lines.push(
-    "تقدر تضغط على أي مصدر تحت عشان تفتح الدرس وصفحة الكتاب الأصلية مباشرة، أو تضيف مفتاح Gemini API المجاني من الإعدادات لو عايز البوت يشرحلك بأسلوب محادثة تفاعلي أكتر."
-  );
+  if (!isWhy && qHits[0]) {
+    lines.push("🎯 **مثال من بنك الأسئلة على النقطة دي:**");
+    lines.push(qHits[0].excerptAr || "");
+    lines.push("");
+  }
+
+  if (lines.length === 0) {
+    const fallback = sources[0];
+    lines.push(`**${fallback.title}**`);
+    lines.push(fallback.excerptAr || fallback.excerptEn?.slice(0, 420) || "");
+  }
 
   return lines.join("\n").trim();
 }

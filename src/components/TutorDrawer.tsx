@@ -52,35 +52,69 @@ const SUGGESTED_QUESTIONS = [
   "يعني إيه RESTful API في Cisco DevNet؟",
 ];
 
+function renderInlineTokens(line: string) {
+  const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return parts.map((part, j) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={j} className="font-bold text-[var(--text-primary)]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code
+          key={j}
+          dir="ltr"
+          className="mx-0.5 inline-block rounded-md border border-[var(--border-soft)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[12px] font-medium text-[var(--accent)]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={j}>{part}</React.Fragment>;
+  });
+}
+
 function renderFormattedText(text: string) {
   return text.split("\n").map((line, i) => {
-    if (!line.trim()) return <div key={i} className="h-2" />;
-    const parts = line.split(/(\*\*[^*]+\*\*)/g);
-    const isQuote = line.trim().startsWith(">");
+    const trimmed = line.trim();
+    if (!trimmed) return <div key={i} className="h-1.5" />;
+
+    if (trimmed.startsWith(">")) {
+      return (
+        <p
+          key={i}
+          className="my-1.5 rounded-lg border-r-2 border-[var(--accent)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs leading-relaxed text-[var(--text-secondary)]"
+        >
+          {renderInlineTokens(trimmed.replace(/^>\s*/, ""))}
+        </p>
+      );
+    }
+
+    if (trimmed.startsWith("• ") || trimmed.startsWith("- ")) {
+      return (
+        <div key={i} className="flex items-start gap-2 ps-1 leading-relaxed">
+          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+          <p className="flex-1">{renderInlineTokens(trimmed.slice(2))}</p>
+        </div>
+      );
+    }
+
     return (
-      <p
-        key={i}
-        className={
-          isQuote
-            ? "my-1.5 rounded-lg border-r-2 border-[var(--accent)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs text-[var(--text-secondary)]"
-            : "leading-relaxed"
-        }
-      >
-        {parts.map((part, j) =>
-          part.startsWith("**") && part.endsWith("**") ? (
-            <strong key={j} className="font-semibold text-[var(--text-primary)]">
-              {part.slice(2, -2)}
-            </strong>
-          ) : (
-            <React.Fragment key={j}>
-              {isQuote ? part.replace(/^>\s*/, "") : part}
-            </React.Fragment>
-          )
-        )}
+      <p key={i} className="leading-relaxed">
+        {renderInlineTokens(trimmed)}
       </p>
     );
   });
 }
+
+const FOLLOW_UP_CHIPS = [
+  "لخصهالي في نقط",
+  "هاتلي سؤال من البنك عليها",
+  "إيه الأوامر أو القوانين المرتبطة؟",
+];
 
 export function TutorChatPanel({
   subjectId,
@@ -112,6 +146,7 @@ export function TutorChatPanel({
   const [savedToast, setSavedToast] = useState(false);
   const endRef = useRef<HTMLDivElement | null>(null);
   const handledNonceRef = useRef<number>(0);
+  const lastTopicRef = useRef<string>("");
 
   useEffect(() => {
     setApiKey(getStoredGeminiKey());
@@ -147,6 +182,14 @@ export function TutorChatPanel({
     setLoading(true);
 
     try {
+      const isShortFollowUp = FOLLOW_UP_CHIPS.includes(q) || q.length <= 24;
+      const previousTopic = isShortFollowUp ? lastTopicRef.current : undefined;
+      if (!isShortFollowUp) {
+        // Store substantive topic for smart follow-up questions
+        const qLine = q.match(/السؤال:\s*([^\n]+)/);
+        lastTopicRef.current = qLine ? qLine[1].trim() : q;
+      }
+
       const data = IS_STATIC
         ? await runClientTutorQuery({
             question: q,
@@ -154,12 +197,13 @@ export function TutorChatPanel({
             track: track || undefined,
             apiKey: apiKey.trim() || undefined,
             basePath: BASE_PATH,
+            previousTopic,
           })
         : await fetch("/api/tutor", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              question: q,
+              question: previousTopic ? `${previousTopic} — ${q}` : q,
               subjectId: subjectId || undefined,
               track: track || undefined,
               apiKey: apiKey.trim() || undefined,
@@ -274,7 +318,14 @@ export function TutorChatPanel({
 
       {/* Messages */}
       <div className="flex-1 space-y-4 overflow-y-auto p-4">
-        {messages.map((m) => (
+        {messages.map((m, mIdx) => {
+          const isLatestAssistant =
+            m.role === "assistant" &&
+            mIdx === messages.length - 1 &&
+            m.id !== "welcome" &&
+            !loading;
+
+          return (
           <div
             key={m.id}
             className={`flex ${m.role === "user" ? "justify-start" : "justify-end"}`}
@@ -291,7 +342,22 @@ export function TutorChatPanel({
                   {m.warning}
                 </div>
               )}
-              <div className="space-y-1">{renderFormattedText(m.content)}</div>
+              <div className="space-y-1.5">{renderFormattedText(m.content)}</div>
+
+              {isLatestAssistant && m.sources && m.sources.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--border-soft)] pt-2.5">
+                  {FOLLOW_UP_CHIPS.map((chip) => (
+                    <button
+                      key={chip}
+                      type="button"
+                      onClick={() => ask(chip)}
+                      className="rounded-lg border border-[var(--accent)]/30 bg-[var(--bg-accent-soft)]/60 px-2.5 py-1 text-[11px] font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-white"
+                    >
+                      {chip}
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {m.sources && m.sources.length > 0 && (
                 <div className="mt-3 border-t border-[var(--border-soft)] pt-2.5">
@@ -325,7 +391,8 @@ export function TutorChatPanel({
               )}
             </div>
           </div>
-        ))}
+          );
+        })}
 
         {loading && (
           <div className="flex justify-end">
