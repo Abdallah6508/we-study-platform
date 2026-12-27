@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import {
   AlertCircle,
@@ -313,10 +319,88 @@ export function PdfBookReader({
   const pageElsRef = useRef<Map<number, HTMLDivElement>>(new Map());
   const observerRef = useRef<IntersectionObserver | null>(null);
   const lastReportedPageRef = useRef<number>(page);
+  const anchorRef = useRef<{ page: number; relY: number }>({
+    page,
+    relY: 0,
+  });
   const initialJumpDoneRef = useRef<boolean>(false);
+  const prevLayoutSigRef = useRef<string>("");
   const isProgrammaticScrollRef = useRef<boolean>(false);
   const scrollTimerRef = useRef<number | null>(null);
   const scrollRafRef = useRef<number | null>(null);
+
+  const lockScrollTracking = useCallback((ms = 300) => {
+    isProgrammaticScrollRef.current = true;
+    if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
+    scrollTimerRef.current = window.setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+    }, ms);
+  }, []);
+
+  const ensureNearPages = useCallback(
+    (centerPage: number) => {
+      setNearPages((prev) => {
+        let changed = false;
+        const next = new Set(prev);
+        for (
+          let p = Math.max(1, centerPage - 1);
+          p <= Math.min(numPages || totalPagesHint || 1, centerPage + 1);
+          p++
+        ) {
+          if (!next.has(p)) {
+            next.add(p);
+            changed = true;
+          }
+        }
+        return changed ? next : prev;
+      });
+    },
+    [numPages, totalPagesHint]
+  );
+
+  // Capture exact current page & fractional vertical position before zoom / resize / fullscreen
+  const captureLiveAnchor = useCallback(() => {
+    const stage = stageRef.current;
+    if (!stage || !initialJumpDoneRef.current) return;
+
+    const probeY = stage.scrollTop + stage.clientHeight * 0.28;
+    let bestPage = anchorRef.current.page || lastReportedPageRef.current;
+    let bestDist = Infinity;
+    let bestEl: HTMLDivElement | null = null;
+
+    pageElsRef.current.forEach((el, pNum) => {
+      const top = el.offsetTop;
+      const bottom = top + el.offsetHeight;
+      if (probeY >= top && probeY <= bottom) {
+        bestPage = pNum;
+        bestDist = 0;
+        bestEl = el;
+      } else if (bestDist > 0) {
+        const dist = Math.min(
+          Math.abs(probeY - top),
+          Math.abs(probeY - bottom)
+        );
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestPage = pNum;
+          bestEl = el;
+        }
+      }
+    });
+
+    if (bestEl) {
+      const el = bestEl as HTMLDivElement;
+      const relY =
+        el.offsetHeight > 0
+          ? Math.max(
+              -0.15,
+              Math.min(1.0, (stage.scrollTop - el.offsetTop) / el.offsetHeight)
+            )
+          : 0;
+      anchorRef.current = { page: bestPage, relY };
+      lastReportedPageRef.current = bestPage;
+    }
+  }, []);
 
   // Sync page input field with prop
   useEffect(() => {
@@ -330,6 +414,9 @@ export function PdfBookReader({
     setError(null);
     setLoadProgress(10);
     initialJumpDoneRef.current = false;
+    prevLayoutSigRef.current = "";
+    anchorRef.current = { page, relY: 0 };
+    lastReportedPageRef.current = page;
 
     loadCachedPdf(url, (pct) => {
       if (active) setLoadProgress(pct);
@@ -367,8 +454,8 @@ export function PdfBookReader({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [url]);
 
-  // Measure available stage width dynamically (live CSS width + debounced canvas re-render width)
-  useEffect(() => {
+  // Measure available stage width synchronously before first paint + on resize
+  useLayoutEffect(() => {
     const el = stageRef.current;
     if (!el) return;
 
@@ -376,6 +463,8 @@ export function PdfBookReader({
     const update = () => {
       const w = el.clientWidth;
       if (w > 0) {
+        captureLiveAnchor();
+        lockScrollTracking(320);
         setStageWidth(w);
         if (debounceId) window.clearTimeout(debounceId);
         debounceId = window.setTimeout(() => {
@@ -396,7 +485,7 @@ export function PdfBookReader({
       ro.disconnect();
       if (debounceId) window.clearTimeout(debounceId);
     };
-  }, [isFullscreen]);
+  }, [isFullscreen, captureLiveAnchor, lockScrollTracking]);
 
   // Lock body scroll while in fullscreen overlay
   useEffect(() => {
@@ -475,58 +564,19 @@ export function PdfBookReader({
       const el = pageElsRef.current.get(targetPage);
       if (!stage || !el) return;
 
-      isProgrammaticScrollRef.current = true;
+      lockScrollTracking(smooth ? 550 : 220);
       lastReportedPageRef.current = targetPage;
-
-      // Ensure target and adjacent pages start rendering immediately
-      setNearPages((prev) => {
-        const next = new Set(prev);
-        for (let p = Math.max(1, targetPage - 1); p <= Math.min(numPages, targetPage + 1); p++) {
-          next.add(p);
-        }
-        return next;
-      });
+      anchorRef.current = { page: targetPage, relY: 0 };
+      ensureNearPages(targetPage);
 
       const top = Math.max(0, el.offsetTop - 16);
       stage.scrollTo({
         top,
         behavior: smooth ? "smooth" : "auto",
       });
-
-      if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
-      scrollTimerRef.current = window.setTimeout(() => {
-        isProgrammaticScrollRef.current = false;
-      }, smooth ? 550 : 80);
     },
-    [numPages]
+    [ensureNearPages, lockScrollTracking]
   );
-
-  // Jump straight to initial page once PDF pages mount
-  useEffect(() => {
-    if (!pdfDoc || loading || initialJumpDoneRef.current) return;
-    const raf = requestAnimationFrame(() => {
-      scrollToPage(page, false);
-      initialJumpDoneRef.current = true;
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [pdfDoc, loading, page, scrollToPage]);
-
-  // Scroll whenever external prop `page` changes (e.g., clicking Page X in the lesson)
-  useEffect(() => {
-    if (!pdfDoc || loading || !initialJumpDoneRef.current) return;
-    if (page !== lastReportedPageRef.current) {
-      scrollToPage(page, true);
-    }
-  }, [page, pdfDoc, loading, scrollToPage]);
-
-  // Preserve current page scroll position when toggling fullscreen portal
-  useEffect(() => {
-    if (!pdfDoc || loading || !initialJumpDoneRef.current) return;
-    const raf = requestAnimationFrame(() => {
-      scrollToPage(lastReportedPageRef.current, false);
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [isFullscreen, pdfDoc, loading, scrollToPage]);
 
   // Track which page is currently visible as the user scrolls down naturally
   const handleStageScroll = useCallback(() => {
@@ -541,6 +591,7 @@ export function PdfBookReader({
       const probeY = stage.scrollTop + stage.clientHeight * 0.28;
       let bestPage = lastReportedPageRef.current;
       let bestDist = Infinity;
+      let bestEl: HTMLDivElement | null = null;
 
       pageElsRef.current.forEach((el, pNum) => {
         const top = el.offsetTop;
@@ -548,14 +599,28 @@ export function PdfBookReader({
         if (probeY >= top && probeY <= bottom) {
           bestPage = pNum;
           bestDist = 0;
+          bestEl = el;
         } else if (bestDist > 0) {
           const dist = Math.min(Math.abs(probeY - top), Math.abs(probeY - bottom));
           if (dist < bestDist) {
             bestDist = dist;
             bestPage = pNum;
+            bestEl = el;
           }
         }
       });
+
+      if (bestEl) {
+        const el = bestEl as HTMLDivElement;
+        const relY =
+          el.offsetHeight > 0
+            ? Math.max(
+                -0.15,
+                Math.min(1.0, (stage.scrollTop - el.offsetTop) / el.offsetHeight)
+              )
+            : 0;
+        anchorRef.current = { page: bestPage, relY };
+      }
 
       if (bestPage !== lastReportedPageRef.current) {
         lastReportedPageRef.current = bestPage;
@@ -578,6 +643,25 @@ export function PdfBookReader({
     },
     [clampPage, onPageChange, scrollToPage]
   );
+
+  const applyZoom = useCallback(
+    (updater: (prev: number) => number) => {
+      captureLiveAnchor();
+      lockScrollTracking(350);
+      setZoom((prev) => {
+        const next = updater(prev);
+        return Math.max(0.65, Math.min(2.2, Number(next.toFixed(2))));
+      });
+    },
+    [captureLiveAnchor, lockScrollTracking]
+  );
+
+  const toggleFullscreenMode = useCallback(() => {
+    captureLiveAnchor();
+    lockScrollTracking(350);
+    setIsFullscreen((v) => !v);
+    setZoom(1);
+  }, [captureLiveAnchor, lockScrollTracking]);
 
   // Escape exits fullscreen; +/- zoom when focused
   useEffect(() => {
@@ -630,6 +714,75 @@ export function PdfBookReader({
   const displayPageWidth = Math.floor(baseLiveWidth * zoom);
   const renderPageWidth = Math.floor(baseRenderWidth * zoom);
 
+  // Synchronously jump to initial page on first mount AND lock scroll to the exact
+  // current page & reading offset whenever zoom, pane width, or fullscreen changes!
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !pdfDoc || loading) return;
+
+    const sig = `${displayPageWidth}|${isFullscreen ? 1 : 0}|${defaultAspectRatio.toFixed(4)}`;
+
+    if (!initialJumpDoneRef.current) {
+      const targetPage = clampPage(page);
+      const el = pageElsRef.current.get(targetPage);
+      if (el) {
+        lockScrollTracking(320);
+        anchorRef.current = { page: targetPage, relY: 0 };
+        lastReportedPageRef.current = targetPage;
+        stage.scrollTop = Math.max(0, el.offsetTop - 16);
+        initialJumpDoneRef.current = true;
+        prevLayoutSigRef.current = sig;
+        ensureNearPages(targetPage);
+      }
+      return;
+    }
+
+    if (prevLayoutSigRef.current && prevLayoutSigRef.current !== sig) {
+      const { page: anchorPage, relY } = anchorRef.current;
+      const safePage = clampPage(anchorPage);
+      const el = pageElsRef.current.get(safePage);
+      if (el) {
+        lockScrollTracking(320);
+        lastReportedPageRef.current = safePage;
+        const nextTop =
+          relY === 0
+            ? Math.max(0, el.offsetTop - 16)
+            : Math.max(0, el.offsetTop + relY * el.offsetHeight);
+        stage.scrollTop = nextTop;
+        // Center horizontally if zoomed wider than viewport
+        if (stage.scrollWidth > stage.clientWidth) {
+          stage.scrollLeft = Math.max(
+            0,
+            Math.floor((stage.scrollWidth - stage.clientWidth) / 2)
+          );
+        } else {
+          stage.scrollLeft = 0;
+        }
+        ensureNearPages(safePage);
+      }
+    }
+
+    prevLayoutSigRef.current = sig;
+  }, [
+    displayPageWidth,
+    isFullscreen,
+    defaultAspectRatio,
+    pdfDoc,
+    loading,
+    page,
+    clampPage,
+    ensureNearPages,
+    lockScrollTracking,
+  ]);
+
+  // Scroll whenever external prop `page` changes (e.g., clicking Page X in the lesson)
+  useEffect(() => {
+    if (!pdfDoc || loading || !initialJumpDoneRef.current) return;
+    if (page !== lastReportedPageRef.current) {
+      scrollToPage(clampPage(page), true);
+    }
+  }, [page, pdfDoc, loading, clampPage, scrollToPage]);
+
   const containerClass = isFullscreen
     ? "fixed inset-0 z-[100] flex flex-col bg-[var(--bg-page)]"
     : "calm-card flex h-[calc(100vh-6rem)] flex-col overflow-hidden";
@@ -659,9 +812,7 @@ export function PdfBookReader({
           <div className="flex items-center rounded-lg border border-[var(--border-soft)] bg-[var(--bg-subtle)] p-0.5">
             <button
               type="button"
-              onClick={() =>
-                setZoom((z) => Math.max(0.65, Number((z - 0.15).toFixed(2))))
-              }
+              onClick={() => applyZoom((z) => z - 0.15)}
               disabled={zoom <= 0.65}
               className="rounded-md p-1 text-[var(--text-secondary)] transition hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-40"
               title="تصغير الصفحة"
@@ -671,7 +822,7 @@ export function PdfBookReader({
 
             <button
               type="button"
-              onClick={() => setZoom(1)}
+              onClick={() => applyZoom(() => 1)}
               className="min-w-[44px] rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-surface)]"
               title="ملء عرض الكتاب تلقائياً"
             >
@@ -680,9 +831,7 @@ export function PdfBookReader({
 
             <button
               type="button"
-              onClick={() =>
-                setZoom((z) => Math.min(2.2, Number((z + 0.15).toFixed(2))))
-              }
+              onClick={() => applyZoom((z) => z + 0.15)}
               disabled={zoom >= 2.2}
               className="rounded-md p-1 text-[var(--text-secondary)] transition hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-40"
               title="تكبير الصفحة"
@@ -695,10 +844,7 @@ export function PdfBookReader({
           {!initialFullscreen && (
             <button
               type="button"
-              onClick={() => {
-                setIsFullscreen((v) => !v);
-                setZoom(1);
-              }}
+              onClick={toggleFullscreenMode}
               className="btn-secondary inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-medium"
               title={isFullscreen ? "تصغير الكتاب" : "تكبير الكتاب ملء الشاشة"}
             >
@@ -740,9 +886,10 @@ export function PdfBookReader({
         </div>
       </div>
 
-      {/* Continuous Vertical Scroll Book Stage */}
+      {/* Continuous Vertical Scroll Book Stage (LTR scroll coords for clean zoom centering) */}
       <div
         ref={stageRef}
+        dir="ltr"
         onScroll={handleStageScroll}
         className="relative flex-1 overflow-auto bg-[var(--bg-subtle)] px-4 py-4"
       >

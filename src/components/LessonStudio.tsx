@@ -73,6 +73,12 @@ export function LessonStudio({
   const [bookWidthPct, setBookWidthPct] = useState<number>(50);
   const [isResizing, setIsResizing] = useState(false);
 
+  // Always sync PDF target page to this lesson's first page when switching lessons
+  useEffect(() => {
+    const paramPage = Number(searchParams.get("page"));
+    setPdfPage(paramPage > 0 ? paramPage : lesson.startPage);
+  }, [lesson.id, lesson.startPage, searchParams]);
+
   const splitContainerRef = useRef<HTMLDivElement | null>(null);
   const latestBookPctRef = useRef<number>(50);
 
@@ -251,7 +257,13 @@ export function LessonStudio({
 
           <button
             type="button"
-            onClick={() => setSplitPdf((v) => !v)}
+            onClick={() => {
+              if (splitPdf) {
+                setSplitPdf(false);
+              } else {
+                openPdfAtPage(lesson.startPage);
+              }
+            }}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
               splitPdf ? "btn-primary" : "btn-secondary"
             }`}
@@ -562,6 +574,7 @@ export function LessonStudio({
         {splitPdf && (
           <div className="w-full min-w-0 lg:sticky lg:top-20 lg:w-[var(--book-w)] lg:shrink-0">
             <PdfBookReader
+              key={`${unit.guidePdfUrl}::${lesson.id}`}
               url={unit.guidePdfUrl}
               title={`الكتاب الأصلي — Unit ${unit.unitNumber}`}
               page={pdfPage}
