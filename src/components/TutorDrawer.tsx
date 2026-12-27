@@ -15,7 +15,11 @@ import {
   Check,
 } from "lucide-react";
 import { getStoredGeminiKey, setStoredGeminiKey } from "@/lib/progress";
-import { prefetchSubjectIndex, runClientTutorQuery } from "@/lib/clientRag";
+import {
+  prefetchSubjectIndex,
+  prettifyMathText,
+  runClientTutorQuery,
+} from "@/lib/clientRag";
 import type { TrackId } from "@/types/curriculum";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -150,7 +154,7 @@ function renderInlineTokens(line: string) {
 }
 
 function renderFormattedText(text: string) {
-  return text.split("\n").map((line, i) => {
+  return prettifyMathText(text).split("\n").map((line, i) => {
     const trimmed = line.trim();
     if (!trimmed) return <div key={i} className="h-1.5" />;
 

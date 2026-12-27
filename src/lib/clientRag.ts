@@ -32,6 +32,7 @@ export type SearchDocType =
   | "lesson_overview"
   | "lesson_section"
   | "lesson_concept"
+  | "atomic_fact"
   | "key_term"
   | "question";
 
@@ -210,7 +211,7 @@ const BILINGUAL_EXPANSIONS: [string, string[]][] = [
   ["ملف دائري", ["circular", "coil", "loop", "magnetic"]],
   ["ملف لولبي", ["solenoid", "helix", "coil", "magnetic"]],
   ["براده الحديد", ["iron", "filings", "shape", "magnetic", "field"]],
-  ["بوصله", ["compass", "needle", "direction", "oersted"]],
+  ["بوصله", ["compass", "needle", "direction"]],
   ["قاعده اليد اليمني", ["right-hand", "ampere", "fleming", "rule"]],
   ["قاعده فليمنج", ["fleming", "left-hand", "right-hand", "rule", "force"]],
   ["قوه مغناطيسيه", ["magnetic", "force", "bil", "sin", "fleming"]],
@@ -355,6 +356,7 @@ const BILINGUAL_EXPANSIONS: [string, string[]][] = [
   ["زكاه", ["الزكاة", "المصارف", "النصاب"]],
   ["ميراث", ["الميراث", "التكافل", "التركة"]],
   ["بخاري", ["الإمام البخاري", "صحيح البخاري", "الحديث"]],
+  ["اساليب الدعوه", ["الحكمة", "الموعظة", "الحسنة", "الدعوة", "أساليب", "الرسول"]],
 ];
 
 const ENGLISH_IRREGULAR_STEMS: Record<string, string> = {
@@ -466,7 +468,79 @@ function pushEnglishStems(word: string, out: string[]) {
   }
 }
 
-function tokenize(input: string, expandBilingual = false): string[] {
+/**
+ * Convert raw LaTeX notation inside Physics/Math textbook notes into clean, readable Unicode math
+ * so students never see raw $\Delta\Phi_m$ or \text{ Wb} in tutor chat bubbles.
+ */
+export function prettifyMathText(input: string): string {
+  if (!input || (!input.includes("$") && !input.includes("\\"))) return input;
+  let s = input;
+  // Convert \text{...} / \mathrm{...} / \mathbf{...} and unwrap simple _{...} / ^{...} BEFORE \frac so nested braces clean up!
+  s = s.replace(/\\(?:text|mathrm|mathbf|operatorname)\{([^}]*)\}/g, "$1");
+  s = s.replace(/_\{([a-zA-Z0-9+-]+)\}/g, "_$1");
+  s = s.replace(/\^\{([a-zA-Z0-9+-]+)\}/g, "^$1");
+  // Convert simple \frac{a}{b} -> (a / b)
+  for (let pass = 0; pass < 3; pass++) {
+    s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1 / $2)");
+  }
+  // Convert \sqrt{x} -> √(x)
+  s = s.replace(/\\sqrt\{([^{}]+)\}/g, "√($1)");
+  // Replace common LaTeX symbols with clean Unicode (use (?![a-zA-Z]) instead of \b so \Phi_m and \mu_0 also match!)
+  const symMap: [RegExp, string][] = [
+    [/\\Delta(?![a-zA-Z])/g, "Δ"],
+    [/\\Phi(?![a-zA-Z])/g, "Φ"],
+    [/\\phi(?![a-zA-Z])/g, "φ"],
+    [/\\theta(?![a-zA-Z])/g, "θ"],
+    [/\\Theta(?![a-zA-Z])/g, "Θ"],
+    [/\\lambda(?![a-zA-Z])/g, "λ"],
+    [/\\mu(?![a-zA-Z])/g, "μ"],
+    [/\\pi(?![a-zA-Z])/g, "π"],
+    [/\\omega(?![a-zA-Z])/g, "ω"],
+    [/\\Omega(?![a-zA-Z])/g, "Ω"],
+    [/\\alpha(?![a-zA-Z])/g, "α"],
+    [/\\beta(?![a-zA-Z])/g, "β"],
+    [/\\gamma(?![a-zA-Z])/g, "γ"],
+    [/\\sigma(?![a-zA-Z])/g, "σ"],
+    [/\\Sigma(?![a-zA-Z])/g, "Σ"],
+    [/\\sum(?![a-zA-Z])/g, "Σ"],
+    [/\\int(?![a-zA-Z])/g, "∫"],
+    [/\\infty(?![a-zA-Z])/g, "∞"],
+    [/\\pm(?![a-zA-Z])/g, "±"],
+    [/\\times(?![a-zA-Z])/g, "×"],
+    [/\\cdot(?![a-zA-Z])/g, "·"],
+    [/\\div(?![a-zA-Z])/g, "÷"],
+    [/\\leq?(?![a-zA-Z])/g, "≤"],
+    [/\\geq?(?![a-zA-Z])/g, "≥"],
+    [/\\neq?(?![a-zA-Z])/g, "≠"],
+    [/\\approx(?![a-zA-Z])/g, "≈"],
+    [/\\propto(?![a-zA-Z])/g, "∝"],
+    [/\\rightarrow(?![a-zA-Z])|\\to(?![a-zA-Z])/g, "→"],
+    [/\\leftarrow(?![a-zA-Z])/g, "←"],
+    [/\\leftrightarrow(?![a-zA-Z])/g, "↔"],
+    [/\\Rightarrow(?![a-zA-Z])/g, "⇒"],
+    [/\\degree(?![a-zA-Z])|\\circ(?![a-zA-Z])/g, "°"],
+    [/\\,|\\;|\\:|\\!/g, " "],
+    [/\\left|\\right/g, ""],
+  ];
+  for (const [re, rep] of symMap) {
+    s = s.replace(re, rep);
+  }
+  // Strip inline/display $...$ wrappers and clean braces around simple sub/superscripts
+  s = s.replace(/\$\$([^$]+)\$\$/g, "$1");
+  s = s.replace(/\$([^$\n]+)\$/g, "$1");
+  s = s.replace(/\^\{2\}|\^2\b/g, "²");
+  s = s.replace(/\^\{3\}|\^3\b/g, "³");
+  s = s.replace(/\^\{-1\}/g, "⁻¹");
+  s = s.replace(/_\{([a-zA-Z0-9]+)\}/g, "_$1");
+  s = s.replace(/_0\b/g, "₀").replace(/_1\b/g, "₁").replace(/_2\b/g, "₂");
+  return s.replace(/[ \t]{2,}/g, " ");
+}
+
+function tokenize(
+  input: string,
+  expandBilingual = false,
+  minedSynonyms?: Map<string, string[]>
+): string[] {
   const norm = normalizeText(input);
   const raw = norm.split(/\s+/).filter((t) => t.length >= 2);
   const tokens: string[] = [];
@@ -505,6 +579,28 @@ function tokenize(input: string, expandBilingual = false): string[] {
         }
       }
     }
+
+    // Ultra-fast O(1) n-gram expansion over all 3,933 curriculum-mined synonyms!
+    if (minedSynonyms && minedSynonyms.size > 0) {
+      const words = norm.split(/\s+/).filter(Boolean);
+      const maxWin = Math.min(4, words.length);
+      for (let i = 0; i < words.length; i++) {
+        let phrase = "";
+        for (let len = 1; len <= maxWin && i + len <= words.length; len++) {
+          phrase = len === 1 ? words[i] : `${phrase} ${words[i + len - 1]}`;
+          const linked = minedSynonyms.get(phrase);
+          if (linked) {
+            for (const lt of linked) {
+              if (lt.length >= 2 && !STOPWORDS.has(lt)) {
+                tokens.push(lt);
+                if (/^[\u0621-\u064A]+$/.test(lt)) pushArabicStems(lt, tokens);
+                else if (/^[a-z]+$/.test(lt)) pushEnglishStems(lt, tokens);
+              }
+            }
+          }
+        }
+      }
+    }
   }
 
   return tokens;
@@ -537,6 +633,7 @@ function boundedEditDistance(a: string, b: string, maxDist: number): number {
 interface PreparedDoc {
   doc: ClientSearchDoc;
   length: number;
+  ownTitleNorm: string;
   titleNorm: string;
   haystackNorm: string;
 }
@@ -545,6 +642,7 @@ export interface LoadedCurriculumIndex {
   docs: PreparedDoc[];
   postings: Map<string, [number, number][]>; // term -> [docIdx, tf][]
   vocabByFirstChar: Map<string, string[]>;
+  synonyms: Map<string, string[]>;
   avgLen: number;
   unitsByKey: Map<string, ClientSearchDoc>;
   lessonsByKey: Map<string, ClientSearchDoc>;
@@ -613,6 +711,17 @@ function buildSearchableStrings(doc: ClientSearchDoc): {
     };
   }
 
+  if (doc.sourceType === "atomic_fact") {
+    const titleText = `${doc.title || ""} ${doc.lessonTitleAr || ""}`;
+    const body = `${doc.excerptAr || ""} ${doc.excerptEn || ""}`;
+    const searchable = `${doc.title || ""} ${doc.title || ""} ${body} ${doc.lessonTitleAr || ""}`;
+    return {
+      searchable,
+      titleText,
+      haystack: `${doc.title || ""} ${body}`,
+    };
+  }
+
   if (doc.sourceType === "key_term") {
     const titleText = `${doc.term || ""} ${doc.title || ""}`;
     const searchable = `${doc.term || ""} ${doc.term || ""} ${doc.excerptAr || ""} ${doc.excerptEn || ""} ${doc.lessonTitleAr || ""}`;
@@ -634,7 +743,8 @@ function buildSearchableStrings(doc: ClientSearchDoc): {
 }
 
 export function buildCurriculumIndexFromDocs(
-  rawDocs: ClientSearchDoc[]
+  rawDocs: ClientSearchDoc[],
+  rawSynonyms?: Record<string, string[]>
 ): LoadedCurriculumIndex {
   const unitsByKey = new Map<string, ClientSearchDoc>();
   const lessonsByKey = new Map<string, ClientSearchDoc>();
@@ -737,6 +847,7 @@ export function buildCurriculumIndexFromDocs(
     docs.push({
       doc,
       length: tokens.length,
+      ownTitleNorm: normalizeText(doc.term || doc.title || doc.qPrompt || ""),
       titleNorm: normalizeText(titleText),
       haystackNorm: normalizeText(haystack),
     });
@@ -755,10 +866,20 @@ export function buildCurriculumIndexFromDocs(
     arr.push(term);
   }
 
+  const synonyms = new Map<string, string[]>();
+  if (rawSynonyms) {
+    for (const [k, arr] of Object.entries(rawSynonyms)) {
+      if (Array.isArray(arr) && arr.length > 0) {
+        synonyms.set(k, arr);
+      }
+    }
+  }
+
   return {
     docs,
     postings,
     vocabByFirstChar,
+    synonyms,
     avgLen: docs.length > 0 ? totalLen / docs.length : 1,
     unitsByKey,
     lessonsByKey,
@@ -787,8 +908,12 @@ async function loadSubjectShard(
     try {
       const res = await fetch(`${basePath}/search-index/${subjectId}.json`);
       if (!res.ok) return null;
-      const rawDocs = (await res.json()) as ClientSearchDoc[];
-      const built = buildCurriculumIndexFromDocs(rawDocs);
+      const parsed = (await res.json()) as
+        | ClientSearchDoc[]
+        | { docs: ClientSearchDoc[]; synonyms?: Record<string, string[]> };
+      const rawDocs = Array.isArray(parsed) ? parsed : parsed.docs || [];
+      const rawSynonyms = Array.isArray(parsed) ? undefined : parsed.synonyms;
+      const built = buildCurriculumIndexFromDocs(rawDocs, rawSynonyms);
       shardCache.set(subjectId, built);
       return built;
     } catch {
@@ -836,6 +961,7 @@ interface ParsedUserQuery {
   cleanQuery: string;
   intent: TutorIntent;
   isListQuestion: boolean;
+  isFactoidQuestion: boolean;
   unitHint?: number;
   lessonHint?: number;
   subjectHint?: string;
@@ -893,7 +1019,12 @@ function parseUserQuery(
     );
 
   const isListQuestion =
-    /(انواع|اقسام|خصائص|مميزات|عيوب|شروط|اسباب|نتائج|مناطق|مراحل|خطوات|اهداف|اهميه|مكونات|طرق|عوامل|اركان|اداب|صور|حالات|انظمه|اذكر|عدد|types\s+of|kinds\s+of|features|steps|advantages|disadvantages|causes|results)/.test(
+    /(انواع|اقسام|خصائص|مميزات|عيوب|شروط|اسباب|نتائج|مناطق|مراحل|خطوات|اهداف|اهميه|مكونات|طرق|اساليب|وسائل|مبادئ|سمات|صفات|فوائد|اضرار|ادله|دلائل|استخدامات|تطبيقات|عوامل|اركان|اداب|صور|حالات|انظمه|اذكر|عدد|types\s+of|kinds\s+of|features|steps|advantages|disadvantages|causes|results)/.test(
+      norm
+    );
+
+  const isFactoidQuestion =
+    /(وحده\s+قياس|يقاس|بورت|رقم\s+منفذ|منفذ|سنه\s+كام|عام\s+كام|متي|امتي|اين|فين|من\s+هو|مين\s+هو|وظيفه|فائده|استخدام|فخ|مصيده|trap|port\s+number|unit\s+of|when\s+to\s+use|where\s+is)/.test(
       norm
     );
 
@@ -908,6 +1039,7 @@ function parseUserQuery(
       cleanQuery: `${extractedQuestion} ${extractedAnswer || ""}`.trim(),
       intent: "why_question",
       isListQuestion: false,
+      isFactoidQuestion: false,
       unitHint,
       lessonHint,
       subjectHint,
@@ -949,6 +1081,7 @@ function parseUserQuery(
         cleanQuery: effectiveQuery,
         intent: "compare",
         isListQuestion: false,
+        isFactoidQuestion: false,
         unitHint,
         lessonHint,
         subjectHint,
@@ -970,6 +1103,7 @@ function parseUserQuery(
       cleanQuery: effectiveQuery,
       intent: "practice_example",
       isListQuestion: false,
+      isFactoidQuestion: false,
       unitHint,
       lessonHint,
       subjectHint,
@@ -990,6 +1124,7 @@ function parseUserQuery(
       cleanQuery: effectiveQuery,
       intent: "command",
       isListQuestion,
+      isFactoidQuestion,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1009,6 +1144,7 @@ function parseUserQuery(
       cleanQuery: effectiveQuery,
       intent: "vocab_meaning",
       isListQuestion: false,
+      isFactoidQuestion: true,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1024,6 +1160,7 @@ function parseUserQuery(
       cleanQuery: effectiveQuery,
       intent: "summarize",
       isListQuestion: true,
+      isFactoidQuestion: false,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1045,6 +1182,7 @@ function parseUserQuery(
       cleanQuery: effectiveQuery,
       intent: "explain_unit",
       isListQuestion: false,
+      isFactoidQuestion: false,
       unitHint,
       subjectHint,
       refersToCurrentLesson: false,
@@ -1066,6 +1204,7 @@ function parseUserQuery(
       cleanQuery: effectiveQuery,
       intent: "explain_lesson",
       isListQuestion: false,
+      isFactoidQuestion: false,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1085,6 +1224,7 @@ function parseUserQuery(
       cleanQuery: effectiveQuery,
       intent: "why_question",
       isListQuestion,
+      isFactoidQuestion,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1105,6 +1245,7 @@ function parseUserQuery(
       cleanQuery: effectiveQuery,
       intent: "define",
       isListQuestion: false,
+      isFactoidQuestion,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1118,6 +1259,7 @@ function parseUserQuery(
     cleanQuery: effectiveQuery,
     intent: "general",
     isListQuestion,
+    isFactoidQuestion,
     unitHint,
     lessonHint,
     subjectHint,
@@ -1137,6 +1279,7 @@ interface TieredSearchResults {
   lessons: ScoredDoc[];
   sections: ScoredDoc[];
   concepts: ScoredDoc[];
+  facts: ScoredDoc[];
   terms: ScoredDoc[];
   questions: ScoredDoc[];
   allTop: ScoredDoc[];
@@ -1180,15 +1323,17 @@ function searchTiered(
     currentLessonId?: string;
     currentUnitId?: string;
     intent: TutorIntent;
+    isFactoid?: boolean;
     onlyTypes?: SearchDocType[];
   }
 ): TieredSearchResults {
-  const qTokens = Array.from(new Set(tokenize(query, true)));
+  const qTokens = Array.from(new Set(tokenize(query, true, index.synonyms)));
   const empty: TieredSearchResults = {
     units: [],
     lessons: [],
     sections: [],
     concepts: [],
+    facts: [],
     terms: [],
     questions: [],
     allTop: [],
@@ -1259,6 +1404,7 @@ function searchTiered(
     lesson_overview: [],
     lesson_section: [],
     lesson_concept: [],
+    atomic_fact: [],
     key_term: [],
     question: [],
   };
@@ -1305,15 +1451,19 @@ function searchTiered(
       score *= 1 + 0.42 * (matchedTerms - 1) + 0.12 * matchedTerms * matchedTerms;
     }
 
-    let titleHits = 0;
+    let ownTitleHits = 0;
+    let inheritedTitleHits = 0;
     for (let i = 0; i < titleCheckTokens.length; i++) {
       const tk = titleCheckTokens[i];
-      if (item.titleNorm.includes(tk)) {
-        titleHits += GENERIC_FRAMING_TOKENS.has(tk) ? 0.25 : 1;
+      const w = GENERIC_FRAMING_TOKENS.has(tk) ? 0.25 : 1;
+      if (item.ownTitleNorm.includes(tk)) {
+        ownTitleHits += w;
+      } else if (item.titleNorm.includes(tk)) {
+        inheritedTitleHits += w;
       }
     }
-    if (titleHits > 0) {
-      score *= 1 + 0.52 * titleHits;
+    if (ownTitleHits > 0 || inheritedTitleHits > 0) {
+      score *= 1 + 0.62 * ownTitleHits + 0.22 * inheritedTitleHits;
     }
 
     if (normQ.length >= 4 && normQ.length <= 80 && item.haystackNorm.includes(normQ)) {
@@ -1324,8 +1474,12 @@ function searchTiered(
       score *= 1.65;
     }
 
-    if (opts.intent === "vocab_meaning" && (d.tables?.length || 0) > 0) {
+    if (opts.intent === "vocab_meaning" && ((d.tables?.length || 0) > 0 || d.sourceType === "atomic_fact")) {
       score *= 1.55;
+    }
+
+    if (opts.isFactoid && (d.sourceType === "atomic_fact" || d.sourceType === "key_term")) {
+      score *= 1.32;
     }
 
     buckets[d.sourceType].push({ doc: d, score, matchedTerms });
@@ -1339,10 +1493,11 @@ function searchTiered(
   const lessons = buckets.lesson_overview.slice(0, 6);
   const sections = buckets.lesson_section.slice(0, 8);
   const concepts = buckets.lesson_concept.slice(0, 10);
+  const facts = buckets.atomic_fact.slice(0, 8);
   const terms = buckets.key_term.slice(0, 6);
   const questions = buckets.question.slice(0, 8);
 
-  const allTop = [...lessons, ...concepts, ...sections, ...terms, ...questions, ...units]
+  const allTop = [...lessons, ...facts, ...concepts, ...sections, ...terms, ...questions, ...units]
     .sort((a, b) => b.score - a.score)
     .slice(0, 12);
 
@@ -1351,6 +1506,7 @@ function searchTiered(
     lessons,
     sections,
     concepts,
+    facts,
     terms,
     questions,
     allTop,
@@ -1501,7 +1657,7 @@ function formatCommandsSection(
       .split("\n")
       .map((l) => l.trim())
       .filter(Boolean);
-    const preview = codeLines.slice(0, 5).join("  |  ");
+    const preview = codeLines.slice(0, 10).join("  |  ");
     out.push(`• **${c.label || "الصيغة / الأمر"}:** \`${preview}\``);
     if (c.noteAr) out.push(`  ${c.noteAr}`);
   }
@@ -1705,7 +1861,7 @@ function buildFullLessonWalkthrough(
   ];
 
   return {
-    answer: lines.join("\n").replace(/\n{3,}/g, "\n\n").trim(),
+    answer: prettifyMathText(lines.join("\n").replace(/\n{3,}/g, "\n\n").trim()),
     sources,
     resolvedTopic: `${lesson.lessonTitleAr || ""} ${lesson.lessonTitleEn || ""}`.trim(),
     bestScore: 99,
@@ -1733,7 +1889,9 @@ function synthesizeOfflineTutorAnswer(
   const effLessonId = sameSubjectAsPage ? ctx.currentLessonId : undefined;
   const effUnitId = sameSubjectAsPage ? ctx.currentUnitId : undefined;
 
-  const qTokens = Array.from(new Set(tokenize(parsed.cleanQuery, true)));
+  const qTokens = Array.from(
+    new Set(tokenize(parsed.cleanQuery, true, index.synonyms))
+  );
 
   const tiered = searchTiered(index, parsed.cleanQuery, {
     subjectId: effSubject,
@@ -1743,6 +1901,7 @@ function synthesizeOfflineTutorAnswer(
     currentLessonId: effLessonId,
     currentUnitId: effUnitId,
     intent: parsed.intent,
+    isFactoid: parsed.isFactoidQuestion,
   });
 
   // ==================== INTENT 1: EXPLAIN UNIT ====================
@@ -1919,6 +2078,7 @@ function synthesizeOfflineTutorAnswer(
 
   const topQuestions = tiered.questions.map((x) => x.doc);
   const topTerms = tiered.terms.map((x) => x.doc);
+  const topFacts = tiered.facts.map((x) => x.doc);
   const topSections = tiered.sections.map((x) => x.doc);
   const topConcepts = tiered.concepts.map((x) => x.doc);
   const topLessons = tiered.lessons.map((x) => x.doc);
@@ -2052,14 +2212,14 @@ function synthesizeOfflineTutorAnswer(
       track: ctx.track,
       unitHint: parsed.unitHint,
       intent: "define",
-      onlyTypes: ["key_term", "lesson_concept", "lesson_section"],
+      onlyTypes: ["key_term", "atomic_fact", "lesson_concept", "lesson_section"],
     });
     const hitsB = searchTiered(index, searchTermB, {
       subjectId: effSubject,
       track: ctx.track,
       unitHint: parsed.unitHint,
       intent: "define",
-      onlyTypes: ["key_term", "lesson_concept", "lesson_section"],
+      onlyTypes: ["key_term", "atomic_fact", "lesson_concept", "lesson_section"],
     });
 
     lines.push(`⚖️ **الفرق بين (${termA}) و (${termB}) من الدروس:**`);
@@ -2078,9 +2238,13 @@ function synthesizeOfflineTutorAnswer(
     }
 
     const pickSideDesc = (res: TieredSearchResults, term: string): string => {
-      const tToks = tokenize(term, true);
-      if (res.terms[0] && res.terms[0].score >= (res.concepts[0]?.score || 0) * 0.85) {
+      const tToks = tokenize(term, true, index.synonyms);
+      if (res.terms[0] && res.terms[0].score >= Math.max(res.concepts[0]?.score || 0, res.facts[0]?.score || 0) * 0.85) {
         return res.terms[0].doc.excerptAr || res.terms[0].doc.excerptEn || "";
+      }
+      if (res.facts[0] && res.facts[0].score >= (res.concepts[0]?.score || 0) * 0.9) {
+        const f = res.facts[0].doc;
+        return `**${f.title}:** ${f.excerptAr || f.excerptEn || ""}`;
       }
       const con = res.concepts[0]?.doc;
       const sec =
@@ -2141,12 +2305,18 @@ function synthesizeOfflineTutorAnswer(
       for (const s of pickRelevantSentences(mainSec.excerptAr, qTokens, 3)) {
         lines.push(s);
       }
+      const arPts = pickRelevantItems(mainSec.keyPoints, qTokens, 3);
+      if (arPts.length > 0) {
+        lines.push("");
+        lines.push("🔑 **أهم النقاط بالعربي من الدرس:**");
+        for (const p of arPts) lines.push(`• ${p}`);
+      }
       const bullets = mainConcept?.bullets?.length
-        ? pickRelevantItems(mainConcept.bullets, qTokens, 4)
-        : pickRelevantItems(mainSec.keyPoints, qTokens, 4);
+        ? pickRelevantItems(mainConcept.bullets, qTokens, 3)
+        : [];
       if (bullets.length > 0) {
         lines.push("");
-        lines.push("🔑 **خطوات ونقاط مهمة من الدرس:**");
+        lines.push("📌 **تفاصيل وملاحظات مهمة من الكتاب:**");
         for (const p of bullets) lines.push(`• ${p}`);
       }
     }
@@ -2212,10 +2382,11 @@ function synthesizeOfflineTutorAnswer(
     }
   }
 
-  // ==================== INTENT 12: DEFINE / GENERAL (LESSON-FIRST!) ====================
+  // ==================== INTENT 12: DEFINE / GENERAL (ARABIC-FIRST LESSON TEACHING!) ====================
   else {
     const bestLessonScore = tiered.lessons[0]?.score || 0;
     const bestConceptScore = tiered.concepts[0]?.score || 0;
+    const bestFactScore = tiered.facts[0]?.score || 0;
     const bestSectionScore = tiered.sections[0]?.score || 0;
     const bestTermScore = tiered.terms[0]?.score || 0;
     const bestQuestionScore = tiered.questions[0]?.score || 0;
@@ -2223,28 +2394,42 @@ function synthesizeOfflineTutorAnswer(
     if (
       topLessons[0] &&
       !parsed.isListQuestion &&
+      !parsed.isFactoidQuestion &&
       bestLessonScore > bestConceptScore * 1.15 &&
+      bestLessonScore > bestFactScore * 1.1 &&
       bestLessonScore > bestTermScore * 1.1 &&
       parsed.intent === "general"
     ) {
       return buildFullLessonWalkthrough(topLessons[0], index, false);
     }
 
+    const mainFact = topFacts[0];
     const mainConcept = topConcepts[0];
+    const factParentSec = mainFact?.sectionId
+      ? index.sectionById.get(mainFact.sectionId)
+      : undefined;
     const conceptParentSec = mainConcept?.sectionId
       ? index.sectionById.get(mainConcept.sectionId)
       : undefined;
     const mainSec =
-      bestSectionScore > bestConceptScore * 1.15
+      bestSectionScore > Math.max(bestConceptScore, bestFactScore) * 1.15
         ? topSections[0]
+        : bestFactScore >= bestConceptScore && factParentSec
+        ? factParentSec
         : conceptParentSec || topSections[0];
+    const termNorm = normalizeText(topTerms[0]?.term || "");
+    const termDirectlyMatchesQuery =
+      termNorm.length > 0 &&
+      qTokens.some((qt) => qt.length >= 2 && termNorm.includes(qt));
     const mainTerm =
       topTerms[0] &&
+      termDirectlyMatchesQuery &&
       (parsed.intent === "define" ||
-        bestTermScore >= Math.max(bestConceptScore, bestSectionScore) * 0.62)
+        bestTermScore >= Math.max(bestConceptScore, bestSectionScore, bestFactScore) * 0.62)
         ? topTerms[0]
         : undefined;
 
+    // 1. Direct Definition (key_term) OR Laser-Targeted Atomic Fact (especially for factoids like units/ports/locations/rules!)
     if (mainTerm) {
       lines.push(`📘 **المعنى ببساطة (${mainTerm.term || mainTerm.title}):**`);
       lines.push(mainTerm.excerptAr || "");
@@ -2252,42 +2437,77 @@ function synthesizeOfflineTutorAnswer(
         lines.push(`> بالتعريف الإنجليزي من الكتاب: ${mainTerm.excerptEn}`);
       }
       lines.push("");
+    } else if (
+      mainFact &&
+      (parsed.isFactoidQuestion || bestFactScore >= bestConceptScore * 0.92)
+    ) {
+      const factBody = mainFact.excerptAr || mainFact.excerptEn || "";
+      if (factBody) {
+        lines.push(`🎯 **الإجابة المباشرة (${mainFact.title}):**`);
+        lines.push(factBody);
+        lines.push("");
+      }
     }
 
+    // 2. ALWAYS explain clearly in Arabic from the matching Lesson Section first!
     if (mainSec) {
       const headerLabel = mainSec.lessonTitleAr
         ? `${mainSec.lessonTitleAr} — Unit ${mainSec.unitNumber}${mainSec.page ? ` • ص ${mainSec.page}` : ""}`
         : mainSec.title || "";
       lines.push(
-        mainTerm
+        mainTerm || (mainFact && lines.length > 0)
           ? `📖 **الشرح بالتفصيل من الدرس (${headerLabel}):**`
           : `💡 **الشرح من الدرس (${headerLabel}):**`
       );
       const sents = pickRelevantSentences(
         mainSec.excerptAr,
         qTokens,
-        mainTerm ? 2 : 3
+        lines.length > 1 ? 2 : 3
       );
       for (const s of sents) lines.push(s);
       lines.push("");
+
+      // ALWAYS show relevant Arabic keyPoints from the lesson (never skipped by English bullets!)
+      if ((mainSec.keyPoints?.length || 0) > 0) {
+        const arPts = pickRelevantItems(
+          mainSec.keyPoints,
+          qTokens,
+          parsed.isListQuestion ? 5 : 3
+        );
+        if (arPts.length > 0) {
+          lines.push("🔑 **أهم النقاط بالعربي من الدرس:**");
+          for (const p of arPts) lines.push(`• ${p}`);
+          lines.push("");
+        }
+      }
     }
 
-    // Show richer structured bullets (up to 6 for list questions like أنواع/شروط/خصائص/أسباب!)
-    const maxBullets = parsed.isListQuestion ? 6 : 4;
-    if (mainConcept && (mainConcept.bullets?.length || 0) > 0) {
-      const matchedBullets = pickRelevantItems(mainConcept.bullets, qTokens, maxBullets);
+    // 3. Complement with surgical atomic facts & NotebookLM details (deduplicated against what's already shown!)
+    const maxBullets = parsed.isListQuestion ? 6 : 3;
+    const shownNorm = normalizeText(lines.join(" "));
+    const extraFacts = topFacts
+      .filter((f) => f.id !== mainFact?.id || lines.length === 0)
+      .slice(0, parsed.isListQuestion ? 5 : 3)
+      .filter((f) => {
+        const txt = normalizeText(`${f.title || ""} ${f.excerptAr || f.excerptEn || ""}`);
+        return txt.length > 8 && !shownNorm.includes(txt.slice(0, 34));
+      });
+
+    if (extraFacts.length > 0 && (parsed.isFactoidQuestion || bestFactScore >= bestConceptScore * 0.85)) {
+      lines.push("📌 **تفاصيل دقيقة مرتبطة من الدرس:**");
+      for (const ef of extraFacts) {
+        lines.push(`• **${ef.title}:** ${ef.excerptAr || ef.excerptEn || ""}`);
+      }
+      lines.push("");
+    } else if (mainConcept && (mainConcept.bullets?.length || 0) > 0) {
+      const matchedBullets = pickRelevantItems(mainConcept.bullets, qTokens, maxBullets).filter(
+        (b) => !shownNorm.includes(normalizeText(b).slice(0, 34))
+      );
       if (matchedBullets.length > 0) {
         lines.push(
-          `📌 **تفاصيل النقطة من الدرس${mainConcept.title ? ` (${mainConcept.title})` : ""}:**`
+          `📌 **تفاصيل من الكتاب${mainConcept.title ? ` (${mainConcept.title})` : ""}:**`
         );
         for (const b of matchedBullets) lines.push(`• ${b}`);
-        lines.push("");
-      }
-    } else if (mainSec && (mainSec.keyPoints?.length || 0) > 0) {
-      const pts = pickRelevantItems(mainSec.keyPoints, qTokens, maxBullets);
-      if (pts.length > 0) {
-        lines.push("🔑 **أهم النقاط اللي تفهمها وتحفظها:**");
-        for (const p of pts) lines.push(`• ${p}`);
         lines.push("");
       }
     }
@@ -2313,12 +2533,17 @@ function synthesizeOfflineTutorAnswer(
       lines.push("");
     }
 
-    const strongLessonScore = Math.max(bestConceptScore, bestSectionScore, bestTermScore);
+    const strongLessonScore = Math.max(
+      bestConceptScore,
+      bestSectionScore,
+      bestFactScore,
+      bestTermScore
+    );
     const relQ = topQuestions[0];
     if (
       relQ &&
       (lines.length === 0 ||
-        (bestQuestionScore >= strongLessonScore * 0.6 &&
+        (bestQuestionScore >= strongLessonScore * 0.62 &&
           (tiered.questions[0]?.matchedTerms || 0) >= Math.min(2, qTokens.length)))
     ) {
       lines.push("🎯 **مثال من بنك الأسئلة على النقطة دي:**");
@@ -2328,8 +2553,9 @@ function synthesizeOfflineTutorAnswer(
     }
   }
 
-  // Deduplicate clean clickable textbook sources (lesson sections & concepts first!)
+  // Deduplicate clean clickable textbook sources (atomic facts & lesson sections first!)
   const navPool = [
+    ...topFacts.map((f) => (f.sectionId ? index.sectionById.get(f.sectionId) || f : f)),
     ...topConcepts.map((c) => (c.sectionId ? index.sectionById.get(c.sectionId) || c : c)),
     ...topSections,
     ...topLessons,
@@ -2360,7 +2586,7 @@ function synthesizeOfflineTutorAnswer(
   }
 
   return {
-    answer: lines.join("\n").replace(/\n{3,}/g, "\n\n").trim(),
+    answer: prettifyMathText(lines.join("\n").replace(/\n{3,}/g, "\n\n").trim()),
     sources: dedupedSources,
     bestScore: tiered.bestScore,
   };

@@ -313,6 +313,27 @@ function getServerCurriculumIndex() {
               tables: blk.tables.length > 0 ? blk.tables : undefined,
               commands: blk.codeBlocks.length > 0 ? blk.codeBlocks : undefined,
             });
+
+            blk.bullets.forEach((b, fIdx) => {
+              const m = b.match(/^\*\*([^*]{2,95}?)(?:[:—–-])?\*\*\s*(?:[:—–-])?\s*(.+)$/);
+              if (m && m[2].trim().length >= 12) {
+                const isAr = /[\u0621-\u064A]{4}/.test(m[2]);
+                docs.push({
+                  id: `af_${subjectId}_${sec.id}_${bIdx + 1}_${fIdx + 1}`,
+                  subjectId,
+                  track: meta.track || "common",
+                  unitNumber: unit.unitNumber,
+                  unitId: unit.id,
+                  lessonId: lesson.id,
+                  lessonNumber: lesson.lessonNumber,
+                  sectionId: secDocId,
+                  page: sec.pageRef,
+                  sourceType: "atomic_fact",
+                  title: m[1].replace(/[:—–-]+$/, "").trim(),
+                  ...(isAr ? { excerptAr: m[2].trim() } : { excerptEn: m[2].trim() }),
+                });
+              }
+            });
           });
         }
 

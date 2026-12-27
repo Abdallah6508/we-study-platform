@@ -210,6 +210,110 @@ function resolveMcqAnswerText(q) {
   return raw;
 }
 
+function normalizeKey(input = "") {
+  return input
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/[^a-z0-9\u0621-\u064A\s\-/+_.]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const SYNONYM_SKIP = new Set([
+  "the", "and", "for", "with", "from", "that", "this", "unit", "lesson",
+  "page", "example", "true", "false", "note", "notes", "section", "part",
+  "في", "من", "على", "عن", "مع", "او", "أو", "هو", "هي", "درس", "وحده",
+  "مثال", "مثلا", "يعني", "صفحه", "صفحة", "القسم", "الدرس", "الوحده",
+]);
+
+function extractCleanTokensForSyn(str = "") {
+  return normalizeKey(str)
+    .split(/\s+/)
+    .filter((w) => w.length >= 2 && !SYNONYM_SKIP.has(w));
+}
+
+function addSynonymLink(synMap, phraseRaw, targetsRaw) {
+  const phrase = normalizeKey(phraseRaw);
+  if (phrase.length < 3 || phrase.length > 52) return;
+  const pWords = phrase.split(/\s+/);
+  if (pWords.length > 5) return;
+  if (pWords.length === 1 && SYNONYM_SKIP.has(phrase)) return;
+
+  const targets = extractCleanTokensForSyn(targetsRaw).slice(0, 6);
+  if (targets.length === 0) return;
+
+  let set = synMap.get(phrase);
+  if (!set) {
+    set = new Set();
+    synMap.set(phrase, set);
+  }
+  for (const t of targets) {
+    if (t !== phrase && !phrase.includes(t)) {
+      set.add(t);
+    }
+  }
+  if (set.size === 0) synMap.delete(phrase);
+}
+
+/**
+ * Automatically mine Arabic <-> English parenthetical pairs and Acronym <-> Full Name pairs
+ * directly from the official curriculum text so EVERY technical term across all 8 subjects is learned!
+ */
+function mineSynonymsFromText(text, synMap) {
+  if (!text) return;
+  // 1. Arabic Phrase (English Term)
+  const arEnRe =
+    /([\u0621-\u064A][\u0621-\u064A\s]{2,42})\s*\(([A-Za-z][A-Za-z0-9\s\-/+'.]{1,42})\)/g;
+  let m;
+  while ((m = arEnRe.exec(text)) !== null) {
+    const arRaw = m[1].trim();
+    const enRaw = m[2].trim();
+    // Keep only the last 1-4 Arabic words right before the parenthesis (prevents grabbing sentence prefixes!)
+    const arTail = arRaw.split(/\s+/).slice(-3).join(" ");
+    addSynonymLink(synMap, arTail, enRaw);
+    addSynonymLink(synMap, enRaw, arTail);
+  }
+
+  // 2. Full English Phrase (ACRONYM) e.g. Dynamic ARP Inspection (DAI)
+  const fullAcroRe =
+    /\b([A-Z][a-zA-Z0-9\-]+(?:\s+[A-Za-z0-9\-]+){1,4})\s*\(([A-Z0-9][A-Z0-9\-/+]{1,10})\)/g;
+  while ((m = fullAcroRe.exec(text)) !== null) {
+    const fullPhrase = m[1].trim();
+    const acro = m[2].trim();
+    addSynonymLink(synMap, acro, fullPhrase);
+    addSynonymLink(synMap, fullPhrase, acro);
+  }
+
+  // 3. ACRONYM (Full English Phrase) e.g. CPR (Cardiopulmonary Resuscitation)
+  const acroFullRe =
+    /\b([A-Z][A-Z0-9\-/+]{1,10})\s*\(([A-Z][a-zA-Z0-9\-]+(?:\s+[A-Za-z0-9\-]+){1,4})\)/g;
+  while ((m = acroFullRe.exec(text)) !== null) {
+    const acro = m[1].trim();
+    const fullPhrase = m[2].trim();
+    addSynonymLink(synMap, acro, fullPhrase);
+    addSynonymLink(synMap, fullPhrase, acro);
+  }
+}
+
+function extractAtomicBoldFacts(bullets = []) {
+  const facts = [];
+  for (const b of bullets) {
+    // Matches both "**Title:** detail" (colon inside bold) and "**Title**: detail" (colon outside bold)
+    const m = b.match(/^\*\*([^*]{2,95}?)(?:[:—–-])?\*\*\s*(?:[:—–-])?\s*(.+)$/);
+    if (m) {
+      const title = m[1].replace(/[:—–-]+$/, "").trim();
+      const body = m[2].trim();
+      if (title.length >= 2 && body.length >= 12) {
+        facts.push({ title, fact: body });
+      }
+    }
+  }
+  return facts;
+}
+
 function buildSearchIndex() {
   if (fs.existsSync(SEARCH_INDEX_DIR)) {
     fs.rmSync(SEARCH_INDEX_DIR, { recursive: true, force: true });
@@ -224,12 +328,14 @@ function buildSearchIndex() {
     lesson_overview: 0,
     lesson_section: 0,
     lesson_concept: 0,
+    atomic_fact: 0,
     key_term: 0,
     question: 0,
   };
   const manifestSubjects = [];
   let totalDocs = 0;
   let totalBytes = 0;
+  let totalSynPairs = 0;
 
   const dirs = fs
     .readdirSync(SUBJECTS_ROOT, { withFileTypes: true })
@@ -253,11 +359,13 @@ function buildSearchIndex() {
     if (unitFiles.length === 0) continue;
 
     const docs = [];
+    const synMap = new Map();
     const counts = {
       unit_overview: 0,
       lesson_overview: 0,
       lesson_section: 0,
       lesson_concept: 0,
+      atomic_fact: 0,
       key_term: 0,
       question: 0,
     };
@@ -298,6 +406,12 @@ function buildSearchIndex() {
 
       for (const lesson of lessons) {
         const secs = lesson.sections || [];
+        if (lesson.titleAr && lesson.titleEn && lesson.titleAr !== lesson.titleEn) {
+          addSynonymLink(synMap, lesson.titleAr, lesson.titleEn);
+          addSynonymLink(synMap, lesson.titleEn, lesson.titleAr);
+        }
+        mineSynonymsFromText(lesson.titleAr || "", synMap);
+        mineSynonymsFromText(lesson.overviewAr || "", synMap);
 
         // 2. Lesson Overview doc — enables "اشرحلي درس X" / "اشرحلي الدرس التاني في الوحدة 17" / "اشرحلي الدرس ده"
         docs.push({
@@ -353,6 +467,16 @@ function buildSearchIndex() {
             (sec.notebookMarkdownEn || "").trim();
           const parsedNb = parseNotebookMarkdown(rawNb);
 
+          // Automatically mine bilingual & acronym synonyms directly from this section!
+          if (sec.heading && sec.headingEn && sec.heading !== sec.headingEn) {
+            addSynonymLink(synMap, sec.heading, sec.headingEn);
+            addSynonymLink(synMap, sec.headingEn, sec.heading);
+          }
+          mineSynonymsFromText(sec.heading || "", synMap);
+          mineSynonymsFromText(explAr, synMap);
+          mineSynonymsFromText(kpAr.join(" "), synMap);
+          mineSynonymsFromText(rawNb, synMap);
+
           const structuredCmds = (sec.codeOrCommands || []).map((c) => ({
             label: c.label || "",
             code: c.code || "",
@@ -405,7 +529,33 @@ function buildSearchIndex() {
           });
           counts.lesson_section++;
 
-          // 4. Individual NotebookLM Subtopic / Concept Blocks — unlocks every sub-concept, experiment, formula, and vocab table!
+          // 4. Individual NotebookLM Subtopic / Concept Blocks + Atomic Concept Facts!
+          let factCounter = 0;
+          const seenFacts = new Set();
+          const pushAtomicFact = (fTitle, fBody, isAr = false) => {
+            const normKey = normalizeKey(fTitle) + "::" + normalizeKey(fBody).slice(0, 32);
+            if (seenFacts.has(normKey)) return;
+            seenFacts.add(normKey);
+            factCounter++;
+            docs.push({
+              id: `af_${subjectId}_${sec.id}_${factCounter}`,
+              subjectId,
+              track,
+              unitNumber: unit.unitNumber,
+              unitId: unit.id,
+              lessonId: lesson.id,
+              lessonNumber: lesson.lessonNumber,
+              sectionId: secDocId,
+              page: sec.pageRef,
+              sourceType: "atomic_fact",
+              title: fTitle,
+              ...(isAr ? { excerptAr: fBody } : { excerptEn: fBody }),
+            });
+            counts.atomic_fact++;
+          };
+
+          const isArabicNb = Boolean((sec.notebookMarkdownAr || "").trim());
+
           parsedNb.blocks.forEach((blk, bIdx) => {
             const subTitle =
               blk.title ||
@@ -432,11 +582,69 @@ function buildSearchIndex() {
                 : {}),
             });
             counts.lesson_concept++;
+
+            // Mine laser-precise atomic facts from every **Bold Topic:** bullet & table row!
+            for (const af of extractAtomicBoldFacts(blk.bullets)) {
+              pushAtomicFact(af.title, af.fact, isArabicNb || /[\u0621-\u064A]{4}/.test(af.fact));
+            }
+            for (const tbl of blk.tables) {
+              for (const row of tbl.rows) {
+                if (row.length >= 2 && row[0].trim().length >= 2) {
+                  const rowDetail =
+                    row.length === 2
+                      ? row[1].trim()
+                      : row
+                          .slice(1)
+                          .map((cell, ci) =>
+                            tbl.headers[ci + 1] ? `${tbl.headers[ci + 1]}: ${cell}` : cell
+                          )
+                          .join(" | ");
+                  if (rowDetail.length >= 4) {
+                    pushAtomicFact(
+                      row[0].trim(),
+                      rowDetail,
+                      /[\u0621-\u064A]{3}/.test(rowDetail)
+                    );
+                  }
+                }
+              }
+            }
           });
+
+          // Also index structured section-level tables not in NotebookLM blocks as atomic facts
+          for (const tbl of extraSecTables) {
+            for (const row of tbl.rows) {
+              if (row.length >= 2 && row[0].trim().length >= 2) {
+                const rowDetail =
+                  row.length === 2
+                    ? row[1].trim()
+                    : row
+                        .slice(1)
+                        .map((cell, ci) =>
+                          tbl.headers[ci + 1] ? `${tbl.headers[ci + 1]}: ${cell}` : cell
+                        )
+                        .join(" | ");
+                if (rowDetail.length >= 4) {
+                  pushAtomicFact(
+                    row[0].trim(),
+                    rowDetail,
+                    /[\u0621-\u064A]{3}/.test(rowDetail)
+                  );
+                }
+              }
+            }
+          }
         }
 
         // 5. Key Terms
         (lesson.keyTerms || []).forEach((kt, ktIdx) => {
+          mineSynonymsFromText(`${kt.term} ${kt.definitionAr || ""}`, synMap);
+          if (kt.term && kt.definitionAr) {
+            const firstChunk = kt.definitionAr.split(/[.:،؛\n]/)[0].trim();
+            if (firstChunk.length >= 3 && firstChunk.length <= 45) {
+              addSynonymLink(synMap, kt.term, firstChunk);
+            }
+          }
           docs.push({
             id: `kt_${subjectId}_${lesson.id}_${ktIdx + 1}`,
             subjectId,
@@ -484,8 +692,17 @@ function buildSearchIndex() {
       }
     }
 
+    // Serialize mined synonyms cleanly (compact object: phrase -> string[])
+    const synonymsObj = {};
+    for (const [k, vSet] of synMap) {
+      const arr = Array.from(vSet).slice(0, 6);
+      if (arr.length > 0) synonymsObj[k] = arr;
+    }
+    const synCount = Object.keys(synonymsObj).length;
+    totalSynPairs += synCount;
+
     const shardPath = path.join(SEARCH_INDEX_DIR, `${subjectId}.json`);
-    const payload = JSON.stringify(docs);
+    const payload = JSON.stringify({ docs, synonyms: synonymsObj });
     fs.writeFileSync(shardPath, payload, "utf-8");
     const sizeKb = Math.round(Buffer.byteLength(payload, "utf-8") / 1024);
     totalBytes += Buffer.byteLength(payload, "utf-8");
@@ -497,10 +714,11 @@ function buildSearchIndex() {
       id: subjectId,
       track,
       docs: docs.length,
+      synonyms: synCount,
       sizeKb,
     });
     console.log(
-      `  Shard ${subjectId}.json: ${docs.length} docs (${sizeKb} KB)`
+      `  Shard ${subjectId}.json: ${docs.length} docs, ${synCount} mined synonyms (${sizeKb} KB)`
     );
   }
 
@@ -510,7 +728,7 @@ function buildSearchIndex() {
     "utf-8"
   );
   console.log(
-    `Generated public/search-index/ (${manifestSubjects.length} shards, ${totalDocs} docs, ${Math.round(totalBytes / 1024)} KB total) — breakdown: ${JSON.stringify(totalCounts)}`
+    `Generated public/search-index/ (${manifestSubjects.length} shards, ${totalDocs} docs, ${totalSynPairs} mined synonyms, ${Math.round(totalBytes / 1024)} KB total) — breakdown: ${JSON.stringify(totalCounts)}`
   );
 }
 
