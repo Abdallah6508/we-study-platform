@@ -26,7 +26,7 @@ import type { TrackId } from "@/types/curriculum";
 import { TutorDrawer } from "@/components/TutorDrawer";
 
 interface ShellContextValue {
-  openTutor: (subjectId?: string) => void;
+  openTutor: (subjectId?: string, initialQuestion?: string) => void;
   openTrackSwitcher: () => void;
   theme: "light" | "dark";
   toggleTheme: () => void;
@@ -55,6 +55,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [tutorOpen, setTutorOpen] = useState(false);
   const [tutorSubject, setTutorSubject] = useState<string | undefined>(undefined);
+  const [tutorPrompt, setTutorPrompt] = useState<string | undefined>(undefined);
+  const [tutorPromptNonce, setTutorPromptNonce] = useState(0);
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const { progress, hydrated } = useStudyProgress();
   const { track, trackInfo, hydrated: trackHydrated, setTrack } = useSelectedTrack();
@@ -74,8 +76,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const openTutor = (sid?: string) => {
+  const openTutor = (sid?: string, initialQuestion?: string) => {
     setTutorSubject(sid);
+    if (initialQuestion) {
+      setTutorPrompt(initialQuestion);
+      setTutorPromptNonce((n) => n + 1);
+    } else {
+      setTutorPrompt(undefined);
+    }
     setTutorOpen(true);
   };
 
@@ -302,6 +310,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         onClose={() => setTutorOpen(false)}
         subjectId={tutorSubject}
         track={track}
+        initialQuestion={tutorPrompt}
+        promptNonce={tutorPromptNonce}
       />
     </ShellContext.Provider>
   );

@@ -87,11 +87,15 @@ export function TutorChatPanel({
   track,
   compact = false,
   onNavigate,
+  initialQuestion,
+  promptNonce,
 }: {
   subjectId?: string;
   track?: TrackId | null;
   compact?: boolean;
   onNavigate?: () => void;
+  initialQuestion?: string;
+  promptNonce?: number;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -107,6 +111,7 @@ export function TutorChatPanel({
   const [apiKey, setApiKey] = useState("");
   const [savedToast, setSavedToast] = useState(false);
   const endRef = useRef<HTMLDivElement | null>(null);
+  const handledNonceRef = useRef<number>(0);
 
   useEffect(() => {
     setApiKey(getStoredGeminiKey());
@@ -115,6 +120,18 @@ export function TutorChatPanel({
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
+
+  useEffect(() => {
+    if (
+      initialQuestion &&
+      promptNonce &&
+      promptNonce !== handledNonceRef.current
+    ) {
+      handledNonceRef.current = promptNonce;
+      void ask(initialQuestion);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialQuestion, promptNonce]);
 
   async function ask(questionText?: string) {
     const q = (questionText ?? input).trim();
@@ -376,11 +393,15 @@ export function TutorDrawer({
   onClose,
   subjectId,
   track,
+  initialQuestion,
+  promptNonce,
 }: {
   open: boolean;
   onClose: () => void;
   subjectId?: string;
   track?: TrackId | null;
+  initialQuestion?: string;
+  promptNonce?: number;
 }) {
   if (!open) return null;
 
@@ -418,6 +439,8 @@ export function TutorDrawer({
             track={track}
             compact
             onNavigate={onClose}
+            initialQuestion={initialQuestion}
+            promptNonce={promptNonce}
           />
         </div>
       </div>

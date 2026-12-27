@@ -1,27 +1,47 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   BookOpen,
+  Bot,
   CheckCircle2,
   Clock,
   HelpCircle,
   Play,
   RotateCcw,
   ShieldAlert,
+  SlidersHorizontal,
   Sparkles,
   Trophy,
   XCircle,
 } from "lucide-react";
 import type { QuestionItem, QuestionType, UnitData } from "@/types/curriculum";
 import { useStudyProgress } from "@/lib/progress";
+import { useAppShell } from "@/components/AppShell";
 import {
   gradeShortAnswer,
   type ShortAnswerGradeResult,
 } from "@/lib/shortAnswerGrader";
+
+function parseMcqLetters(raw: string): string[] {
+  const matches = (raw || "").toUpperCase().match(/[A-G]/g) || [];
+  return Array.from(new Set(matches)).sort();
+}
+
+function formatMcqCorrectDisplay(q: QuestionItem): string {
+  if (!q.options || q.options.length === 0) return q.correctAnswer;
+  const letters = parseMcqLetters(q.correctAnswer);
+  if (letters.length === 0) return q.correctAnswer;
+  return letters
+    .map((l) => {
+      const text = q.options?.[l.charCodeAt(0) - 65] || "";
+      return `${l}) ${text}`;
+    })
+    .join("  •  ");
+}
 
 const TYPE_LABELS: Record<QuestionType | "all", string> = {
   all: "كل الأنواع",
@@ -77,6 +97,10 @@ export function QuizEngine({
   const urlScope = searchParams.get("scope");
   const urlUnit = searchParams.get("unit");
   const urlLesson = searchParams.get("lesson");
+  const urlMode = searchParams.get("mode");
+  const urlLimit = searchParams.get("limit");
+  const urlTpk = searchParams.get("tpk");
+  const urlAutoStart = searchParams.get("autostart") === "1";
 
   const {
     progress,
@@ -85,6 +109,7 @@ export function QuizEngine({
     removeMistake,
     incrementQuizAttempts,
   } = useStudyProgress();
+  const { openTutor } = useAppShell();
 
   // Setup state
   const [scope, setScope] = useState<string>(
@@ -95,10 +120,16 @@ export function QuizEngine({
       : "all"
   );
   const [selectedLesson, setSelectedLesson] = useState<string>(urlLesson || "all");
+  const [tpkFilter, setTpkFilter] = useState<string>(urlTpk || "all");
   const [typeFilter, setTypeFilter] = useState<QuestionType | "all">("all");
-  const [mode, setMode] = useState<"practice" | "exam">("practice");
+  const [mode, setMode] = useState<"practice" | "exam">(
+    urlMode === "exam" ? "exam" : "practice"
+  );
   const [examMinutes, setExamMinutes] = useState<number>(20);
-  const [questionLimit, setQuestionLimit] = useState<number>(25);
+  const [questionLimit, setQuestionLimit] = useState<number>(
+    urlLimit !== null && !Number.isNaN(Number(urlLimit)) ? Number(urlLimit) : 25
+  );
+  const autoStartedRef = useRef(false);
 
   // Active quiz state
   const [started, setStarted] = useState(false);
@@ -140,7 +171,7 @@ export function QuizEngine({
     return units.find((u) => u.unitNumber === unum) || null;
   }, [scope, units]);
 
-  const filteredPool = useMemo(() => {
+  const scopePool = useMemo(() => {
     let pool = allQuestions;
     if (scope === "mistakes") {
       pool = pool.filter((q) => mistakeIds.has(q.id));
@@ -157,12 +188,41 @@ export function QuizEngine({
         pool = pool.filter((q) => q.lessonId === selectedLesson);
       }
     }
+    return pool;
+  }, [allQuestions, scope, selectedLesson, mistakeIds, units]);
 
+  const availableTpks = useMemo(() => {
+    const set = new Set<string>();
+    for (const q of scopePool) {
+      if (q.tpkCode) set.add(q.tpkCode);
+    }
+    return Array.from(set).sort();
+  }, [scopePool]);
+
+  const filteredPool = useMemo(() => {
+    let pool = scopePool;
+    if (tpkFilter !== "all") {
+      pool = pool.filter((q) => q.tpkCode === tpkFilter);
+    }
     if (typeFilter !== "all") {
       pool = pool.filter((q) => q.type === typeFilter);
     }
     return pool;
-  }, [allQuestions, scope, selectedLesson, typeFilter, mistakeIds, units]);
+  }, [scopePool, tpkFilter, typeFilter]);
+
+  // Auto-start when opened directly from a unit's "حل البنك الآن" button
+  useEffect(() => {
+    if (
+      urlAutoStart &&
+      !autoStartedRef.current &&
+      !started &&
+      filteredPool.length > 0
+    ) {
+      autoStartedRef.current = true;
+      startQuiz();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlAutoStart, filteredPool.length]);
 
   // Timer for Exam Mode
   useEffect(() => {
@@ -198,7 +258,16 @@ export function QuizEngine({
   }
 
   function evaluateQuestion(q: QuestionItem): boolean {
-    if (q.type === "mcq" || q.type === "tf") {
+    if (q.type === "mcq") {
+      const expected = parseMcqLetters(q.correctAnswer);
+      const selected = parseMcqLetters(answers[q.id] || "");
+      return (
+        expected.length > 0 &&
+        expected.length === selected.length &&
+        expected.every((l, i) => selected[i] === l)
+      );
+    }
+    if (q.type === "tf") {
       return (answers[q.id] || "").toLowerCase() === q.correctAnswer.toLowerCase();
     }
     if (q.type === "complete") {
@@ -357,6 +426,7 @@ export function QuizEngine({
                   if (e.target.value) {
                     setScope(e.target.value);
                     setSelectedLesson("all");
+                    setTpkFilter("all");
                   }
                 }}
                 className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-page)] px-3.5 py-2.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
@@ -385,6 +455,45 @@ export function QuizEngine({
               )}
             </div>
           </div>
+
+          {/* Optional TPK filter (shown when selected unit has TPK knowledge codes) */}
+          {availableTpks.length > 1 && (
+            <div>
+              <label className="mb-2 block text-xs font-bold text-[var(--text-primary)]">
+                فلتر حسب كود المعرفة (TPK)
+              </label>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setTpkFilter("all")}
+                  className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
+                    tpkFilter === "all"
+                      ? "border-[var(--accent)] bg-[var(--bg-accent-soft)] text-[var(--accent)]"
+                      : "border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  كل الـ TPKs ({scopePool.length})
+                </button>
+                {availableTpks.map((tpk) => {
+                  const cnt = scopePool.filter((q) => q.tpkCode === tpk).length;
+                  return (
+                    <button
+                      key={tpk}
+                      type="button"
+                      onClick={() => setTpkFilter(tpk)}
+                      className={`rounded-xl border px-3 py-1.5 font-mono text-xs font-medium transition ${
+                        tpkFilter === tpk
+                          ? "border-[var(--accent)] bg-[var(--bg-accent-soft)] text-[var(--accent)]"
+                          : "border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--text-secondary)]"
+                      }`}
+                    >
+                      {tpk} ({cnt})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Question type filter */}
           <div>
@@ -612,15 +721,35 @@ export function QuizEngine({
                 )}
                 <p className="mt-2 text-xs text-[var(--success)]">
                   <strong>الإجابة الصحيحة:</strong>{" "}
-                  <span dir={rRtl ? "rtl" : "ltr"} className="inline-block">
+                  <span dir={rRtl ? "rtl" : "ltr"} className="inline-block font-semibold">
                     {q.type === "mcq" && q.options
-                      ? `${q.correctAnswer}) ${q.options[q.correctAnswer.charCodeAt(0) - 65] || ""}`
+                      ? formatMcqCorrectDisplay(q)
                       : q.correctAnswer}
                   </span>
                 </p>
-                <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
-                  <strong>الشرح من الكتاب:</strong> {q.explanationAr}
-                </p>
+                <div className="mt-2 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-accent-soft)]/50 px-3 py-2 text-xs leading-6 text-[var(--text-secondary)]">
+                  <strong className="text-[var(--text-primary)]">
+                    💡 ليه الإجابة كده؟ (الشرح من الكتاب):{" "}
+                  </strong>
+                  {q.explanationAr}
+                </div>
+                <div className="mt-2 flex flex-wrap items-center justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openTutor(
+                        subjectId,
+                        `اشرحلي ببساطة من الكتاب ليه إجابة السؤال ده (Unit ${q.unit}) كده:\nالسؤال: ${q.promptEn}\nالإجابة الصحيحة: ${
+                          q.type === "mcq" ? formatMcqCorrectDisplay(q) : q.correctAnswer
+                        }`
+                      )
+                    }
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
+                  >
+                    <Bot className="h-3.5 w-3.5" />
+                    <span>مش فاهم ليه؟ اسأل البوت يشرحهالي</span>
+                  </button>
+                </div>
               </div>
             );
           })}
@@ -662,6 +791,15 @@ export function QuizEngine({
               {formatTimer(secondsLeft)}
             </span>
           )}
+          <button
+            type="button"
+            onClick={() => setStarted(false)}
+            className="btn-secondary inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-medium"
+            title="رجوع لفلترة الأسئلة أو تغيير وضع الامتحان"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">فلترة / إعدادات</span>
+          </button>
           <button
             type="button"
             onClick={finishExam}
@@ -717,46 +855,75 @@ export function QuizEngine({
           </div>
         )}
 
-        {/* TYPE: MCQ */}
-        {currentQ.type === "mcq" && currentQ.options && (
-          <div className="space-y-2.5" dir={qRtl ? "rtl" : "ltr"}>
-            {currentQ.options.map((opt, idx) => {
-              const letter = String.fromCharCode(65 + idx);
-              const selected = answers[currentQ.id] === letter;
-              const isRightOpt = currentQ.correctAnswer.toUpperCase() === letter;
+        {/* TYPE: MCQ (Supports both Single-Choice and Multi-Choice e.g. Choose two) */}
+        {currentQ.type === "mcq" && currentQ.options && (() => {
+          const correctLetters = parseMcqLetters(currentQ.correctAnswer);
+          const isMultiMcq = correctLetters.length > 1;
+          const selectedLetters = parseMcqLetters(answers[currentQ.id] || "");
 
-              let borderClass = "border-[var(--border-soft)] bg-[var(--bg-page)]";
-              if (mode === "practice" && isChecked) {
-                if (isRightOpt) {
-                  borderClass = "border-[var(--success)] bg-[var(--success-soft)]";
-                } else if (selected && !isRightOpt) {
-                  borderClass = "border-[var(--danger)] bg-[var(--danger-soft)]";
-                }
-              } else if (selected) {
-                borderClass = "border-[var(--accent)] bg-[var(--bg-accent-soft)]";
-              }
+          const toggleLetter = (letter: string) => {
+            if (!isMultiMcq) {
+              setAnswers((prev) => ({ ...prev, [currentQ.id]: letter }));
+              return;
+            }
+            const next = selectedLetters.includes(letter)
+              ? selectedLetters.filter((l) => l !== letter)
+              : [...selectedLetters, letter].sort();
+            setAnswers((prev) => ({ ...prev, [currentQ.id]: next.join(", ") }));
+          };
 
-              return (
-                <button
-                  key={letter}
-                  type="button"
-                  disabled={mode === "practice" && isChecked}
-                  onClick={() =>
-                    setAnswers((prev) => ({ ...prev, [currentQ.id]: letter }))
-                  }
-                  className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 ${
-                    qRtl ? "text-right" : "text-left"
-                  } text-sm transition ${borderClass}`}
+          return (
+            <div className="space-y-2.5" dir={qRtl ? "rtl" : "ltr"}>
+              {isMultiMcq && (
+                <p
+                  dir="rtl"
+                  className="text-right text-xs font-semibold text-[var(--accent)]"
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-xs font-bold text-[var(--text-primary)]">
-                    {letter}
-                  </span>
-                  <span className="text-[var(--text-primary)]">{opt}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+                  السؤال ده محتاج اختيار {correctLetters.length} إجابات صحيحة (اضغط على كل اختيار صحيح):
+                </p>
+              )}
+              {currentQ.options.map((opt, idx) => {
+                const letter = String.fromCharCode(65 + idx);
+                const selected = selectedLetters.includes(letter);
+                const isRightOpt = correctLetters.includes(letter);
+
+                let borderClass = "border-[var(--border-soft)] bg-[var(--bg-page)]";
+                if (mode === "practice" && isChecked) {
+                  if (isRightOpt) {
+                    borderClass = "border-[var(--success)] bg-[var(--success-soft)]";
+                  } else if (selected && !isRightOpt) {
+                    borderClass = "border-[var(--danger)] bg-[var(--danger-soft)]";
+                  }
+                } else if (selected) {
+                  borderClass = "border-[var(--accent)] bg-[var(--bg-accent-soft)]";
+                }
+
+                return (
+                  <button
+                    key={letter}
+                    type="button"
+                    disabled={mode === "practice" && isChecked}
+                    onClick={() => toggleLetter(letter)}
+                    className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 ${
+                      qRtl ? "text-right" : "text-left"
+                    } text-sm transition ${borderClass}`}
+                  >
+                    <span
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border text-xs font-bold ${
+                        selected
+                          ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                          : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {letter}
+                    </span>
+                    <span className="text-[var(--text-primary)]">{opt}</span>
+                  </button>
+                );
+              })}
+            </div>
+          );
+        })()}
 
         {/* TYPE: TRUE / FALSE */}
         {currentQ.type === "tf" && (
@@ -1071,19 +1238,23 @@ export function QuizEngine({
                   className="inline-block font-semibold text-[var(--success)]"
                 >
                   {currentQ.type === "mcq" && currentQ.options
-                    ? `${currentQ.correctAnswer}) ${
-                        currentQ.options[currentQ.correctAnswer.charCodeAt(0) - 65] || ""
-                      }`
+                    ? formatMcqCorrectDisplay(currentQ)
                     : currentQ.correctAnswer}
                 </span>
               </div>
             )}
 
-            <div className="flex items-start gap-2 text-xs leading-6 text-[var(--text-secondary)]">
-              <Sparkles className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
-              <div>
-                <strong className="text-[var(--text-primary)]">الشرح من الكتاب: </strong>
-                {currentQ.explanationAr}
+            <div className="rounded-xl border border-[var(--accent)]/25 bg-[var(--bg-accent-soft)]/60 p-3.5 text-sm leading-7 text-[var(--text-primary)]">
+              <div className="flex items-start gap-2">
+                <Sparkles className="mt-1.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+                <div>
+                  <p className="mb-0.5 text-xs font-bold text-[var(--accent)]">
+                    💡 ليه الإجابة كده؟ (الشرح من الكتاب):
+                  </p>
+                  <p className="text-[13.5px] leading-7 text-[var(--text-primary)]">
+                    {currentQ.explanationAr}
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -1094,7 +1265,25 @@ export function QuizEngine({
               </div>
             )}
 
-            <div className="flex justify-end">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() =>
+                  openTutor(
+                    subjectId,
+                    `اشرحلي ببساطة من الكتاب ليه إجابة السؤال ده (Unit ${currentQ.unit}) كده:\nالسؤال: ${currentQ.promptEn}\nالإجابة الصحيحة: ${
+                      currentQ.type === "mcq"
+                        ? formatMcqCorrectDisplay(currentQ)
+                        : currentQ.correctAnswer
+                    }`
+                  )
+                }
+                className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-[var(--accent)]"
+              >
+                <Bot className="h-3.5 w-3.5" />
+                <span>مش فاهم ليه؟ اسأل البوت يشرحهالي أكتر</span>
+              </button>
+
               <Link
                 href={`/subjects/${subjectId}/units/unit-${currentQ.unit}/lessons/${currentQ.lessonId}${
                   currentQ.pageRef ? `?pdf=1&page=${currentQ.pageRef}` : ""

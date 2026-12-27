@@ -192,10 +192,17 @@ function getTypeLabel(type: QuestionType, isArabic: boolean): string {
 function resolveMcqAnswer(q: QuestionItem): string {
   const raw = (q.correctAnswer || "").trim();
   const opts = q.options || [];
-  if (opts.length > 0 && /^[A-Da-d]$/.test(raw)) {
-    const idx = raw.toUpperCase().charCodeAt(0) - 65;
-    if (idx >= 0 && idx < opts.length) {
-      return opts[idx];
+  if (opts.length > 0) {
+    const letters = raw.toUpperCase().match(/[A-G]/g);
+    if (
+      letters &&
+      letters.length > 0 &&
+      /^[A-Ga-g](?:\s*[,&]\s*[A-Ga-g])*$/.test(raw)
+    ) {
+      const texts = letters
+        .map((ch) => opts[ch.charCodeAt(0) - 65])
+        .filter(Boolean);
+      if (texts.length > 0) return texts.join("  •  ");
     }
   }
   return raw;

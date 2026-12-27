@@ -1408,1099 +1408,103 @@
   ],
   "questions": [
     {
-      "id": "u17_q001",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "mcq",
-      "promptEn": "What does \"InfoSec\" refer to?",
-      "promptArHint": "اختصار \"InfoSec\" بيشير لإيه؟",
-      "correctAnswer": "B",
-      "explanationAr": "في ص 9، Information Security معروفة كمان باختصار \"InfoSec\".",
-      "tpkCode": "TPK22",
-      "options": [
-        "Information Sector",
-        "Information Security",
-        "Internet Security",
-        "Infrastructure Section"
-      ],
-      "pageRef": 9
-    },
-    {
-      "id": "u17_q002",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "mcq",
-      "promptEn": "Which area focuses specifically on protecting digital systems and data from cyber threats?",
-      "promptArHint": "أي مجال بيركز بالتحديد على حماية الأنظمة الرقمية والبيانات من التهديدات السيبرانية؟",
-      "correctAnswer": "C",
-      "explanationAr": "الأمن السيبراني (Cybersecurity) جزء من InfoSec بس بيركز فقط على حماية الأنظمة الرقمية والشبكات والبيانات من التهديدات السيبرانية (ص 9).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Information Security",
-        "Physical Security",
-        "Cybersecurity",
-        "Data Management"
-      ],
-      "pageRef": 9
-    },
-    {
-      "id": "u17_q003",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "mcq",
-      "promptEn": "Which cybersecurity practice focuses on keeping devices like servers and smartphones safe from threats?",
-      "promptArHint": "أي ممارسة أمن سيبراني بتركز على حماية أجهزة زي السيرفرات والموبايلات الذكية؟",
-      "correctAnswer": "C",
-      "explanationAr": "Endpoint Security بتحمي الأجهزة الطرفية زي Servers و Computers و IoT و Smartphones من التهديدات (ص 9).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Network Security",
-        "Application Security",
-        "Endpoint Security",
-        "Ethical Hacking"
-      ],
-      "pageRef": 9
-    },
-    {
-      "id": "u17_q004",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "mcq",
-      "promptEn": "Which of the following best describes Application Security?",
-      "promptArHint": "أي اختيار بيوصف Application Security بشكل أدق؟",
-      "correctAnswer": "C",
-      "explanationAr": "Application Security هي التأكد إن السوفتوير والبرامج آمنة ومش سهل يتعمل عليها هجوم (ص 9).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Ensuring devices are protected from threats",
-        "Securing data during network transmission",
-        "Making sure software is safe and can't be easily attacked",
-        "Planning for security incidents"
-      ],
-      "pageRef": 9
-    },
-    {
-      "id": "u17_q005",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "mcq",
-      "promptEn": "What is the main job of cybersecurity regarding data?",
-      "promptArHint": "إيه الوظيفة الأساسية للأمن السيبراني بالنسبة للبيانات؟",
-      "correctAnswer": "B",
-      "explanationAr": "الوظيفة الأساسية للأمن السيبراني هي حماية البيانات من الوصول غير المصرح بيه أو السرقة أو التعديل أو التدمير (ص 10).",
-      "tpkCode": "TPK22",
-      "options": [
-        "To increase data storage capacity",
-        "To protect data from unauthorized access, theft, alteration, or destruction",
-        "To share data freely on the internet",
-        "To delete unnecessary data from databases"
-      ],
-      "pageRef": 10
-    },
-    {
-      "id": "u17_q006",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "mcq",
-      "promptEn": "Which of the following is NOT considered traditional data in an organization?",
-      "promptArHint": "أي مما يلي لا يُعتبر من البيانات التقليدية (Traditional Data) داخل المؤسسة؟",
-      "correctAnswer": "D",
-      "explanationAr": "الـ Traditional Data في الشركات بتشمل Transactional data و Intellectual property و Financial data، ومفيش فيها منشورات السوشيال ميديا (ص 11–12).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Transactional data",
-        "Intellectual property",
-        "Financial data",
-        "Social media posts"
-      ],
-      "pageRef": 11
-    },
-    {
-      "id": "u17_q007",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "mcq",
-      "promptEn": "Which of the following best describes 'Intellectual Property' in an organization?",
-      "promptArHint": "أي جملة بتوصف الملكية الفكرية (Intellectual Property) في الشركة؟",
-      "correctAnswer": "C",
-      "explanationAr": "الملكية الفكرية بتشمل براءات الاختراع (Patents) والعلامات التجارية (Trademarks) وخطط المنتجات الجديدة اللي بتدي الشركة ميزة تنافسية (ص 11).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Financial documents showing company performance",
-        "Data about daily transactions and operations",
-        "Patents, trademarks, and new product plans that give a competitive edge",
-        "Employee personal information"
-      ],
-      "pageRef": 11
-    },
-    {
-      "id": "u17_q008",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "Which of the following is NOT a common motive behind cyber attacks?",
-      "promptArHint": "أي اختيار مش من الدوافع الشائعة ورا الهجمات السيبرانية؟",
-      "correctAnswer": "C",
-      "explanationAr": "المهاجمين بيهاجموا لتعطيل العمل أو سرقة البيانات أو طلب فدية، مش عشان يحسّنوا أنظمة حماية الضحية (ص 18–19).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Disrupting business continuity",
-        "Stealing information and manipulating data",
-        "Improving the target's security systems",
-        "Demanding ransom"
-      ],
-      "pageRef": 18
-    },
-    {
-      "id": "u17_q009",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "Which of the following is a type of attacker mentioned in cybersecurity?",
-      "promptArHint": "أي مما يلي نوع من المهاجمين المذكورين في الأمن السيبراني؟",
-      "correctAnswer": "A",
-      "explanationAr": "مجرمو الإنترنت (Cybercriminals) هما نوع من المهاجمين المذكورين في بداية الدرس التاني (ص 17).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Cybercriminals",
-        "Firefighters",
-        "Artists",
-        "Chefs"
-      ],
-      "pageRef": 17
-    },
-    {
-      "id": "u17_q010",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "Which of the following best describes a passive attack?",
-      "promptArHint": "أي وصف يعبّر صح عن الهجوم السلبي (Passive Attack)؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ Passive Attack بيراقب ويسجل حركة الشبكة في السر من غير ما يغيّر أي بيانات أو يتفاعل مع النظام (ص 19).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Modifying data during transmission.",
-        "Secretly monitoring network traffic without changing data.",
-        "Gaining unauthorized access by someone inside the organization.",
-        "Interfering with communication between systems."
-      ],
-      "pageRef": 19
-    },
-    {
-      "id": "u17_q011",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "Which type of attack is most likely to involve eavesdropping on network communications without detection?",
-      "promptArHint": "أي نوع هجوم بيتضمن التنصت على اتصالات الشبكة بدون ما يتكشف؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ Passive Attack بيعتمد على المراقبة والتنصت في السر على اتصالات الشبكة من غير تعديل البيانات أو كشف نفسه (ص 19).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Active Attack",
-        "Passive Attack",
-        "Insider Attack",
-        "External Attack"
-      ],
-      "pageRef": 19
-    },
-    {
-      "id": "u17_q012",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "Which type of attack involves someone within the organization violating rules to harm the system?",
-      "promptArHint": "أي نوع هجوم بيحصل لما شخص جوه المؤسسة يخالف القواعد عشان يضر النظام؟",
-      "correctAnswer": "C",
-      "explanationAr": "الـ Insider Attack بيحصل من شخص داخلي معاه صلاحيات خاصة يخالف القواعد أو يؤذي معلومات وأنظمة المؤسسة (ص 20).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Passive Attack",
-        "Active Attack",
-        "Insider Attack",
-        "External Attack"
-      ],
-      "pageRef": 20
-    },
-    {
-      "id": "u17_q013",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "What is malware?",
-      "promptArHint": "يعني إيه Malware؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ Malware (Malicious Software) هو أي كود ضار يقدر يسرق بيانات أو يتخطى الحماية أو يدمّر النظام (ص 21).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Helpful software that protects computers",
-        "Any harmful code that can steal data, bypass security, or damage a system",
-        "A device that speeds up hardware performance",
-        "A safe program used to update applications"
-      ],
-      "pageRef": 21
-    },
-    {
-      "id": "u17_q014",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "What do hackers often enjoy?",
-      "promptArHint": "الهاكرز غالباً بيستمتعوا بإيه؟",
-      "correctAnswer": "B",
-      "explanationAr": "الكتاب في ص 22 بيقول إن الهاكرز غالباً بيستمتعوا بتعلم لغات البرمجة المختلفة وأنظمة الكمبيوتر.",
-      "tpkCode": "TPK22",
-      "options": [
-        "Playing sports",
-        "Learning about programming languages and computer systems",
-        "Cooking meals",
-        "Watching movies"
-      ],
-      "pageRef": 22
-    },
-    {
-      "id": "u17_q015",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "Which type of hacker uses their skills for ethical purposes, often working with permission from system owners?",
-      "promptArHint": "أي نوع هاكر بيستخدم مهاراته لأغراض أخلاقية وبإذن من أصحاب الأنظمة؟",
-      "correctAnswer": "C",
-      "explanationAr": "الـ White Hat هم خبراء الأمن اللي بيستخدموا مهاراتهم لحماية الأنظمة بإذن المالك (ص 23–24).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Black Hat",
-        "Gray Hat",
-        "White Hat",
-        "Suicide Hacker"
-      ],
-      "pageRef": 23
-    },
-    {
-      "id": "u17_q016",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "Which type of malware locks your data and demands payment to unlock it?",
-      "promptArHint": "أي نوع من الـ Malware بيقفل بياناتك ويطلب فلوس عشان يفكها؟",
-      "correctAnswer": "C",
-      "explanationAr": "الـ Ransomware بيقفل البيانات ويطلب فدية لفتحها، وبينتشر عبر Phishing أو ثغرات البرامج (ص 21).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Adware",
-        "Spyware",
-        "Ransomware",
-        "Worm"
-      ],
-      "pageRef": 21
-    },
-    {
-      "id": "u17_q017",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "Which type of malware can spread on its own without user interaction?",
-      "promptArHint": "أي نوع Malware بينتشر لوحده من غير تدخل المستخدم؟",
-      "correctAnswer": "C",
-      "explanationAr": "الدودة (Worm) بتنتشر لوحدها تلقائياً وتصيب الشبكات بسرعة، على عكس الـ Virus اللي بيحتاج فعل المستخدم (ص 22).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Virus",
-        "Spyware",
-        "Worm",
-        "Scareware"
-      ],
-      "pageRef": 22
-    },
-    {
-      "id": "u17_q018",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "Which of the following best describes an ethical hacker?",
-      "promptArHint": "أي وصف هو الأدق للهاكر الأخلاقي (Ethical Hacker)؟",
-      "correctAnswer": "B",
-      "explanationAr": "الهاكر الأخلاقي (White Hat) هو خبير كمبيوتر بيساعد المؤسسات تلاقي وتصلح الثغرات بموافقة صاحب النظام (ص 24).",
-      "tpkCode": "TPK22",
-      "options": [
-        "A hacker who breaks into systems without permission.",
-        "A computer expert who helps organizations find security weaknesses with approval.",
-        "Someone who creates viruses to harm computer networks.",
-        "A person who ignores security policies to access data."
-      ],
-      "pageRef": 24
-    },
-    {
-      "id": "u17_q019",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "Why do companies hire both ethical hackers and sometimes work with Gray Hats?",
-      "promptArHint": "ليه شركات بتعيّن Ethical Hackers وأحياناً بتتعامل مع Gray Hats؟",
-      "correctAnswer": "B",
-      "explanationAr": "الشركات بتعمل كده عشان تختبر أمنها السيبراني بشكل شامل ومن كل الزوايا (ص 24).",
-      "tpkCode": "TPK22",
-      "options": [
-        "To reduce their number of employees.",
-        "To thoroughly test their cybersecurity from all perspectives.",
-        "Because Gray Hats work for free.",
-        "To comply with international laws."
-      ],
-      "pageRef": 24
-    },
-    {
-      "id": "u17_q020",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "mcq",
-      "promptEn": "Which of the following is NOT a technical skill required for an ethical hacker?",
-      "promptArHint": "أي اختيار مش من المهارات التقنية (Technical Skills) للهاكر الأخلاقي؟",
-      "correctAnswer": "C",
-      "explanationAr": "أخلاقيات العمل القوية ومهارات التواصل (Strong work ethic and communication skills) مصنّفة في الكتاب ص 24 ضمن الـ Non-Technical Skills مش Technical.",
-      "tpkCode": "TPK22",
-      "options": [
-        "Expertise in launching advanced attacks.",
-        "Being a computer expert in technical fields.",
-        "Strong work ethic and communication skills.",
-        "Deep understanding of networking concepts."
-      ],
-      "pageRef": 24
-    },
-    {
-      "id": "u17_q021",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "tf",
-      "promptEn": "Information Security protects information only when it is stored digitally.",
-      "promptArHint": "هل أمن المعلومات بيحمي المعلومات الرقمية فقط؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — Information Security بتحمي المعلومات في أي مكان، سواء على كمبيوتر أو على ورق أو أثناء نقلها على الإنترنت؛ اللي بيركز على الرقمي بس هو Cybersecurity (ص 9).",
-      "tpkCode": "TPK22",
-      "pageRef": 9
-    },
-    {
-      "id": "u17_q022",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "tf",
-      "promptEn": "Cyber threats include activities like hacking, malware, and phishing.",
-      "promptArHint": "هل التهديدات السيبرانية بتشمل Hacking و Malware و Phishing؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — الكتاب ص 9 ذكر بالاسم إن الـ Cyber Threats بتشمل Hacking و Malware و Phishing.",
-      "tpkCode": "TPK22",
-      "pageRef": 9
-    },
-    {
-      "id": "u17_q023",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "tf",
-      "promptEn": "Ethical Hacking is about exploiting security weaknesses for personal gain.",
-      "promptArHint": "هل الاختراق الأخلاقي هدفه استغلال الثغرات لتحقيق مكسب شخصي؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — Ethical Hacking هدفه اكتشاف الثغرات وإصلاحها بإذن المالك قبل ما الهاكرز السيئين يستغلوها (ص 10 و 24).",
-      "tpkCode": "TPK22",
-      "pageRef": 10
-    },
-    {
-      "id": "u17_q024",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "tf",
-      "promptEn": "Network Security is concerned with protecting devices like servers and smartphones.",
-      "promptArHint": "هل Network Security هي المسؤولة عن حماية أجهزة زي السيرفرات والموبايلات الذكية؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — حماية الأجهزة زي السيرفرات والكمبيوترات والـ IoT والموبايلات دي وظيفة Endpoint Security، أما Network Security فتحمي البيانات وهي بتتحرك عبر أجهزة الشبكة (ص 9).",
-      "tpkCode": "TPK22",
-      "pageRef": 9
-    },
-    {
-      "id": "u17_q025",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "tf",
-      "promptEn": "Personal data can only exist online.",
-      "promptArHint": "هل البيانات الشخصية موجودة أونلاين بس؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — البيانات الشخصية موجودة Offline (في الحياة الحقيقية) و Online (ص 10).",
-      "tpkCode": "TPK22",
-      "pageRef": 10
-    },
-    {
-      "id": "u17_q026",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "tf",
-      "promptEn": "Online identity includes your username and how you behave in online communities.",
-      "promptArHint": "هل الهوية الرقمية (Online Identity) بتشمل اسم المستخدم وسلوكك في المجتمعات الأونلاين؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — الهوية الرقمية بتشمل الـ Username أو الـ Nickname وكيفية تصرفك على المواقع والمجتمعات الأونلاين (ص 11).",
-      "tpkCode": "TPK22",
-      "pageRef": 11
-    },
-    {
-      "id": "u17_q027",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "tf",
-      "promptEn": "Attackers may aim to damage the reputation of their target as one of their objectives.",
-      "promptArHint": "هل ممكن يكون هدف المهاجمين تشويه سمعة الضحية؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — تشويه سمعة الهدف (Damaging the Reputation of the Target) هو الدافع رقم 7 في ص 19.",
-      "tpkCode": "TPK22",
-      "pageRef": 19
-    },
-    {
-      "id": "u17_q028",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "tf",
-      "promptEn": "Once attackers know their goal, they use different tools and techniques to find and exploit weaknesses in computer systems or security policies.",
-      "promptArHint": "هل بمجرد تحديد الهدف بيستخدم المهاجم أدوات وتقنيات لاكتشاف واستغلال الثغرات؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — ده نص كلام الكتاب في ص 18 عن كيفية تنفيذ المهاجمين لأهدافهم.",
-      "tpkCode": "TPK22",
-      "pageRef": 18
-    },
-    {
-      "id": "u17_q029",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "tf",
-      "promptEn": "Active attacks do not interact with the system and only involve observing data.",
-      "promptArHint": "هل الهجمات النشطة (Active Attacks) مبتتفاعلش مع النظام وتكتفي بمراقبة البيانات؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الوصف ده بتاع Passive Attacks، أما Active Attacks فبتغيّر البيانات أو بتتدخل في الاتصال بين الأنظمة (ص 19–20).",
-      "tpkCode": "TPK22",
-      "pageRef": 20
-    },
-    {
-      "id": "u17_q030",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "tf",
-      "promptEn": "Passive attacks involve secretly watching network traffic but do not interfere with the system.",
-      "promptArHint": "هل الهجمات السلبية بتراقب الترافيك في السر بدون التدخل في النظام؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — Passive Attacks بتراقب وتسجل الترافيك في السر بدون تعديل البيانات أو التفاعل مع النظام (ص 19).",
-      "tpkCode": "TPK22",
-      "pageRef": 19
-    },
-    {
-      "id": "u17_q031",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "tf",
-      "promptEn": "Malware is only used to improve computer performance.",
-      "promptArHint": "هل الـ Malware بيُستخدم لتحسين أداء الكمبيوتر؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الـ Malware هي برمجيات خبيثة بتُستخدم لسرقة البيانات أو تخطي الحماية أو إتلاف الأنظمة (ص 21).",
-      "tpkCode": "TPK22",
-      "pageRef": 21
-    },
-    {
-      "id": "u17_q032",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "tf",
-      "promptEn": "All hackers have bad intentions and want to harm systems.",
-      "promptArHint": "هل كل الهاكرز عندهم نوايا سيئة وعايزين يؤذوا الأنظمة؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — مش كل الهاكرز أشرار؛ في White Hat Hackers (Ethical Hackers) بيشتغلوا لحماية الأنظمة وإصلاح الثغرات بإذن المالك (ص 23–24).",
-      "tpkCode": "TPK22",
-      "pageRef": 23
-    },
-    {
-      "id": "u17_q033",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "tf",
-      "promptEn": "A Black Hat hacker uses their skills to improve system security and protect against cyberattacks.",
-      "promptArHint": "هل الـ Black Hat بيستخدم مهاراته لتحسين أمن الأنظمة وحمايتها؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الـ Black Hat (Crackers) بيستخدموا مهاراتهم لأغراض ضارة وغير قانونية؛ اللي بيحمي الأنظمة هو White Hat (ص 23–24).",
-      "tpkCode": "TPK22",
-      "pageRef": 23
-    },
-    {
-      "id": "u17_q034",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "tf",
-      "promptEn": "Trojan Horse pretends to be a legitimate software but lets in harmful malware.",
-      "promptArHint": "هل حصان طروادة (Trojan Horse) بيتظاهر إنه برنامج شرعي بس بيدخّل برمجيات خبيثة؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — ده تعريف Trojan Horse في الكتاب ص 22.",
-      "tpkCode": "TPK22",
-      "pageRef": 22
-    },
-    {
-      "id": "u17_q035",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "tf",
-      "promptEn": "Ethical hackers are also known as White Hat hackers.",
-      "promptArHint": "هل الهاكرز الأخلاقيين معروفين كمان بـ White Hat Hackers؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — الكتاب ص 24 بيقول Ethical hacking is when computer experts, known as White Hats, help organizations find and fix weaknesses.",
-      "tpkCode": "TPK22",
-      "pageRef": 24
-    },
-    {
-      "id": "u17_q036",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "tf",
-      "promptEn": "An ethical hacker does not need to be aware of local laws and standards.",
-      "promptArHint": "هل الهاكر الأخلاقي مش محتاج يكون على دراية بالقوانين والمعايير المحلية؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الوعي بالقوانين والمعايير المحلية (Awareness of local laws and standards) من المهارات غير التقنية الأساسية للهاكر الأخلاقي (ص 24).",
-      "tpkCode": "TPK22",
-      "pageRef": 24
-    },
-    {
-      "id": "u17_q037",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "match",
-      "promptEn": "Match each CIA Triad principle with its correct description.",
-      "promptArHint": "وصّل كل مبدأ من مثلث CIA بالوصف الصح بتاعه.",
-      "correctAnswer": "1->C (Confidentiality), 2->A (Integrity), 3->B (Availability)",
-      "explanationAr": "Confidentiality = السرية ومنع غير المصرح لهم، Integrity = الدقة وعدم التغيير، Availability = إتاحة المعلومات وقت الحاجة (ص 9 و 31).",
-      "tpkCode": "TPK22",
-      "matchPairs": [
-        {
-          "left": "Confidentiality",
-          "right": "Information is kept secret from unauthorized access."
-        },
-        {
-          "left": "Integrity",
-          "right": "Information is accurate and unchanged."
-        },
-        {
-          "left": "Availability",
-          "right": "Information is accessible when needed."
-        }
-      ],
-      "pageRef": 9
-    },
-    {
-      "id": "u17_q038",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "match",
-      "promptEn": "Match each cybersecurity practice with its correct definition.",
-      "promptArHint": "وصّل كل ممارسة أمن سيبراني بتعريفها الصح.",
-      "correctAnswer": "1->B (Network Security), 2->A (Incident Response), 3->C (Ethical Hacking)",
-      "explanationAr": "Network Security تحمي البيانات أثناء حركتها، Incident Response للتخطيط والتعامل مع الحوادث، Ethical Hacking لاكتشاف وإصلاح الثغرات (ص 9–10).",
-      "tpkCode": "TPK22",
-      "matchPairs": [
-        {
-          "left": "Network Security",
-          "right": "Protecting data as it moves through network devices"
-        },
-        {
-          "left": "Incident Response",
-          "right": "Planning and preparing to handle security incidents"
-        },
-        {
-          "left": "Ethical Hacking",
-          "right": "Finding and fixing security weaknesses before they can be exploited"
-        }
-      ],
-      "pageRef": 9
-    },
-    {
-      "id": "u17_q039",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "match",
-      "promptEn": "Match Endpoint, Network, and Application Security with their roles.",
-      "promptArHint": "وصّل بين Endpoint و Network و Application Security ودور كل واحدة.",
-      "correctAnswer": "1->C (Endpoint Security), 2->A (Network Security), 3->B (Application Security)",
-      "explanationAr": "Endpoint للأجهزة (سيرفرات وموبايلات)، Network للبيانات المتحركة عبر أجهزة الشبكة، Application لحماية السوفتوير (ص 9).",
-      "tpkCode": "TPK22",
-      "matchPairs": [
-        {
-          "left": "Endpoint Security",
-          "right": "Keeping devices like servers and smartphones safe from threats"
-        },
-        {
-          "left": "Network Security",
-          "right": "Protecting data as it moves through network devices"
-        },
-        {
-          "left": "Application Security",
-          "right": "Making sure software is safe and can't be easily attacked"
-        }
-      ],
-      "pageRef": 9
-    },
-    {
-      "id": "u17_q040",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "match",
-      "promptEn": "Match each data type and identity type with its example.",
-      "promptArHint": "وصّل كل نوع بيانات وهوية بالمثال المناسب ليه.",
-      "correctAnswer": "1->C, 2->A, 3->B, 4->E, 5->D",
-      "explanationAr": "Transactional = البيع والشراء، Intellectual property = براءات الاختراع والعلامات التجارية، Financial = قوائم الدخل والميزانيات، Offline = الاسم والسن والعنوان، Online = اسم المستخدم على المواقع (ص 10–12).",
-      "tpkCode": "TPK22",
-      "matchPairs": [
-        {
-          "left": "Transactional data",
-          "right": "Information about buying and selling"
-        },
-        {
-          "left": "Intellectual property",
-          "right": "Patents and trademarks"
-        },
-        {
-          "left": "Financial data",
-          "right": "Income statements and balance sheets"
-        },
-        {
-          "left": "Offline identity",
-          "right": "Name, age, and address known by family and friends"
-        },
-        {
-          "left": "Online identity",
-          "right": "Username or nickname used on websites"
-        }
-      ],
-      "pageRef": 11
-    },
-    {
-      "id": "u17_q041",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "match",
-      "promptEn": "Match each attack motive with its description.",
-      "promptArHint": "وصّل كل دافع من دوافع الهجمات السيبرانية بوصفه.",
-      "correctAnswer": "1->C, 2->A, 3->B, 4->D",
-      "explanationAr": "تعطيل العمل يوقف العمليات الطبيعية، نشر المعتقدات ينشر الأيديولوجيات، الانتقام للرد على شخص، والفدية طلب مال لإيقاف الهجوم (ص 18–19).",
-      "tpkCode": "TPK22",
-      "matchPairs": [
-        {
-          "left": "Disrupting business continuity",
-          "right": "Interrupting the normal operations of a business"
-        },
-        {
-          "left": "Propagating religious or political beliefs",
-          "right": "Attacking to spread one's own ideologies"
-        },
-        {
-          "left": "Taking revenge",
-          "right": "Attacking to get back at someone"
-        },
-        {
-          "left": "Demanding ransom",
-          "right": "Asking for money to stop or prevent an attack"
-        }
-      ],
-      "pageRef": 18
-    },
-    {
-      "id": "u17_q042",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "match",
-      "promptEn": "Match each attack classification (Passive, Active, Insider) with its definition.",
-      "promptArHint": "وصّل كل تصنيف هجوم (Passive, Active, Insider) بتعريفه.",
-      "correctAnswer": "1->C (Passive), 2->A (Active), 3->B (Insider)",
-      "explanationAr": "Passive يراقب بدون تعديل، Active يغيّر البيانات أثناء النقل، Insider شخص داخلي يسيء استخدام صلاحياته (ص 19–20).",
-      "tpkCode": "TPK22",
-      "matchPairs": [
-        {
-          "left": "Passive Attack",
-          "right": "Monitors network traffic without altering the data."
-        },
-        {
-          "left": "Active Attack",
-          "right": "Changes data during transmission to breach secure systems."
-        },
-        {
-          "left": "Insider Attack",
-          "right": "Involves an insider misusing special access privileges."
-        }
-      ],
-      "pageRef": 19
-    },
-    {
-      "id": "u17_q043",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "match",
-      "promptEn": "Match each hacker classification (Script Kiddies, Hacktivists, Gray Hats, Black Hats) with its description.",
-      "promptArHint": "وصّل كل نوع من الهاكرز بالوصف بتاعه.",
-      "correctAnswer": "1->A, 2->B, 3->C, 4->D",
-      "explanationAr": "Script Kiddies غير مهرة يستخدمون أدوات غيرهم، Hacktivists لقضايا سياسية/اجتماعية، Gray Hats دفاعي وهجومي، Black Hats لأغراض غير قانونية (ص 23).",
-      "tpkCode": "TPK22",
-      "matchPairs": [
-        {
-          "left": "Script Kiddies",
-          "right": "Unskilled hackers who use tools made by others"
-        },
-        {
-          "left": "Hacktivists",
-          "right": "Promote political or social causes by attacking websites"
-        },
-        {
-          "left": "Gray Hats",
-          "right": "Act both defensively and offensively at times"
-        },
-        {
-          "left": "Black Hats",
-          "right": "Use their computing knowledge for illegal purposes"
-        }
-      ],
-      "pageRef": 23
-    },
-    {
-      "id": "u17_q044",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "match",
-      "promptEn": "Match Black Hat, Gray Hat, and White Hat hackers with how they work.",
-      "promptArHint": "وصّل بين Black Hat و Gray Hat و White Hat وطريقة عمل كل واحد.",
-      "correctAnswer": "1->C (Black Hat), 2->B (Gray Hat), 3->A (White Hat)",
-      "explanationAr": "Black Hat بدون إذن تماماً، Gray Hat أحياناً يختبر بدون إذن صريح، White Hat يعمل بإذن لاكتشاف وإصلاح الثغرات (ص 23–24).",
-      "tpkCode": "TPK22",
-      "matchPairs": [
-        {
-          "left": "Black Hat",
-          "right": "Breaks into systems without any authorization"
-        },
-        {
-          "left": "Gray Hat",
-          "right": "Sometimes tests security without explicit permission"
-        },
-        {
-          "left": "White Hat",
-          "right": "Works with permission to find and fix vulnerabilities"
-        }
-      ],
-      "pageRef": 23
-    },
-    {
-      "id": "u17_q045",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "complete",
-      "promptEn": "The process of making sure software is safe and cannot be easily attacked is known as __________ Security.",
-      "promptArHint": "عملية التأكد إن السوفتوير آمن ومش سهل مهاجمته اسمها ____ Security.",
-      "correctAnswer": "Application",
-      "explanationAr": "تأمين البرامج والتطبيقات اسمه Application Security (ص 9).",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "Application",
-        "Application Security"
-      ],
-      "pageRef": 9
-    },
-    {
-      "id": "u17_q046",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "complete",
-      "promptEn": "___________ involves finding and fixing security weaknesses before bad hackers can exploit them.",
-      "promptArHint": "إيه المصطلح اللي معناه اكتشاف وإصلاح الثغرات قبل الهاكرز السيئين؟",
-      "correctAnswer": "Ethical Hacking",
-      "explanationAr": "الاختراق الأخلاقي (Ethical Hacking) هو اكتشاف الثغرات وتصليحها قبل ما يستغلها الهاكرز الأشرار (ص 10).",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "Ethical Hacking"
-      ],
-      "pageRef": 10
-    },
-    {
-      "id": "u17_q047",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "complete",
-      "promptEn": "_______ identity refers to who you are in real life.",
-      "promptArHint": "الهوية اللي بتعبّر عنك في حياتك الواقعية اسمها ____ identity.",
-      "correctAnswer": "Offline",
-      "explanationAr": "الهوية الواقعية اسمها Offline identity (ص 10).",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "Offline",
-        "Offline identity"
-      ],
-      "pageRef": 10
-    },
-    {
-      "id": "u17_q048",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "complete",
-      "promptEn": "The Internet of Things (IoT) is a network of physical objects connected to the _________.",
-      "promptArHint": "إنترنت الأشياء (IoT) عبارة عن شبكة أجسام مادية متصلة بـ ____.",
-      "correctAnswer": "Internet",
-      "explanationAr": "أجهزة الـ IoT متصلة بالإنترنت (Internet) لجمع ومشاركة البيانات (ص 12).",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "Internet",
-        "the internet"
-      ],
-      "pageRef": 12
-    },
-    {
-      "id": "u17_q049",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "complete",
-      "promptEn": "Attackers usually believe that the target system has something __________.",
-      "promptArHint": "المهاجمين بيهاجموا عشان فاكرين إن النظام المستهدف عنده حاجة ____.",
-      "correctAnswer": "Valuable",
-      "explanationAr": "المهاجمين بيهاجموا لأنهم بيعتقدوا إن النظام المستهدف فيه شيء ذو قيمة (Valuable) (ص 18).",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "Valuable"
-      ],
-      "pageRef": 18
-    },
-    {
-      "id": "u17_q050",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "complete",
-      "promptEn": "Insider attacks happen when someone with ______ access inside the organization tries to harm the organization's ______ or systems.",
-      "promptArHint": "أكمل الفراغين الخاصين بالـ Insider Attack.",
-      "correctAnswer": "special; information",
-      "explanationAr": "الـ Insider Attack بيحصل لما شخص معاه صلاحيات خاصة (special access) جوه المؤسسة يحاول يضر معلوماتها (information) أو أنظمتها (ص 20).",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "special; information",
-        "special, information",
-        "special information"
-      ],
-      "pageRef": 20
-    },
-    {
-      "id": "u17_q051",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "complete",
-      "promptEn": "Active attacks aim to ______ data during transmission or ______ communication between systems.",
-      "promptArHint": "أكمل الفراغين الخاصين بالـ Active Attack.",
-      "correctAnswer": "change; interfere with",
-      "explanationAr": "الهجمات النشطة بتغيّر (change) البيانات أثناء النقل أو تتدخل في (interfere with) الاتصال بين الأنظمة (ص 20).",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "change; interfere with",
-        "change, interfere with",
-        "change interfere with"
-      ],
-      "pageRef": 20
-    },
-    {
-      "id": "u17_q052",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "complete",
-      "promptEn": "Cybercriminals use different types of _________ software, or malware, to do bad things online.",
-      "promptArHint": "المجرمون السيبرانيون بيستخدموا برمجيات ____ أو Malware.",
-      "correctAnswer": "malicious",
-      "explanationAr": "كلمة Malware اختصار لـ Malicious Software (ص 21).",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "malicious",
-        "malicious software"
-      ],
-      "pageRef": 21
-    },
-    {
-      "id": "u17_q053",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "complete",
-      "promptEn": "______________ hackers aim to destroy important systems for a cause and don't fear getting caught or punished.",
-      "promptArHint": "أي نوع هاكرز هدفهم تدمير أنظمة مهمة لقضية ومش خايفين يتقبض عليهم؟",
-      "correctAnswer": "Suicide",
-      "explanationAr": "الـ Suicide Hackers بيدمروا الأنظمة المهمة لقضية ومبيخافوش من العقاب (ص 23).",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "Suicide",
-        "Suicide hackers"
-      ],
-      "pageRef": 23
-    },
-    {
-      "id": "u17_q054",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "complete",
-      "promptEn": "______________ automatically shows ads and is often bundled with spyware.",
-      "promptArHint": "أي نوع Malware بيعرض إعلانات تلقائياً وغالباً مدمج مع Spyware؟",
-      "correctAnswer": "Adware",
-      "explanationAr": "الـ Adware بيعرض إعلانات تلقائياً وغالباً بيجي مع الـ Spyware (ص 21).",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "Adware"
-      ],
-      "pageRef": 21
-    },
-    {
-      "id": "u17_q055",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "complete",
-      "promptEn": "Unlike black hat hackers, ethical hackers always work with the owner's ________.",
-      "promptArHint": "على عكس الـ Black Hat، الهاكر الأخلاقي بيشتغل دايماً بـ ____ المالك.",
-      "correctAnswer": "Approval",
-      "explanationAr": "الهاكر الأخلاقي دايماً بيشتغل بموافقة المالك (Owner's approval) (ص 24).",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "Approval",
-        "permission"
-      ],
-      "pageRef": 24
-    },
-    {
-      "id": "u17_q056",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "complete",
-      "promptEn": "A key non-technical skill for ethical hackers is a strong ________, which involves following the organization's security policies.",
-      "promptArHint": "مهارة غير تقنية مهمة للهاكر الأخلاقي هي الـ ____ القوية.",
-      "correctAnswer": "Work ethic",
-      "explanationAr": "من أهم المهارات غير التقنية في ص 24 هي Strong work ethic.",
-      "tpkCode": "TPK22",
-      "acceptedAnswers": [
-        "Work ethic",
-        "strong work ethic"
-      ],
-      "pageRef": 24
-    },
-    {
-      "id": "u17_q057",
+      "id": "u17_qb_001",
       "unit": 17,
       "lessonId": "u17_l4",
-      "type": "mcq",
-      "promptEn": "What is the primary purpose of a router in a network?",
-      "promptArHint": "إيه الوظيفة الأساسية للراوتر في الشبكة؟",
-      "correctAnswer": "B",
-      "explanationAr": "الراوتر وظيفته الأساسية ربط أجزاء مختلفة من الشبكة ببعضها وتوجيه البيانات بينها (ص 41).",
-      "tpkCode": "TPK05",
-      "options": [
-        "To block malicious traffic",
-        "To connect different parts of a network",
-        "To encrypt data",
-        "To hide user identities"
-      ],
-      "pageRef": 41
+      "tpkCode": "TPK16",
+      "type": "tf",
+      "promptEn": "A firewall can only block traffic based on its source and destination addresses.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط — الـ Firewall بيفحص الترافيك بعمق أكبر عشان يكتشف السلوك الخبيث ويطبق سياسات أمنية متقدمة، مش مجرد العناوين بس (ص 42).",
+      "pageRef": 42
     },
     {
-      "id": "u17_q058",
+      "id": "u17_qb_002",
       "unit": 17,
       "lessonId": "u17_l4",
+      "tpkCode": "TPK16",
+      "type": "tf",
+      "promptEn": "Virtual Private Networks (VPNs) can only be used by employees in the office.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط — الـ VPN معمولة أساساً للموظفين اللي شغالين عن بُعد (Remote Employees) ولربط الفروع بالمقر الرئيسي عبر نفق مشفر (ص 43).",
+      "pageRef": 43
+    },
+    {
+      "id": "u17_qb_003",
+      "unit": 17,
+      "lessonId": "u17_l4",
+      "tpkCode": "TPK16",
       "type": "mcq",
       "promptEn": "Which of the following describes an Intrusion Prevention System (IPS)?",
-      "promptArHint": "أي اختيار بيوصف نظام منع التسلل (IPS)؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ IPS بيراقب الترافيك ويدور على علامات الهجمات ويحجبها فوراً في الوقت الحقيقي (Real-Time) (ص 42).",
-      "tpkCode": "TPK05",
       "options": [
         "It only alerts the administrator about threats.",
         "It looks for signs of attacks and blocks them in real-time.",
         "It encrypts all network traffic.",
         "It connects different networks together."
       ],
+      "correctAnswer": "B",
+      "explanationAr": "الـ IPS بيراقب الترافيك ويدور على علامات الهجمات ويحجبها فوراً في الوقت الحقيقي (Real-Time) (ص 42).",
       "pageRef": 42
     },
     {
-      "id": "u17_q059",
+      "id": "u17_qb_004",
       "unit": 17,
       "lessonId": "u17_l4",
+      "tpkCode": "TPK16",
       "type": "mcq",
       "promptEn": "What is one of the main benefits of using a proxy server?",
-      "promptArHint": "إيه واحدة من الفوائد الرئيسية للـ Proxy Server؟",
-      "correctAnswer": "C",
-      "explanationAr": "الـ Proxy Server بيفلتر الترافيك ويحجب المواقع الضارة ويخفي هوية المستخدمين وبيساعد في صد هجمات زي DDoS (ص 43).",
-      "tpkCode": "TPK05",
       "options": [
         "It increases internet speed.",
         "It prevents all network traffic.",
         "It helps protect against DDoS attacks.",
         "It is only used for email filtering."
       ],
+      "correctAnswer": "C",
+      "explanationAr": "الـ Proxy Server بيفلتر الترافيك ويحجب المواقع الضارة ويخفي هوية المستخدمين وبيساعد في صد هجمات زي DDoS (ص 43).",
       "pageRef": 43
     },
     {
-      "id": "u17_q060",
+      "id": "u17_qb_005",
       "unit": 17,
       "lessonId": "u17_l4",
-      "type": "tf",
-      "promptEn": "A firewall can only block traffic based on its source and destination addresses.",
-      "promptArHint": "هل الـ Firewall بيحجب الترافيك بناءً على عنوان المصدر والوجهة فقط؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الـ Firewall بيفحص الترافيك بعمق أكبر عشان يكتشف السلوك الخبيث ويطبق سياسات أمنية متقدمة، مش مجرد العناوين بس (ص 42).",
-      "tpkCode": "TPK05",
-      "pageRef": 42
-    },
-    {
-      "id": "u17_q061",
-      "unit": 17,
-      "lessonId": "u17_l4",
-      "type": "tf",
-      "promptEn": "Virtual Private Networks (VPNs) can only be used by employees in the office.",
-      "promptArHint": "هل الـ VPN بتستخدم بس للموظفين اللي جوه المكتب؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الـ VPN معمولة أساساً للموظفين اللي شغالين عن بُعد (Remote Employees) ولربط الفروع بالمقر الرئيسي عبر نفق مشفر (ص 43).",
-      "tpkCode": "TPK05",
-      "pageRef": 43
-    },
-    {
-      "id": "u17_q062",
-      "unit": 17,
-      "lessonId": "u17_l4",
+      "tpkCode": "TPK16",
       "type": "complete",
-      "promptEn": "A system that checks network traffic to find potential threats but does not block the traffic is called ______.",
-      "promptArHint": "النظام اللي بيفحص الترافيك لاكتشاف التهديدات بس مش بيحجبها اسمه ____.",
+      "promptEn": "A System that checks network traffic to find potential threats but does not block the traffic is called ................. .",
       "correctAnswer": "IDS",
-      "explanationAr": "الـ IDS (Intrusion Detection System) بيكتشف التهديدات ويبعت تنبيهات بس بدون حجب الترافيك (ص 42).",
-      "tpkCode": "TPK05",
       "acceptedAnswers": [
-        "IDS",
-        "Intrusion Detection System"
+        "ids"
       ],
+      "explanationAr": "الـ IDS (Intrusion Detection System) بيكتشف التهديدات ويبعت تنبيهات بس بدون حجب الترافيك (ص 42).",
       "pageRef": 42
     },
     {
-      "id": "u17_q063",
+      "id": "u17_qb_006",
       "unit": 17,
       "lessonId": "u17_l4",
+      "tpkCode": "TPK16",
       "type": "complete",
-      "promptEn": "A __________ server helps to filter traffic and can block unsafe websites.",
-      "promptArHint": "سيرفر ____ بيفلتر الترافيك وبيحجب المواقع غير الآمنة.",
+      "promptEn": "A ................. server helps to filter traffic and can block unsafe websites.",
       "correctAnswer": "Proxy",
-      "explanationAr": "الـ Proxy Server بيفلتر الترافيك ويحجب المواقع غير الآمنة ويحمي من الفيروسات (ص 43).",
-      "tpkCode": "TPK05",
       "acceptedAnswers": [
-        "Proxy",
-        "Proxy Server"
+        "proxy"
       ],
+      "explanationAr": "الـ Proxy Server بيفلتر الترافيك ويحجب المواقع غير الآمنة ويحمي من الفيروسات (ص 43).",
       "pageRef": 43
     },
     {
-      "id": "u17_q064",
+      "id": "u17_qb_007",
       "unit": 17,
       "lessonId": "u17_l4",
+      "tpkCode": "TPK16",
       "type": "match",
-      "promptEn": "Match each security tool (VPN, Proxy Server, IPS, Router) with its function.",
-      "promptArHint": "وصّل كل أداة أمنية بوظيفتها.",
-      "correctAnswer": "1->B (VPN), 2->A (Proxy Server), 3->C (IPS), 4->D (Router)",
-      "explanationAr": "VPN لربط الموظفين عن بُعد بأمان، Proxy Server لإخفاء هوية المستخدمين، IPS لحجب الهجمات في الوقت الحقيقي، Router لربط أجزاء الشبكة (ص 41–43).",
-      "tpkCode": "TPK05",
+      "promptEn": "Match each item in Column A with its correct description in Column B (VPN, Proxy server, IPS...) [Q5–Q8].",
       "matchPairs": [
         {
           "left": "VPN",
           "right": "Connects remote employees securely"
         },
         {
-          "left": "Proxy Server",
+          "left": "Proxy server",
           "right": "Hides user identities"
         },
         {
@@ -2512,308 +1516,167 @@
           "right": "Connects different parts of a network"
         }
       ],
+      "correctAnswer": "VPN → Connects remote employees securely; Proxy server → Hides user identities; IPS → Blocks harmful activities in real-time; Router → Connects different parts of a network",
+      "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (VPN ← Connects remote employees securely) | (Proxy server ← Hides user identities) | (IPS ← Blocks harmful activities in real-time) | (Router ← Connects different parts of a network) (ص 44).",
+      "pageRef": 44
+    },
+    {
+      "id": "u17_qb_008",
+      "unit": 17,
+      "lessonId": "u17_l4",
+      "tpkCode": "TPK16",
+      "type": "short",
+      "promptEn": "What is a router?",
+      "correctAnswer": "A router is a device that connects different parts of a network together and helps send information from one part of the network to another.",
+      "explanationAr": "الراوتر (Router) هو الجهاز الأساسي اللي بيربط أجزاء الشبكة المختلفة ببعضها ويوجه البيانات من شبكة لأخرى.",
       "pageRef": 41
     },
     {
-      "id": "u17_q065",
+      "id": "u17_qb_009",
+      "unit": 17,
+      "lessonId": "u17_l4",
+      "tpkCode": "TPK16",
+      "type": "short",
+      "promptEn": "List the main security tools used to protect networks.",
+      "correctAnswer": "routers, firewalls, Intrusion Prevention Systems (IPS), Intrusion Detection Systems (IDS), Virtual Private Networks (VPN) and Proxy servers. Each tool has a special role in protecting networks.",
+      "explanationAr": "الكتاب بيذكر 6 أدوات رئيسية لحماية الشبكات: الراوترات، الجدران النارية (Firewalls)، أنظمة منع التسلل (IPS)، أنظمة كشف التسلل (IDS)، شبكات VPN، وسيرفرات البروكسي (Proxy servers).",
+      "pageRef": 44
+    },
+    {
+      "id": "u17_qb_010",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK16",
+      "type": "short",
+      "promptEn": "Give reasons why choosing the right security tools is important.",
+      "correctAnswer": "To keep a network safe.",
+      "explanationAr": "اختيار أدوات الأمان المناسبة ضروري لحماية الشبكة من الهجمات وضمان أمان البيانات المتنقلة عبرها.",
+      "pageRef": 8
+    },
+    {
+      "id": "u17_qb_011",
+      "unit": 17,
+      "lessonId": "u17_l4",
+      "tpkCode": "TPK16",
+      "type": "short",
+      "promptEn": "Give reasons why organizations use VPN systems.",
+      "correctAnswer": "Because they allow remote employees to securely connect to the organization's network through an encrypted tunnel and securely connect branch offices with the central office network.",
+      "explanationAr": "المؤسسات بتستخدم الـ VPN لأنه ينشئ نفق مشفر (Encrypted Tunnel) يتيح للموظفين عن بُعد الاتصال بشبكة الشركة بأمان، ويربط الفروع بالمقر الرئيسي بشكل آمن.",
+      "pageRef": 43
+    },
+    {
+      "id": "u17_qb_012",
+      "unit": 17,
+      "lessonId": "u17_l4",
+      "tpkCode": "TPK16",
+      "type": "short",
+      "promptEn": "Describe the functions of a proxy server.",
+      "correctAnswer": "A proxy server helps keep a network safe by filtering traffic, controlling access, checking harmful content, blocking unsafe websites, protecting against viruses, stopping attacks like DDoS, hiding user identities and tracking activities for monitoring.",
+      "explanationAr": "سيرفر البروكسي يعمل كوسيط يحمي الشبكة عن طريق فلترة الترافيك، حجب المواقع الضارة، فحص الفيروسات، الحماية من هجمات DDoS، إخفاء هوية المستخدمين، ومراقبة النشاط.",
+      "pageRef": 43
+    },
+    {
+      "id": "u17_qb_013",
+      "unit": 17,
+      "lessonId": "u17_l4",
+      "tpkCode": "TPK16",
+      "type": "short",
+      "promptEn": "Compare between IPS and IDS.",
+      "correctAnswer": "IPS watches network traffic, looks for signs of attacks and blocks harmful activity in real time, while IDS checks network traffic, system logs and other information to find threats and sends alerts without blocking traffic.",
+      "explanationAr": "الفرق الجوهري: الـ IPS (منع التسلل) يراقب الترافيك ويمنع الهجمات فوراً في الوقت الفعلي، بينما الـ IDS (كشف التسلل) يراقب ويكتشف التهديدات ويرسل تنبيهات فقط دون حجب الترافيك.",
+      "pageRef": 42
+    },
+    {
+      "id": "u17_qb_014",
       "unit": 17,
       "lessonId": "u17_l3",
+      "tpkCode": "TPK20",
+      "type": "tf",
+      "promptEn": "Code of Conduct provides guidelines for behavior that all employees must follow.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — ميثاق السلوك (Code of Conduct) يضع القواعد الأخلاقية والمهنية التي يلتزم بها جميع الموظفين داخل المؤسسة.",
+      "pageRef": 34
+    },
+    {
+      "id": "u17_qb_015",
+      "unit": 17,
+      "lessonId": "u17_l3",
+      "tpkCode": "TPK20",
+      "type": "tf",
+      "promptEn": "Every employee must follow the cybersecurity policies set by the company.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — الكتاب ص 33 بيأكد إن كل موظف لازم يلتزم بقواعد السياسة الأمنية.",
+      "pageRef": 33
+    },
+    {
+      "id": "u17_qb_016",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK20",
+      "type": "tf",
+      "promptEn": "Information Security protects information only when it is stored digitally.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط — Information Security بتحمي المعلومات في أي مكان، سواء على كمبيوتر أو على ورق أو أثناء نقلها على الإنترنت؛ اللي بيركز على الرقمي بس هو Cybersecurity (ص 9).",
+      "pageRef": 9
+    },
+    {
+      "id": "u17_qb_017",
+      "unit": 17,
+      "lessonId": "u17_l3",
+      "tpkCode": "TPK20",
       "type": "mcq",
       "promptEn": "Which principle of the CIA triad focuses on ensuring that data is accessible to authorized users when needed?",
-      "promptArHint": "أي مبدأ من مثلث CIA بيركز على إن البيانات تكون متاحة للمصرح لهم وقت الحاجة؟",
-      "correctAnswer": "C",
-      "explanationAr": "التوافر (Availability) معناه إن المستخدمين المصرح لهم يقدروا يوصلوا للنظام والبيانات وقت الحاجة (ص 31).",
-      "tpkCode": "TPK20",
       "options": [
         "Confidentiality",
         "Integrity",
         "Availability",
         "Authentication"
       ],
+      "correctAnswer": "C",
+      "explanationAr": "التوافر (Availability) معناه إن المستخدمين المصرح لهم يقدروا يوصلوا للنظام والبيانات وقت الحاجة (ص 31).",
       "pageRef": 31
     },
     {
-      "id": "u17_q066",
+      "id": "u17_qb_018",
       "unit": 17,
       "lessonId": "u17_l3",
-      "type": "mcq",
-      "promptEn": "What is the primary purpose of employee awareness, training, and education in information security?",
-      "promptArHint": "إيه الهدف الأساسي من توعية وتدريب وتعليم الموظفين في أمن المعلومات؟",
-      "correctAnswer": "C",
-      "explanationAr": "الشركات بتدرّب وتوعّي موظفيها عن المخاطر الأمنية وإزاي يتجنبوها لحماية المعلومات (ص 32).",
       "tpkCode": "TPK20",
-      "options": [
-        "To reduce the cost of security tools",
-        "To prevent unauthorized physical access",
-        "To teach employees about security risks and how to avoid them",
-        "To enforce strict punishment for security breaches"
-      ],
-      "pageRef": 32
-    },
-    {
-      "id": "u17_q067",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "mcq",
-      "promptEn": "Which of the following statements best describes the relationship between Internet of Things (IoT) devices and information security?",
-      "promptArHint": "أي جملة بتوصف صح العلاقة بين أجهزة IoT وأمن المعلومات؟",
-      "correctAnswer": "B",
-      "explanationAr": "وجود أجهزة IoT كتير (زي كاميرات وحساسات وأجهزة متصلة) بيزوّد سطح الهجوم وبيحتاج إجراءات حماية إضافية مع مبادئ ضمان المعلومات (ص 30).",
-      "tpkCode": "TPK20",
-      "options": [
-        "IoT devices are immune to cyber attacks due to their small size.",
-        "IoT devices increase the attack surface, requiring additional security measures.",
-        "IoT devices only pose a threat to physical security, not information security.",
-        "IoT devices automatically update themselves to prevent security breaches."
-      ],
-      "pageRef": 30
-    },
-    {
-      "id": "u17_q068",
-      "unit": 17,
-      "lessonId": "u17_l3",
       "type": "mcq",
       "promptEn": "What is the main purpose of a cybersecurity policy in a company?",
-      "promptArHint": "إيه الهدف الرئيسي من السياسة الأمنية (Cybersecurity Policy) في الشركة؟",
-      "correctAnswer": "B",
-      "explanationAr": "السياسة الأمنية هي مجموعة قواعد بتحطها الإدارة لحماية المعلومات والأنظمة (ص 33).",
-      "tpkCode": "TPK20",
       "options": [
         "To increase sales",
         "To outline rules that protect information and systems",
         "To reduce employee workload",
         "To advertise the company"
       ],
-      "pageRef": 33
-    },
-    {
-      "id": "u17_q069",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "mcq",
-      "promptEn": "Which of the following is NOT typically included in a cybersecurity policy?",
-      "promptArHint": "أي مما يلي مش من العناصر اللي بتتضمنها السياسة الأمنية؟",
-      "correctAnswer": "C",
-      "explanationAr": "السياسة الأمنية بتشمل أهمية الأمن ومسؤوليات الموظفين وملكية البيانات والقائد الأمني (CISO)، ومالهاش علاقة بأفلام الموظفين المفضلة (ص 33).",
-      "tpkCode": "TPK20",
-      "options": [
-        "Importance of cybersecurity",
-        "Staff responsibilities",
-        "Favorite movies of employees",
-        "Ownership of data"
-      ],
-      "pageRef": 33
-    },
-    {
-      "id": "u17_q070",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "mcq",
-      "promptEn": "Which of the following describes an internal cybersecurity audit?",
-      "promptArHint": "أي اختيار بيوصف التدقيق الأمني الداخلي (Internal Audit)؟",
       "correctAnswer": "B",
-      "explanationAr": "التدقيق الداخلي بيعمله فريق المؤسسة نفسها أو مدقق معيّن من قبلها للتأكد إن الضوابط والسياسات شغالة صح (ص 34).",
-      "tpkCode": "TPK20",
-      "options": [
-        "It is done by external experts only",
-        "It is conducted by the organization's own team or a hired auditor",
-        "It checks if the company is following industry standards",
-        "It is performed by a government body"
-      ],
-      "pageRef": 34
+      "explanationAr": "السياسة الأمنية هي مجموعة قواعد بتحطها الإدارة لحماية المعلومات والأنظمة (ص 33).",
+      "pageRef": 33
     },
     {
-      "id": "u17_q071",
+      "id": "u17_qb_019",
       "unit": 17,
       "lessonId": "u17_l3",
-      "type": "mcq",
-      "promptEn": "Which of the following is NOT a question to ask when considering ethical issues in cybersecurity?",
-      "promptArHint": "أي سؤال مش من الأسئلة الخمسة للأخلاقيات في الأمن السيبراني؟",
-      "correctAnswer": "D",
-      "explanationAr": "الأسئلة الخمسة في ص 35 مفيش فيها سؤال عن تحقيق ربح شخصي أكتر.",
       "tpkCode": "TPK20",
-      "options": [
-        "Is it legal?",
-        "Will it help your organization?",
-        "Does it follow your organization's rules?",
-        "Does it help you make more profit?"
-      ],
-      "pageRef": 35
-    },
-    {
-      "id": "u17_q072",
-      "unit": 17,
-      "lessonId": "u17_l3",
       "type": "mcq",
       "promptEn": "What should you do if you're unsure whether an action in cybersecurity is both legal and ethical?",
-      "promptArHint": "تعمل إيه لو مش متأكد إن تصرف معين في الأمن السيبراني قانوني وأخلاقي؟",
-      "correctAnswer": "B",
-      "explanationAr": "لو إجابتك \"لا\" أو مش متأكد، لازم تقف وتفكر تاني وتسأل المشرف/المدير بتاعك عشان تتجنب المشاكل القانونية (ص 35).",
-      "tpkCode": "TPK20",
       "options": [
         "Proceed with the action if it's legal",
         "Ask your supervisor for advice",
         "Ignore the issue if it's not related to company profits",
         "Go ahead if you can justify it to yourself"
       ],
+      "correctAnswer": "A",
+      "explanationAr": "لو إجابتك \"لا\" أو مش متأكد، لازم تقف وتفكر تاني وتسأل المشرف/المدير بتاعك عشان تتجنب المشاكل القانونية (ص 35).",
       "pageRef": 35
     },
     {
-      "id": "u17_q073",
+      "id": "u17_qb_020",
       "unit": 17,
       "lessonId": "u17_l3",
-      "type": "tf",
-      "promptEn": "Firewalls alone are sufficient to protect a network from all types of cyber attacks.",
-      "promptArHint": "هل الـ Firewalls لوحدها كافية لحماية الشبكة من كل أنواع الهجمات؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الكتاب ص 30 بيقول صراحة إن الهاكرز أحياناً بيقدروا يتخطوا الـ Firewalls وعشان كده محتاجين حماية أقوى ومبادئ CIA.",
       "tpkCode": "TPK20",
-      "pageRef": 30
-    },
-    {
-      "id": "u17_q074",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "tf",
-      "promptEn": "Policies and procedures are unnecessary if a company has strong technological security measures.",
-      "promptArHint": "هل السياسات والإجراءات غير ضرورية لو الشركة عندها أدوات تكنولوجية قوية؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — في نموذج McCumber Cube وسائل الحماية التلاتة (التوعية والتدريب، التكنولوجيا، والسياسات والإجراءات) بيكمّلوا بعض ومينفعش الاستغناء عن السياسات (ص 32).",
-      "tpkCode": "TPK20",
-      "pageRef": 32
-    },
-    {
-      "id": "u17_q075",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "tf",
-      "promptEn": "Every employee must follow the cybersecurity policies set by the company.",
-      "promptArHint": "هل كل موظف ملزم باتباع السياسات الأمنية اللي بتحددها الشركة؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — الكتاب ص 33 بيأكد إن كل موظف لازم يلتزم بقواعد السياسة الأمنية.",
-      "tpkCode": "TPK20",
-      "pageRef": 33
-    },
-    {
-      "id": "u17_q076",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "tf",
-      "promptEn": "A Code of Conduct provides guidelines for behavior that all employees must follow.",
-      "promptArHint": "هل الـ Code of Conduct بيحدد قواعد السلوك اللي كل الموظفين لازم يتبعوها؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — ده تعريف Code of Conduct/Ethics في ص 34.",
-      "tpkCode": "TPK20",
-      "pageRef": 34
-    },
-    {
-      "id": "u17_q077",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "tf",
-      "promptEn": "External audits are only performed by the organization's own employees.",
-      "promptArHint": "هل التدقيق الخارجي (External Audit) بيعمله موظفي المؤسسة نفسها بس؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — التدقيق الخارجي بيعمله خبراء خارجيين أو جهات رقابية (Outside experts or regulators) مش موظفي الشركة (ص 35).",
-      "tpkCode": "TPK20",
-      "pageRef": 35
-    },
-    {
-      "id": "u17_q078",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "tf",
-      "promptEn": "An action that is legal can still be considered unethical in cybersecurity.",
-      "promptArHint": "هل ممكن تصرف يكون قانوني ومع ذلك يُعتبر غير أخلاقي في الأمن السيبراني؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — الكتاب ص 35 بيأكد: just because something is legal, it may not always be ethical (زي بيع بيانات العملاء بدون إذن).",
-      "tpkCode": "TPK20",
-      "pageRef": 35
-    },
-    {
-      "id": "u17_q079",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "complete",
-      "promptEn": "________ means keeping sensitive information secret, often achieved using encryption and two-factor authentication.",
-      "promptArHint": "المبدأ اللي معناه الحفاظ على سرية المعلومات الحساسة هو ____.",
-      "correctAnswer": "Confidentiality",
-      "explanationAr": "السرية (Confidentiality) بتتحقق بالتشفير والمصادقة الثنائية (ص 31).",
-      "tpkCode": "TPK20",
-      "acceptedAnswers": [
-        "Confidentiality"
-      ],
-      "pageRef": 31
-    },
-    {
-      "id": "u17_q080",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "complete",
-      "promptEn": "The person often named as the security leader in a company is the ________.",
-      "promptArHint": "الشخص اللي بيتعيّن كقائد للأمن السيبراني في الشركة غالباً هو ____.",
-      "correctAnswer": "CISO",
-      "explanationAr": "قائد الأمن السيبراني في الشركة هو الـ Chief Information Security Officer (CISO) (ص 33).",
-      "tpkCode": "TPK20",
-      "acceptedAnswers": [
-        "CISO",
-        "Chief Information Security Officer",
-        "Chief Information Security Officer (CISO)"
-      ],
-      "pageRef": 33
-    },
-    {
-      "id": "u17_q081",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "complete",
-      "promptEn": "An audit that is done by outside experts or regulators is called an __________ audit.",
-      "promptArHint": "التدقيق اللي بيعمله خبراء خارجيين أو جهات رقابية اسمه ____ audit.",
-      "correctAnswer": "External",
-      "explanationAr": "التدقيق الخارجي اسمه External Audit (ص 35).",
-      "tpkCode": "TPK20",
-      "acceptedAnswers": [
-        "External",
-        "External audit"
-      ],
-      "pageRef": 35
-    },
-    {
-      "id": "u17_q082",
-      "unit": 17,
-      "lessonId": "u17_l3",
       "type": "match",
-      "promptEn": "Match the three states of information (Processing, Storage, Transmission) with their definitions.",
-      "promptArHint": "وصّل حالات البيانات التلاتة بتعريف كل حالة.",
-      "correctAnswer": "1->B (Processing), 2->A (Storage), 3->C (Transmission)",
-      "explanationAr": "Processing = بيانات قيد الاستخدام والتشغيل، Storage = محفوظة على هارد أو USB، Transmission = بتتبعت بين الأنظمة (ص 32).",
-      "tpkCode": "TPK20",
-      "matchPairs": [
-        {
-          "left": "Processing",
-          "right": "Data being used to perform actions like updating a database"
-        },
-        {
-          "left": "Storage",
-          "right": "Data being saved on a device like a hard drive"
-        },
-        {
-          "left": "Transmission",
-          "right": "Data being sent between different systems"
-        }
-      ],
-      "pageRef": 32
-    },
-    {
-      "id": "u17_q083",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "match",
-      "promptEn": "Match each common security policy with its description.",
-      "promptArHint": "وصّل كل سياسة أمنية بوصفها الصحيح.",
-      "correctAnswer": "1->C (Password), 2->A (Data Retention), 3->D (Monitoring), 4->B (Asset Management)",
-      "explanationAr": "Password لطول وقوة الباسوورد، Data Retention لمدة الاحتفاظ بالبيانات، Monitoring لمراقبة نشاط الموظفين، Asset Management لتتبع الأصول المادية والرقمية (ص 34).",
-      "tpkCode": "TPK20",
+      "promptEn": "Match each item in Column A with its correct description in Column B (Password Policy, Data Retention Policy, Monitoring Policy...) [Q23–Q26].",
       "matchPairs": [
         {
           "left": "Password Policy",
@@ -2832,492 +1695,169 @@
           "right": "Shows how the company tracks physical and digital items"
         }
       ],
+      "correctAnswer": "Password Policy → Sets rules for password length and strength; Data Retention Policy → Explains how long the company keeps information; Monitoring Policy → Explains how the company watches over employee actions; Asset Management Policy → Shows how the company tracks physical and digital items",
+      "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (Password Policy ← Sets rules for password length and strength) | (Data Retention Policy ← Explains how long the company keeps information) | (Monitoring Policy ← Explains how the company watches over employee actions) | (Asset Management Policy ← Shows how the company tracks physical and digital items) (ص 34).",
       "pageRef": 34
     },
     {
-      "id": "u17_q084",
+      "id": "u17_qb_021",
       "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "Which of the following is the goal of confidentiality in cryptography?",
-      "promptArHint": "إيه هدف السرية (Confidentiality) في علم التشفير؟",
-      "correctAnswer": "B",
-      "explanationAr": "في رسمة ص 49، Confidentiality معناها إن الأشخاص المصرح لهم فقط هم اللي يقدروا يشوفوا المعلومات.",
-      "tpkCode": "TPK21",
-      "options": [
-        "The information is protected from being changed",
-        "Only the correct person can see the information",
-        "The sender cannot deny sending the message",
-        "The message is real and comes from the right source"
-      ],
-      "pageRef": 49
+      "lessonId": "u17_l3",
+      "tpkCode": "TPK20",
+      "type": "short",
+      "promptEn": "List the CIA principles.",
+      "correctAnswer": "Confidentiality, Integrity, Availability.",
+      "explanationAr": "مثلث الـ CIA يتكون من 3 مبادئ أساسية لأمن المعلومات: السرية (Confidentiality)، السلامة/الدقة (Integrity)، والتوافر (Availability).",
+      "pageRef": 31
     },
     {
-      "id": "u17_q085",
+      "id": "u17_qb_022",
       "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "Which cryptographic goal prevents both the sender and receiver from denying their involvement in the communication?",
-      "promptArHint": "أي هدف في التشفير بيمنع المرسل والمستلم من إنكار مشاركتهم في التواصل؟",
-      "correctAnswer": "C",
-      "explanationAr": "عدم الإنكار (Nonrepudiation) بيمنع المرسل ينكر الإرسال والمستلم ينكر الاستلام (ص 49).",
-      "tpkCode": "TPK21",
-      "options": [
-        "Authentication",
-        "Integrity",
-        "Nonrepudiation",
-        "Confidentiality"
-      ],
-      "pageRef": 49
+      "lessonId": "u17_l3",
+      "tpkCode": "TPK20",
+      "type": "short",
+      "promptEn": "What is a cybersecurity policy?",
+      "correctAnswer": "A cybersecurity policy is a high level plan made by management that shows the company's commitment to security and must be followed by every employee.",
+      "explanationAr": "سياسة الأمن السيبراني هي خطة عليا تضعها الإدارة العليا توضح التزام الشركة بالأمان ويجب على كل موظف الالتزام بها.",
+      "pageRef": 33
     },
     {
-      "id": "u17_q086",
+      "id": "u17_qb_023",
       "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "What is the main purpose of cryptography?",
-      "promptArHint": "إيه الهدف الرئيسي من علم التشفير (Cryptography)؟",
-      "correctAnswer": "C",
-      "explanationAr": "التشفير وظيفته إخفاء المعلومات عن طريق تحويل النص المقروء لكود سري (Ciphertext) (ص 49).",
-      "tpkCode": "TPK21",
-      "options": [
-        "To make messages shorter",
-        "To write messages in another language",
-        "To hide information by turning it into secret code",
-        "To change the message sender's identity"
-      ],
-      "pageRef": 49
+      "lessonId": "u17_l3",
+      "tpkCode": "TPK20",
+      "type": "short",
+      "promptEn": "List common security policies used by companies.",
+      "correctAnswer": "Data Retention Policy, Password Policy, Monitoring Policy, Code of Conduct or Ethics and Asset Management Policy.",
+      "explanationAr": "من أشهر السياسات الأمنية في الشركات: سياسة الاحتفاظ بالبيانات، سياسة كلمات المرور، سياسة المراقبة، ميثاق السلوك والأخلاقيات، وسياسة إدارة الأصول.",
+      "pageRef": 34
     },
     {
-      "id": "u17_q087",
+      "id": "u17_qb_024",
       "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "Which of the following is NOT protected by cryptography?",
-      "promptArHint": "أي مما يلي لا يتم حمايته بالتشفير الرقمي المذكور في الدرس؟",
-      "correctAnswer": "D",
-      "explanationAr": "الكتاب ص 49 بيقول إن التشفير بيحمي الإيميلات والشات والمواقع والبيانات الشخصية، مش المستندات الورقية المادية.",
-      "tpkCode": "TPK21",
-      "options": [
-        "Emails",
-        "Websites",
-        "Personal data",
-        "Physical documents"
-      ],
-      "pageRef": 49
+      "lessonId": "u17_l3",
+      "tpkCode": "TPK20",
+      "type": "short",
+      "promptEn": "What is a cybersecurity audit?",
+      "correctAnswer": "A cybersecurity audit is a way to check how well an organization is protecting its data and systems.",
+      "explanationAr": "التدقيق الأمني (Cybersecurity Audit) هو عملية فحص وتقييم لمدى كفاءة المؤسسة في حماية بياناتها وأنظمتها.",
+      "pageRef": 34
     },
     {
-      "id": "u17_q088",
+      "id": "u17_qb_025",
       "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "Which of the following best describes a key in cryptography?",
-      "promptArHint": "أي وصف هو الأدق للمفتاح (Key) في التشفير؟",
-      "correctAnswer": "B",
-      "explanationAr": "المفتاح (Key) هو كود خاص بيستخدم لتشفير الرسالة وفك تشفيرها (ص 49–50).",
-      "tpkCode": "TPK21",
-      "options": [
-        "A tool to open locked files",
-        "A special code used to encrypt and decrypt a message",
-        "A password for an email account",
-        "A method to send a message"
-      ],
-      "pageRef": 49
+      "lessonId": "u17_l3",
+      "tpkCode": "TPK20",
+      "type": "short",
+      "promptEn": "Give reasons why cybersecurity audits are important.",
+      "correctAnswer": "Because they check how well an organization protects its data and systems and help find areas that need improvement.",
+      "explanationAr": "أهمية التدقيق الأمني إنه يفحص فعالية الحماية الموجودة ويكشف نقاط الضعف والمجالات اللي محتاجة تطوير قبل ما يستغلها المهاجمون.",
+      "pageRef": 34
     },
     {
-      "id": "u17_q089",
+      "id": "u17_qb_026",
       "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "What is the first step in the cryptography process?",
-      "promptArHint": "إيه أول خطوة في عملية التشفير؟",
-      "correctAnswer": "B",
-      "explanationAr": "أول خطوة هي التشفير (Encryption) لتحويل النص العادي Plaintext لنص مشفر Ciphertext، وبعدين الإرسال وفك التشفير (ص 50).",
-      "tpkCode": "TPK21",
-      "options": [
-        "Decryption",
-        "Encryption",
-        "Sharing the key",
-        "Sending the message"
-      ],
-      "pageRef": 50
+      "lessonId": "u17_l3",
+      "tpkCode": "TPK20",
+      "type": "short",
+      "promptEn": "Compare between confidentiality, integrity and Availability.",
+      "correctAnswer": "Confidentiality means keeping sensitive information secret using methods like encryption. Integrity means keeping information correct and safe from changes using a hash function or checksum. Availability means that only authorized users can access the system when needed.",
+      "explanationAr": "السرية تحمي البيانات من الاطلاع غير المصرح (بالتشفير)، السلامة تضمن عدم تعديلها (بالـ Hash/Checksum)، والتوافر يضمن وصول المصرح لهم للنظام وقت الحاجة.",
+      "pageRef": 31
     },
     {
-      "id": "u17_q090",
+      "id": "u17_qb_027",
       "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "Which of the following is NOT a type of encryption mentioned?",
-      "promptArHint": "أي خيار مش من خوارزميات التشفير المذكورة في القسم ده؟",
-      "correctAnswer": "D",
-      "explanationAr": "في ص 50 الكتاب ذكر RSA و DES و AES كأمثلة لخوارزميات التشفير، أما SSL فاتذكر كنظام أمني كان بيستخدم SHA-1 (ص 55).",
-      "tpkCode": "TPK21",
-      "options": [
-        "RSA",
-        "DES",
-        "AES",
-        "SSL"
-      ],
-      "pageRef": 50
+      "lessonId": "u17_l3",
+      "tpkCode": "TPK20",
+      "type": "short",
+      "promptEn": "Explain the difference between internal and external audits.",
+      "correctAnswer": "Internal audits are done by the organization's own team or a hired auditor to check security controls, policies and practices, while external audits are done by outside experts or regulators to make sure the organization follows industry rules and standards.",
+      "explanationAr": "التدقيق الداخلي يقوم به فريق المؤسسة أو مدقق معيّن من طرفها لمراجعة الضوابط والسياسات، بينما التدقيق الخارجي يقوم به خبراء أو جهات رقابية خارجية للتأكد من الالتزام بالمعايير والقوانين.",
+      "pageRef": 34
     },
     {
-      "id": "u17_q091",
+      "id": "u17_qb_028",
       "unit": 17,
       "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "Which encryption method would be most suitable for secure communication between a large number of users over the Internet?",
-      "promptArHint": "أي طريقة تشفير أنسب للتواصل الآمن بين عدد كبير من المستخدمين على الإنترنت؟",
-      "correctAnswer": "B",
-      "explanationAr": "التشفير غير المتماثل (Asymmetric Encryption) بيحل مشكلة مشاركة المفتاح السري باستخدام Public Key و Private Key فبيكون أنسب للإنترنت (ص 50–51).",
       "tpkCode": "TPK21",
-      "options": [
-        "Symmetric Encryption",
-        "Asymmetric Encryption",
-        "Both are equally suitable",
-        "Neither is suitable"
-      ],
-      "pageRef": 51
-    },
-    {
-      "id": "u17_q092",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "Which encryption method replaces parts of the message with other letters or symbols?",
-      "promptArHint": "أي طريقة تشفير بتستبدل أجزاء من الرسالة بحروف أو رموز تانية؟",
-      "correctAnswer": "B",
-      "explanationAr": "شفرة الاستبدال (Substitution Cipher) بتبدّل الحروف بحروف أو رموز تانية زي تبديل A بـ D (ص 51).",
-      "tpkCode": "TPK21",
-      "options": [
-        "Transposition Cipher",
-        "Substitution Cipher",
-        "RSA Algorithm",
-        "Diffie-Hellman Method"
-      ],
-      "pageRef": 51
-    },
-    {
-      "id": "u17_q093",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "Which encryption standard is widely used today and considered very secure?",
-      "promptArHint": "أي معيار تشفير مستخدم على نطاق واسع اليوم ويُعتبر آمن جداً؟",
-      "correctAnswer": "B",
-      "explanationAr": "AES (Advanced Encryption Standard) هو المعيار الحديث والأقوى المستخدم اليوم حتى لدى الحكومة الأمريكية (ص 53).",
-      "tpkCode": "TPK21",
-      "options": [
-        "DES",
-        "AES",
-        "3DES",
-        "MD5"
-      ],
-      "pageRef": 53
-    },
-    {
-      "id": "u17_q094",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "Which of the following best describes the Diffie-Hellman method?",
-      "promptArHint": "أي جملة بتوصف طريقة Diffie-Hellman صح؟",
-      "correctAnswer": "B",
-      "explanationAr": "Diffie-Hellman بتسمح لطرفين بإنشاء مفتاح سري مشترك (Shared Secret Key) عبر شبكة مفتوحة غير مؤمّنة (ص 54).",
-      "tpkCode": "TPK21",
-      "options": [
-        "It encrypts messages using a single shared key known only to the sender and receiver.",
-        "It allows two parties to generate a shared secret key over an unsecured network.",
-        "It replaces letters in a message with other letters or symbols.",
-        "It uses a single key for both encryption and decryption, making key distribution easy."
-      ],
-      "pageRef": 54
-    },
-    {
-      "id": "u17_q095",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "What is a primary characteristic of a message digest?",
-      "promptArHint": "إيه الخاصية الأساسية للـ Message Digest؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ Message Digest بيحول أي حجم من البيانات لسلسلة أرقام بطول ثابت (Fixed-Size String) غالباً 128–256 bit (ص 54).",
-      "tpkCode": "TPK21",
-      "options": [
-        "It can be easily reversed to get the original message",
-        "It produces a fixed-size string of numbers from any input",
-        "It only works with messages shorter than 256 bits",
-        "It produces the same output even if the input changes"
-      ],
-      "pageRef": 54
-    },
-    {
-      "id": "u17_q096",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "Why is SHA considered more secure than older methods like MD5?",
-      "promptArHint": "ليه خوارزمية SHA أأمن من طرق أقدم زي MD5؟",
-      "correctAnswer": "B",
-      "explanationAr": "SHA أأمن من MD5 لأنها بتنتج كود أكبر وأقوى (Creates a bigger and stronger code) (ص 55).",
-      "tpkCode": "TPK21",
-      "options": [
-        "It is easier to reverse the code",
-        "It creates a larger and stronger code",
-        "It was created earlier",
-        "It produces shorter codes"
-      ],
-      "pageRef": 55
-    },
-    {
-      "id": "u17_q097",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "mcq",
-      "promptEn": "Which of the following best describes the main improvement of SHA-3 over SHA-2?",
-      "promptArHint": "إيه التحسين الأساسي في SHA-3 مقارنة بـ SHA-2؟",
-      "correctAnswer": "B",
-      "explanationAr": "SHA-3 هي الأحدث وبتستخدم خوارزمية مختلفة تماماً عن SHA-1 و SHA-2 لتعزيز الأمان مع دعم نفس أطوال الـ Hash بتاعة SHA-2 (ص 55).",
-      "tpkCode": "TPK21",
-      "options": [
-        "SHA-3 produces shorter hash codes for faster processing",
-        "SHA-3 uses a completely different algorithm to enhance security",
-        "SHA-3 was designed to be less secure than SHA-2",
-        "SHA-3 only supports smaller hash lengths than SHA-2"
-      ],
-      "pageRef": 55
-    },
-    {
-      "id": "u17_q098",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "tf",
-      "promptEn": "Cryptography only protects websites but not personal data.",
-      "promptArHint": "هل التشفير بيحمي المواقع بس ومبيحميش البيانات الشخصية؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — التشفير بيحمي الإيميلات والشات والمواقع والبيانات الشخصية (ص 49).",
-      "tpkCode": "TPK21",
-      "pageRef": 49
-    },
-    {
-      "id": "u17_q099",
-      "unit": 17,
-      "lessonId": "u17_l5",
       "type": "tf",
       "promptEn": "Modern encryption is very difficult to break.",
-      "promptArHint": "هل التشفير الحديث صعب جداً يتكسر؟",
       "correctAnswer": "True",
       "explanationAr": "صح — التشفير الحديث قوي جداً وصعب كسره (ص 49).",
-      "tpkCode": "TPK21",
       "pageRef": 49
     },
     {
-      "id": "u17_q100",
+      "id": "u17_qb_029",
       "unit": 17,
       "lessonId": "u17_l5",
-      "type": "tf",
-      "promptEn": "In symmetric encryption, different keys are used for encryption and decryption.",
-      "promptArHint": "هل التشفير المتماثل بيستخدم مفاتيح مختلفة للتشفير وفك التشفير؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — في الـ Symmetric Encryption بيتم استخدام نفس المفتاح الواحد للتشفير وفك التشفير (ص 50).",
       "tpkCode": "TPK21",
-      "pageRef": 50
-    },
-    {
-      "id": "u17_q101",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "tf",
-      "promptEn": "Asymmetric encryption is also known as public-key encryption.",
-      "promptArHint": "هل التشفير غير المتماثل معروف كمان بـ Public-Key Encryption؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — الكتاب ص 51 بيقول Asymmetric encryption (also called 'public-key encryption').",
-      "tpkCode": "TPK21",
-      "pageRef": 51
-    },
-    {
-      "id": "u17_q102",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "tf",
-      "promptEn": "DES is now considered a strong encryption method suitable for modern technology.",
-      "promptArHint": "هل DES بيُعتبر حالياً طريقة تشفير قوية مناسبة للتكنولوجيا الحديثة؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — DES حالياً بيُعتبر ضعيف بسبب التكنولوجيا الحديثة عشان مفتاحه 56-bit بس، والمؤسسات بتتحول لـ AES (ص 53).",
-      "tpkCode": "TPK21",
-      "pageRef": 53
-    },
-    {
-      "id": "u17_q103",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "tf",
-      "promptEn": "In public key (asymmetric) encryption, the same key is used for both encryption and decryption.",
-      "promptArHint": "هل في التشفير غير المتماثل بنستخدم نفس المفتاح للتشفير وفك التشفير؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الـ Asymmetric Encryption بيستخدم مفتاحين مختلفين: Public Key للتشفير و Private Key لفك التشفير (ص 51–52).",
-      "tpkCode": "TPK21",
-      "pageRef": 51
-    },
-    {
-      "id": "u17_q104",
-      "unit": 17,
-      "lessonId": "u17_l5",
       "type": "tf",
       "promptEn": "A message digest function is also known as a one-way hash function.",
-      "promptArHint": "هل دالة الـ Message Digest معروفة برضه بـ One-Way Hash Function؟",
       "correctAnswer": "True",
       "explanationAr": "صح — لأنها أحادية الاتجاه وشبه مستحيل ترجّعها للرسالة الأصلية (ص 54).",
-      "tpkCode": "TPK21",
       "pageRef": 54
     },
     {
-      "id": "u17_q105",
+      "id": "u17_qb_030",
       "unit": 17,
       "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
       "type": "tf",
-      "promptEn": "SHA-1 is still considered safe for new security applications today.",
-      "promptArHint": "هل SHA-1 لسه آمنة للتطبيقات الأمنية الجديدة النهاردة؟",
+      "promptEn": "DES is now considered a strong encryption method suitable for modern technology.",
       "correctAnswer": "False",
-      "explanationAr": "غلط — الكتاب ص 55 بيقول إن SHA-1 من سنة 2010 لم تعد آمنة للاستخدام الجديد.",
-      "tpkCode": "TPK21",
-      "pageRef": 55
-    },
-    {
-      "id": "u17_q106",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "complete",
-      "promptEn": "In cryptography, the original readable text is called ________, and the secret code is called ________.",
-      "promptArHint": "أكمل: النص الأصلي المقروء اسمه ____، والكود السري المشفر اسمه ____.",
-      "correctAnswer": "plaintext, ciphertext",
-      "explanationAr": "النص المقروء اسمه plaintext والنص المشفر السري اسمه ciphertext (ص 49–50).",
-      "tpkCode": "TPK21",
-      "acceptedAnswers": [
-        "plaintext, ciphertext",
-        "plaintext; ciphertext",
-        "plaintext ciphertext"
-      ],
-      "pageRef": 49
-    },
-    {
-      "id": "u17_q107",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "complete",
-      "promptEn": "In asymmetric encryption, the ______ key is shared with everyone, while the ______ key is kept secret.",
-      "promptArHint": "أكمل: في التشفير غير المتماثل، المفتاح ____ متشارك مع الكل، والمفتاح ____ بيفضل سري.",
-      "correctAnswer": "public, private",
-      "explanationAr": "الـ public key متشارك مع الكل للتشفير، والـ private key سري لفك التشفير (ص 51).",
-      "tpkCode": "TPK21",
-      "acceptedAnswers": [
-        "public, private",
-        "public; private",
-        "public private"
-      ],
-      "pageRef": 51
-    },
-    {
-      "id": "u17_q108",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "complete",
-      "promptEn": "AES uses key sizes of 128, 192, or ______ bits, making it more secure than DES.",
-      "promptArHint": "أطوال مفاتيح AES هي 128 أو 192 أو ____ بت.",
-      "correctAnswer": "256",
-      "explanationAr": "AES بيستخدم مفاتيح بطول 128 أو 192 أو 256 بت (ص 53).",
-      "tpkCode": "TPK21",
-      "acceptedAnswers": [
-        "256",
-        "256 bits"
-      ],
+      "explanationAr": "غلط — DES حالياً بيُعتبر ضعيف بسبب التكنولوجيا الحديثة عشان مفتاحه 56-bit بس، والمؤسسات بتتحول لـ AES (ص 53).",
       "pageRef": 53
     },
     {
-      "id": "u17_q109",
+      "id": "u17_qb_031",
       "unit": 17,
       "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
       "type": "complete",
-      "promptEn": "Message digests are used to ensure ________, create digital signatures, and help with message authentication.",
-      "promptArHint": "الـ Message Digests بتستخدم لضمان ____، وإنشاء التوقيعات الرقمية، ومصادقة الرسائل.",
-      "correctAnswer": "integrity",
-      "explanationAr": "الـ Message Digest بيتأكد إن المستند متغيّرش يعني بيضمن الـ Integrity (ص 54).",
-      "tpkCode": "TPK21",
+      "promptEn": "In cryptography, the original readable text is called ................... and the secret code is called ................... .",
+      "correctAnswer": "plaintext, ciphertext",
       "acceptedAnswers": [
-        "integrity",
-        "data integrity"
+        "plaintext, ciphertext"
       ],
-      "pageRef": 54
-    },
-    {
-      "id": "u17_q110",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "match",
-      "promptEn": "Match Encryption, Plaintext, Ciphertext, and Key with their descriptions.",
-      "promptArHint": "وصّل بين Encryption و Plaintext و Ciphertext و Key ووصف كل واحد.",
-      "correctAnswer": "1->A (Encryption), 2->C (Plaintext), 3->B (Ciphertext), 4->D (Key)",
-      "explanationAr": "Encryption طريقة إخفاء المعلومة، Plaintext النص المقروء قبل التشفير، Ciphertext الكود السري، Key الكود الخاص لفك الرسالة (ص 49–50).",
-      "tpkCode": "TPK21",
-      "matchPairs": [
-        {
-          "left": "Encryption",
-          "right": "The method used to hide information"
-        },
-        {
-          "left": "Plaintext",
-          "right": "Readable text before it's changed"
-        },
-        {
-          "left": "Ciphertext",
-          "right": "A secret code message"
-        },
-        {
-          "left": "Key",
-          "right": "A special code used to unlock the hidden message"
-        }
-      ],
+      "explanationAr": "النص المقروء اسمه plaintext والنص المشفر السري اسمه ciphertext (ص 49–50).",
       "pageRef": 49
     },
     {
-      "id": "u17_q111",
+      "id": "u17_qb_032",
       "unit": 17,
       "lessonId": "u17_l5",
-      "type": "match",
-      "promptEn": "Match Symmetric Encryption, Asymmetric Encryption, RSA, and AES with their descriptions.",
-      "promptArHint": "وصّل بين التشفير المتماثل وغير المتماثل و RSA و AES.",
-      "correctAnswer": "1->B, 2->A, 3->C, 4->D",
-      "explanationAr": "Symmetric مفتاح واحد (ومثاله AES)، Asymmetric مفتاحين public و private (ومثاله RSA) (ص 50–54).",
       "tpkCode": "TPK21",
-      "matchPairs": [
-        {
-          "left": "Symmetric Encryption",
-          "right": "Uses the same key for both encryption and decryption"
-        },
-        {
-          "left": "Asymmetric Encryption",
-          "right": "Uses two keys: one public and one private"
-        },
-        {
-          "left": "RSA",
-          "right": "An example of asymmetric encryption"
-        },
-        {
-          "left": "AES",
-          "right": "An example of symmetric encryption"
-        }
+      "type": "complete",
+      "promptEn": "In asymmetric encryption, the ................... key is shared with everyone, while the ................... key is kept secret.",
+      "correctAnswer": "public, private",
+      "acceptedAnswers": [
+        "public, private"
       ],
-      "pageRef": 50
+      "explanationAr": "الـ public key متشارك مع الكل للتشفير، والـ private key سري لفك التشفير (ص 51).",
+      "pageRef": 51
     },
     {
-      "id": "u17_q112",
+      "id": "u17_qb_033",
       "unit": 17,
       "lessonId": "u17_l5",
-      "type": "match",
-      "promptEn": "Match RSA, Transposition Cipher, Diffie-Hellman, and DES with their characteristics.",
-      "promptArHint": "وصّل بين RSA و Transposition Cipher و Diffie-Hellman و DES.",
-      "correctAnswer": "1->C (RSA), 2->A (Transposition), 3->B (Diffie-Hellman), 4->D (DES)",
-      "explanationAr": "RSA رقمين أوليين كبار، Transposition يغيّر ترتيب الحروف، Diffie-Hellman مفتاح مشترك عبر شبكة مفتوحة، DES قديم بمفتاح 56-bit (ص 52–54).",
       "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "AES uses key sizes of 128, 192, or ................... bits, making it more secure than DES.",
+      "correctAnswer": "256",
+      "acceptedAnswers": [
+        "256"
+      ],
+      "explanationAr": "AES بيستخدم مفاتيح بطول 128 أو 192 أو 256 بت (ص 53).",
+      "pageRef": 53
+    },
+    {
+      "id": "u17_qb_034",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "match",
+      "promptEn": "Match each item in Column A with its correct description in Column B (RSA, Transposition Cipher, Diffie-Hellman...) [Q40–Q43].",
       "matchPairs": [
         {
           "left": "RSA",
@@ -3336,425 +1876,710 @@
           "right": "An older encryption method using a 56-bit key"
         }
       ],
-      "pageRef": 53
-    },
-    {
-      "id": "u17_q113",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "short",
-      "promptEn": "What are the three goals of Information Security, also called the CIA triad?",
-      "promptArHint": "إيه الأهداف التلاتة لأمن المعلومات المعروفة بمثلث CIA؟",
-      "correctAnswer": "Confidentiality, Integrity, Availability.",
-      "explanationAr": "الأهداف التلاتة لمثلث CIA هي السرية (Confidentiality) والسلامة (Integrity) والتوافر (Availability) (ص 9 و 13).",
-      "tpkCode": "TPK22",
-      "pageRef": 13
-    },
-    {
-      "id": "u17_q114",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "short",
-      "promptEn": "Why is it important for companies to protect their organizational data?",
-      "promptArHint": "ليه مهم للشركات إنها تحمي بياناتها المؤسسية (Organizational Data)؟",
-      "correctAnswer": "It helps them make decisions, stay competitive, and avoid financial or reputation losses.",
-      "explanationAr": "حماية البيانات بتساعد الشركة تاخد قرارات صح وتفضل سابقة منافسيها وتتجنب الخسائر المالية وخسارة السمعة (ص 8 و 11 و 13).",
-      "tpkCode": "TPK22",
-      "pageRef": 13
-    },
-    {
-      "id": "u17_q115",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "short",
-      "promptEn": "What is \"Incident Response\" in cybersecurity?",
-      "promptArHint": "يعني إيه \"Incident Response\" في الأمن السيبراني؟",
-      "correctAnswer": "It is a plan to handle and recover from security incidents.",
-      "explanationAr": "هي خطة جاهزة للتعامل مع الحوادث الأمنية والتعافي منها (ص 9 و 13).",
-      "tpkCode": "TPK22",
-      "pageRef": 13
-    },
-    {
-      "id": "u17_q116",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "short",
-      "promptEn": "How does the Internet of Things (IoT) impact data collection?",
-      "promptArHint": "إزاي إنترنت الأشياء (IoT) بيأثر على جمع البيانات؟",
-      "correctAnswer": "IoT connects devices to the internet, leading to more data collection and the growth of Big Data.",
-      "explanationAr": "الـ IoT بيربط أجهزة وحساسات كتير بالإنترنت، وده بيزوّد جمع البيانات بشكل ضخم وأدى لظهور الـ Big Data (ص 12–13).",
-      "tpkCode": "TPK22",
-      "pageRef": 13
-    },
-    {
-      "id": "u17_q117",
-      "unit": 17,
-      "lessonId": "u17_l1",
-      "type": "short",
-      "promptEn": "Why should people be careful with their online identity?",
-      "promptArHint": "ليه الناس لازم تاخد بالها بخصوص هويتها الرقمية (Online Identity)؟",
-      "correctAnswer": "To protect their personal information from being misused or stolen.",
-      "explanationAr": "عشان تحمي معلوماتها الشخصية من السرقة أو سوء الاستخدام (ص 11 و 13).",
-      "tpkCode": "TPK22",
-      "pageRef": 13
-    },
-    {
-      "id": "u17_q118",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "short",
-      "promptEn": "What is the goal of an active attack?",
-      "promptArHint": "إيه هدف الهجوم النشط (Active Attack)؟",
-      "correctAnswer": "The goal of an active attack is to interfere with or change data while it moves, usually to break into secure systems.",
-      "explanationAr": "الـ Active Attack هدفه التعديل على البيانات أثناء حركتها أو التشويش على الاتصال لاختراق الأنظمة المؤمّنة (ص 20 و 25).",
-      "tpkCode": "TPK22",
-      "pageRef": 25
-    },
-    {
-      "id": "u17_q119",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "short",
-      "promptEn": "Why do attackers sometimes demand ransom during a cyberattack?",
-      "promptArHint": "ليه المهاجمين أحياناً بيطلبوا فدية (Ransom) أثناء الهجوم السيبراني؟",
-      "correctAnswer": "Attackers demand ransom to make money by threatening to keep attacking unless they are paid.",
-      "explanationAr": "عشان يكسبوا فلوس عن طريق تهديد الضحية بالاستمرار في الهجوم أو إبقاء البيانات مقفولة لو مدفعوش (ص 19 و 25–26).",
-      "tpkCode": "TPK22",
-      "pageRef": 26
-    },
-    {
-      "id": "u17_q120",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "short",
-      "promptEn": "What is the difference between a White Hat hacker and a Black Hat hacker?",
-      "promptArHint": "إيه الفرق بين White Hat Hacker و Black Hat Hacker؟",
-      "correctAnswer": "A White Hat hacker helps organizations find security weaknesses legally, while a Black Hat hacker breaks into systems without permission.",
-      "explanationAr": "الـ White Hat بيساعد المؤسسات تلاقي الثغرات بشكل قانوني وبإذن المالك، أما الـ Black Hat فبيخترق الأنظمة بدون إذن لأغراض ضارة (ص 23–24 و 26).",
-      "tpkCode": "TPK22",
-      "pageRef": 26
-    },
-    {
-      "id": "u17_q121",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "short",
-      "promptEn": "How can a business protect itself from insider attacks?",
-      "promptArHint": "إزاي الشركة تقدر تحمي نفسها من الهجمات الداخلية (Insider Attacks)؟",
-      "correctAnswer": "A business can protect itself by limiting access to sensitive data and monitoring employees who have special permissions.",
-      "explanationAr": "عن طريق تقييد الوصول للبيانات الحساسة ومراقبة الموظفين اللي عندهم صلاحيات خاصة (ص 20 و 26).",
-      "tpkCode": "TPK22",
-      "pageRef": 26
-    },
-    {
-      "id": "u17_q122",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "type": "short",
-      "promptEn": "Why is ethical hacking important in cybersecurity?",
-      "promptArHint": "ليه الاختراق الأخلاقي (Ethical Hacking) مهم في الأمن السيبراني؟",
-      "correctAnswer": "Ethical hacking helps find and fix security problems before they can be exploited by malicious hackers.",
-      "explanationAr": "لأنه بيكتشف ويصلّح المشاكل والثغرات الأمنية قبل ما يستغلها الهاكرز الأشرار (ص 10 و 24 و 26).",
-      "tpkCode": "TPK22",
-      "pageRef": 26
-    },
-    {
-      "id": "u17_q123",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "short",
-      "promptEn": "What does confidentiality mean in information security?",
-      "promptArHint": "يعني إيه Confidentiality في أمن المعلومات؟",
-      "correctAnswer": "It means keeping sensitive information secret.",
-      "explanationAr": "معناها الحفاظ على سرية المعلومات الحساسة ومنع غير المصرح لهم من الوصول ليها (ص 31 و 37).",
-      "tpkCode": "TPK20",
-      "pageRef": 37
-    },
-    {
-      "id": "u17_q124",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "short",
-      "promptEn": "Name one way to protect the integrity of data.",
-      "promptArHint": "اذكر طريقة واحدة لحماية سلامة البيانات (Integrity).",
-      "correctAnswer": "Using a hash function or checksum.",
-      "explanationAr": "عن طريق استخدام دالة Hash Function أو Checksum للتأكد إن البيانات متغيّرتش (ص 31 و 37).",
-      "tpkCode": "TPK20",
-      "pageRef": 37
-    },
-    {
-      "id": "u17_q125",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "short",
-      "promptEn": "Why are firewalls important in cybersecurity?",
-      "promptArHint": "ليه الـ Firewalls مهمة في الأمن السيبراني؟",
-      "correctAnswer": "They protect networks from attacks by monitoring suspicious activity.",
-      "explanationAr": "لأنها بتحمي الشبكات من الهجمات عن طريق المراقبة المستمرة لأي نشاط مشبوه وحجبه (ص 32 و 37).",
-      "tpkCode": "TPK20",
-      "pageRef": 37
-    },
-    {
-      "id": "u17_q126",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "short",
-      "promptEn": "What are the three states of information?",
-      "promptArHint": "إيه هي حالات المعلومات التلاتة؟",
-      "correctAnswer": "Processing, storage, transmission.",
-      "explanationAr": "الحالات التلاتة هي: أثناء المعالجة (Processing)، أثناء التخزين (Storage)، وأثناء النقل (Transmission) (ص 32 و 37).",
-      "tpkCode": "TPK20",
-      "pageRef": 37
-    },
-    {
-      "id": "u17_q127",
-      "unit": 17,
-      "lessonId": "u17_l3",
-      "type": "short",
-      "promptEn": "What is the role of a CISO in an organization?",
-      "promptArHint": "إيه دور الـ CISO في المؤسسة؟",
-      "correctAnswer": "To lead and manage cybersecurity efforts.",
-      "explanationAr": "دوره قيادة وإدارة جهود الأمن السيبراني داخل الشركة (ص 33 و 37).",
-      "tpkCode": "TPK20",
-      "pageRef": 37
-    },
-    {
-      "id": "u17_q128",
-      "unit": 17,
-      "lessonId": "u17_l4",
-      "type": "short",
-      "promptEn": "What does a router do in a network?",
-      "promptArHint": "الراوتر بيعمل إيه في الشبكة؟",
-      "correctAnswer": "A router connects different parts of a network and controls which devices can send or receive information.",
-      "explanationAr": "بيربط أجزاء الشبكة المختلفة ويتحكم في الأجهزة المسموح لها بإرسال واستقبال البيانات عن طريق الـ ACL (ص 41 و 44).",
-      "tpkCode": "TPK05",
-      "pageRef": 44
-    },
-    {
-      "id": "u17_q129",
-      "unit": 17,
-      "lessonId": "u17_l4",
-      "type": "short",
-      "promptEn": "How does an Intrusion Prevention System (IPS) protect a network?",
-      "promptArHint": "إزاي نظام منع التسلل (IPS) بيحمي الشبكة؟",
-      "correctAnswer": "An IPS watches the network traffic for signs of attacks and blocks them in real time.",
-      "explanationAr": "بيراقب حركة الشبكة بحثاً عن علامات الهجمات وبيحجبها فوراً في الوقت الحقيقي (Real Time) (ص 42 و 44).",
-      "tpkCode": "TPK05",
-      "pageRef": 44
-    },
-    {
-      "id": "u17_q130",
-      "unit": 17,
-      "lessonId": "u17_l4",
-      "type": "short",
-      "promptEn": "What is the purpose of a Virtual Private Network (VPN)?",
-      "promptArHint": "إيه الغرض من الشبكة الخاصة الافتراضية (VPN)؟",
-      "correctAnswer": "A VPN allows secure communication between remote users and a company's network through an encrypted tunnel.",
-      "explanationAr": "توفير اتصال آمن بين المستخدمين عن بُعد (أو الفروع) وشبكة الشركة عن طريق نفق مشفّر (Encrypted Tunnel) (ص 43 و 45).",
-      "tpkCode": "TPK05",
-      "pageRef": 45
-    },
-    {
-      "id": "u17_q131",
-      "unit": 17,
-      "lessonId": "u17_l4",
-      "type": "short",
-      "promptEn": "How do proxy servers help protect a network?",
-      "promptArHint": "إزاي الـ Proxy Servers بتساعد في حماية الشبكة؟",
-      "correctAnswer": "Proxy servers filter network traffic, block unsafe websites, and hide user identities to keep them safe.",
-      "explanationAr": "بتفلتر الترافيك وتحجب المواقع غير الآمنة وتحمي من الفيروسات والـ DDoS وتخفي هوية المستخدمين وتسجل الأنشطة (ص 43 و 45).",
-      "tpkCode": "TPK05",
-      "pageRef": 45
-    },
-    {
-      "id": "u17_q132",
-      "unit": 17,
-      "lessonId": "u17_l4",
-      "type": "short",
-      "promptEn": "What is the difference between an IDS and an IPS?",
-      "promptArHint": "إيه الفرق بين IDS و IPS؟",
-      "correctAnswer": "An IDS only detects harmful activity and sends alerts, while an IPS blocks the harmful traffic in real time.",
-      "explanationAr": "الـ IDS بيكتشف النشاط الضار ويبعت تنبيهات فقط بدون حجب، أما الـ IPS فبيحجب الترافيك الضار فوراً في الوقت الحقيقي (ص 42 و 45).",
-      "tpkCode": "TPK05",
-      "pageRef": 45
-    },
-    {
-      "id": "u17_q133",
-      "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "short",
-      "promptEn": "What is the difference between symmetric and asymmetric encryption?",
-      "promptArHint": "إيه الفرق بين التشفير المتماثل (Symmetric) وغير المتماثل (Asymmetric)؟",
-      "correctAnswer": "Symmetric encryption uses the same key for both encryption and decryption, while asymmetric encryption uses two different keys: a public key for encryption and a private key for decryption.",
-      "explanationAr": "المتماثل بيستخدم مفتاح واحد مشترك للتشفير وفك التشفير، أما غير المتماثل فبيستخدم مفتاحين: Public Key للتشفير و Private Key لفك التشفير (ص 50–51 و 57).",
-      "tpkCode": "TPK21",
+      "correctAnswer": "RSA → Uses two large prime numbers for encryption; Transposition Cipher → A method that changes the order of letters; Diffie-Hellman → Creates a shared secret key over an open network; DES → An older encryption method using a 56-bit key",
+      "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (RSA ← Uses two large prime numbers for encryption) | (Transposition Cipher ← A method that changes the order of letters) | (Diffie-Hellman ← Creates a shared secret key over an open network) | (DES ← An older encryption method using a 56-bit key) (ص 57).",
       "pageRef": 57
     },
     {
-      "id": "u17_q134",
+      "id": "u17_qb_035",
       "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "short",
-      "promptEn": "How does cryptography help protect personal information on the internet?",
-      "promptArHint": "إزاي التشفير بيساعد في حماية المعلومات الشخصية على الإنترنت؟",
-      "correctAnswer": "Cryptography protects personal information by converting readable data into secret codes, so only people with the right key can read it. This helps keep things like emails, chats, and passwords safe from hackers.",
-      "explanationAr": "بيحوّل البيانات المقروءة لأكواد سرية محدش يقدر يقراها غير اللي معاه المفتاح الصح، فبيحمي الإيميلات والشات والباسووردات من الهاكرز (ص 49 و 58).",
+      "lessonId": "u17_l2",
       "tpkCode": "TPK21",
-      "pageRef": 58
+      "type": "short",
+      "promptEn": "What are the three main classifications of attacks?",
+      "correctAnswer": "passive attacks, active attacks and insider attacks.",
+      "explanationAr": "تُصنف الهجمات الأمنية إلى 3 أنواع رئيسية: الهجمات السلبية (Passive)، الهجمات النشطة (Active)، والهجمات الداخلية (Insider).",
+      "pageRef": 15
     },
     {
-      "id": "u17_q135",
+      "id": "u17_qb_036",
       "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "short",
-      "promptEn": "What is a cipher, and why is it important in cryptography?",
-      "promptArHint": "يعني إيه Cipher وليه هو مهم في علم التشفير؟",
-      "correctAnswer": "A cipher is a method used to change readable information (plaintext) into unreadable code (ciphertext). It is important because it helps protect data from being read by unauthorized people.",
-      "explanationAr": "الـ Cipher هو الطريقة المستخدمة لتحويل النص المقروء (Plaintext) لكود غير مقروء (Ciphertext) لحمايته من غير المصرح لهم (ص 51 و 58).",
+      "lessonId": "u17_l2",
       "tpkCode": "TPK21",
-      "pageRef": 58
+      "type": "short",
+      "promptEn": "Define passive attacks.",
+      "correctAnswer": "Passive attacks do not change the data or interact with the system. They involve secretly watching and recording network traffic and data on a target network.",
+      "explanationAr": "الهجمات السلبية (Passive Attacks) لا تغيّر البيانات ولا تتفاعل مع النظام، بل تكتفي بالتنصت ومراقبة وتسجيل الترافيك سراً.",
+      "pageRef": 19
     },
     {
-      "id": "u17_q136",
+      "id": "u17_qb_037",
       "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "short",
-      "promptEn": "Why is AES considered stronger than DES?",
-      "promptArHint": "ليه خوارزمية AES أقوى من DES؟",
-      "correctAnswer": "AES is stronger than DES because it uses larger key sizes (128, 192, or 256 bits) compared to DES's 56-bit key, making it much harder to break with modern technology.",
-      "explanationAr": "لأن AES بتستخدم مفاتيح أكبر بكتير (128 أو 192 أو 256 بت) وبلوك 128 بت، مقارنة بمفتاح DES اللي طوله 56 بت فقط (ص 53 و 58).",
+      "lessonId": "u17_l2",
       "tpkCode": "TPK21",
-      "pageRef": 58
+      "type": "short",
+      "promptEn": "Define active attacks.",
+      "correctAnswer": "Active attacks change the data as it moves or interfere with communication between systems. The goal is to break into secure systems.",
+      "explanationAr": "الهجمات النشطة (Active Attacks) تقوم بتعديل البيانات أثناء انتقالها أو تعطيل الاتصال بين الأنظمة بهدف اختراقها.",
+      "pageRef": 20
     },
     {
-      "id": "u17_q137",
+      "id": "u17_qb_038",
       "unit": 17,
-      "lessonId": "u17_l5",
-      "type": "short",
-      "promptEn": "Explain how the RSA algorithm keeps online messages safe.",
-      "promptArHint": "اشرح إزاي خوارزمية RSA بتحافظ على أمان الرسائل أونلاين.",
-      "correctAnswer": "RSA uses two large prime numbers to create a special code. It encrypts messages with a public key and decrypts them with a private key, ensuring that only the intended recipient can read the message.",
-      "explanationAr": "RSA بتستخدم رقمين أوليين كبار جداً لتكوين الشفرة، وبتشفر بالـ Public Key وتفك بالـ Private Key عشان المستلم المقصود بس هو اللي يقرا الرسالة (ص 54 و 58).",
+      "lessonId": "u17_l2",
       "tpkCode": "TPK21",
-      "pageRef": 58
+      "type": "short",
+      "promptEn": "What is malware?",
+      "correctAnswer": "Malware is any harmful code that can steal data, bypass security or damage a system.",
+      "explanationAr": "الـ Malware (Malicious Software) هو أي كود ضار يقدر يسرق بيانات أو يتخطى الحماية أو يدمّر النظام (ص 21).",
+      "pageRef": 21
     },
     {
-      "id": "u17_q138",
+      "id": "u17_qb_039",
       "unit": 17,
-      "lessonId": "u17_l4",
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "What is cryptography?",
+      "correctAnswer": "Cryptography is the art of writing secret messages. It is a way to hide information by changing readable text (plaintext) into a secret code (ciphertext).",
+      "explanationAr": "علم التشفير (Cryptography) هو فن إخفاء المعلومات بتحويل النص المقروء (Plaintext) إلى شيفرة سرية غير مفهومة (Ciphertext).",
+      "pageRef": 49
+    },
+    {
+      "id": "u17_qb_040",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "What is encryption?",
+      "correctAnswer": "Encryption is the process of changing readable information called plaintext into unreadable code called ciphertext using special methods called algorithms.",
+      "explanationAr": "التشفير (Encryption) هو عملية تحويل النص العادي المقروء (Plaintext) إلى نص مشفر غير مقروء (Ciphertext) باستخدام خوارزميات خاصة.",
+      "pageRef": 51
+    },
+    {
+      "id": "u17_qb_041",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "What is RSA?",
+      "correctAnswer": "RSA is a system for securing information on the internet. It uses two large prime numbers to create a special code that is very hard to break.",
+      "explanationAr": "خوارزمية RSA نظام تشفير غير متماثل لتأمين البيانات على الإنترنت، يعتمد على عددين أوليين كبيرين لتوليد مفتاح يصعب كسره.",
+      "pageRef": 54
+    },
+    {
+      "id": "u17_qb_042",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "What is a message digest?",
+      "correctAnswer": "A message digest is a special type of code that turns any amount of information, like a file or a message, into a shorter fixed size string of numbers.",
+      "explanationAr": "ملخص الرسالة (Message Digest) هو قيمة ثابتة الطول (Hash) ناتجة عن تحويل أي ملف أو رسالة مهما كان حجمها للتحقق من سلامتها.",
+      "pageRef": 54
+    },
+    {
+      "id": "u17_qb_043",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Give reasons why insider attacks are dangerous.",
+      "correctAnswer": "Because someone with special access inside the organization breaks the rules or tries to harm the organization's information or systems.",
+      "explanationAr": "خطورة الهجمات الداخلية (Insider Attacks) إن منفذها شخص لديه صلاحيات وصول مشروعة داخل المؤسسة ويستغلها لخرق القواعد أو الإضرار بالأنظمة والبيانات.",
+      "pageRef": 20
+    },
+    {
+      "id": "u17_qb_044",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Describe insider attacks.",
+      "correctAnswer": "Insider attacks happen when someone with special access inside the organization breaks the rules or tries to harm the organization's information or systems.",
+      "explanationAr": "الهجوم الداخلي يحدث عندما يقوم موظف أو شخص يملك صلاحيات داخل المؤسسة بإساءة استخدامها لمخالفة القواعد أو إلحاق الضرر ببيانات الشركة.",
+      "pageRef": 20
+    },
+    {
+      "id": "u17_qb_045",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Explain why it is important to know the different types of malware.",
+      "correctAnswer": "It is important to know what the different types of malware are and how they spread so we can stop them.",
+      "explanationAr": "معرفة أنواع البرمجيات الخبيثة وكيفية انتشارها تساعدنا على اكتشافها والتصدي لها ومنع إصابة الأنظمة.",
+      "pageRef": 21
+    },
+    {
+      "id": "u17_qb_046",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Give reasons why cybercriminals use malware.",
+      "correctAnswer": "Cybercriminals use malware to steal data, bypass security or damage a system.",
+      "explanationAr": "مجرمو الإنترنت يستخدمون البرمجيات الخبيثة لـ 3 أهداف رئيسية: سرقة البيانات، تجاوز أنظمة الحماية، أو إتلاف النظام.",
+      "pageRef": 21
+    },
+    {
+      "id": "u17_qb_047",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Describe malware.",
+      "correctAnswer": "Malware is malicious software or harmful code that can steal data, bypass security or damage a system.",
+      "explanationAr": "البرمجيات الخبيثة (Malware) هي برامج أو أكواد ضارة مصممة لسرقة البيانات أو تجاوز الأمان أو تدمير الأنظمة.",
+      "pageRef": 21
+    },
+    {
+      "id": "u17_qb_048",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Explain how cryptography protects information.",
+      "correctAnswer": "By changing plaintext into ciphertext using a key or a special method called encryption.",
+      "explanationAr": "يحمي التشفير المعلومات عن طريق تحويل النص المقروء (Plaintext) إلى نص مشفر (Ciphertext) باستخدام مفتاح وخوارزمية تشفير فلا يفهمه إلا المصرح له.",
+      "pageRef": 49
+    },
+    {
+      "id": "u17_qb_049",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Describe how cryptography can be attacked.",
+      "correctAnswer": "Although modern encryption is very strong, experts can sometimes break the code using special techniques called cryptanalysis.",
+      "explanationAr": "رغم قوة التشفير الحديث، قد يتمكن الخبراء أو المهاجمون أحياناً من كسره باستخدام تقنيات تحليل الشيفرات (Cryptanalysis).",
+      "pageRef": 49
+    },
+    {
+      "id": "u17_qb_050",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Discuss the types of cryptography.",
+      "correctAnswer": "Symmetric encryption and Asymmetric encryption",
+      "explanationAr": "ينقسم التشفير إلى نوعين رئيسيين: التشفير المتماثل (Symmetric Encryption) والتشفير غير المتماثل (Asymmetric Encryption).",
+      "pageRef": 47
+    },
+    {
+      "id": "u17_qb_051",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Give reasons why asymmetric encryption is more secure.",
+      "correctAnswer": "Because no one else can read the message without the private key.",
+      "explanationAr": "التشفير غير المتماثل أكثر أماناً لأن الرسالة تُشفّر بالمفتاح العام ولا يمكن لأي شخص فك تشفيرها وقراءتها إلا من يملك المفتاح الخاص (Private Key).",
+      "pageRef": 51
+    },
+    {
+      "id": "u17_qb_052",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Explain what a cipher is.",
+      "correctAnswer": "A cipher is a method used to change (encrypt) data so that only people with the right key can read it.",
+      "explanationAr": "الشيفرة (Cipher) هي الطريقة أو الخوارزمية المستخدمة لتحويل البيانات إلى صورة مشفرة لا يقرأها إلا من يملك المفتاح الصحيح.",
+      "pageRef": 51
+    },
+    {
+      "id": "u17_qb_053",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Give reasons why AES is stronger than DES.",
+      "correctAnswer": "Because AES uses a block size of 128 bits and keys of 128, 192 or 256 bits, making it much harder to break than DES.",
+      "explanationAr": "خوارزمية AES أقوى بكثير من DES لأنها تستخدم كتلة بحجم 128 بت ومفاتيح بطول 128 أو 192 أو 256 بت (مقابل 56 بت فقط في DES)، مما يجعل كسرها أصعب بكثير.",
+      "pageRef": 53
+    },
+    {
+      "id": "u17_qb_054",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Compare between malware and cybercriminals.",
+      "correctAnswer": "Malware is harmful code used to steal data, bypass security or damage a system, while cybercriminals use different types of malware to do bad things online.",
+      "explanationAr": "الـ Malware هي الأداة/الكود الضار نفسه الذي يسرق البيانات أو يخرّب النظام، بينما الـ Cybercriminals هم الأشخاص الذين يستخدمون هذه البرامج لارتكاب جرائم إلكترونية.",
+      "pageRef": 21
+    },
+    {
+      "id": "u17_qb_055",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Compare plaintext and ciphertext.",
+      "correctAnswer": "Plaintext is readable text before encryption, while ciphertext is the secret code created after changing plaintext using encryption.",
+      "explanationAr": "النص العادي (Plaintext) هو النص المقروء قبل التشفير، أما النص المشفر (Ciphertext) فهو الشيفرة السرية الناتجة بعد التشفير.",
+      "pageRef": 49
+    },
+    {
+      "id": "u17_qb_056",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Compare between symmetric encryption and asymmetric encryption.",
+      "correctAnswer": "Symmetric encryption uses the same key to encrypt and decrypt the message, while asymmetric encryption uses a public key to encrypt the message and a private key to decrypt it.",
+      "explanationAr": "التشفير المتماثل يستخدم نفس المفتاح للتشفير وفك التشفير، بينما غير المتماثل يستخدم المفتاح العام (Public Key) للتشفير والمفتاح الخاص (Private Key) لفك التشفير.",
+      "pageRef": 57
+    },
+    {
+      "id": "u17_qb_057",
+      "unit": 17,
+      "lessonId": "u17_l5",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Compare between classical ciphers and modern ciphers.",
+      "correctAnswer": "Classical ciphers change letters or the order of letters in messages, while modern ciphers use keys to encrypt and decrypt messages and are used to protect data on the internet and devices.",
+      "explanationAr": "الشيفرات الكلاسيكية تغيّر الحروف أو ترتيبها، أما الشيفرات الحديثة فتستخدم مفاتيح وخوارزميات رياضية لحماية البيانات على الإنترنت والأجهزة.",
+      "pageRef": 57
+    },
+    {
+      "id": "u17_qb_058",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "tf",
+      "promptEn": "Personal data can only exist online",
+      "correctAnswer": "False",
+      "explanationAr": "غلط — البيانات الشخصية موجودة Offline (في الحياة الحقيقية) و Online (ص 10).",
+      "pageRef": 10
+    },
+    {
+      "id": "u17_qb_059",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "tf",
+      "promptEn": "Ethical Hacking is about exploiting security weaknesses for personal gain.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط — Ethical Hacking هدفه اكتشاف الثغرات وإصلاحها بإذن المالك قبل ما الهاكرز السيئين يستغلوها (ص 10 و 24).",
+      "pageRef": 10
+    },
+    {
+      "id": "u17_qb_060",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "tf",
+      "promptEn": "Ethical hackers are also known as White Hat hackers.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — الكتاب ص 24 بيقول Ethical hacking is when computer experts, known as White Hats, help organizations find and fix weaknesses.",
+      "pageRef": 24
+    },
+    {
+      "id": "u17_qb_061",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "tf",
+      "promptEn": "Trojan Horse pretends to be a legitimate software but lets in harmful malware.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — ده تعريف Trojan Horse في الكتاب ص 22.",
+      "pageRef": 22
+    },
+    {
+      "id": "u17_qb_062",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "tf",
+      "promptEn": "Attackers may aim to damage the reputation of their target as one of their objectives.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — تشويه سمعة الهدف (Damaging the Reputation of the Target) هو الدافع رقم 7 في ص 19.",
+      "pageRef": 19
+    },
+    {
+      "id": "u17_qb_063",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
       "type": "mcq",
-      "tpkCode": "TPK05",
-      "promptEn": "What does a router use to control network traffic?",
-      "promptArHint": "الراوتر بيستخدم إيه عشان يتحكم في حركة البيانات (Traffic Filtering) في الشبكة؟",
+      "promptEn": "What does \"InfoSec\" refer to?",
       "options": [
-        "VPN",
-        "Firewall",
-        "Proxy server",
-        "Access Control List (ACL)"
-      ],
-      "correctAnswer": "D",
-      "explanationAr": "في ص 41 و 45، الراوتر بيستخدم Access Control List (ACL) لعمل Traffic Filtering والتحكم في الأجهزة اللي تقدر تتواصل مع بعض (Standard ACL للتحكم البسيط، و Extended ACL للتحكم التفصيلي).",
-      "pageRef": 41,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u17_q139",
-      "unit": 17,
-      "lessonId": "u17_l4",
-      "type": "mcq",
-      "tpkCode": "TPK05",
-      "promptEn": "What does a VPN provide for remote users?",
-      "promptArHint": "الـ VPN بيوفر إيه للموظفين اللي بيشتغلوا عن بُعد (Remote Users)؟",
-      "options": [
-        "A firewall",
-        "A secure, encrypted connection",
-        "Traffic filtering",
-        "Virus protection"
+        "Information Sector",
+        "Information Security",
+        "Internet Security",
+        "Infrastructure Section"
       ],
       "correctAnswer": "B",
-      "explanationAr": "في ص 43 و 45، أنظمة الـ VPN بتسمح للموظفين عن بُعد بالاتصال الآمن بشبكة الشركة عبر نفق مشفر (Secure encrypted tunnel / connection).",
-      "pageRef": 43,
-      "sourceFlag": "Student Guide"
+      "explanationAr": "في ص 9، Information Security معروفة كمان باختصار \"InfoSec\".",
+      "pageRef": 9
     },
     {
-      "id": "u17_q140",
+      "id": "u17_qb_064",
       "unit": 17,
-      "lessonId": "u17_l4",
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
       "type": "mcq",
-      "tpkCode": "TPK05",
-      "promptEn": "What can firewalls do that routers cannot?",
-      "promptArHint": "إيه اللي الـ Firewall يقدر يعمله ومش بيعمله الراوتر العادي؟",
+      "promptEn": "Which area focuses specifically on protecting digital systems and data from cyber threats?",
       "options": [
-        "Connect networks",
-        "Control data traffic",
-        "Filter harmful content",
-        "Identify malicious behavior"
+        "Information Security",
+        "Physical Security",
+        "Cybersecurity",
+        "Data Management"
       ],
-      "correctAnswer": "D",
-      "explanationAr": "في ص 42 و 45–46، الـ Firewall بيبص أعمق جوه الترافيك نفسه عشان يكتشف السلوك الخبيث (Identify malicious behavior) ويحجبه باستخدام Security Policies متقدمة.",
-      "pageRef": 42,
-      "sourceFlag": "Student Guide"
+      "correctAnswer": "C",
+      "explanationAr": "الأمن السيبراني (Cybersecurity) جزء من InfoSec بس بيركز فقط على حماية الأنظمة الرقمية والشبكات والبيانات من التهديدات السيبرانية (ص 9).",
+      "pageRef": 9
     },
     {
-      "id": "u17_q141",
+      "id": "u17_qb_065",
       "unit": 17,
-      "lessonId": "u17_l4",
-      "type": "tf",
-      "tpkCode": "TPK05",
-      "promptEn": "An Intrusion Detection System (IDS) blocks dangerous traffic in real time.",
-      "promptArHint": "هل نظام اكتشاف التسلل (IDS) بيحجب الترافيك الخطير في الوقت الحقيقي؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الـ IDS بيكتشف التهديدات ويبعت تنبيهات (Alerts) فقط ومش بيحجب الترافيك؛ اللي بيحجب الترافيك في الوقت الحقيقي (Real time) هو الـ IPS (ص 42 و 44).",
-      "pageRef": 42,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u17_q142",
-      "unit": 17,
-      "lessonId": "u17_l4",
-      "type": "tf",
-      "tpkCode": "TPK05",
-      "promptEn": "Proxy servers help keep user identities safe by hiding their information.",
-      "promptArHint": "هل الـ Proxy Servers بتساعد في حماية هوية المستخدمين عن طريق إخفاء بياناتهم؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — في ص 43 و 44، الـ Proxy Server بيفلتر الترافيك، يحجب المواقع غير الآمنة، يوقف هجمات زي DDoS، ويخفي هوية المستخدمين (Hide user identities) عشان يبقوا في أمان.",
-      "pageRef": 43,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u17_q143",
-      "unit": 17,
-      "lessonId": "u17_l4",
-      "type": "complete",
-      "tpkCode": "TPK05",
-      "promptEn": "A __________ provides a secure encrypted tunnel for remote users to connect to an organization's network.",
-      "promptArHint": "أداة بتوفر نفق مشفر آمن للموظفين عن بُعد عشان يتصلوا بشبكة الشركة.",
-      "correctAnswer": "VPN",
-      "acceptedAnswers": [
-        "VPN",
-        "Virtual Private Network",
-        "Virtual Private Network (VPN)"
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "mcq",
+      "promptEn": "Which of the following best describes Application Security?",
+      "options": [
+        "Ensuring devices are protected from threats",
+        "Securing data during network transmission",
+        "Making sure software is safe and can't be easily attacked",
+        "Planning for security incidents"
       ],
-      "explanationAr": "الـ Virtual Private Network (VPN) بتوفر نفق مشفر آمن للموظفين عن بُعد وكمان لربط الفروع بالمقر الرئيسي (ص 43 و 44).",
-      "pageRef": 43,
-      "sourceFlag": "Student Guide"
+      "correctAnswer": "C",
+      "explanationAr": "Application Security هي التأكد إن السوفتوير والبرامج آمنة ومش سهل يتعمل عليها هجوم (ص 9).",
+      "pageRef": 9
     },
     {
-      "id": "u17_q144",
+      "id": "u17_qb_066",
       "unit": 17,
-      "lessonId": "u17_l4",
-      "type": "complete",
-      "tpkCode": "TPK05",
-      "promptEn": "Firewalls use sophisticated __________ applied to network traffic to block dangerous behavior.",
-      "promptArHint": "الـ Firewalls بتطبق ____ متقدمة على الترافيك عشان تحجب السلوك الخطير.",
-      "correctAnswer": "security policies",
-      "acceptedAnswers": [
-        "security policies",
-        "policies"
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "mcq",
+      "promptEn": "Which of the following best describes 'Intellectual Property' in an organization?",
+      "options": [
+        "Financial documents showing company performance",
+        "Data about daily transactions and operations",
+        "Patents, trademarks, and new product plans that give a competitive edge",
+        "Employee personal information"
       ],
-      "explanationAr": "في ص 42 و 44، الـ Firewalls بتستخدم سياسات أمان متقدمة (Sophisticated security policies) لفحص وحجب الترافيك الخبيث.",
-      "pageRef": 42,
-      "sourceFlag": "Student Guide"
+      "correctAnswer": "C",
+      "explanationAr": "الملكية الفكرية بتشمل براءات الاختراع (Patents) والعلامات التجارية (Trademarks) وخطط المنتجات الجديدة اللي بتدي الشركة ميزة تنافسية (ص 11).",
+      "pageRef": 11
+    },
+    {
+      "id": "u17_qb_067",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "mcq",
+      "promptEn": "Which type of malware locks your data and demands payment to unlock it?",
+      "options": [
+        "Adware",
+        "Spyware",
+        "Ransomware",
+        "Worm"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "الـ Ransomware بيقفل البيانات ويطلب فدية لفتحها، وبينتشر عبر Phishing أو ثغرات البرامج (ص 21).",
+      "pageRef": 21
+    },
+    {
+      "id": "u17_qb_068",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Define information security.",
+      "correctAnswer": "Information security is about protecting information and the systems that use, store or send it. It stops unauthorized people from accessing, changing or destroying important information.",
+      "explanationAr": "أمن المعلومات (InfoSec) هو حماية المعلومات والأنظمة التي تستخدمها أو تخزنها أو تنقلها لمنع الوصول أو التعديل أو التدمير غير المصرح به.",
+      "pageRef": 8
+    },
+    {
+      "id": "u17_qb_069",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Define cybersecurity.",
+      "correctAnswer": "Cybersecurity is a part of Information Security that focuses on protecting digital systems, networks and data from cyber threats such as hacking, malware and phishing.",
+      "explanationAr": "الأمن السيبراني جزء من أمن المعلومات يركز تحديداً على حماية الأنظمة الرقمية والشبكات والبيانات من التهديدات السيبرانية كالاختراق والـ Malware والـ Phishing.",
+      "pageRef": 9
+    },
+    {
+      "id": "u17_qb_070",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "What is network security?",
+      "correctAnswer": "Network security is protecting data as it moves through network devices.",
+      "explanationAr": "أمن الشبكات (Network Security) هو حماية البيانات أثناء انتقالها عبر أجهزة الشبكة.",
+      "pageRef": 9
+    },
+    {
+      "id": "u17_qb_071",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "List the different cybersecurity practices.",
+      "correctAnswer": "network security, application security, endpoint security, incident response and ethical hacking.",
+      "explanationAr": "ممارسات الأمن السيبراني الخمس في الكتاب: أمن الشبكات، أمن التطبيقات، أمن الأجهزة الطرفية (Endpoint)، الاستجابة للحوادث (Incident Response)، والاختراق الأخلاقي.",
+      "pageRef": 9
+    },
+    {
+      "id": "u17_qb_072",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "What is the main job of cybersecurity regarding data?",
+      "correctAnswer": "To keep data safe from being accessed, stolen, changed or destroyed without permission.",
+      "explanationAr": "الوظيفة الأساسية للأمن السيبراني هي حماية البيانات من الوصول غير المصرح بيه أو السرقة أو التعديل أو التدمير (ص 10).",
+      "pageRef": 10
+    },
+    {
+      "id": "u17_qb_073",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "What is personal data?",
+      "correctAnswer": "Personal data is any information that can identify you. It can exist both offline and online.",
+      "explanationAr": "البيانات الشخصية هي أي معلومة تحدد هويتك (الاسم، السن، العنوان...) وتوجد في الواقع (Offline) وعلى الإنترنت (Online) معاً.",
+      "pageRef": 10
+    },
+    {
+      "id": "u17_qb_074",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "List the types of organizational data.",
+      "correctAnswer": "traditional data and Internet of Things (IoT) and Big Data",
+      "explanationAr": "تنقسم بيانات المؤسسات إلى نوعين رئيسيين: البيانات التقليدية (معاملات، ملكية فكرية، مالية) وبيانات إنترنت الأشياء والبيانات الضخمة (IoT & Big Data).",
+      "pageRef": 13
+    },
+    {
+      "id": "u17_qb_075",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "List the tracks field of cybersecurity.",
+      "correctAnswer": "Offensive, Defensive and Analysis",
+      "explanationAr": "مسارات مجال الأمن السيبراني الثلاثة: الهجومي (Offensive)، الدفاعي (Defensive)، والتحليلي (Analysis).",
+      "pageRef": 10
+    },
+    {
+      "id": "u17_qb_076",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Define security attacks.",
+      "correctAnswer": "Security attacks are a big problem that can affect people, companies and even entire countries.",
+      "explanationAr": "الهجمات الأمنية تهديد كبير يمكن أن يؤثر على الأفراد والشركات وحتى الدول بالكامل.",
+      "pageRef": 17
+    },
+    {
+      "id": "u17_qb_077",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "What is a hacker?",
+      "correctAnswer": "A hacker is someone who illegally breaks into a system or network to damage it, steal important data or cause harm.",
+      "explanationAr": "المخترق (Hacker) هو شخص يقتحم نظاماً أو شبكة بشكل غير قانوني لإتلافها أو سرقة بيانات مهمة أو إحداث ضرر.",
+      "pageRef": 22
+    },
+    {
+      "id": "u17_qb_078",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "What is ethical hacking?",
+      "correctAnswer": "Ethical hacking is when computer experts known as White Hats use their skills to help organizations find and fix security weaknesses in their networks.",
+      "explanationAr": "الاختراق الأخلاقي هو استخدام خبراء يُعرفون بـ White Hats لمهاراتهم بإذن المؤسسة لاكتشاف الثغرات الأمنية وإصلاحها قبل استغلالها.",
+      "pageRef": 24
+    },
+    {
+      "id": "u17_qb_079",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Give reasons why system administrators and security professionals need to understand hackers.",
+      "correctAnswer": "To protect their systems, because hackers often want to use these systems for illegal activities.",
+      "explanationAr": "يجب على مسؤولي الأنظمة وخبراء الأمان فهم طريقة تفكير وأساليب المخترقين ليتمكنوا من حماية أنظمتهم ومنع استغلالها في أنشطة غير قانونية.",
+      "pageRef": 8
+    },
+    {
+      "id": "u17_qb_080",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Explain application security.",
+      "correctAnswer": "Application security means making sure software is safe and cannot be easily attacked.",
+      "explanationAr": "أمن التطبيقات (Application Security) يهدف للتأكد من أن البرامج والتطبيقات آمنة ولا يسهل اختراقها أو استغلال ثغراتها.",
+      "pageRef": 9
+    },
+    {
+      "id": "u17_qb_081",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Give reasons why incident response is important.",
+      "correctAnswer": "Because it provides plans to handle and recover from security incidents.",
+      "explanationAr": "الاستجابة للحوادث (Incident Response) مهمة لأنها توفر خططاً جاهزة للتعامل السريع مع الحوادث الأمنية والتعافي منها وتقليل الخسائر.",
+      "pageRef": 9
+    },
+    {
+      "id": "u17_qb_082",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Give reasons why organizational data is important.",
+      "correctAnswer": "Because it is used for the company's work, decisions and success.",
+      "explanationAr": "البيانات التنظيمية مهمة جداً لأن الشركة تعتمد عليها في تشغيل أعمالها واتخاذ قراراتها وتحقيق نجاحها واستمرارها.",
+      "pageRef": 11
+    },
+    {
+      "id": "u17_qb_083",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Discuss the motives behind information security attacks.",
+      "correctAnswer": "disrupting business continuity, stealing information, manipulating data, creating fear and chaos and causing financial loss.",
+      "explanationAr": "دوافع الهجمات تشمل: تعطيل استمرارية العمل، سرقة المعلومات، التلاعب بالبيانات، نشر الخوف والفوضى، وإحداث خسائر مالية.",
+      "pageRef": 18
+    },
+    {
+      "id": "u17_qb_084",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Give reasons why attackers use different tools, attack methods and techniques.",
+      "correctAnswer": "To find and use weaknesses in a computer system or security policy.",
+      "explanationAr": "يستخدم المهاجمون أدوات وأساليب متنوعة لاكتشاف الثغرات الموجودة في الأنظمة أو السياسات الأمنية واستغلالها لتحقيق أهدافهم.",
+      "pageRef": 18
+    },
+    {
+      "id": "u17_qb_085",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Describe how attackers choose and achieve their goals.",
+      "correctAnswer": "The attacker's goals depend on what they are thinking, why they want to attack and what tools or skills they have. After knowing their goal they use different tools, attack methods and techniques to exploit weaknesses in a computer system or security policy.",
+      "explanationAr": "يحدد المهاجم هدفه بناءً على دوافعه وأدواته ومهاراته، ثم يختار الأدوات والتقنيات المناسبة لاستغلال نقاط الضعف في النظام أو السياسات الأمنية.",
+      "pageRef": 18
+    },
+    {
+      "id": "u17_qb_086",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Explain why hackers are able to break into systems.",
+      "correctAnswer": "Hackers are smart, have strong computer skills, can understand and change computer software and hardware and know how to find weaknesses in systems.",
+      "explanationAr": "يستطيع المخترقون اختراق الأنظمة لأنهم أذكياء ويملكون مهارات حاسوبية قوية وفهماً عميقاً لتعديل البرامج والعتاد واكتشاف الثغرات.",
+      "pageRef": 22
+    },
+    {
+      "id": "u17_qb_087",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Discuss the characteristics of hackers.",
+      "correctAnswer": "Hackers are smart, have strong computer skills, understand and change computer software and hardware, know how to find weaknesses in systems and enjoy learning about different programming languages and computer systems.",
+      "explanationAr": "من صفات المخترقين: الذكاء، المهارات التقنية العالية في البرمجيات والهاردوير، القدرة على إيجاد الثغرات، وشغفهم بتعلم لغات البرمجة وأنظمة الحاسوب.",
+      "pageRef": 22
+    },
+    {
+      "id": "u17_qb_088",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Give reasons why some hackers attack computer systems.",
+      "correctAnswer": "To damage them, steal important data, cause harm, learn more or steal business data, credit card numbers or email passwords.",
+      "explanationAr": "يهاجم بعض المخترقين الأنظمة لتدميرها أو سرقة بيانات حساسة (مثل بيانات الشركات أو بطاقات الائتمان أو كلمات مرور الإيميل) أو بدافع الفضول والتعلم.",
+      "pageRef": 22
+    },
+    {
+      "id": "u17_qb_089",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Discuss why companies hire ethical hackers and sometimes work with Gray Hats.",
+      "correctAnswer": "By using both they can better protect their systems from all kinds of threats.",
+      "explanationAr": "تستعين الشركات بالـ White Hats وأحياناً بالـ Gray Hats للاستفادة من خبرة الطرفين في اكتشاف الثغرات وحماية أنظمتها من كافة التهديدات.",
+      "pageRef": 24
+    },
+    {
+      "id": "u17_qb_090",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Describe the skills required for an ethical hacker.",
+      "correctAnswer": "An ethical hacker needs strong knowledge of Windows, Unix and Linux, a deep understanding of networking concepts, expertise in security areas, problem solving, communication skills, commitment to security policies and awareness of local laws and standards.",
+      "explanationAr": "المخترق الأخلاقي يحتاج مهارات تقنية (أنظمة Windows/Unix/Linux، الشبكات، الأمان) ومهارات شخصية (حل المشكلات، التواصل، الالتزام بالسياسات والقوانين).",
+      "pageRef": 24
+    },
+    {
+      "id": "u17_qb_091",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Compare the goals of Information Security and Cybersecurity.",
+      "correctAnswer": "Information Security aims to keep information confidential, accurate and available when needed, while Cybersecurity aims to stop attacks that could harm data, mess up systems or cause financial and reputation problems.",
+      "explanationAr": "أمن المعلومات يهدف للحفاظ على سرية ودقة وتوافر المعلومات (CIA)، أما الأمن السيبراني فيهدف لمنع الهجمات الرقمية التي تضر بالبيانات أو السمعة أو تسبب خسائر مالية.",
+      "pageRef": 9
+    },
+    {
+      "id": "u17_qb_092",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Compare between offline identity and online identity.",
+      "correctAnswer": "Offline identity is who you are in real life and how you act at home, school or work, while online identity is how you show yourself online, including your username, nickname and behavior on websites and online communities.",
+      "explanationAr": "الهوية الواقعية (Offline) هي شخصيتك وتصرفاتك في الحياة الحقيقية، أما الهوية الرقمية (Online) فهي صورتك واسمك المستعار وسلوكك على المواقع والإنترنت.",
+      "pageRef": 10
+    },
+    {
+      "id": "u17_qb_093",
+      "unit": 17,
+      "lessonId": "u17_l1",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Discuss the difference between Information Security and Cybersecurity.",
+      "correctAnswer": "Information Security protects information wherever it is stored, including computers, paper or while being sent over the internet, while Cybersecurity is a part of Information Security that focuses only on protecting digital systems, networks and data from cyber threats.",
+      "explanationAr": "أمن المعلومات أعم وأشمل (يحمي المعلومات سواء ورقية أو رقمية أو أثناء النقل)، بينما الأمن السيبراني جزء منه يركز فقط على حماية الأنظمة والبيانات الرقمية.",
+      "pageRef": 9
+    },
+    {
+      "id": "u17_qb_094",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Explain the difference between ethical hackers and black hat hackers.",
+      "correctAnswer": "Ethical hackers always work with the owner's approval, while black hat hackers break into systems without permission.",
+      "explanationAr": "المخترق الأخلاقي (White Hat) يعمل دائماً بموافقة وإذن صاحب النظام لحمايته، بينما الـ Black Hat يخترق الأنظمة بدون إذن لإلحاق الضرر أو السرقة.",
+      "pageRef": 24
+    },
+    {
+      "id": "u17_qb_095",
+      "unit": 17,
+      "lessonId": "u17_l2",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Compare technical skills and non technical skills of an ethical hacker.",
+      "correctAnswer": "Technical skills include strong knowledge of Windows, Unix and Linux, networking concepts, security areas and computer expertise, while non technical skills include the ability to learn and adapt, strong work ethic, problem solving, communication, commitment to security policies and awareness of local laws and standards.",
+      "explanationAr": "المهارات التقنية تشمل إتقان أنظمة التشغيل والشبكات والأمن السيبراني، بينما غير التقنية تشمل سرعة التعلم والتكيف وأخلاقيات العمل وحل المشكلات والتواصل ومعرفة القوانين.",
+      "pageRef": 24
     }
   ]
 }

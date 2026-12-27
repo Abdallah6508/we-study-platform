@@ -506,13 +506,26 @@ export function LessonStudio({
                 <ArrowLeft className="h-4 w-4" />
               </Link>
             ) : (
-              <Link
-                href={`/subjects/${subjectId}`}
-                className="inline-flex items-center gap-1.5 font-medium text-[var(--accent)] hover:underline"
-              >
-                <span>الرجوع لقائمة الوحدات</span>
-                <ArrowLeft className="h-4 w-4" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-2">
+                {unit.questions.length > 0 && (
+                  <Link
+                    href={`/subjects/${subjectId}/quiz?unit=${unit.unitNumber}&mode=practice&limit=0&autostart=1`}
+                    className="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
+                  >
+                    <ClipboardCheck className="h-4 w-4" />
+                    <span>
+                      حل بنك الوحدة {unit.unitNumber} الكامل ({unit.questions.length} سؤال + شرح)
+                    </span>
+                  </Link>
+                )}
+                <Link
+                  href={`/subjects/${subjectId}`}
+                  className="inline-flex items-center gap-1.5 font-medium text-[var(--accent)] hover:underline"
+                >
+                  <span>الرجوع لقائمة الوحدات</span>
+                  <ArrowLeft className="h-4 w-4" />
+                </Link>
+              </div>
             )}
           </nav>
         </div>

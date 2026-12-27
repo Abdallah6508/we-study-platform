@@ -1070,625 +1070,657 @@
   ],
   "questions": [
     {
-      "id": "u18_q001",
+      "id": "u18_qb_001",
       "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "mcq",
-      "promptEn": "Which port does Telnet use by default?",
-      "promptArHint": "إيه البورت الافتراضي اللي بيستخدمه Telnet؟",
-      "correctAnswer": "C",
-      "explanationAr": "بروتوكول Telnet بيستخدم TCP Port 23 افتراضياً (ص 8).",
+      "lessonId": "u18_l4",
       "tpkCode": "TPK22",
-      "options": [
-        "TCP port 80",
-        "TCP port 22",
-        "TCP port 23",
-        "UDP port 53"
-      ],
-      "pageRef": 8
-    },
-    {
-      "id": "u18_q002",
-      "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "mcq",
-      "promptEn": "What is the major security issue with Telnet?",
-      "promptArHint": "إيه المشكلة الأمنية الكبيرة في Telnet؟",
-      "correctAnswer": "C",
-      "explanationAr": "عيب Telnet الخطير إنه بيبعت كل البيانات بما فيها اليوزرنيم والباسوورد كنص واضح Plain Text (ص 8).",
-      "tpkCode": "TPK22",
-      "options": [
-        "It uses a non-standard port",
-        "It encrypts the data",
-        "It sends data in plain text",
-        "It requires special hardware"
-      ],
-      "pageRef": 8
-    },
-    {
-      "id": "u18_q003",
-      "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "mcq",
-      "promptEn": "How many VTY lines do most Cisco devices have by default?",
-      "promptArHint": "كام خط VTY موجود افتراضياً في معظم أجهزة Cisco؟",
-      "correctAnswer": "B",
-      "explanationAr": "معظم أجهزة Cisco فيها 5 خطوط VTY مرقمة من 0 لـ 4 (وبعضها 16) (ص 8).",
-      "tpkCode": "TPK22",
-      "options": [
-        "1",
-        "5",
-        "10",
-        "16"
-      ],
-      "pageRef": 8
-    },
-    {
-      "id": "u18_q004",
-      "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "mcq",
-      "promptEn": "Which command is used to enable Telnet on a Cisco device during VTY line configuration?",
-      "promptArHint": "إيه الأمر اللي بيفعّل Telnet جوه إعدادات خطوط VTY؟",
-      "correctAnswer": "C",
-      "explanationAr": "الأمر `transport input telnet` هو اللي بيفعّل الدخول بـ Telnet على خطوط VTY (ص 9).",
-      "tpkCode": "TPK22",
-      "options": [
-        "exec-timeout 5 0",
-        "login local",
-        "transport input telnet",
-        "enable secret"
-      ],
-      "pageRef": 9
-    },
-    {
-      "id": "u18_q005",
-      "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "mcq",
-      "promptEn": "What is the primary advantage of SSH over Telnet?",
-      "promptArHint": "إيه الميزة الأساسية لـ SSH عن Telnet؟",
-      "correctAnswer": "C",
-      "explanationAr": "SSH بيشفّر البيانات والاتصال فبيحميها من الهاكرز، عكس Telnet اللي بيبعتها Plain Text (ص 8 و 12).",
-      "tpkCode": "TPK22",
-      "options": [
-        "Faster connection speed",
-        "Easier configuration",
-        "Encrypted communication",
-        "No need for client software"
-      ],
-      "pageRef": 8
-    },
-    {
-      "id": "u18_q006",
-      "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "mcq",
-      "promptEn": "Which of the following commands checks if the IOS supports SSH?",
-      "promptArHint": "أي أمر من دول بنفحص بيه هل نسخة الـ IOS بتدعم SSH؟",
-      "correctAnswer": "A",
-      "explanationAr": "الكتاب ص 12 ذكر إننا بنتأكد بدعم الـ IOS للـ SSH بأمرين: `show ip ssh` و `show version`.",
-      "tpkCode": "TPK22",
-      "options": [
-        "show ip ssh",
-        "show ssh version",
-        "crypto key generate rsa",
-        "transport input ssh"
-      ],
-      "pageRef": 12
-    },
-    {
-      "id": "u18_q007",
-      "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "mcq",
-      "promptEn": "What is the function of the domain name in the SSH configuration?",
-      "promptArHint": "إيه وظيفة الـ Domain Name في إعدادات SSH؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ Domain Name مع الـ Hostname بيكوّن الـ Fully Qualified Domain Name (FQDN) اللازم لتسمية وإنشاء مفاتيح RSA (ص 13).",
-      "tpkCode": "TPK22",
-      "options": [
-        "It secures communication between devices",
-        "It helps create the Fully Qualified Domain Name (FQDN) for RSA keys",
-        "It assigns an IP address to the device",
-        "It specifies the encryption level"
-      ],
-      "pageRef": 13
-    },
-    {
-      "id": "u18_q008",
-      "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "mcq",
-      "promptEn": "When configuring the VTY lines for SSH, what command should be used to allow only SSH connections?",
-      "promptArHint": "إيه الأمر اللي بنكتبه على خطوط VTY عشان نسمح باتصالات SSH فقط؟",
-      "correctAnswer": "D",
-      "explanationAr": "الأمر `transport input ssh` بيسمح باتصالات SSH بس على خطوط VTY (ص 13).",
-      "tpkCode": "TPK22",
-      "options": [
-        "login local",
-        "transport input telnet",
-        "exec-timeout 5 0",
-        "transport input ssh"
-      ],
-      "pageRef": 13
-    },
-    {
-      "id": "u18_q009",
-      "unit": 18,
-      "lessonId": "u18_l1",
       "type": "tf",
-      "promptEn": "SSH uses TCP port 22 by default.",
-      "promptArHint": "هل SSH بيستخدم TCP Port 22 افتراضياً؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — SSH بيشتغل على TCP Port 22 افتراضياً (ص 8).",
-      "tpkCode": "TPK22",
-      "pageRef": 8
-    },
-    {
-      "id": "u18_q010",
-      "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "tf",
-      "promptEn": "Telnet is still widely used today for secure communications.",
-      "promptArHint": "هل Telnet لسه مستخدم بكثرة اليوم للاتصالات الآمنة؟",
+      "promptEn": "Port security allows an unlimited number of different source MAC addresses on a port.",
       "correctAnswer": "False",
-      "explanationAr": "غلط — Telnet نادر الاستخدام حالياً لأنه بيبعت البيانات Plain Text، و SSH هو البديل الآمن (ص 8).",
-      "tpkCode": "TPK22",
-      "pageRef": 8
+      "explanationAr": "غلط — الـ Port Security بيحدد حد أقصى لعدد الـ MAC Addresses على البورت (وافتراضياً الحد الأقصى هو 1 فقط) (ص 44 و 46).",
+      "pageRef": 46
     },
     {
-      "id": "u18_q011",
+      "id": "u18_qb_002",
       "unit": 18,
-      "lessonId": "u18_l1",
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
       "type": "tf",
-      "promptEn": "VTY lines allow multiple remote users to connect to a device at the same time.",
-      "promptArHint": "هل خطوط VTY بتسمح لأكتر من مستخدم عن بُعد يتصلوا بالجهاز في نفس الوقت؟",
+      "promptEn": "Port security identifies devices based on the source MAC address of Ethernet frames.",
       "correctAnswer": "True",
-      "explanationAr": "صح — خطوط VTY (زي 0–4 أو 0–15) بتسمح بتعدد الاتصالات المتزامنة (ص 8).",
-      "tpkCode": "TPK22",
-      "pageRef": 8
+      "explanationAr": "صح — السويتش بيفحص الـ Source MAC Address للإطارات الداخلة للمنفذ (ص 42).",
+      "pageRef": 42
     },
     {
-      "id": "u18_q012",
+      "id": "u18_qb_003",
       "unit": 18,
-      "lessonId": "u18_l1",
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
       "type": "tf",
-      "promptEn": "The RSA key size of 2048 bits is recommended for strong security when configuring SSH.",
-      "promptArHint": "هل حجم مفتاح RSA الموصى بيه للأمان القوي هو 2048 بت؟",
+      "promptEn": "Port security violations result in discarding all future incoming traffic on the violated port.",
       "correctAnswer": "True",
-      "explanationAr": "صح — الكتاب ص 13 بيوصي باختيار حجم مفتاح 2048 بت للأمان الجيد (والحد الأدنى لـ SSHv2 هو 768 بت).",
-      "tpkCode": "TPK22",
-      "pageRef": 13
+      "explanationAr": "صح — في الوضع الافتراضي (Shutdown) البورت بيدخل حالة `err-disabled` فيرفض كل الترافيك القادم والخارج (ص 42 و 53).",
+      "pageRef": 53
     },
     {
-      "id": "u18_q013",
+      "id": "u18_qb_004",
       "unit": 18,
-      "lessonId": "u18_l1",
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
       "type": "tf",
-      "promptEn": "Without setting a domain name, the RSA keys cannot be generated properly because the device wouldn't have a complete FQDN.",
-      "promptArHint": "هل بدون تعيين Domain Name مينفعش تتولد مفاتيح RSA صح لأن مفيش FQDN كامل؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — بدون Domain Name مش هيتكون FQDN كامل فمش هتتكوّن مفاتيح RSA صح (ص 13).",
-      "tpkCode": "TPK22",
-      "pageRef": 13
+      "promptEn": "Sticky secure MAC addresses need to be preconfigured for port security.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط — ميزة Sticky MAC بتتعلم العناوين تلقائياً بمجرد دخول أول Frame على البورت من غير كتابتها مسبقاً (ص 53).",
+      "pageRef": 53
     },
     {
-      "id": "u18_q014",
+      "id": "u18_qb_005",
       "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "short",
-      "promptEn": "Explain the significance of setting an \"enable secret\" password before configuring remote access through Telnet.",
-      "promptArHint": "اشرح أهمية تعيين باسوورد \"enable secret\" قبل إعداد الدخول عن بُعد بـ Telnet.",
-      "correctAnswer": "The enable secret password is crucial because it secures access to privileged exec mode on the device.",
-      "explanationAr": "تعيين `enable secret` مهم جداً لأنه بيحمي ويتحكم في الدخول لـ Privileged EXEC Mode لما حد يتصل بالجهاز عبر Telnet (ص 9).",
+      "lessonId": "u18_l4",
       "tpkCode": "TPK22",
-      "pageRef": 9
-    },
-    {
-      "id": "u18_q015",
-      "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "match",
-      "promptEn": "Match VTY lines, SSH, Telnet, and TCP port 22 with their descriptions.",
-      "promptArHint": "وصّل بين VTY lines و SSH و Telnet و TCP port 22 ووصف كل واحد.",
-      "correctAnswer": "1->C (VTY lines), 2->A (SSH), 3->B (Telnet), 4->D (TCP port 22)",
-      "explanationAr": "VTY للدخول عن بُعد، SSH البديل المشفّر لـ Telnet، Telnet بروتوكول غير مشفّر، و TCP port 22 هو بورت SSH (ص 8).",
-      "tpkCode": "TPK22",
-      "matchPairs": [
-        {
-          "left": "VTY lines",
-          "right": "Allow remote access to network devices"
-        },
-        {
-          "left": "SSH",
-          "right": "Encrypted alternative to Telnet"
-        },
-        {
-          "left": "Telnet",
-          "right": "Unencrypted protocol for remote device access"
-        },
-        {
-          "left": "TCP port 22",
-          "right": "Port number used by SSH"
-        }
+      "type": "mcq",
+      "promptEn": "Which command provides the most insight into how port security operates on an interface?",
+      "options": [
+        "show running-config",
+        "show interface status",
+        "show port-security interface",
+        "show security-violations"
       ],
-      "pageRef": 8
+      "correctAnswer": "C",
+      "explanationAr": "الأمر `show port-security interface <if>` بيعرض كل إعدادات وحالة الـ Port Security وعدد الـ MACs والمخالفات (ص 46–48).",
+      "pageRef": 46
     },
     {
-      "id": "u18_q016",
+      "id": "u18_qb_006",
       "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "match",
-      "promptEn": "Match the following SSH configuration steps with their correct descriptions.",
-      "promptArHint": "وصّل كل أمر من أوامر إعداد SSH بوظيفته.",
-      "correctAnswer": "1->C (crypto key generate rsa), 2->A (ip domain-name), 3->B (transport input ssh)",
-      "explanationAr": "crypto key generate rsa يولّد مفاتيح RSA، ip domain-name يضبط النطاق للـ FQDN، transport input ssh يفعّل الدخول المشفر بـ SSH على VTY (ص 12–13).",
+      "lessonId": "u18_l4",
       "tpkCode": "TPK22",
-      "matchPairs": [
-        {
-          "left": "crypto key generate rsa",
-          "right": "Generates the RSA keys"
-        },
-        {
-          "left": "ip domain-name weschools.com",
-          "right": "Configures the domain name for RSA key generation"
-        },
-        {
-          "left": "transport input ssh",
-          "right": "Sets up encrypted authentication for SSH"
-        }
+      "type": "mcq",
+      "promptEn": "Which command is used to recover from an err-disabled state caused by port security violations?",
+      "options": [
+        "recover port-security",
+        "errdisable recovery interval seconds",
+        "no shutdown",
+        "errdisable recovery cause psecure-violation"
       ],
-      "pageRef": 12
+      "correctAnswer": "D",
+      "explanationAr": "لتفعيل الاستعادة التلقائية بنستخدم `errdisable recovery cause psecure-violation` (ص 51).",
+      "pageRef": 51
     },
     {
-      "id": "u18_q017",
+      "id": "u18_qb_007",
       "unit": 18,
-      "lessonId": "u18_l1",
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "mcq",
+      "promptEn": "Which command confirms the \"protect\" mode with a port security state of \"secure-up\"?",
+      "options": [
+        "show port-security",
+        "show secure-status",
+        "show port-status",
+        "show protect"
+      ],
+      "correctAnswer": "A",
+      "explanationAr": "الأمر `show port-security interface <interfacename>` بيعرض الـ Port Status والـ Violation Mode (ص 46).",
+      "pageRef": 46
+    },
+    {
+      "id": "u18_qb_008",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "mcq",
+      "promptEn": "How does the \"protect\" mode handle violation counters?",
+      "options": [
+        "It does not count violating frames.",
+        "It counts and discards violating frames.",
+        "It generates SNMP trap messages for each violation.",
+        "It generates syslog messages for each violation."
+      ],
+      "correctAnswer": "A",
+      "explanationAr": "وضع Protect بيحجب الترافيك المخالف بصمت ومش بيزوّد عداد المخالفات ولا بيبعت رسائل Log/SNMP (ص 52–53).",
+      "pageRef": 52
+    },
+    {
+      "id": "u18_qb_009",
+      "unit": 18,
+      "lessonId": "u18_l5",
+      "tpkCode": "TPK22",
+      "type": "mcq",
+      "promptEn": "Which two commands correctly verify whether port security has been configured on port FastEthernet 0/12 on a switch? (Choose two)",
+      "options": [
+        "SW1# show switchport port-security interface FastEthernet 0/12",
+        "SW1# show switchport port-secure interface FastEthernet 0/12",
+        "SW1# show port-security interface FastEthernet 0/12",
+        "SW1# show running-config"
+      ],
+      "correctAnswer": "C, D",
+      "explanationAr": "للتحقق من إعدادات Port Security على المنفذ Fa0/12 نستخدم الأمرين الصحيحين في Cisco IOS: `show port-security interface FastEthernet 0/12` (C) أو `show running-config` (D)؛ أما A و B فصيغتهما غير صحيحة (لا توجد كلمة switchport بعد show).",
+      "pageRef": 74
+    },
+    {
+      "id": "u18_qb_010",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "mcq",
+      "promptEn": "Which condition does the err-disabled status indicate on an Ethernet interface?",
+      "options": [
+        "There is a duplex mismatch.",
+        "The device at the other end of the connection is powered off.",
+        "The serial interface is disabled.",
+        "The interface is configured with the shutdown command.",
+        "Port security has disabled the interface."
+      ],
+      "correctAnswer": "E",
+      "explanationAr": "حالة `err-disabled` على بورت السويتش بتشير إن الـ Port Security عطّلت المنفذ بسبب مخالفة أمنية (ص 42 و 48).",
+      "pageRef": 48
+    },
+    {
+      "id": "u18_qb_011",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
       "type": "complete",
-      "promptEn": "To secure remote access to a device using Telnet, you must configure a __________ and a __________.",
-      "promptArHint": "لتأمين الدخول عن بُعد بـ Telnet لازم تعدّ ____ و ____.",
-      "correctAnswer": "username; password",
-      "explanationAr": "بننشئ حساب محلي فيه username و password عشان نستخدمه مع `login local` (ص 9).",
-      "tpkCode": "TPK22",
+      "promptEn": "In port security violation modes, the __________ action disables the interface.",
+      "correctAnswer": "Shutdown",
       "acceptedAnswers": [
-        "username; password",
-        "username, password",
-        "username and password",
-        "username password"
+        "shutdown"
       ],
-      "pageRef": 9
+      "explanationAr": "وضع المخالفة `Shutdown` هو الوضع الافتراضي الذي يقوم بتعطيل المنفذ تماماً (err-disabled) عند حدوث مخالفة لـ Port Security.",
+      "pageRef": 53
     },
     {
-      "id": "u18_q018",
+      "id": "u18_qb_012",
       "unit": 18,
-      "lessonId": "u18_l1",
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
       "type": "complete",
-      "promptEn": "The command to disconnect inactive sessions after 5 minutes in a Telnet session is __________.",
-      "promptArHint": "إيه الأمر اللي بيفصل الجلسة الخاملة بعد 5 دقائق؟",
-      "correctAnswer": "exec-timeout 5 0",
-      "explanationAr": "الأمر `exec-timeout 5 0` (أو `exec-timeout 5`) بيفصل الجلسات غير النشطة بعد 5 دقائق (ص 9).",
-      "tpkCode": "TPK22",
+      "promptEn": "When a port is in an err-disabled state due to a port security violation, it must be manually shut down and then __________.",
+      "correctAnswer": "Enabled",
       "acceptedAnswers": [
-        "exec-timeout 5 0",
-        "exec-timeout 5"
+        "enabled"
       ],
-      "pageRef": 9
+      "explanationAr": "لإعادة تشغيل منفذ دخل في حالة `err-disabled` يدوياً، يجب أولاً تنفيذ `shutdown` ثم إعادة تفعيله (Enabled) بأمر `no shutdown`.",
+      "pageRef": 53
     },
     {
-      "id": "u18_q019",
+      "id": "u18_qb_013",
       "unit": 18,
-      "lessonId": "u18_l1",
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
       "type": "complete",
-      "promptEn": "The command to generate RSA keys on a device is __________.",
-      "promptArHint": "إيه الأمر اللي بيولّد مفاتيح RSA على جهاز Cisco؟",
-      "correctAnswer": "crypto key generate rsa",
-      "explanationAr": "الأمر هو `crypto key generate rsa` في Global Config Mode (ص 13).",
-      "tpkCode": "TPK22",
+      "promptEn": "The command used to automatically recover from an err-disabled state caused by port security violations is __________.",
+      "correctAnswer": "errdisable recovery cause psecure-violation",
       "acceptedAnswers": [
-        "crypto key generate rsa"
+        "errdisable recovery cause psecure-violation"
       ],
-      "pageRef": 13
+      "explanationAr": "الأمر `errdisable recovery cause psecure-violation` يجعل السويتش يستعيد المنفذ تلقائياً بعد انتهاء المهلة المحددة من حالة err-disabled الناتجة عن Port Security.",
+      "pageRef": 57
     },
     {
-      "id": "u18_q020",
+      "id": "u18_qb_014",
       "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "short",
-      "promptEn": "Refer to the exhibit:\nRouter>enable\nRouter#configure terminal\nRouter(config)#username WE secret Admin\nRouter(config)#ip domain-name weschools.com\nRouter(config)#line vty 0 15\nRouter(config-line)#login local\nRouter(config-line)#transport input ssh\n\nThis is a brand new Router; the administrator configured a remote connection for 16 vty lines using SSH. Will SSH work on this Router? Why (3 reasons are required)?",
-      "promptArHint": "بص على الإعدادات دي لراوتر جديد: هل SSH هيشتغل؟ وليه (اذكر 3 أسباب)؟",
-      "correctAnswer": "No, SSH will not work on this router because: 1) No Hostname is configured (still default 'Router'); 2) No RSA keys are generated (crypto key generate rsa); 3) No enable secret password is configured.",
-      "explanationAr": "لأ مش هيشتغل! لأن في 3 حاجات ناقصة من خطوات إعداد SSH (ص 13–14): مفيش Hostname متغيّر عن الاسم الافتراضي Router، ومفيش مفاتيح RSA اتعملت (`crypto key generate rsa`)، ومفيش `enable secret`.",
+      "lessonId": "u18_l4",
       "tpkCode": "TPK22",
-      "pageRef": 14
+      "type": "complete",
+      "promptEn": "The primary action taken in the \"shutdown\" violation mode is to change the port to an __________ state.",
+      "correctAnswer": "Err-disabled",
+      "acceptedAnswers": [
+        "err-disabled"
+      ],
+      "explanationAr": "في وضع `shutdown` يتحول المنفذ فوراً إلى حالة `Err-disabled` ويتوقف عن تمرير أي ترافيك.",
+      "pageRef": 55
     },
     {
-      "id": "u18_q021",
+      "id": "u18_qb_015",
       "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "short",
-      "promptEn": "Refer to the show running-config output:\nip ssh version 1\nip domain-name weschools.com\n\nIn your opinion, why is this device running SSH v1, although the IOS supports both version 1 and version 2?",
-      "promptArHint": "بص على ناتج show running-config: ليه الجهاز شغال على SSH v1 رغم إن الـ IOS بيدعم الإصدارين 1 و 2؟",
-      "correctAnswer": "Because the RSA key size is less than 768 bits (the minimum required for SSHv2), and/or SSH version 1 is explicitly configured.",
-      "explanationAr": "حسب كتاب الطالب (ص 12–13)، عشان الجهاز يشتغل على SSHv2 لازم حجم مفتاح الـ RSA يكون على الأقل 768 بت (لو أقل من 768 بت بيشتغل على SSHv1)، بالإضافة لوجود الأمر `ip ssh version 1` في الإعدادات.",
+      "lessonId": "u18_l4",
       "tpkCode": "TPK22",
-      "pageRef": 13,
-      "sourceFlag": "في بنك الأسئلة الرسمي طُبعت الإجابة بـ 'Because the rsa key bis is less than 512' (خطأ مطبعي في كلمة bits ورقم 512)، بينما كتاب الطالب ص 12–13 يذكر صراحةً أن الحد الأدنى لتفعيل SSHv2 هو 768 بت."
+      "type": "complete",
+      "promptEn": "The port security state \"secure-up\" in \"protect\" mode indicates that the port continues to __________ good traffic.",
+      "correctAnswer": "Forward",
+      "acceptedAnswers": [
+        "forward"
+      ],
+      "explanationAr": "حالة `secure-up` في وضع `protect` تعني أن المنفذ لا يزال يعمل ويمرر (`Forward`) الترافيك السليم القادم من عناوين MAC المصرح بها فقط.",
+      "pageRef": 53
     },
     {
-      "id": "u18_q022",
+      "id": "u18_qb_016",
       "unit": 18,
-      "lessonId": "u18_l1",
-      "type": "short",
-      "promptEn": "Refer to the show running-config output:\nline vty 0\n exec-timeout 2 0\n login local\n transport input ssh\nline vty 1 4\n login\n\nIn your opinion, how many remote connections using SSH can be opened at the same time on this device? How long can each connection stay open without activity?",
-      "promptArHint": "من ناتج الإعدادات دي: كام جلسة SSH تقدر تتفتح في نفس الوقت؟ ولمدة قد إيه تفضل مفتوحة بدون نشاط؟",
-      "correctAnswer": "Only one connection, because the admin configured 'transport input ssh' on line vty 0 only (one line). The connection can remain open for only 2 minutes without activity (exec-timeout 2 0).",
-      "explanationAr": "جلسة SSH واحدة بس لأن المدير فعّل `transport input ssh` على `line vty 0` فقط (خط واحد)، وتفضل مفتوحة دقيقتين فقط بدون نشاط بسبب `exec-timeout 2 0` (ص 9 و 13).",
+      "lessonId": "u18_l3",
       "tpkCode": "TPK22",
-      "pageRef": 9
+      "type": "complete",
+      "promptEn": "Port security identifies devices based on their __________ addresses.",
+      "correctAnswer": "MAC",
+      "acceptedAnswers": [
+        "mac"
+      ],
+      "explanationAr": "تعتمد ميزة Port Security في السويتش على عنوان الـ MAC (الطبقة الثانية) للتعرف على الأجهزة المسموح لها بالاتصال بالمنفذ.",
+      "pageRef": 34
     },
     {
-      "id": "u18_q023",
+      "id": "u18_qb_017",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "complete",
+      "promptEn": "The err-disabled status on an Ethernet interface can indicate that port security has __________ the interface.",
+      "correctAnswer": "Disabled",
+      "acceptedAnswers": [
+        "disabled"
+      ],
+      "explanationAr": "ظهور حالة `err-disabled` على منفذ Ethernet يشير غالباً إلى أن ميزة Port Security قامت بتعطيل (`Disabled`) المنفذ بسبب مخالفة أمنية.",
+      "pageRef": 42
+    },
+    {
+      "id": "u18_qb_018",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "complete",
+      "promptEn": "The port security violation mode that assists with troubleshooting by keeping a count of violations is __________.",
+      "correctAnswer": "Restrict",
+      "acceptedAnswers": [
+        "restrict"
+      ],
+      "explanationAr": "وضع `Restrict` يرفض الإطارات المخالفة، يرسل تنبيهات Syslog/SNMP، ويزيد عدّاد المخالفات لمساعدة المهندس في استكشاف الأخطاء (Troubleshooting) دون إغلاق المنفذ.",
+      "pageRef": 52
+    },
+    {
+      "id": "u18_qb_019",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "complete",
+      "promptEn": "The port security violation mode that allows traffic from valid MAC addresses to pass while blocking traffic from invalid MAC addresses is __________.",
+      "correctAnswer": "Protect",
+      "acceptedAnswers": [
+        "protect"
+      ],
+      "explanationAr": "وضع `Protect` يسمح بمرور الترافيك من عناوين MAC الصحيحة ويحجب إطارات MAC غير المصرح بها بصمت بدون إرسال تنبيهات أو زيادة عداد المخالفات.",
+      "pageRef": 53
+    },
+    {
+      "id": "u18_qb_020",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "complete",
+      "promptEn": "The command that saves learned MAC addresses in the switch configuration as devices connect is __________.",
+      "correctAnswer": "switchport port-security mac-address sticky",
+      "acceptedAnswers": [
+        "switchport port-security mac-address sticky"
+      ],
+      "explanationAr": "الأمر `switchport port-security mac-address sticky` يجعل السويتش يتعلم عناوين MAC تلقائياً ويحفظها داخل ملف الإعدادات (`running-config`).",
+      "pageRef": 55
+    },
+    {
+      "id": "u18_qb_021",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "complete",
+      "promptEn": "By default, port security handles a violation by __________ the violating frames.",
+      "correctAnswer": "Discarding",
+      "acceptedAnswers": [
+        "discarding"
+      ],
+      "explanationAr": "عند حدوث مخالفة Port Security، السلوك الأساسي هو تجاهل وإسقاط (`Discarding`) الإطارات المخالفة لمنع الجهاز غير المصرح له من الوصول.",
+      "pageRef": 53
+    },
+    {
+      "id": "u18_qb_022",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "complete",
+      "promptEn": "The feature that reduces the effort of finding the MAC address of each device is called __________.",
+      "correctAnswer": "Sticky secure MAC addresses",
+      "acceptedAnswers": [
+        "sticky secure mac addresses"
+      ],
+      "explanationAr": "ميزة Sticky secure MAC addresses توفر على مدير الشبكة عناء جمع وكتابة عنوان MAC لكل جهاز يدوياً لأن السويتش يتعلمها ويحفظها تلقائياً.",
+      "pageRef": 44
+    },
+    {
+      "id": "u18_qb_023",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "What is the primary criterion for port security to identify devices?",
+      "correctAnswer": "Port security identifies devices based on the source MAC address of Ethernet frames.",
+      "explanationAr": "بتتعرف على الأجهزة بناءً على عنوان الـ Source MAC Address في إطارات الإيثرنت (ص 42).",
+      "pageRef": 42
+    },
+    {
+      "id": "u18_qb_024",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "What is the purpose of using the \"sticky learn\" feature in port security?",
+      "correctAnswer": "The \"sticky learn\" feature dynamically learns source MAC addresses and adds them to the running configuration, making configuration easier.",
+      "explanationAr": "بتخلي السويتش يتعلم عناوين الـ MAC تلقائياً ويضيفها للـ running-config بدل ما تكتبها يدوياً، وبنحفظها بـ `write memory` (ص 53).",
+      "pageRef": 53
+    },
+    {
+      "id": "u18_qb_025",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "What are the default actions taken upon a security violation in port security?",
+      "correctAnswer": "The default actions include protect, restrict, or shutdown, depending on the configuration.",
+      "explanationAr": "في 3 أوضاع للمخالفة هما `protect` و `restrict` و `shutdown`، والوضع الافتراضي (Default) حسب الكتاب ص 53 هو `shutdown` اللي بيعطّل المنفذ ويحطه في حالة `err-disabled`.",
+      "pageRef": 53
+    },
+    {
+      "id": "u18_qb_026",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Refer to the exhibit. A network engineer started to configure port security on a new switch. These requirements must be met: • MAC addresses must be learned dynamically. Log messages must be generated without disabling the interface when unwanted traffic is seen.",
+      "correctAnswer": "SW(config-if)#switchport port-security mac-address sticky SW(config-if)#switchport port-security violation restrict",
+      "explanationAr": "لتعلم عناوين MAC تلقائياً نستخدم `switchport port-security mac-address sticky`، ولتوليد رسائل سجل (Log) بدون إغلاق المنفذ نستخدم `switchport port-security violation restrict`.",
+      "pageRef": 53
+    },
+    {
+      "id": "u18_qb_027",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Refer to the exhibit. Which port security violation mode is configured on interface Fa0/1?",
+      "correctAnswer": "Shutdown",
+      "explanationAr": "وضع المخالفة الافتراضي على منافذ Cisco عند تفعيل Port Security بدون تحديد وضع آخر هو `Shutdown` (ويظهر في مخرجات الأمر `show port-security interface`).",
+      "pageRef": 53
+    },
+    {
+      "id": "u18_qb_028",
       "unit": 18,
       "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
+      "type": "tf",
+      "promptEn": "A UPS is primarily used to protect network devices from unauthorized access.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط — الـ UPS بيحمي الأجهزة من انقطاع وتذبذب الكهرباء مش من الوصول غير المصرح بيه (ص 20).",
+      "pageRef": 20
+    },
+    {
+      "id": "u18_qb_029",
+      "unit": 18,
+      "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
+      "type": "tf",
+      "promptEn": "Video surveillance systems should be installed in critical areas like server rooms and data centers to monitor activity.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — الكتاب ص 20 بيأكد وضع كاميرات CCTV في Server Rooms و Data Centers وأماكن الراوترات والسويتشات.",
+      "pageRef": 20
+    },
+    {
+      "id": "u18_qb_030",
+      "unit": 18,
+      "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
+      "type": "tf",
+      "promptEn": "Biometrics provide a higher level of security because they rely on unique physical traits, such as fingerprints.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — الاعتماد على البصمة أو الوجه بيسمح للمصرح لهم فقط بالدخول ويقلل خطر الاختراق (ص 20).",
+      "pageRef": 20
+    },
+    {
+      "id": "u18_qb_031",
+      "unit": 18,
+      "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
+      "type": "tf",
+      "promptEn": "A Layer 2 switch requires an IP address for remote management, but it does not route traffic between networks.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — بنديله IP عبر SVI عشان نديره بـ Telnet أو SSH رغم إنه مش بيعمل Routing زي الراوتر (ص 24).",
+      "pageRef": 24
+    },
+    {
+      "id": "u18_qb_032",
+      "unit": 18,
+      "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
+      "type": "tf",
+      "promptEn": "The command service password-encryption encrypts all passwords stored on a Cisco device to enhance security.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — الأمر ده بيشفّر كل الباسووردات على النظام عشان متظهرش واضحة (ص 23–24).",
+      "pageRef": 23
+    },
+    {
+      "id": "u18_qb_033",
+      "unit": 18,
+      "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
+      "type": "tf",
+      "promptEn": "Privilege levels on Cisco devices range from 0 to 10, with 10 being the highest level of access.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط — مستويات الصلاحيات في Cisco بتتراوح من 0 إلى 15، وأعلى مستوى هو 15 (ص 21–22).",
+      "pageRef": 21
+    },
+    {
+      "id": "u18_qb_034",
+      "unit": 18,
+      "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
       "type": "mcq",
       "promptEn": "Which of the following is the primary purpose of physical barriers like fences and gates in network security?",
-      "promptArHint": "إيه الهدف الأساسي من الحواجز المادية زي الأسوار والبوابات في أمن الشبكات؟",
-      "correctAnswer": "B",
-      "explanationAr": "الأسوار والبوابات هي خط الدفاع الأول لمنع الوصول المادي غير المصرح به لأجهزة الشبكة (ص 19).",
-      "tpkCode": "TPK21",
       "options": [
         "To monitor network traffic",
         "To prevent unauthorized access to network devices",
         "To control temperature in server rooms",
         "To increase network speed"
       ],
+      "correctAnswer": "B",
+      "explanationAr": "الأسوار والبوابات هي خط الدفاع الأول لمنع الوصول المادي غير المصرح به لأجهزة الشبكة (ص 19).",
       "pageRef": 19
     },
     {
-      "id": "u18_q024",
+      "id": "u18_qb_035",
       "unit": 18,
       "lessonId": "u18_l2",
-      "type": "mcq",
-      "promptEn": "What kind of system uses unique physical characteristics like fingerprints or facial recognition to secure access?",
-      "promptArHint": "أي نظام أمان بيستخدم صفات جسدية فريدة زي البصمة أو التعرف على الوجه؟",
-      "correctAnswer": "C",
-      "explanationAr": "الأنظمة البيومترية (Biometrics) بتستخدم صفات فريدة زي البصمات والوجه للتحكم في الدخول (ص 20).",
       "tpkCode": "TPK21",
-      "options": [
-        "Video surveillance",
-        "Power supply systems",
-        "Biometrics",
-        "Alarm systems"
-      ],
-      "pageRef": 20
-    },
-    {
-      "id": "u18_q025",
-      "unit": 18,
-      "lessonId": "u18_l2",
-      "type": "mcq",
-      "promptEn": "Which type of equipment is used to protect network devices from power outages and ensure continuous operation?",
-      "promptArHint": "أي جهاز بيحمي أجهزة الشبكة من انقطاع الكهرباء ويضمن استمرار عملها؟",
-      "correctAnswer": "B",
-      "explanationAr": "جهاز UPS (Uninterruptible Power Supply) يحمي السيرفرات والراوترات والسويتشات من انقطاع وتذبذب الكهرباء (ص 20).",
-      "tpkCode": "TPK21",
-      "options": [
-        "CCTV",
-        "UPS (Uninterruptible Power Supply)",
-        "Biometrics",
-        "Firewalls"
-      ],
-      "pageRef": 20
-    },
-    {
-      "id": "u18_q026",
-      "unit": 18,
-      "lessonId": "u18_l2",
       "type": "mcq",
       "promptEn": "What action should video surveillance systems trigger if unusual movement is detected in a secure area?",
-      "promptArHint": "إيه الإجراء اللي بتعمله أنظمة المراقبة بالفيديو لو رصدت حركة مشبوهة؟",
-      "correctAnswer": "C",
-      "explanationAr": "أنظمة المراقبة بالفيديو (CCTV) بترصد الحركة غير المعتادة وتفعّل الإنذار (Trigger an alarm) لمنع العبث بالأجهزة (ص 20).",
-      "tpkCode": "TPK21",
       "options": [
         "Send an email alert",
         "Activate fire suppression systems",
         "Trigger an alarm",
         "Log the incident without notification"
       ],
+      "correctAnswer": "C",
+      "explanationAr": "أنظمة المراقبة بالفيديو (CCTV) بترصد الحركة غير المعتادة وتفعّل الإنذار (Trigger an alarm) لمنع العبث بالأجهزة (ص 20).",
       "pageRef": 20
     },
     {
-      "id": "u18_q027",
+      "id": "u18_qb_036",
       "unit": 18,
       "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
       "type": "mcq",
       "promptEn": "Which of the following is NOT a purpose of alarm systems in network security?",
-      "promptArHint": "أي اختيار مش من وظائف أنظمة الإنذار (Alarm Systems) في أمن الشبكات؟",
-      "correctAnswer": "B",
-      "explanationAr": "أنظمة الإنذار بتحمي مادياً وتنبه فرق الأمن للاختراقات، لكن ملهاش علاقة بمراقبة استهلاك الـ Bandwidth (ص 20).",
-      "tpkCode": "TPK21",
       "options": [
         "Alerting security teams to breaches",
         "Monitoring bandwidth usage",
         "Preventing unauthorized access",
         "Responding to physical security breaches"
       ],
+      "correctAnswer": "B",
+      "explanationAr": "أنظمة الإنذار بتحمي مادياً وتنبه فرق الأمن للاختراقات، لكن ملهاش علاقة بمراقبة استهلاك الـ Bandwidth (ص 20).",
       "pageRef": 20
     },
     {
-      "id": "u18_q028",
+      "id": "u18_qb_037",
       "unit": 18,
       "lessonId": "u18_l2",
-      "type": "mcq",
-      "promptEn": "What is the primary goal of logical security in a network?",
-      "promptArHint": "إيه الهدف الأساسي من الأمن المنطقي (Logical Security) في الشبكة؟",
-      "correctAnswer": "B",
-      "explanationAr": "الأمن المنطقي معناه حماية داخل نظام الكمبيوتر أو الشبكة من الهجمات الأونلاين عبر الباسووردات القوية والصلاحيات (ص 21).",
       "tpkCode": "TPK21",
-      "options": [
-        "Protecting the physical components of the network",
-        "Protecting the inside of a computer system or network from online attacks",
-        "Monitoring network traffic for suspicious activity",
-        "Ensuring network devices are physically secure"
+      "type": "complete",
+      "promptEn": "A critical benefit of using biometric security is that it reduces the risk of by ensuring that only authorized personnel can access secure areas",
+      "correctAnswer": "unauthorized access",
+      "acceptedAnswers": [
+        "unauthorized access"
       ],
-      "pageRef": 21
-    },
-    {
-      "id": "u18_q029",
-      "unit": 18,
-      "lessonId": "u18_l2",
-      "type": "mcq",
-      "promptEn": "In Cisco devices, which privilege level grants the highest level of control over the device?",
-      "promptArHint": "في أجهزة Cisco، أي مستوى صلاحيات بيدي أعلى تحكم في الجهاز؟",
-      "correctAnswer": "D",
-      "explanationAr": "المستوى 15 (Privileged EXEC Mode) هو أعلى مستوى صلاحيات في أجهزة Cisco (ص 21–22).",
-      "tpkCode": "TPK21",
-      "options": [
-        "0",
-        "5",
-        "10",
-        "15"
-      ],
-      "pageRef": 22
-    },
-    {
-      "id": "u18_q030",
-      "unit": 18,
-      "lessonId": "u18_l2",
-      "type": "mcq",
-      "promptEn": "What command is used to require both a username and password when accessing a Cisco device through the console port?",
-      "promptArHint": "إيه الأمر اللي بيطلب يوزرنيم وباسوورد معاً عند الدخول من منفذ الكونسول؟",
-      "correctAnswer": "B",
-      "explanationAr": "الأمر `login local` جوه `line console 0` بيطلب اليوزرنيم والباسوورد المحليين اللي أنشأتهم (ص 23–24).",
-      "tpkCode": "TPK21",
-      "options": [
-        "exec-timeout",
-        "login local",
-        "service password-encryption",
-        "line console 0"
-      ],
-      "pageRef": 23
-    },
-    {
-      "id": "u18_q031",
-      "unit": 18,
-      "lessonId": "u18_l2",
-      "type": "mcq",
-      "promptEn": "Why is it important not to use VLAN 1 for managing a switch?",
-      "promptArHint": "ليه مهم منستخدمش VLAN 1 لإدارة السويتش؟",
-      "correctAnswer": "B",
-      "explanationAr": "لأن VLAN 1 هي الـ Default VLAN اللي كل البورتات تبعها افتراضياً، فبتبقى هدف سهل للمهاجمين (ص 25).",
-      "tpkCode": "TPK21",
-      "options": [
-        "VLAN 1 is used for routing",
-        "VLAN 1 is not secure because it is the default VLAN",
-        "VLAN 1 is too slow for management purposes",
-        "VLAN 1 does not support IP addressing"
-      ],
-      "pageRef": 25
-    },
-    {
-      "id": "u18_q032",
-      "unit": 18,
-      "lessonId": "u18_l2",
-      "type": "mcq",
-      "promptEn": "Which command is used to log out a user from the console port after a period of inactivity?",
-      "promptArHint": "إيه الأمر اللي بيخرج المستخدم من الكونسول تلقائياً بعد فترة خمول؟",
-      "correctAnswer": "B",
-      "explanationAr": "الأمر `exec-timeout` بيخرج أي مستخدم خامل من جلسة الكونسول بعد المدة المحددة (ص 23–24).",
-      "tpkCode": "TPK21",
-      "options": [
-        "service password-encryption",
-        "exec-timeout",
-        "line console 0",
-        "login local"
-      ],
-      "pageRef": 23
-    },
-    {
-      "id": "u18_q033",
-      "unit": 18,
-      "lessonId": "u18_l2",
-      "type": "tf",
-      "promptEn": "A UPS is primarily used to protect network devices from unauthorized access.",
-      "promptArHint": "هل الـ UPS بيُستخدم أساساً لحماية أجهزة الشبكة من الوصول غير المصرح به؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الـ UPS بيحمي الأجهزة من انقطاع وتذبذب الكهرباء مش من الوصول غير المصرح بيه (ص 20).",
-      "tpkCode": "TPK21",
+      "explanationAr": "الـ Biometrics بتقلل خطر الوصول غير المصرح به (unauthorized access) (ص 20).",
       "pageRef": 20
     },
     {
-      "id": "u18_q034",
+      "id": "u18_qb_038",
       "unit": 18,
       "lessonId": "u18_l2",
-      "type": "tf",
-      "promptEn": "Video surveillance systems should be installed in critical areas like server rooms and data centers to monitor activity.",
-      "promptArHint": "هل كاميرات المراقبة لازم تتركب في الأماكن الحساسة زي غرف السيرفرات ومراكز البيانات؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — الكتاب ص 20 بيأكد وضع كاميرات CCTV في Server Rooms و Data Centers وأماكن الراوترات والسويتشات.",
       "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "Alarms can be set up to alert security teams via or trigger loud sounds when a breach occurs",
+      "correctAnswer": "email alerts",
+      "acceptedAnswers": [
+        "email alerts"
+      ],
+      "explanationAr": "في ص 20: مختلف أنواع الإنذارات زي الأصوات العالية أو تنبيهات الإيميل (email alerts).",
       "pageRef": 20
     },
     {
-      "id": "u18_q035",
+      "id": "u18_qb_039",
       "unit": 18,
       "lessonId": "u18_l2",
-      "type": "tf",
-      "promptEn": "Biometrics provide a higher level of security because they rely on unique physical traits, such as fingerprints.",
-      "promptArHint": "هل القياسات الحيوية (Biometrics) بتوفر أمان عالي لأنها تعتمد على سمات جسدية فريدة زي البصمات؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — الاعتماد على البصمة أو الوجه بيسمح للمصرح لهم فقط بالدخول ويقلل خطر الاختراق (ص 20).",
       "tpkCode": "TPK21",
-      "pageRef": 20
-    },
-    {
-      "id": "u18_q036",
-      "unit": 18,
-      "lessonId": "u18_l2",
-      "type": "tf",
-      "promptEn": "A Layer 2 switch requires an IP address for remote management, but it does not route traffic between networks.",
-      "promptArHint": "هل سويتش Layer 2 بيحتاج IP للإدارة عن بُعد رغم إنه مش بيعمل Routing بين الشبكات؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — بنديله IP عبر SVI عشان نديره بـ Telnet أو SSH رغم إنه مش بيعمل Routing زي الراوتر (ص 24).",
-      "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "To manage a Layer 2 switch remotely, you must assign it an IP address through a .",
+      "correctAnswer": "Switch Virtual Interface (SVI)",
+      "acceptedAnswers": [
+        "switch virtual interface (svi)",
+        "Switch Virtual Interface",
+        "SVI"
+      ],
+      "explanationAr": "بندي السويتش IP عبر واجهة Switch Virtual Interface (SVI) زي interface vlan 99 (ص 24).",
       "pageRef": 24
     },
     {
-      "id": "u18_q037",
+      "id": "u18_qb_040",
       "unit": 18,
       "lessonId": "u18_l2",
-      "type": "tf",
-      "promptEn": "The command service password-encryption encrypts all passwords stored on a Cisco device to enhance security.",
-      "promptArHint": "هل الأمر service password-encryption بيشفّر كل الباسووردات المخزنة على جهاز Cisco؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — الأمر ده بيشفّر كل الباسووردات على النظام عشان متظهرش واضحة (ص 23–24).",
       "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "The command to configure the console port to require a password is",
+      "correctAnswer": "line console 0.",
+      "acceptedAnswers": [
+        "line console 0."
+      ],
+      "explanationAr": "بعد كتابة `password <pw>` في `line con 0` بنكتب `login` لتفعيل طلب الباسوورد عند الدخول (ص 23).",
       "pageRef": 23
     },
     {
-      "id": "u18_q038",
+      "id": "u18_qb_041",
       "unit": 18,
       "lessonId": "u18_l2",
-      "type": "tf",
-      "promptEn": "Privilege levels on Cisco devices range from 0 to 10, with 10 being the highest level of access.",
-      "promptArHint": "هل مستويات الصلاحيات في Cisco بتتراوح من 0 إلى 10 وأعلاها 10؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — مستويات الصلاحيات في Cisco بتتراوح من 0 إلى 15، وأعلى مستوى هو 15 (ص 21–22).",
       "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "A __________ is used to protect network devices from power outages and ensure continuous operation",
+      "correctAnswer": "UPS (Uninterruptible Power Supply)",
+      "acceptedAnswers": [
+        "ups (uninterruptible power supply)",
+        "UPS",
+        "Uninterruptible Power Supply"
+      ],
+      "explanationAr": "جهاز الـ UPS (مزود الطاقة غير المنقطع) يحمي أجهزة الشبكة من انقطاع الكهرباء وتذبذب التيار ويضمن استمرار العمل دون تلف أو فقدان بيانات.",
+      "pageRef": 20
+    },
+    {
+      "id": "u18_qb_042",
+      "unit": 18,
+      "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "Systems that use unique physical characteristics such as fingerprints or facial recognition are called __________ systems.",
+      "correctAnswer": "Biometric",
+      "acceptedAnswers": [
+        "biometric"
+      ],
+      "explanationAr": "الأنظمة البيومترية (`Biometric`) تعتمد على السمات الجسدية الفريدة مثل بصمة الإصبع أو التعرف على الوجه للتحكم في الدخول الفيزيائي.",
+      "pageRef": 20
+    },
+    {
+      "id": "u18_qb_043",
+      "unit": 18,
+      "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "The primary goal of logical security is to protect the inside of a computer system or network from __________ attacks.",
+      "correctAnswer": "Online",
+      "acceptedAnswers": [
+        "online"
+      ],
+      "explanationAr": "الأمان المنطقي (Logical Security) يركز على حماية الأنظمة والشبكات من الداخل ضد الهجمات الإلكترونية عبر الشبكة (`Online` attacks).",
       "pageRef": 21
     },
     {
-      "id": "u18_q039",
+      "id": "u18_qb_044",
       "unit": 18,
       "lessonId": "u18_l2",
-      "type": "match",
-      "promptEn": "Match the following physical security measures with their descriptions.",
-      "promptArHint": "وصّل كل وسيلة أمن مادي بوصفها الصح.",
-      "correctAnswer": "1->C (Biometrics), 2->D (Fencing), 3->A (UPS), 4->B (Video Surveillance)",
-      "explanationAr": "Biometrics سمات جسدية فريدة، Fencing حاجز مادي، UPS للحماية من انقطاع الكهرباء، Video Surveillance لمراقبة المناطق (ص 19–20).",
       "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "In Cisco devices, privilege level __________ grants the highest level of control over the device.",
+      "correctAnswer": "15",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "explanationAr": "في أجهزة Cisco، مستوى الصلاحية `15` (Privilege Level 15) يمنح أعلى صلاحية وتحكم كامل في إعدادات الجهاز.",
+      "pageRef": 21
+    },
+    {
+      "id": "u18_qb_045",
+      "unit": 18,
+      "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "The Cisco command used to require both a username and password when accessing a device through the console port is __________.",
+      "correctAnswer": "login local",
+      "acceptedAnswers": [
+        "login local"
+      ],
+      "explanationAr": "الأمر `login local` تحت `line console 0` يُلزم المستخدم بإدخال اسم مستخدم وكلمة مرور من قاعدة البيانات المحلية على الجهاز.",
+      "pageRef": 23
+    },
+    {
+      "id": "u18_qb_046",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "VLAN __________ should not be used for switch management because it is the default VLAN and is less secure.",
+      "correctAnswer": "1",
+      "acceptedAnswers": [
+        "1"
+      ],
+      "explanationAr": "VLAN `1` هي الـ VLAN الافتراضية لكل المنافذ على السويتش، لذلك استخدامها للإدارة يسهل استهدافها؛ والأفضل إنشاء VLAN منفصلة للإدارة مثل VLAN 99.",
+      "pageRef": 53
+    },
+    {
+      "id": "u18_qb_047",
+      "unit": 18,
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "The Cisco command used to automatically log out a user from the console after a period of inactivity is __________.",
+      "correctAnswer": "exec-timeout",
+      "acceptedAnswers": [
+        "exec-timeout"
+      ],
+      "explanationAr": "الأمر `exec-timeout` يُخرج المستخدم تلقائياً من جلسة الكونسول أو VTY بعد مدة محددة من عدم النشاط لحماية الجهاز.",
+      "pageRef": 56
+    },
+    {
+      "id": "u18_qb_048",
+      "unit": 18,
+      "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
+      "type": "match",
+      "promptEn": "Match each item in Column A with its correct description in Column B (Biometrics, Fencing, UPS...) [Q49–Q52].",
       "matchPairs": [
         {
           "left": "Biometrics",
@@ -1707,18 +1739,17 @@
           "right": "Monitors network equipment areas for suspicious activity"
         }
       ],
-      "pageRef": 19
+      "correctAnswer": "Biometrics → Uses unique physical traits to control access; Fencing → Acts as a physical barrier to prevent unauthorized access; UPS → Protects network devices from power spikes or failures; Video Surveillance → Monitors network equipment areas for suspicious activity",
+      "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (Biometrics ← Uses unique physical traits to control access) | (Fencing ← Acts as a physical barrier to prevent unauthorized access) | (UPS ← Protects network devices from power spikes or failures) | (Video Surveillance ← Monitors network equipment areas for suspicious activity) (ص 20).",
+      "pageRef": 20
     },
     {
-      "id": "u18_q040",
+      "id": "u18_qb_049",
       "unit": 18,
       "lessonId": "u18_l2",
-      "type": "match",
-      "promptEn": "Match the following Cisco commands with their correct functions.",
-      "promptArHint": "وصّل كل أمر من أوامر تأمين الكونسول بوظيفته.",
-      "correctAnswer": "1->B (login local), 2->C (exec-timeout), 3->A (service password-encryption)",
-      "explanationAr": "login local لطلب يوزر وباسوورد، exec-timeout لفصل الجلسة الخاملة، service password-encryption لتشفير كل الباسووردات (ص 23–24).",
       "tpkCode": "TPK21",
+      "type": "match",
+      "promptEn": "Match each item in Column A with its correct description in Column B (login local, exec-timeout, service password- encryption...) [Q53–Q55].",
       "matchPairs": [
         {
           "left": "login local",
@@ -1729,260 +1760,300 @@
           "right": "Logs out idle users on the console port"
         },
         {
-          "left": "service password-encryption",
+          "left": "service password- encryption",
           "right": "Encrypts all passwords on the device"
         }
       ],
+      "correctAnswer": "login local → Requires a username and password for console access; exec-timeout → Logs out idle users on the console port; service password- encryption → Encrypts all passwords on the device",
+      "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (login local ← Requires a username and password for console access) | (exec-timeout ← Logs out idle users on the console port) | (service password- encryption ← Encrypts all passwords on the device) (ص 23).",
       "pageRef": 23
     },
     {
-      "id": "u18_q041",
+      "id": "u18_qb_050",
       "unit": 18,
       "lessonId": "u18_l2",
-      "type": "complete",
-      "promptEn": "A critical benefit of using biometric security is that it reduces the risk of __________ by ensuring that only authorized personnel can access secure areas.",
-      "promptArHint": "ميزة أساسية للـ Biometrics إنها بتقلل خطر ____.",
-      "correctAnswer": "unauthorized access",
-      "explanationAr": "الـ Biometrics بتقلل خطر الوصول غير المصرح به (unauthorized access) (ص 20).",
       "tpkCode": "TPK21",
-      "acceptedAnswers": [
-        "unauthorized access"
-      ],
+      "type": "short",
+      "promptEn": "Why is it important to use video surveillance in areas where network devices are stored, like server rooms?",
+      "correctAnswer": "Video surveillance helps detect suspicious activity and prevent tampering with network devices.",
+      "explanationAr": "كاميرات المراقبة في غرف السيرفرات تكتشف أي نشاط مشبوه وتردع أي محاولة عبث أو وصول فيزيائي غير مصرح به لأجهزة الشبكة.",
       "pageRef": 20
     },
     {
-      "id": "u18_q042",
+      "id": "u18_qb_051",
       "unit": 18,
       "lessonId": "u18_l2",
-      "type": "complete",
-      "promptEn": "Alarms can be set up to alert security teams via __________ or trigger loud sounds when a breach occurs.",
-      "promptArHint": "الإنذارات بتنبه فرق الأمن بأصوات عالية أو عن طريق ____.",
-      "correctAnswer": "email alerts",
-      "explanationAr": "في ص 20: مختلف أنواع الإنذارات زي الأصوات العالية أو تنبيهات الإيميل (email alerts).",
       "tpkCode": "TPK21",
-      "acceptedAnswers": [
-        "email alerts",
-        "emails",
-        "email"
-      ],
+      "type": "short",
+      "promptEn": "How does a UPS (Uninterruptible Power Supply) protect network devices, and why is it essential for network stability?",
+      "correctAnswer": "A UPS protects network devices by providing stable power during outages or power spikes, preventing equipment damage and data loss",
+      "explanationAr": "الـ UPS يوفر طاقة كهربائية مستقرة أثناء انقطاع الكهرباء أو ارتفاع الجهد المفاجئ، مما يمنع تلف أجهزة الشبكة وفقدان البيانات ويحافظ على استقرار الشبكة.",
       "pageRef": 20
     },
     {
-      "id": "u18_q043",
+      "id": "u18_qb_052",
       "unit": 18,
       "lessonId": "u18_l2",
-      "type": "complete",
-      "promptEn": "To manage a Layer 2 switch remotely, you must assign it an IP address through a __________.",
-      "promptArHint": "لإدارة سويتش Layer 2 عن بُعد بنديله IP عن طريق ____.",
-      "correctAnswer": "Switch Virtual Interface (SVI)",
-      "explanationAr": "بندي السويتش IP عبر واجهة Switch Virtual Interface (SVI) زي interface vlan 99 (ص 24).",
       "tpkCode": "TPK21",
-      "acceptedAnswers": [
-        "Switch Virtual Interface (SVI)",
-        "Switch Virtual Interface",
-        "SVI"
-      ],
+      "type": "short",
+      "promptEn": "Why is it necessary to assign a default gateway when configuring an IP address on a Layer 2 switch for management?",
+      "correctAnswer": "Assigning a default gateway allows the Layer 2 switch to communicate with devices outside its local network by forwarding traffic to the router.",
+      "explanationAr": "تحديد Default Gateway للسويتش (Layer 2) ضروري ليتمكن من التواصل مع مدير الشبكة أو الأجهزة الموجودة خارج شبكته المحلية عبر إرسال الترافيك للراوتر.",
       "pageRef": 24
     },
     {
-      "id": "u18_q044",
+      "id": "u18_qb_053",
       "unit": 18,
-      "lessonId": "u18_l2",
-      "type": "complete",
-      "promptEn": "The command to configure the console port to require a password is __________.",
-      "promptArHint": "الأمر اللي بيخلي منفذ الكونسول يطلب الباسوورد عند الدخول هو ____.",
-      "correctAnswer": "login",
-      "explanationAr": "بعد كتابة `password <pw>` في `line con 0` بنكتب `login` لتفعيل طلب الباسوورد عند الدخول (ص 23).",
+      "lessonId": "u18_l4",
       "tpkCode": "TPK21",
-      "acceptedAnswers": [
-        "login"
-      ],
-      "pageRef": 23
+      "type": "short",
+      "promptEn": "Explain the benefit of using the service password-encryption command in a Cisco device.",
+      "correctAnswer": "The service password-encryption command encrypts all passwords stored on the device, preventing unauthorized users from reading them in plain text.",
+      "explanationAr": "الأمر `service password-encryption` يشفر جميع كلمات المرور النصية المخزنة داخل ملف الإعدادات (`running-config`) حتى لا تظهر كنص واضح لأي شخص يطلع عليه.",
+      "pageRef": 58
     },
     {
-      "id": "u18_q045",
+      "id": "u18_qb_054",
+      "unit": 18,
+      "lessonId": "u18_l2",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Why is it considered a security best practice to create a new VLAN for switch management, such as VLAN 99, rather than using VLAN 1?",
+      "correctAnswer": "VLAN 1 is the default VLAN on most switches, meaning all devices are automatically part of it unless reconfigured. This makes it a common target for attackers. By creating a new VLAN, such as VLAN 99, for switch management, administrators can isolate management traffic from regular network traffic.",
+      "explanationAr": "لأن VLAN 1 هي الافتراضية وتضم كل المنافذ تلقائياً فتكون هدفاً سهلاً للمهاجمين، بينما إنشاء VLAN خاصة للإدارة (مثل VLAN 99) يعزل ترافيك الإدارة عن ترافيك المستخدمين العادي.",
+      "pageRef": 25
+    },
+    {
+      "id": "u18_qb_055",
       "unit": 18,
       "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
+      "type": "tf",
+      "promptEn": "A firewall can control what information enters and leaves your internal network.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — كل البيانات بتعدي من خلاله ويقرر إيه يدخل وإيه يخرج (ص 31).",
+      "pageRef": 31
+    },
+    {
+      "id": "u18_qb_056",
+      "unit": 18,
+      "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
+      "type": "tf",
+      "promptEn": "Stateful firewalls operate only at Layers 3 and 4 of the OSI model.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط — اللي بيشتغل على Layers 3 و 4 هو Packet Filtering (Stateless)، أما Stateful فبيشتغل على Layers 4 و 5 (ص 32–33).",
+      "pageRef": 33
+    },
+    {
+      "id": "u18_qb_057",
+      "unit": 18,
+      "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
+      "type": "tf",
+      "promptEn": "Next-Generation Firewalls (NGFW) can run antivirus software to block harmful files.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — بفضل ميزة Advanced Malware Protection (AMP) المذكورة في ص 34.",
+      "pageRef": 34
+    },
+    {
+      "id": "u18_qb_058",
+      "unit": 18,
+      "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
+      "type": "tf",
+      "promptEn": "The firewall always allows traffic from the public network into the private network without any checks.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط — الـ Firewall بيحجب الترافيك غير المصرح به من الشبكة العامة لحماية الشبكة الخاصة (ص 35).",
+      "pageRef": 35
+    },
+    {
+      "id": "u18_qb_059",
+      "unit": 18,
+      "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
+      "type": "tf",
+      "promptEn": "In a DMZ setup, anyone from the public network can access the private network directly.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط — الناس من الإنترنت يقدروا يوصلوا لخدمات معينة في الـ DMZ فقط، وممنوع دخولهم للشبكة الخاصة مباشرة (ص 36).",
+      "pageRef": 36
+    },
+    {
+      "id": "u18_qb_060",
+      "unit": 18,
+      "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
       "type": "mcq",
       "promptEn": "What is the main purpose of a firewall?",
-      "promptArHint": "إيه الوظيفة الرئيسية للـ Firewall؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ Firewall بيتحكم في تدفق البيانات بين الشبكات المختلفة زي حارس الأمن (ص 31).",
-      "tpkCode": "TPK19",
       "options": [
         "To improve the speed of the internet",
         "To control the flow of data between networks",
         "To block all incoming data",
         "To store data for future use"
       ],
+      "correctAnswer": "B",
+      "explanationAr": "الـ Firewall بيتحكم في تدفق البيانات بين الشبكات المختلفة زي حارس الأمن (ص 31).",
       "pageRef": 31
     },
     {
-      "id": "u18_q046",
+      "id": "u18_qb_061",
       "unit": 18,
       "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
       "type": "mcq",
       "promptEn": "What could be a potential weakness of a firewall, despite its strong design?",
-      "promptArHint": "إيه ممكن يكون نقطة ضعف في الـ Firewall رغم تصميمه القوي؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ Firewall بيتحكم في تدفق البيانات لكن ممكن يتخطوه أو تتنكر تهديدات كبيانات آمنة أو يحصل خطأ إعداد، يعني مش بيحمي لوحده من كل الهجمات (ص 31).",
-      "tpkCode": "TPK19",
       "options": [
         "It can block all traffic, even legitimate ones",
         "It only controls data flow and might not protect against all types of attacks",
         "It is faster than routers",
         "It allows unrestricted access to the internal network"
       ],
+      "correctAnswer": "B",
+      "explanationAr": "الـ Firewall بيتحكم في تدفق البيانات لكن ممكن يتخطوه أو تتنكر تهديدات كبيانات آمنة أو يحصل خطأ إعداد، يعني مش بيحمي لوحده من كل الهجمات (ص 31).",
       "pageRef": 31
     },
     {
-      "id": "u18_q047",
+      "id": "u18_qb_062",
       "unit": 18,
       "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
       "type": "mcq",
       "promptEn": "Which type of firewall does not remember the status of previous connections and is called \"stateless\"?",
-      "promptArHint": "أي نوع Firewall مش بيفتكر حالة الاتصالات السابقة وبيتسمى \"stateless\"؟",
-      "correctAnswer": "B",
-      "explanationAr": "Packet Filtering Firewall بيتسمى Stateless لأنه مش بيفتكر حالة الاتصالات السابقة وبيشتغل على Layers 3 & 4 (ص 32).",
-      "tpkCode": "TPK19",
       "options": [
         "Stateful Firewall",
         "Packet Filtering Firewall",
         "Next-Generation Firewall",
         "Application Firewall"
       ],
+      "correctAnswer": "B",
+      "explanationAr": "Packet Filtering Firewall بيتسمى Stateless لأنه مش بيفتكر حالة الاتصالات السابقة وبيشتغل على Layers 3 & 4 (ص 32).",
       "pageRef": 32
     },
     {
-      "id": "u18_q048",
+      "id": "u18_qb_063",
       "unit": 18,
       "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
       "type": "mcq",
       "promptEn": "Which of the following is NOT a feature of Next-Generation Firewalls (NGFW)?",
-      "promptArHint": "أي خيار مش من مميزات الـ NGFW؟",
-      "correctAnswer": "D",
-      "explanationAr": "الـ NGFW فيها AVC و URL Filtering و Stateful tracking و AMP (تخزين الملفات الضارة للفحص مش تخزين الـ URLs) (ص 34).",
-      "tpkCode": "TPK19",
       "options": [
         "Application visibility and control",
         "URL filtering",
         "Stateful connection tracking",
         "Storing URLs for future inspection"
       ],
+      "correctAnswer": "D",
+      "explanationAr": "الـ NGFW فيها AVC و URL Filtering و Stateful tracking و AMP (تخزين الملفات الضارة للفحص مش تخزين الـ URLs) (ص 34).",
       "pageRef": 34
     },
     {
-      "id": "u18_q049",
+      "id": "u18_qb_064",
       "unit": 18,
       "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
       "type": "mcq",
       "promptEn": "Which of the following best describes the role of a DMZ in a network?",
-      "promptArHint": "أي وصف يعبّر صح عن دور منطقة الـ DMZ في الشبكة؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ DMZ منطقة وسطية بتسمح بوصول عام محدد (زي موقع ويب أو إيميل) من غير ما تعرّض الشبكة الخاصة مباشرة للإنترنت (ص 35–36).",
-      "tpkCode": "TPK19",
       "options": [
         "It blocks all access to the public network",
-        "It serves as a middle layer where certain public access is allowed but doesn't directly expose the private network",
+        "It serves as a middle layer where certain public access is allowed but doesn’t directly expose the private network",
         "It allows all public network traffic into the private network",
         "It is completely secure like the private network"
       ],
+      "correctAnswer": "B",
+      "explanationAr": "الـ DMZ منطقة وسطية بتسمح بوصول عام محدد (زي موقع ويب أو إيميل) من غير ما تعرّض الشبكة الخاصة مباشرة للإنترنت (ص 35–36).",
       "pageRef": 35
     },
     {
-      "id": "u18_q050",
+      "id": "u18_qb_065",
       "unit": 18,
       "lessonId": "u18_l3",
-      "type": "tf",
-      "promptEn": "A firewall can control what information enters and leaves your internal network.",
-      "promptArHint": "هل الـ Firewall بيتحكم في المعلومات اللي بتدخل وتخرج من شبكتك الداخلية؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — كل البيانات بتعدي من خلاله ويقرر إيه يدخل وإيه يخرج (ص 31).",
       "tpkCode": "TPK19",
+      "type": "complete",
+      "promptEn": "A firewall follows a set of rules called an that decides who can use or access network resources.",
+      "correctAnswer": "Access Control Policy.",
+      "acceptedAnswers": [
+        "access control policy."
+      ],
+      "explanationAr": "القواعد دي اسمها Access Control Policy (ص 31).",
       "pageRef": 31
     },
     {
-      "id": "u18_q051",
+      "id": "u18_qb_066",
       "unit": 18,
       "lessonId": "u18_l3",
-      "type": "tf",
-      "promptEn": "Stateful firewalls operate only at Layers 3 and 4 of the OSI model.",
-      "promptArHint": "هل الـ Stateful Firewalls بتشتغل فقط على طبقتي 3 و 4 من الـ OSI؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — اللي بيشتغل على Layers 3 و 4 هو Packet Filtering (Stateless)، أما Stateful فبيشتغل على Layers 4 و 5 (ص 32–33).",
       "tpkCode": "TPK19",
+      "type": "complete",
+      "promptEn": "Firewalls are designed to be strong against attacks from the or other networks.",
+      "correctAnswer": "Internet",
+      "acceptedAnswers": [
+        "internet"
+      ],
+      "explanationAr": "في ص 31: Firewalls are designed to be strong against attacks from the internet or other networks.",
+      "pageRef": 31
+    },
+    {
+      "id": "u18_qb_067",
+      "unit": 18,
+      "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
+      "type": "complete",
+      "promptEn": "A firewall tracks the status of a connection and works at Layers 4 and 5 of the OSI model.",
+      "correctAnswer": "Stateful",
+      "acceptedAnswers": [
+        "stateful"
+      ],
+      "explanationAr": "الـ Stateful Firewall يتتبع حالة الاتصالات ويعمل على طبقتي 4 و 5 من الـ OSI (ص 33).",
       "pageRef": 33
     },
     {
-      "id": "u18_q052",
+      "id": "u18_qb_068",
       "unit": 18,
       "lessonId": "u18_l3",
-      "type": "tf",
-      "promptEn": "Next-Generation Firewalls (NGFW) can run antivirus software to block harmful files.",
-      "promptArHint": "هل الـ NGFW تقدر تشغّل برنامج Antivirus عشان تحجب الملفات الضارة؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — بفضل ميزة Advanced Malware Protection (AMP) المذكورة في ص 34.",
       "tpkCode": "TPK19",
+      "type": "complete",
+      "promptEn": "The trusted network inside a company or home is called the __________ network.",
+      "correctAnswer": "Private Network",
+      "acceptedAnswers": [
+        "private network"
+      ],
+      "explanationAr": "الشبكة الداخلية الموثوقة داخل الشركة أو المنزل تُسمى الشبكة الخاصة (`Private Network`).",
+      "pageRef": 35
+    },
+    {
+      "id": "u18_qb_069",
+      "unit": 18,
+      "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
+      "type": "complete",
+      "promptEn": "The untrusted outside world, like the Internet, is called the __________ network.",
+      "correctAnswer": "Public Network",
+      "acceptedAnswers": [
+        "public network"
+      ],
+      "explanationAr": "الشبكة الخارجية غير الموثوقة مثل الإنترنت تُسمى الشبكة العامة (`Public Network`).",
       "pageRef": 34
     },
     {
-      "id": "u18_q053",
+      "id": "u18_qb_070",
       "unit": 18,
       "lessonId": "u18_l3",
-      "type": "tf",
-      "promptEn": "The firewall always allows traffic from the public network into the private network without any checks.",
-      "promptArHint": "هل الـ Firewall دايماً بيسمح للترافيك من الشبكة العامة يدخل الشبكة الخاصة من غير فحص؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الـ Firewall بيحجب الترافيك غير المصرح به من الشبكة العامة لحماية الشبكة الخاصة (ص 35).",
       "tpkCode": "TPK19",
-      "pageRef": 35
+      "type": "complete",
+      "promptEn": "A __________ is a part of the network that is less secure than the private network and is used to separate public-facing services from the internal network.",
+      "correctAnswer": "DMZ",
+      "acceptedAnswers": [
+        "dmz"
+      ],
+      "explanationAr": "المنطقة منزوعة السلاح (`DMZ`) منطقة وسطى أقل أماناً من الشبكة الداخلية تُوضع فيها السيرفرات العامة (مثل موقع الويب) لعزلها عن الشبكة الخاصة.",
+      "pageRef": 38
     },
     {
-      "id": "u18_q054",
+      "id": "u18_qb_071",
       "unit": 18,
       "lessonId": "u18_l3",
-      "type": "tf",
-      "promptEn": "In a DMZ setup, anyone from the public network can access the private network directly.",
-      "promptArHint": "هل في تصميم الـ DMZ أي حد من الإنترنت يقدر يدخل الشبكة الخاصة مباشرة؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الناس من الإنترنت يقدروا يوصلوا لخدمات معينة في الـ DMZ فقط، وممنوع دخولهم للشبكة الخاصة مباشرة (ص 36).",
       "tpkCode": "TPK19",
-      "pageRef": 36
-    },
-    {
-      "id": "u18_q055",
-      "unit": 18,
-      "lessonId": "u18_l3",
-      "type": "short",
-      "promptEn": "What does a firewall do when data tries to leave or enter the internal network?",
-      "promptArHint": "الـ Firewall بيعمل إيه لما البيانات تحاول تدخل أو تخرج من الشبكة الداخلية؟",
-      "correctAnswer": "The firewall checks the data and decides whether it can pass through based on its access control policy.",
-      "explanationAr": "الـ Firewall بيفحص البيانات ويقرر يسمح لها بالمرور أو يمنعها بناءً على قواعد الـ Access Control Policy (ص 31).",
-      "tpkCode": "TPK19",
-      "pageRef": 31
-    },
-    {
-      "id": "u18_q056",
-      "unit": 18,
-      "lessonId": "u18_l3",
-      "type": "short",
-      "promptEn": "What happens when traffic from the public network tries to enter a private network without permission?",
-      "promptArHint": "إيه اللي بيحصل لما ترافيك من الشبكة العامة يحاول يدخل الشبكة الخاصة بدون إذن؟",
-      "correctAnswer": "The firewall blocks it to protect the private network.",
-      "explanationAr": "الـ Firewall بيحجبه فوراً لحماية الشبكة الخاصة (ص 35).",
-      "tpkCode": "TPK19",
-      "pageRef": 35
-    },
-    {
-      "id": "u18_q057",
-      "unit": 18,
-      "lessonId": "u18_l3",
       "type": "match",
-      "promptEn": "Match the type of firewall with its key characteristic.",
-      "promptArHint": "وصّل كل نوع Firewall بأهم خاصية فيه.",
-      "correctAnswer": "1->B (Stateless), 2->A (Stateful), 3->C (NGFW)",
-      "explanationAr": "Stateless يفلتر على Layers 3 & 4، Stateful يتتبع حالة الاتصالات، و NGFW فيه ميزات متقدمة زي AVC و AMP (ص 32–34).",
-      "tpkCode": "TPK19",
+      "promptEn": "Match each item in Column A with its correct description in Column B (Packet Filtering (Stateless), Stateful Firewall, Next- Generation Firewall (NGFW)...) [Q88–Q90].",
       "matchPairs": [
         {
           "left": "Packet Filtering (Stateless)",
@@ -1993,1138 +2064,748 @@
           "right": "Tracks the status of connections"
         },
         {
-          "left": "Next-Generation Firewall (NGFW)",
+          "left": "Next- Generation Firewall (NGFW)",
           "right": "Advanced features like AVC and AMP"
         }
       ],
-      "pageRef": 32
+      "correctAnswer": "Packet Filtering (Stateless) → Filters traffic based on Layers 3 and 4; Stateful Firewall → Tracks the status of connections; Next- Generation Firewall (NGFW) → Advanced features like AVC and AMP",
+      "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (Packet Filtering (Stateless) ← Filters traffic based on Layers 3 and 4) | (Stateful Firewall ← Tracks the status of connections) | (Next- Generation Firewall (NGFW) ← Advanced features like AVC and AMP) (ص 38).",
+      "pageRef": 38
     },
     {
-      "id": "u18_q058",
+      "id": "u18_qb_072",
       "unit": 18,
       "lessonId": "u18_l3",
-      "type": "match",
-      "promptEn": "Match Private Network, Public Network, and DMZ with their descriptions.",
-      "promptArHint": "وصّل بين Private Network و Public Network و DMZ ووصف كل واحدة.",
-      "correctAnswer": "1->B (Private), 2->C (Public), 3->A (DMZ)",
-      "explanationAr": "Private الشبكة الداخلية الموثوقة، Public العالم الخارجي زي الإنترنت، DMZ منطقة أقل أماناً من الشبكة الخاصة (ص 34–36).",
       "tpkCode": "TPK19",
-      "matchPairs": [
-        {
-          "left": "Private Network",
-          "right": "The trusted network inside a company or home"
-        },
-        {
-          "left": "Public Network",
-          "right": "The untrusted outside world, like the internet"
-        },
-        {
-          "left": "DMZ",
-          "right": "A part of the network that is less secure than the private network"
-        }
-      ],
+      "type": "short",
+      "promptEn": "What does a firewall do when data tries to leave or enter the internal network?",
+      "correctAnswer": "The firewall checks the data and decides whether it can pass through based on its access control policy",
+      "explanationAr": "الـ Firewall بيفحص البيانات ويقرر يسمح لها بالمرور أو يمنعها بناءً على قواعد الـ Access Control Policy (ص 31).",
+      "pageRef": 31
+    },
+    {
+      "id": "u18_qb_073",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK19",
+      "type": "short",
+      "promptEn": "Why is it important that a firewall follows an \"access control policy\"?",
+      "correctAnswer": "The access control policy ensures that only authorized users and data can access or leave the internal network, keeping the network secure.",
+      "explanationAr": "اتباع الجدار الناري لسياسة التحكم في الوصول (Access Control Policy) يضمن دخول وخروج المستخدمين والبيانات المصرح بها فقط ومنع الترافيك الضار.",
+      "pageRef": 8
+    },
+    {
+      "id": "u18_qb_074",
+      "unit": 18,
+      "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
+      "type": "short",
+      "promptEn": "What happens when traffic from the public network tries to enter a private network without permission?",
+      "correctAnswer": "The firewall blocks it to protect the private network.",
+      "explanationAr": "الـ Firewall بيحجبه فوراً لحماية الشبكة الخاصة (ص 35).",
       "pageRef": 35
     },
     {
-      "id": "u18_q059",
+      "id": "u18_qb_075",
       "unit": 18,
       "lessonId": "u18_l3",
-      "type": "complete",
-      "promptEn": "A firewall follows a set of rules called an ______________ that decides who can use or access network resources.",
-      "promptArHint": "الـ Firewall بيتبع مجموعة قواعد اسمها ____.",
-      "correctAnswer": "Access Control Policy",
-      "explanationAr": "القواعد دي اسمها Access Control Policy (ص 31).",
       "tpkCode": "TPK19",
-      "acceptedAnswers": [
-        "Access Control Policy",
-        "access control policy"
-      ],
-      "pageRef": 31
-    },
-    {
-      "id": "u18_q060",
-      "unit": 18,
-      "lessonId": "u18_l3",
-      "type": "complete",
-      "promptEn": "Firewalls are designed to be strong against attacks from the ____________ or other networks.",
-      "promptArHint": "الجدران النارية مصممة لتكون قوية ضد الهجمات من ____ أو الشبكات الأخرى.",
-      "correctAnswer": "Internet",
-      "explanationAr": "في ص 31: Firewalls are designed to be strong against attacks from the internet or other networks.",
-      "tpkCode": "TPK19",
-      "acceptedAnswers": [
-        "Internet",
-        "internet"
-      ],
-      "pageRef": 31
-    },
-    {
-      "id": "u18_q061",
-      "unit": 18,
-      "lessonId": "u18_l3",
-      "type": "complete",
-      "promptEn": "A __________ firewall tracks the status of a connection and works at Layers 4 and 5 of the OSI model.",
-      "promptArHint": "النوع اللي بيتتبع حالة الاتصال وبيشتغل على Layers 4 & 5 هو ____ firewall.",
-      "correctAnswer": "Stateful",
-      "explanationAr": "الـ Stateful Firewall يتتبع حالة الاتصالات ويعمل على طبقتي 4 و 5 من الـ OSI (ص 33).",
-      "tpkCode": "TPK19",
-      "acceptedAnswers": [
-        "Stateful",
-        "Stateful firewall"
-      ],
-      "pageRef": 33
-    },
-    {
-      "id": "u18_q062",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "Which command provides the most insight into how port security operates on an interface?",
-      "promptArHint": "أي أمر بيعرض تفاصيل كاملة عن تشغيل Port Security على منفذ معين؟",
-      "correctAnswer": "C",
-      "explanationAr": "الأمر `show port-security interface <if>` بيعرض كل إعدادات وحالة الـ Port Security وعدد الـ MACs والمخالفات (ص 46–48).",
-      "tpkCode": "TPK18",
-      "options": [
-        "show running-config",
-        "show interface status",
-        "show port-security interface",
-        "show security-violations"
-      ],
-      "pageRef": 46
-    },
-    {
-      "id": "u18_q063",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "In the context of port security violation modes, what does a \"shutdown\" action do?",
-      "promptArHint": "في أوضاع مخالفات Port Security، إيه اللي بيعمله وضع \"shutdown\"؟",
-      "correctAnswer": "B",
-      "explanationAr": "وضع Shutdown بيعطّل المنفذ (Disable the interface) ويحطه في حالة `err-disabled` (ص 52–53).",
-      "tpkCode": "TPK18",
-      "options": [
-        "Generate syslog messages",
-        "Disable the interface",
-        "Increment the violation count",
-        "Discard offending traffic"
-      ],
-      "pageRef": 52
-    },
-    {
-      "id": "u18_q064",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "What happens when a port is in an err-disabled state due to port security violation?",
-      "promptArHint": "إيه اللي بيحصل لما منفذ يدخل حالة err-disabled بسبب مخالفة Port Security؟",
-      "correctAnswer": "B",
-      "explanationAr": "افتراضياً المنفذ مش بيرجع لوحده، لازم المدير يفصل الجهاز المخالف ويعمل له `shutdown` ثم `no shutdown` يدوياً (إلا لو مفعّل ErrDisable Recovery) (ص 49).",
-      "tpkCode": "TPK18",
-      "options": [
-        "It automatically recovers.",
-        "It must be manually shut down and enabled.",
-        "It generates SNMP trap messages.",
-        "It stops receiving but continues to send frames."
-      ],
-      "pageRef": 49
-    },
-    {
-      "id": "u18_q065",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "Which command is used to automatically recover from an err-disabled state caused by port security violations?",
-      "promptArHint": "إيه الأمر اللي بيفعّل الاستعادة التلقائية من حالة err-disabled بسبب مخالفات Port Security؟",
-      "correctAnswer": "A",
-      "explanationAr": "الأمر في Global Config هو `errdisable recovery cause psecure-violation` (ص 51).",
-      "tpkCode": "TPK18",
-      "options": [
-        "errdisable recovery cause psecure-violation",
-        "errdisable recovery interval seconds",
-        "recovery port-security",
-        "errdisable auto-recover"
-      ],
-      "pageRef": 51
-    },
-    {
-      "id": "u18_q066",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "What is the primary action taken in the \"shutdown\" violation mode?",
-      "promptArHint": "إيه الإجراء الرئيسي في وضع المخالفة \"shutdown\"؟",
-      "correctAnswer": "C",
-      "explanationAr": "الإجراء الرئيسي لوضع Shutdown هو تحويل المنفذ لحالة `err-disabled` (ص 52–53).",
-      "tpkCode": "TPK18",
-      "options": [
-        "Discard offending traffic",
-        "Enable SNMP trap messages",
-        "Change the port to an err-disabled state",
-        "Automatically recover from the violation"
-      ],
-      "pageRef": 52
-    },
-    {
-      "id": "u18_q067",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "Which command is used to recover from an err-disabled state caused by port security violations?",
-      "promptArHint": "أي أمر من دول بيُستخدم لتفعيل الاستعادة التلقائية من err-disabled بسبب Port Security؟",
-      "correctAnswer": "D",
-      "explanationAr": "لتفعيل الاستعادة التلقائية بنستخدم `errdisable recovery cause psecure-violation` (ص 51).",
-      "tpkCode": "TPK18",
-      "options": [
-        "recover port-security",
-        "errdisable recovery interval seconds",
-        "no shutdown",
-        "errdisable recovery cause psecure-violation"
-      ],
-      "pageRef": 51
-    },
-    {
-      "id": "u18_q068",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "What does the port security state \"secure-up\" indicate in the \"protect\" mode?",
-      "promptArHint": "حالة \"secure-up\" في وضع \"protect\" معناها إيه؟",
-      "correctAnswer": "C",
-      "explanationAr": "حالة `secure-up` معناها إن المنفذ شغال وبيمرر الترافيك السليم من الأجهزة المسموح بيها عادي (ص 46 و 52).",
-      "tpkCode": "TPK18",
-      "options": [
-        "The port is in an err-disabled state.",
-        "The port generates SNMP trap messages.",
-        "The port continues to forward good traffic.",
-        "The port discards all traffic."
-      ],
-      "pageRef": 52
-    },
-    {
-      "id": "u18_q069",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "Which command confirms the \"protect\" mode with a port security state of \"secure-up\"?",
-      "promptArHint": "أي أمر بيأكد وضع \"protect\" وحالة \"secure-up\" على منفذ معين؟",
-      "correctAnswer": "C",
-      "explanationAr": "الأمر `show port-security interface <interfacename>` بيعرض الـ Port Status والـ Violation Mode (ص 46).",
-      "tpkCode": "TPK18",
-      "options": [
-        "show port-security",
-        "show secure-status",
-        "show port-security interface <interfacename>",
-        "show protect"
-      ],
-      "pageRef": 46
-    },
-    {
-      "id": "u18_q070",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "How does the \"protect\" mode handle violation counters?",
-      "promptArHint": "إزاي وضع \"protect\" بيتعامل مع عداد المخالفات؟",
-      "correctAnswer": "A",
-      "explanationAr": "وضع Protect بيحجب الترافيك المخالف بصمت ومش بيزوّد عداد المخالفات ولا بيبعت رسائل Log/SNMP (ص 52–53).",
-      "tpkCode": "TPK18",
-      "options": [
-        "It does not count violating frames.",
-        "It counts and discards violating frames.",
-        "It generates SNMP trap messages for each violation.",
-        "It generates syslog messages for each violation."
-      ],
-      "pageRef": 52
-    },
-    {
-      "id": "u18_q071",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "What does port security identify devices based on?",
-      "promptArHint": "الـ Port Security بتتعرف على الأجهزة بناءً على إيه؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ Port Security بتتعرف على الأجهزة من خلال الـ Source MAC Address الموجود في إطارات الإيثرنت (Ethernet frames) (ص 42).",
-      "tpkCode": "TPK18",
-      "options": [
-        "IP addresses",
-        "Ethernet frames",
-        "Port numbers",
-        "Hostnames"
-      ],
-      "pageRef": 42
-    },
-    {
-      "id": "u18_q072",
-      "unit": 18,
-      "lessonId": "u18_l4",
       "type": "short",
-      "promptEn": "Which two commands correctly verify whether port security has been configured on port FastEthernet 0/12 on a switch? (Choose two)\nA. SW1# show switchport port-security interface FastEthernet 0/12\nB. SW1# show switchport port-secure interface FastEthernet 0/12\nC. SW1# show port-security interface FastEthernet 0/12\nD. SW1# show running-config",
-      "promptArHint": "سؤال اختيار إجابتين (Choose two): إيه الأمرين الصح للتأكد من إعداد Port Security على FastEthernet 0/12؟",
-      "correctAnswer": "C and D: SW1# show port-security interface FastEthernet 0/12 and SW1# show running-config.",
-      "explanationAr": "الأمر الصح لفحص المنفذ هو `show port-security interface FastEthernet 0/12` (بدون كلمة switchport)، وكمان نقدر نشوف الإعدادات في `show running-config` (ص 46 و 53).",
-      "tpkCode": "TPK18",
-      "pageRef": 46
+      "promptEn": "Explain why a DMZ is important in network design, using an example of a school with a public website.",
+      "correctAnswer": "A DMZ allows the school’s public website to be accessed by anyone from the internet while keeping the private network secure. Visitors can access the public website in the DMZ, but they cannot access internal network.",
+      "explanationAr": "الـ DMZ تسمح للزوار من الإنترنت بالوصول لموقع المدرسة العام الموجود بداخلها، وفي نفس الوقت تمنعهم من الوصول للشبكة الداخلية الخاصة للطلاب والإدارة.",
+      "pageRef": 34
     },
     {
-      "id": "u18_q073",
+      "id": "u18_qb_076",
       "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "Which condition does the err-disabled status indicate on an Ethernet interface?",
-      "promptArHint": "حالة err-disabled على منفذ Ethernet بتدل على إيه؟",
-      "correctAnswer": "D",
-      "explanationAr": "حالة `err-disabled` على بورت السويتش بتشير إن الـ Port Security عطّلت المنفذ بسبب مخالفة أمنية (ص 42 و 48).",
-      "tpkCode": "TPK18",
-      "options": [
-        "There is a duplex mismatch.",
-        "The device at the other end of the connection is powered off.",
-        "The interface is configured with the shutdown command.",
-        "Port security has disabled the interface."
-      ],
-      "pageRef": 48,
-      "sourceFlag": "في بنك الأسئلة الرسمي كان للسؤال 5 اختيارات (A–E) وكانت الإجابة الصحيحة E (Port security has disabled the interface)، وتم توحيدها إلى 4 اختيارات قياسية بإزالة المشتت 'The serial interface is disabled' وتعيين الإجابة الصحيحة D."
+      "lessonId": "u18_l3",
+      "tpkCode": "TPK19",
+      "type": "short",
+      "promptEn": "What is a key difference between a packet filtering firewall and a stateful firewall?",
+      "correctAnswer": "A packet filtering firewall is stateless and filters traffic based on specific rules, while a stateful firewall tracks the status of connections and offers stronger protection.",
+      "explanationAr": "جدار Packet Filtering (Stateless) يفحص كل حزمة منفردة حسب قواعد ثابتة فقط، بينما الـ Stateful Firewall يتتبع حالة الاتصالات المفتوحة فيوفر حماية أقوى وأذكى.",
+      "pageRef": 32
     },
     {
-      "id": "u18_q074",
+      "id": "u18_qb_077",
       "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "Which port security mode can assist with troubleshooting by keeping count of violations?",
-      "promptArHint": "أي وضع Port Security بيساعد في استكشاف الأعطال عن طريق عدّ المخالفات؟",
-      "correctAnswer": "C",
-      "explanationAr": "وضع `restrict` بيحجب الترافيك المخالف ويسيب البورت شغال، ومع كل مخالفة بيبعت Log/SNMP ويزوّد عداد المخالفات بـ 1 (ص 52).",
+      "lessonId": "u18_l1",
       "tpkCode": "TPK18",
-      "options": [
-        "access",
-        "protect",
-        "restrict",
-        "shutdown"
-      ],
-      "pageRef": 52
-    },
-    {
-      "id": "u18_q075",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "Which port security violation mode allows traffic from valid MAC addresses to pass but blocks traffic from invalid MAC addresses?",
-      "promptArHint": "أي وضع مخالفة بيسمح بترافيك الـ MAC الصحيح ويمنع الـ MAC غير المصرح به؟",
-      "correctAnswer": "A",
-      "explanationAr": "وضع `protect` بيسمح بمرور ترافيك الـ MAC المسموح بيه ويحجب الـ MAC غير المسموح بيه بصمت من غير ما يعطّل البورت (ص 52–53).",
-      "tpkCode": "TPK18",
-      "options": [
-        "protect",
-        "shutdown",
-        "shutdown vlan",
-        "restrict"
-      ],
-      "pageRef": 52,
-      "sourceFlag": "وفقاً لجدول الكتاب ص 53، كلا الوضعين protect و restrict يحجبان الترافيك المخالف مع إبقاء البورت شغالاً للـ MAC الصحيح (والفرق أن restrict يرسل Log/SNMP ويزيد العداد بينما protect صامت)، ومفتاح بنك الأسئلة الرسمي يعتمد protect (A)."
-    },
-    {
-      "id": "u18_q076",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "Which command can you enter in a network switch configuration so that learned MAC addresses are saved in configuration as they connect?",
-      "promptArHint": "إيه الأمر اللي بيخلي السويتش يتعلم الـ MAC Addresses ويحفظها في الـ running-config أول ما الأجهزة تتصل؟",
-      "correctAnswer": "B",
-      "explanationAr": "الأمر الصحيح هو `switchport port-security mac-address sticky` لتعلم الـ MAC Addresses ديناميكياً وحفظها في الـ running-config (ص 53).",
-      "tpkCode": "TPK18",
-      "options": [
-        "Switch(config-if)#switchport port-security",
-        "Switch(config-if)#switchport port-security mac-address sticky",
-        "Switch(config-if)#switchport port-security maximum 10",
-        "Switch(config-if)#switchport mode access"
-      ],
-      "pageRef": 53,
-      "sourceFlag": "في بنك الأسئلة الرسمي كُتبت الكلمة 'switch' بدلاً من 'switchport' كخطأ مطبعي، وتم تصحيحها إلى الصيغة الدقيقة في كتاب الطالب ص 53 (switchport)."
-    },
-    {
-      "id": "u18_q077",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "How does port security handle a violation by default?",
-      "promptArHint": "إزاي الـ Port Security بتتعامل مع المخالفة افتراضياً؟",
-      "correctAnswer": "B",
-      "explanationAr": "الوضع الافتراضي هو Shutdown اللي بيحط البورت في حالة `err-disabled` ويرفض كل الإطارات (Discards all frames) على المنفذ (ص 42 و 53).",
-      "tpkCode": "TPK18",
-      "options": [
-        "It sends an alert to the administrator.",
-        "It discards all frames on the port.",
-        "It changes the MAC address.",
-        "It allows all frames to pass."
-      ],
-      "pageRef": 53
-    },
-    {
-      "id": "u18_q078",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "mcq",
-      "promptEn": "What feature reduces the effort of finding the MAC address of each device?",
-      "promptArHint": "إيه الميزة اللي بتوفر مجهود البحث عن MAC Address كل جهاز وكتابته يدوياً؟",
-      "correctAnswer": "A",
-      "explanationAr": "ميزة Sticky secure MAC addresses بتتعلم الـ MAC Addresses تلقائياً وتضيفها للـ running-config (ص 53).",
-      "tpkCode": "TPK18",
-      "options": [
-        "Sticky secure MAC addresses",
-        "Dynamic MAC addresses",
-        "Static MAC addresses",
-        "Hostname-based addresses"
-      ],
-      "pageRef": 53
-    },
-    {
-      "id": "u18_q079",
-      "unit": 18,
-      "lessonId": "u18_l4",
       "type": "tf",
-      "promptEn": "Port security allows an unlimited number of different source MAC addresses on a port.",
-      "promptArHint": "هل الـ Port Security بيسمح بعدد غير محدود من عناوين الـ MAC على البورت؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — الـ Port Security بيحدد حد أقصى لعدد الـ MAC Addresses على البورت (وافتراضياً الحد الأقصى هو 1 فقط) (ص 44 و 46).",
-      "tpkCode": "TPK18",
-      "pageRef": 46
-    },
-    {
-      "id": "u18_q080",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "tf",
-      "promptEn": "Port security identifies devices based on the source MAC address of Ethernet frames.",
-      "promptArHint": "هل الـ Port Security بتتعرف على الأجهزة من خلال الـ Source MAC في إطارات الإيثرنت؟",
+      "promptEn": "SSH uses TCP port 22 by default.",
       "correctAnswer": "True",
-      "explanationAr": "صح — السويتش بيفحص الـ Source MAC Address للإطارات الداخلة للمنفذ (ص 42).",
-      "tpkCode": "TPK18",
-      "pageRef": 42
+      "explanationAr": "صح — SSH بيشتغل على TCP Port 22 افتراضياً (ص 8).",
+      "pageRef": 8
     },
     {
-      "id": "u18_q081",
+      "id": "u18_qb_078",
       "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "tf",
-      "promptEn": "Port security violations result in discarding all future incoming traffic on the violated port.",
-      "promptArHint": "هل مخالفة Port Security (في الوضع الافتراضي) بتؤدي لرفض كل الترافيك القادم على البورت؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — في الوضع الافتراضي (Shutdown) البورت بيدخل حالة `err-disabled` فيرفض كل الترافيك القادم والخارج (ص 42 و 53).",
+      "lessonId": "u18_l1",
       "tpkCode": "TPK18",
-      "pageRef": 53
-    },
-    {
-      "id": "u18_q082",
-      "unit": 18,
-      "lessonId": "u18_l4",
       "type": "tf",
-      "promptEn": "Sticky secure MAC addresses need to be preconfigured for port security.",
-      "promptArHint": "هل لازم نكتب عناوين الـ Sticky MAC يدوياً مسبقاً؟",
+      "promptEn": "Telnet is still widely used today for secure communications.",
       "correctAnswer": "False",
-      "explanationAr": "غلط — ميزة Sticky MAC بتتعلم العناوين تلقائياً بمجرد دخول أول Frame على البورت من غير كتابتها مسبقاً (ص 53).",
+      "explanationAr": "غلط — Telnet نادر الاستخدام حالياً لأنه بيبعت البيانات Plain Text، و SSH هو البديل الآمن (ص 8).",
+      "pageRef": 8
+    },
+    {
+      "id": "u18_qb_079",
+      "unit": 18,
+      "lessonId": "u18_l1",
       "tpkCode": "TPK18",
-      "pageRef": 53
-    },
-    {
-      "id": "u18_q083",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "short",
-      "promptEn": "What is the primary criterion for port security to identify devices?",
-      "promptArHint": "إيه المعيار الأساسي اللي بتتعرف بيه الـ Port Security على الأجهزة؟",
-      "correctAnswer": "Port security identifies devices based on the source MAC address of Ethernet frames.",
-      "explanationAr": "بتتعرف على الأجهزة بناءً على عنوان الـ Source MAC Address في إطارات الإيثرنت (ص 42).",
-      "tpkCode": "TPK18",
-      "pageRef": 42
-    },
-    {
-      "id": "u18_q084",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "short",
-      "promptEn": "What are the default actions taken upon a security violation in port security?",
-      "promptArHint": "إيه الإجراءات/الأوضاع المتاحة والوضع الافتراضي عند حدوث مخالفة في Port Security؟",
-      "correctAnswer": "The three violation modes are protect, restrict, and shutdown; the default violation mode is shutdown (putting the interface in err-disabled state).",
-      "explanationAr": "في 3 أوضاع للمخالفة هما `protect` و `restrict` و `shutdown`، والوضع الافتراضي (Default) حسب الكتاب ص 53 هو `shutdown` اللي بيعطّل المنفذ ويحطه في حالة `err-disabled`.",
-      "tpkCode": "TPK18",
-      "pageRef": 53,
-      "sourceFlag": "في بنك الأسئلة كُتبت الإجابة 'The default actions include protect, restrict, or shutdown, depending on the configuration'، ووضّحنا حسب الكتاب ص 53 أن الأوضاع الثلاثة هي protect/restrict/shutdown وأن الوضع الافتراضي الفعلي هو shutdown."
-    },
-    {
-      "id": "u18_q085",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "short",
-      "promptEn": "What is the purpose of using the \"sticky learn\" feature in port security?",
-      "promptArHint": "إيه الغرض من استخدام خاصية \"sticky learn\" في Port Security؟",
-      "correctAnswer": "The 'sticky learn' feature dynamically learns source MAC addresses and adds them to the running configuration, making configuration easier.",
-      "explanationAr": "بتخلي السويتش يتعلم عناوين الـ MAC تلقائياً ويضيفها للـ running-config بدل ما تكتبها يدوياً، وبنحفظها بـ `write memory` (ص 53).",
-      "tpkCode": "TPK18",
-      "pageRef": 53
-    },
-    {
-      "id": "u18_q086",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "short",
-      "promptEn": "Refer to the exhibit:\nSW# conf t\nSW(config)#interface gigabitEthernet0/1\nSW(config-if)#switchport mode access\nSW(config-if)#switchport port-security\nSW(config-if)#\n\nA network engineer started to configure port security on a new switch. These requirements must be met:\n• MAC addresses must be learned dynamically.\n• Log messages must be generated without disabling the interface when unwanted traffic is seen.\nWrite the required commands.",
-      "promptArHint": "من الإعدادات دي، اكتب الأمرين المطلوبين عشان السويتش يتعلم الـ MAC ديناميكياً ويبعت رسايل Log بدون ما يقفل البورت عند المخالفة.",
-      "correctAnswer": "SW(config-if)#switchport port-security mac-address sticky\nSW(config-if)#switchport port-security violation restrict",
-      "explanationAr": "التعلم الديناميكي وحفظ العناوين في الإعدادات بيكون بأمر `switchport port-security mac-address sticky`، وإرسال رسايل Log بدون تعطيل البورت بيكون بوضع `restrict` (`switchport port-security violation restrict`) (ص 52–53).",
-      "tpkCode": "TPK18",
-      "pageRef": 53
-    },
-    {
-      "id": "u18_q087",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "short",
-      "promptEn": "Refer to the exhibit:\n%PM-4-ERR_DISABLE: psecure-violation error detected on Fa0/1, putting Fa0/1 in err-disable state\n%PORT_SECURITY-2-PSECURE_VIOLATION: Security violation occurred, caused by MAC address 00AA.1AB9.D22F on port FastEthernet0/1\n%LINKPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to down\n%LINK-3-UPDOWN: Interface FastEthernet0/1, changed state to down\n\nWhich port security violation mode is configured on interface Fa0/1?",
-      "promptArHint": "من رسايل الـ Syslog دي: أي وضع مخالفة Port Security متظبط على منفذ Fa0/1؟",
-      "correctAnswer": "Shutdown",
-      "explanationAr": "الرسالة بتقول `putting Fa0/1 in err-disable state` والمنفذ نزل `down`، وده ما بيحصلش غير في وضع `Shutdown` (ص 48 و 52–53).",
-      "tpkCode": "TPK18",
-      "pageRef": 48
-    },
-    {
-      "id": "u18_q088",
-      "unit": 18,
-      "lessonId": "u18_l5",
-      "type": "mcq",
-      "promptEn": "What does ARP stand for in networking?",
-      "promptArHint": "اختصار ARP معناه إيه في الشبكات؟",
-      "correctAnswer": "A",
-      "explanationAr": "ARP اختصار لـ Address Resolution Protocol (ص 71).",
-      "tpkCode": "TPK16",
-      "options": [
-        "Address Resolution Protocol",
-        "Advanced Routing Protocol",
-        "Application Registration Protocol",
-        "Automatic Resource Protocol"
-      ],
-      "pageRef": 71
-    },
-    {
-      "id": "u18_q089",
-      "unit": 18,
-      "lessonId": "u18_l5",
-      "type": "mcq",
-      "promptEn": "What is the main purpose of ARP in networking?",
-      "promptArHint": "إيه الوظيفة الرئيسية لبروتوكول ARP؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ ARP بيكتشف الـ MAC Address المرتبط بعنوان IPv4 (ص 71).",
-      "tpkCode": "TPK16",
-      "options": [
-        "Discovering IP addresses",
-        "Discovering MAC addresses",
-        "Discovering DNS addresses",
-        "Discovering subnet masks"
-      ],
-      "pageRef": 71
-    },
-    {
-      "id": "u18_q090",
-      "unit": 18,
-      "lessonId": "u18_l5",
-      "type": "mcq",
-      "promptEn": "What does a gratuitous ARP do?",
-      "promptArHint": "رسالة Gratuitous ARP بتعمل إيه؟",
-      "correctAnswer": "C",
-      "explanationAr": "رسالة Gratuitous ARP بتخلي الأجهزة التانية على الشبكة تحدّث جداول الـ ARP بتاعتها بالـ MAC الجديد (ص 71).",
-      "tpkCode": "TPK16",
-      "options": [
-        "Updates IP addresses",
-        "Updates MAC addresses",
-        "Makes other hosts update their ARP tables",
-        "Provides a new IP for the host"
-      ],
-      "pageRef": 71
-    },
-    {
-      "id": "u18_q091",
-      "unit": 18,
-      "lessonId": "u18_l5",
-      "type": "mcq",
-      "promptEn": "In a man-in-the-middle attack, what does the attacker typically do with intercepted packets?",
-      "promptArHint": "في هجوم Man-in-the-Middle (زي مثال ص 72)، المهاجم بيعمل إيه بالباكتات اللي بيعترضها؟",
-      "correctAnswer": "B",
-      "explanationAr": "في خطوات ص 72: المهاجم PC A بينسخ الباكت ويحفظها (`copies the packet and saves it`) وبعدين يمررها لـ PC1 عشان ما يحسش.",
-      "tpkCode": "TPK16",
-      "options": [
-        "Discard them",
-        "Copy them for later processing",
-        "Modify their contents",
-        "Forward them to the intended recipient"
-      ],
-      "pageRef": 72
-    },
-    {
-      "id": "u18_q092",
-      "unit": 18,
-      "lessonId": "u18_l5",
-      "type": "mcq",
-      "promptEn": "How does DAI prevent ARP attacks?",
-      "promptArHint": "إزاي نظام DAI بيمنع هجمات الـ ARP؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ DAI بيقارن رسائل الـ ARP اللي جاية على الـ Untrusted Ports بجدول DHCP Snooping Binding Table ويحجب غير المطابق (ص 73).",
-      "tpkCode": "TPK16",
-      "options": [
-        "By blocking all ARP messages",
-        "By comparing ARP messages to DHCP Snooping binding table",
-        "By rerouting ARP messages",
-        "By disabling ARP entirely"
-      ],
-      "pageRef": 73
-    },
-    {
-      "id": "u18_q093",
-      "unit": 18,
-      "lessonId": "u18_l5",
-      "type": "mcq",
-      "promptEn": "When does a host need to use ARP in the networking sequence?",
-      "promptArHint": "إمتى الجهاز بيحتاج يستخدم ARP؟",
-      "correctAnswer": "B",
-      "explanationAr": "الجهاز بياخد الـ IP الأول بـ DHCP، وبعد إتمام الـ DHCP بيحتاج ARP عشان يجيب الـ MAC Address بتاع الراوتر أو الأجهزة التانية (ص 71 و 73).",
-      "tpkCode": "TPK16",
-      "options": [
-        "Before completing DHCP",
-        "After completing DHCP",
-        "During DNS resolution",
-        "At any time"
-      ],
-      "pageRef": 71
-    },
-    {
-      "id": "u18_q094",
-      "unit": 18,
-      "lessonId": "u18_l5",
-      "type": "mcq",
-      "promptEn": "Which information does DAI use to confirm the correctness of an ARP message?",
-      "promptArHint": "إيه المعلومات اللي بيستخدمها DAI للتحقق من صحة رسالة الـ ARP؟",
-      "correctAnswer": "C",
-      "explanationAr": "الـ DAI بيفحص عنوان الـ MAC والـ IP بتوع المرسِل معاً ويطابقهم مع جدول الـ DHCP Snooping (ص 73).",
-      "tpkCode": "TPK16",
-      "options": [
-        "Origin IP address",
-        "Origin MAC address",
-        "Both origin IP and origin MAC addresses",
-        "Destination IP address"
-      ],
-      "pageRef": 73
-    },
-    {
-      "id": "u18_q095",
-      "unit": 18,
-      "lessonId": "u18_l5",
-      "type": "mcq",
-      "promptEn": "What is the purpose of DHCP Snooping's binding table in DAI?",
-      "promptArHint": "إيه دور جدول DHCP Snooping Binding Table في الـ DAI؟",
-      "correctAnswer": "C",
-      "explanationAr": "الجدول بيوفر أزواج الـ IP والـ MAC الصحيحة اللي بيقارن بيها الـ DAI عشان يتأكد من صحة رسائل الـ ARP (ص 73).",
-      "tpkCode": "TPK16",
-      "options": [
-        "To store MAC addresses",
-        "To record DNS addresses",
-        "To confirm ARP correctness",
-        "To block ARP messages"
-      ],
-      "pageRef": 73
-    },
-    {
-      "id": "u18_q096",
-      "unit": 18,
-      "lessonId": "u18_l5",
-      "type": "mcq",
-      "promptEn": "Besides the DHCP Snooping table, what else can DAI use to verify ARP messages?",
-      "promptArHint": "غير جدول DHCP Snooping، إيه التاني اللي ممكن الـ DAI يستخدمه للتحقق من رسائل ARP؟",
-      "correctAnswer": "B",
-      "explanationAr": "للأجهزة اللي واخدة Static IP بدون DHCP، المدير بيعمل ARP ACLs فيها أزواج الـ IP والـ MAC الثابتة (ص 74).",
-      "tpkCode": "TPK16",
-      "options": [
-        "DNS records",
-        "Static IP and MAC address pairs (ARP ACLs)",
-        "ICMP messages",
-        "TCP/UDP headers"
-      ],
-      "pageRef": 74
-    },
-    {
-      "id": "u18_q097",
-      "unit": 18,
-      "lessonId": "u18_l5",
-      "type": "mcq",
-      "promptEn": "When are ARP ACLs with DAI particularly useful?",
-      "promptArHint": "إمتى بتكون الـ ARP ACLs مع الـ DAI مفيدة بالذات؟",
-      "correctAnswer": "C",
-      "explanationAr": "لما يكون في أجهزة على الشبكة بتستخدم Static IP Addresses ومش بتاخد IP من DHCP، عشان DAI ميحجبش رسائلها (ص 73–74).",
-      "tpkCode": "TPK16",
-      "options": [
-        "When using dynamic IP addresses",
-        "When using DHCP Snooping",
-        "When connected to devices with static IP addresses",
-        "When blocking all ARP messages"
-      ],
-      "pageRef": 74
-    },
-    {
-      "id": "u18_q098",
-      "unit": 18,
-      "lessonId": "u18_l5",
-      "type": "mcq",
-      "promptEn": "What does DAI primarily protect against?",
-      "promptArHint": "الـ DAI بيحمي الشبكة أساساً من إيه؟",
-      "correctAnswer": "B",
-      "explanationAr": "الـ DAI بيحمي الشبكة من هجمات ARP Spoofing / Poisoning وهجمات Man-in-the-Middle (ص 59 و 72–73).",
-      "tpkCode": "TPK16",
-      "options": [
-        "DDoS attacks",
-        "ARP poisoning and man-in-the-middle attacks",
-        "Port scanning",
-        "Firewall misconfigurations"
-      ],
-      "pageRef": 73
-    },
-    {
-      "id": "u18_q099",
-      "unit": 18,
-      "lessonId": "u18_l5",
       "type": "tf",
-      "promptEn": "A host needs ARP before it completes the DHCP process.",
-      "promptArHint": "هل الجهاز بيحتاج ARP قبل ما يخلص عملية الـ DHCP؟",
+      "promptEn": "VTY lines allow multiple remote users to connect to a device at the same time.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — خطوط VTY (زي 0–4 أو 0–15) بتسمح بتعدد الاتصالات المتزامنة (ص 8).",
+      "pageRef": 8
+    },
+    {
+      "id": "u18_qb_080",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "tf",
+      "promptEn": "The RSA key size of 2048 bits is recommended for strong security when configuring SSH",
+      "correctAnswer": "True",
+      "explanationAr": "صح — الكتاب ص 13 بيوصي باختيار حجم مفتاح 2048 بت للأمان الجيد (والحد الأدنى لـ SSHv2 هو 768 بت).",
+      "pageRef": 13
+    },
+    {
+      "id": "u18_qb_081",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "tf",
+      "promptEn": "Without setting a domain name, the RSA keys cannot be generated properly because the device wouldn't have a complete FQDN.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — بدون Domain Name مش هيتكون FQDN كامل فمش هتتكوّن مفاتيح RSA صح (ص 13).",
+      "pageRef": 13
+    },
+    {
+      "id": "u18_qb_082",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "mcq",
+      "promptEn": "Which port does Telnet use by default?",
+      "options": [
+        "TCP port 80",
+        "TCP port 22",
+        "TCP port 23",
+        "UDP port 53"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "بروتوكول Telnet بيستخدم TCP Port 23 افتراضياً (ص 8).",
+      "pageRef": 8
+    },
+    {
+      "id": "u18_qb_083",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "mcq",
+      "promptEn": "What is the major security issue with Telnet?",
+      "options": [
+        "It uses a non-standard port",
+        "It encrypts the data",
+        "It sends data in plain text",
+        "It requires special hardware"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "عيب Telnet الخطير إنه بيبعت كل البيانات بما فيها اليوزرنيم والباسوورد كنص واضح Plain Text (ص 8).",
+      "pageRef": 8
+    },
+    {
+      "id": "u18_qb_084",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "mcq",
+      "promptEn": "How many VTY lines do most Cisco devices have by default?",
+      "options": [
+        "1",
+        "5",
+        "10",
+        "16"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "معظم أجهزة Cisco فيها 5 خطوط VTY مرقمة من 0 لـ 4 (وبعضها 16) (ص 8).",
+      "pageRef": 8
+    },
+    {
+      "id": "u18_qb_085",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "mcq",
+      "promptEn": "Which command is used to enable Telnet on a Cisco device during VTY line configuration?",
+      "options": [
+        "exec-timeout 5 0",
+        "login local",
+        "transport input telnet",
+        "enable secret"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "الأمر `transport input telnet` هو اللي بيفعّل الدخول بـ Telnet على خطوط VTY (ص 9).",
+      "pageRef": 9
+    },
+    {
+      "id": "u18_qb_086",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "mcq",
+      "promptEn": "What is the primary advantage of SSH over Telnet?",
+      "options": [
+        "Faster connection speed",
+        "Easier configuration",
+        "Encrypted communication",
+        "No need for client software"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "SSH بيشفّر البيانات والاتصال فبيحميها من الهاكرز، عكس Telnet اللي بيبعتها Plain Text (ص 8 و 12).",
+      "pageRef": 8
+    },
+    {
+      "id": "u18_qb_087",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "mcq",
+      "promptEn": "Which of the following commands checks if the IOS supports SSH?",
+      "options": [
+        "show ip ssh",
+        "show ssh version",
+        "crypto key generate rsa",
+        "transport input ssh"
+      ],
+      "correctAnswer": "A",
+      "explanationAr": "الكتاب ص 12 ذكر إننا بنتأكد بدعم الـ IOS للـ SSH بأمرين: `show ip ssh` و `show version`.",
+      "pageRef": 12
+    },
+    {
+      "id": "u18_qb_088",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "mcq",
+      "promptEn": "What is the function of the domain name in the SSH configuration?",
+      "options": [
+        "It secures communication between devices",
+        "It helps create the Fully Qualified Domain Name (FQDN) for RSA keys",
+        "It assigns an IP address to the device",
+        "It specifies the encryption level"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "الـ Domain Name مع الـ Hostname بيكوّن الـ Fully Qualified Domain Name (FQDN) اللازم لتسمية وإنشاء مفاتيح RSA (ص 13).",
+      "pageRef": 13
+    },
+    {
+      "id": "u18_qb_089",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "mcq",
+      "promptEn": "When configuring the VTY lines for SSH, what command should be used to allow only SSH connections?",
+      "options": [
+        "login local",
+        "transport input telnet",
+        "exec-timeout 5 0",
+        "transport input ssh"
+      ],
+      "correctAnswer": "D",
+      "explanationAr": "الأمر `transport input ssh` بيسمح باتصالات SSH بس على خطوط VTY (ص 13).",
+      "pageRef": 13
+    },
+    {
+      "id": "u18_qb_090",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "complete",
+      "promptEn": "To secure remote access to a device using Telnet, you must configure a ____ and a _____",
+      "correctAnswer": "username, password",
+      "acceptedAnswers": [
+        "username, password"
+      ],
+      "explanationAr": "بننشئ حساب محلي فيه username و password عشان نستخدمه مع `login local` (ص 9).",
+      "pageRef": 9
+    },
+    {
+      "id": "u18_qb_091",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "complete",
+      "promptEn": "The command to disconnect inactive sessions after 5 minutes in a Telnet session is .",
+      "correctAnswer": "exec-timeout 5 0",
+      "acceptedAnswers": [
+        "exec-timeout 5 0"
+      ],
+      "explanationAr": "الأمر `exec-timeout 5 0` (أو `exec-timeout 5`) بيفصل الجلسات غير النشطة بعد 5 دقائق (ص 9).",
+      "pageRef": 9
+    },
+    {
+      "id": "u18_qb_092",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "complete",
+      "promptEn": "The command to generate RSA keys on a device is .",
+      "correctAnswer": "crypto key generate rsa",
+      "acceptedAnswers": [
+        "crypto key generate rsa"
+      ],
+      "explanationAr": "الأمر هو `crypto key generate rsa` في Global Config Mode (ص 13).",
+      "pageRef": 13
+    },
+    {
+      "id": "u18_qb_093",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "match",
+      "promptEn": "Match each item in Column A with its correct description in Column B (VTY lines, SSH, Telnet...) [Q28–Q31].",
+      "matchPairs": [
+        {
+          "left": "VTY lines",
+          "right": "Allow remote access to network devices"
+        },
+        {
+          "left": "SSH",
+          "right": "Encrypted alternative to Telnet"
+        },
+        {
+          "left": "Telnet",
+          "right": "Unencrypted protocol for remote device access"
+        },
+        {
+          "left": "TCP port 22",
+          "right": "Port number used by SSH"
+        }
+      ],
+      "correctAnswer": "VTY lines → Allow remote access to network devices; SSH → Encrypted alternative to Telnet; Telnet → Unencrypted protocol for remote device access; TCP port 22 → Port number used by SSH",
+      "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (VTY lines ← Allow remote access to network devices) | (SSH ← Encrypted alternative to Telnet) | (Telnet ← Unencrypted protocol for remote device access) | (TCP port 22 ← Port number used by SSH) (ص 8).",
+      "pageRef": 8
+    },
+    {
+      "id": "u18_qb_094",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "match",
+      "promptEn": "Match each item in Column A with its correct description in Column B (crypto key generate rsa, ip domain- name weschools.com, transport input ssh...) [Q32–Q34].",
+      "matchPairs": [
+        {
+          "left": "crypto key generate rsa",
+          "right": "Generates the RSA keys"
+        },
+        {
+          "left": "ip domain- name weschools.com",
+          "right": "Configures the domain name for RSA key generation"
+        },
+        {
+          "left": "transport input ssh",
+          "right": "Sets up encrypted authentication for SSH"
+        }
+      ],
+      "correctAnswer": "crypto key generate rsa → Generates the RSA keys; ip domain- name weschools.com → Configures the domain name for RSA key generation; transport input ssh → Sets up encrypted authentication for SSH",
+      "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (crypto key generate rsa ← Generates the RSA keys) | (ip domain- name weschools.com ← Configures the domain name for RSA key generation) | (transport input ssh ← Sets up encrypted authentication for SSH) (ص 13).",
+      "pageRef": 13
+    },
+    {
+      "id": "u18_qb_095",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "Why is Telnet considered insecure, and what is the modern alternative to Telnet for secure remote access?",
+      "correctAnswer": "Telnet is considered insecure because it sends data, including usernames and passwords, in plain text, making it vulnerable to interception. The modern alternative is SSH, which encrypts the communication.",
+      "explanationAr": "بروتوكول Telnet غير آمن لأنه يرسل كل البيانات بما فيها أسماء المستخدمين وكلمات المرور كنص واضح (Plaintext) يسهل التنصت عليه؛ والبديل الآمن هو SSH الذي يشفر الاتصال بالكامل.",
+      "pageRef": 8
+    },
+    {
+      "id": "u18_qb_096",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "What are VTY lines, and why are they important in configuring remote access for a device?",
+      "correctAnswer": "VTY lines (Virtual Teletype lines) allow remote users to access and control network devices such as routers or switches. They are important because they enable remote management using protocols like Telnet or SSH.",
+      "explanationAr": "خطوط VTY (Virtual Teletype) هي القنوات الافتراضية التي تتيح للمسؤولين الدخول عن بُعد لإدارة الراوترات والسويتشات عبر SSH أو Telnet.",
+      "pageRef": 8
+    },
+    {
+      "id": "u18_qb_097",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "Explain the significance of setting an \"enable secret\" password before configuring remote access through Telnet.",
+      "correctAnswer": "The enable secret password is crucial because it secures access to privileged exec mode on the device.",
+      "explanationAr": "تعيين `enable secret` مهم جداً لأنه بيحمي ويتحكم في الدخول لـ Privileged EXEC Mode لما حد يتصل بالجهاز عبر Telnet (ص 9).",
+      "pageRef": 9
+    },
+    {
+      "id": "u18_qb_098",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "Discuss how SSH provides security compared to Telnet. Include details about the encryption mechanisms used by SSH.",
+      "correctAnswer": "SSH provides security by encrypting all communication between the client and server, ensuring that sensitive information like usernames, passwords, and commands cannot be intercepted by attackers. SSH uses various encryption techniques, such as symmetric encryption (AES), public-key cryptography (RSA), and hashing (SHA), making it a far more secure option than Telnet, which transmits data in plain text.",
+      "explanationAr": "بروتوكول SSH يشفر كافة البيانات والأوامر المتبادلة باستخدام تشفير متماثل (AES) وتشفير مفتاح عام (RSA) ودوال تجزئة (SHA)، بعكس Telnet الذي ينقلها دون تشفير.",
+      "pageRef": 16
+    },
+    {
+      "id": "u18_qb_099",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "What is the purpose of RSA keys in SSH configuration, and why is key size important?",
+      "correctAnswer": "RSA keys are used for encrypting, decrypting, and authenticating data in SSH connections. Key size is important because larger keys provide stronger security",
+      "explanationAr": "مفاتيح RSA تُستخدم لتشفير وفك تشفير ومصادقة جلسات SSH، وكلما زاد طول المفتاح (مثلاً 1024 أو 2048 بت) زادت صعوبة كسره وقوة الأمان.",
+      "pageRef": 13
+    },
+    {
+      "id": "u18_qb_100",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "Explain the role of the Fully Qualified Domain Name (FQDN) in generating RSA keys for SSH.",
+      "correctAnswer": "The FQDN uniquely identifies the device and consists of the device's hostname and domain name. When RSA keys are generated, the FQDN labels the keys, ensuring they are uniquely",
+      "explanationAr": "الاسم الكامل للنطاق (FQDN = Hostname + Domain Name) يميز الجهاز بشكل فريد ويُستخدم لتسمية مفاتيح RSA المولّدة على الجهاز.",
+      "pageRef": 13
+    },
+    {
+      "id": "u18_qb_101",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "Describe the steps you would take to troubleshoot an SSH connection failure between a computer and a remote device.",
+      "correctAnswer": "First, verify that the remote device is powered on and connected to the network. Check the IP address and port number used for the SSH connection. Ensure SSH is enabled on the device and that the firewall is not blocking the connection.",
+      "explanationAr": "لاستكشاف فشل اتصال SSH: نتأكد أولاً أن الجهاز يعمل ومتصل بالشبكة، ثم نراجع عنوان IP ورقم المنفذ (TCP 22)، ثم نتأكد من تفعيل SSH وعدم حجبه بواسطة الجدار الناري.",
+      "pageRef": 15
+    },
+    {
+      "id": "u18_qb_102",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "This is a brand new Router, the administrator configured a remote connection for 16 vty lines using SSH. Will SSH work on this Router? Why (3 reasons are required) ?",
+      "correctAnswer": "No SSH will not work on this router Because: No Hostname is configured No Secret Keys are configured. No enable secret is configured",
+      "explanationAr": "لن يعمل SSH على الراوتر الجديد لثلاثة أسباب: لم يتم تغيير الـ Hostname الافتراضي، لم يتم توليد مفاتيح RSA السرية، ولم يتم ضبط كلمة مرور `enable secret`.",
+      "pageRef": 13
+    },
+    {
+      "id": "u18_qb_103",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "This is an output from the command show running-config. In your opinion, why this device is running SSH v1, although the IOS supports both version 1 and version 2?",
+      "correctAnswer": "Because the rsa key bis is less than 512 that’s why it is running SSH v1",
+      "explanationAr": "يعمل الجهاز بإصدار SSH v1 لأن طول مفتاح RSA المولّد أقل من 768/512 بت (إصدار SSH v2 يتطلب مفتاحاً لا يقل عن 768 بت حسب معايير Cisco).",
+      "pageRef": 12
+    },
+    {
+      "id": "u18_qb_104",
+      "unit": 18,
+      "lessonId": "u18_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "This is an output from the command show running-config. In your opinion, how many remote connections using SSH can be opened at the same time on this device? How long each connection can stay open without activity.",
+      "correctAnswer": "Only one connection as the admin configured vty 0 only which means one line. The connection can remain opened for only 2 mins.",
+      "explanationAr": "يمكن فتح اتصال واحد فقط لأن المدير أعدّ `line vty 0` (خط واحد فقط)، وتظل الجلسة مفتوحة لمدة دقيقتين فقط بدون نشاط حسب إعداد `exec-timeout 2 0`.",
+      "pageRef": 11
+    },
+    {
+      "id": "u18_qb_105",
+      "unit": 18,
+      "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
+      "type": "tf",
+      "promptEn": "A host needs ARP before it completes the DHCP process",
       "correctAnswer": "False",
       "explanationAr": "غلط — الجهاز بيخلص الـ DHCP الأول عشان ياخد IP، وبعدين يستخدم ARP (ص 71 و 73).",
-      "tpkCode": "TPK16",
       "pageRef": 71
     },
     {
-      "id": "u18_q100",
+      "id": "u18_qb_106",
       "unit": 18,
       "lessonId": "u18_l4",
+      "tpkCode": "TPK16",
       "type": "tf",
       "promptEn": "The \"shutdown\" action is the default response to a security violation in port security.",
-      "promptArHint": "هل وضع \"shutdown\" هو الاستجابة الافتراضية لمخالفة Port Security؟",
       "correctAnswer": "True",
       "explanationAr": "صح — الكتاب ص 53 بيأكد: Remember, shutdown is the default setting.",
-      "tpkCode": "TPK16",
       "pageRef": 53
     },
     {
-      "id": "u18_q101",
+      "id": "u18_qb_107",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "tf",
       "promptEn": "The \"ip dhcp snooping trust\" interface subcommand overrides the default setting of not trusted.",
-      "promptArHint": "هل الأمر \"ip dhcp snooping trust\" على المنفذ بيلغي الإعداد الافتراضي (Untrusted) ويخليه Trusted؟",
       "correctAnswer": "True",
       "explanationAr": "صح — كل البورتات Untrusted افتراضياً، والأمر `ip dhcp snooping trust` بيخلي بورت الـ Uplink موثوق (ص 64 و 69).",
-      "tpkCode": "TPK16",
       "pageRef": 69
     },
     {
-      "id": "u18_q102",
+      "id": "u18_qb_108",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "tf",
-      "promptEn": "The \"ip dhcp snooping\" global command is optional for configuring DHCP Snooping.",
-      "promptArHint": "هل أمر تفعيل DHCP Snooping على مستوى السويتش كله أمر اختياري؟",
+      "promptEn": "The \"ip dhcp snooping global\" command is optional for configuring DHCP Snooping.",
       "correctAnswer": "False",
       "explanationAr": "غلط — الأمر `ip dhcp snooping` في الـ Global Config Mode أساسي وإجباري لتشغيل الميزة على السويتش (ص 68–69).",
-      "tpkCode": "TPK16",
       "pageRef": 69
     },
     {
-      "id": "u18_q103",
+      "id": "u18_qb_109",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "tf",
       "promptEn": "DAI only works for devices using static IP addresses.",
-      "promptArHint": "هل الـ DAI بيشتغل بس للأجهزة اللي عندها Static IP؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — الـ DAI بيشتغل أساساً مع أجهزة الـ DHCP عبر جدول DHCP Snooping، وبيستخدم ARP ACLs بس للأجهزة ذات Static IP (ص 73–74).",
-      "tpkCode": "TPK16",
       "pageRef": 73
     },
     {
-      "id": "u18_q104",
+      "id": "u18_qb_110",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "tf",
       "promptEn": "Configuring rate limits for DHCP Snooping is optional.",
-      "promptArHint": "هل تحديد حد معدل رسائل DHCP في DHCP Snooping أمر اختياري؟",
       "correctAnswer": "True",
       "explanationAr": "صح — تحديد الـ Rate Limit (`ip dhcp snooping limit rate`) اختياري وليس إجبارياً لتشغيل DHCP Snooping الأساسي (ص 69).",
-      "tpkCode": "TPK16",
       "pageRef": 69
     },
     {
-      "id": "u18_q105",
+      "id": "u18_qb_111",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "tf",
       "promptEn": "The \"ip dhcp snooping limit rate\" command sets a limit on DHCP messages per second.",
-      "promptArHint": "هل الأمر \"ip dhcp snooping limit rate\" بيحدد الحد الأقصى لرسائل DHCP في الثانية؟",
       "correctAnswer": "True",
       "explanationAr": "صح — الأمر ده بيحدد الحد الأقصى لعدد رسائل الـ DHCP المسموح باستقبالها في الثانية الواحدة على المنفذ.",
-      "tpkCode": "TPK16",
       "pageRef": 69
     },
     {
-      "id": "u18_q106",
+      "id": "u18_qb_112",
       "unit": 18,
-      "lessonId": "u18_l5",
+      "lessonId": "u18_l4",
+      "tpkCode": "TPK16",
       "type": "tf",
-      "promptEn": "The \"ip dhcp snooping vlan vlan-list\" command is used to enable DHCP Snooping on the switch globally.",
-      "promptArHint": "هل الأمر \"ip dhcp snooping vlan vlan-list\" بيُستخدم لتفعيل DHCP Snooping على السويتش كله Globally؟",
+      "promptEn": "The \"ip dhcp snooping vlan vlan-list\" command is used to enable DHCP Snooping on the switch.",
       "correctAnswer": "False",
-      "explanationAr": "غلط — الأمر ده بيفعّل DHCP Snooping على VLANs محددة فقط، أما التفعيل العام (Globally) فبيكون بالأمر `ip dhcp snooping` (ص 69).",
-      "tpkCode": "TPK16",
-      "pageRef": 69
+      "explanationAr": "غلط — تفعيل DHCP Snooping عالمياً على السويتش يتم أولاً بالأمر `ip dhcp snooping`، أما `ip dhcp snooping vlan vlan-list` فيفعّله على VLANs محددة بعد التفعيل العام.",
+      "pageRef": 56
     },
     {
-      "id": "u18_q107",
+      "id": "u18_qb_113",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "tf",
       "promptEn": "DAI allows ARP messages that match the data in DHCP Snooping binding tables.",
-      "promptArHint": "هل الـ DAI بيسمح بمرور رسائل الـ ARP اللي بتطابق جدول DHCP Snooping Binding Table؟",
       "correctAnswer": "True",
       "explanationAr": "صح — لو رسالة الـ ARP طابقت سجل في جدول DHCP Snooping، الـ DAI بيسمح لها تعدي عادي (ص 73).",
-      "tpkCode": "TPK16",
       "pageRef": 73
     },
     {
-      "id": "u18_q108",
+      "id": "u18_qb_114",
       "unit": 18,
       "lessonId": "u18_l4",
+      "tpkCode": "TPK16",
       "type": "tf",
       "promptEn": "Port security can automatically learn and configure MAC addresses using the sticky feature.",
-      "promptArHint": "هل الـ Port Security يقدر يتعلم ويكتب عناوين الـ MAC تلقائياً باستخدام خاصية Sticky؟",
       "correctAnswer": "True",
       "explanationAr": "صح — خاصية Sticky بتتعلم العناوين تلقائياً وتضيفها للـ running-config (ص 53).",
-      "tpkCode": "TPK16",
       "pageRef": 53
     },
     {
-      "id": "u18_q109",
+      "id": "u18_qb_115",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "tf",
       "promptEn": "ARP is used to discover the MAC address associated with an IPv4 address.",
-      "promptArHint": "هل بروتوكول ARP بيُستخدم لاكتشاف الـ MAC Address المرتبط بعنوان IPv4؟",
       "correctAnswer": "True",
       "explanationAr": "صح — ده تعريف ARP في ص 71.",
-      "tpkCode": "TPK16",
       "pageRef": 71
     },
     {
-      "id": "u18_q110",
+      "id": "u18_qb_116",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "tf",
       "promptEn": "DAI compares ARP messages on trusted ports to DHCP Snooping binding tables.",
-      "promptArHint": "هل الـ DAI بيقارن رسائل الـ ARP على الـ Trusted Ports بجدول DHCP Snooping Binding Table؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! حسب كتاب الطالب ص 73، الـ DAI بيفحص رسائل الـ ARP على المنافذ الـ Untrusted فقط، أما المنافذ الـ Trusted فمش بتتفحص ورسائل الـ ARP بتعدي عليها عادي.",
-      "tpkCode": "TPK16",
-      "pageRef": 73,
-      "sourceFlag": "تصحيح مهم: بنك الأسئلة الرسمي طبع الإجابة 'True' بالخطأ، بينما كتاب الطالب (ص 73 — Trusted and Untrusted Ports) ينص حرفياً: 'DAI only checks ARP messages on untrusted ports. Trusted ports are not checked, and ARP messages are sent normally.'؛ لذا الإجابة الصحيحة هي False."
+      "pageRef": 73
     },
     {
-      "id": "u18_q111",
+      "id": "u18_qb_117",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "tf",
       "promptEn": "Gratuitous ARP can be exploited by attackers to manipulate ARP tables.",
-      "promptArHint": "هل المهاجمين ممكن يستغلوا Gratuitous ARP للتلاعب بجداول الـ ARP؟",
       "correctAnswer": "True",
       "explanationAr": "صح — المهاجمين بيبعتوا Gratuitous ARP مزيف عشان يغيّروا جداول الـ ARP ويعملوا Man-in-the-Middle Attack (ص 71–72).",
-      "tpkCode": "TPK16",
       "pageRef": 71
     },
     {
-      "id": "u18_q112",
-      "unit": 18,
-      "lessonId": "u18_l2",
-      "type": "short",
-      "tpkCode": "TPK21",
-      "promptEn": "Explain the concept of user privilege levels in Cisco devices.",
-      "promptArHint": "اشرح مفهوم مستويات الصلاحيات (Privilege Levels) في أجهزة سيسكو.",
-      "correctAnswer": "User privilege levels in Cisco devices range from 0 to 15. Lower levels allow only basic commands (such as level 0 for logout/enable and level 1 for show/ping), levels 2–14 allow customized subsets, and privilege level 15 grants full administrative control.",
-      "explanationAr": "في ص 21–22 (وبنك الأسئلة النهائي 2026)، مستويات الصلاحيات في Cisco بتبدأ من 0 (أقل مستوى) إلى 15 (Privileged EXEC للتحكم الكامل)، وكل ما الرقم يزيد بتزيد الصلاحيات.",
-      "pageRef": 21,
-      "sourceFlag": "Final QB 2026"
-    },
-    {
-      "id": "u18_q113",
-      "unit": 18,
-      "lessonId": "u18_l2",
-      "type": "short",
-      "tpkCode": "TPK21",
-      "promptEn": "Why is it important not to use VLAN 1 for remote management of a Layer 2 switch?",
-      "promptArHint": "ليه مهم منستخدمش VLAN 1 لإدارة سويتش Layer 2 عن بُعد؟",
-      "correctAnswer": "VLAN 1 is the default VLAN on most switches, meaning all ports belong to it by default, making it a common target for attackers. Creating a dedicated management VLAN (such as VLAN 99) adds an extra layer of security.",
-      "explanationAr": "في ص 25، VLAN 1 هي الـ Default VLAN اللي كل البورتات بتبقى عليها افتراضياً فبتكون هدف سهل للمهاجمين، وعشان كده بنعمل VLAN مخصصة للإدارة زي VLAN 99.",
-      "pageRef": 25,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u18_q114",
-      "unit": 18,
-      "lessonId": "u18_l2",
-      "type": "short",
-      "tpkCode": "TPK21",
-      "promptEn": "How do the 'login local', 'exec-timeout', and 'service password-encryption' commands improve Cisco console port security?",
-      "promptArHint": "إزاي أوامر login local و exec-timeout و service password-encryption بتقوّي أمان منفذ الـ Console؟",
-      "correctAnswer": "'login local' requires both a configured username and password, 'exec-timeout' automatically logs out idle console sessions, and 'service password-encryption' encrypts all passwords stored on the device.",
-      "explanationAr": "في ص 23، الأمر `login local` بيطلب يوزر وباسوورد محليين، والأمر `exec-timeout` بيقفل الجلسة لو اتسابت مفتوحة بدون استخدام، و `service password-encryption` بيشفر كل الباسوردات المخزنة.",
-      "pageRef": 23,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u18_q115",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "complete",
-      "tpkCode": "TPK18",
-      "promptEn": "The __________ action is the default response to a security violation in switch port security.",
-      "promptArHint": "الإجراء الافتراضي عند حدوث مخالفة في Port Security هو ____.",
-      "correctAnswer": "Shutdown",
-      "acceptedAnswers": [
-        "Shutdown",
-        "shutdown mode"
-      ],
-      "explanationAr": "في ص 52–53 (وبنك الأسئلة النهائي 2026)، وضع Shutdown هو الوضع الافتراضي (Default) وبيحط المنفذ في حالة err-disabled.",
-      "pageRef": 53,
-      "sourceFlag": "Final QB 2026"
-    },
-    {
-      "id": "u18_q116",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "complete",
-      "tpkCode": "TPK18",
-      "promptEn": "Port security can automatically learn and add MAC addresses to the running configuration using the __________ feature.",
-      "promptArHint": "Port Security تقدر تتعلم وتضيف الـ MAC Addresses تلقائياً للـ running-config عن طريق خاصية ____.",
-      "correctAnswer": "sticky",
-      "acceptedAnswers": [
-        "sticky",
-        "sticky MAC",
-        "sticky MAC address",
-        "sticky learn"
-      ],
-      "explanationAr": "في ص 53 (وبنك الأسئلة النهائي 2026)، خاصية `switchport port-security mac-address sticky` بتتعلم الـ MAC Addresses تلقائياً وتحطها في الـ running-config.",
-      "pageRef": 53,
-      "sourceFlag": "Final QB 2026"
-    },
-    {
-      "id": "u18_q117",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "complete",
-      "tpkCode": "TPK18",
-      "promptEn": "When a port security violation occurs in shutdown mode, the switch disables the port by putting it in an __________ state.",
-      "promptArHint": "لما تحصل مخالفة في وضع Shutdown، السويتش بيعطل المنفذ ويحطه في حالة ____.",
-      "correctAnswer": "err-disabled",
-      "acceptedAnswers": [
-        "err-disabled",
-        "error-disabled"
-      ],
-      "explanationAr": "في ص 42 و 48 و 52، في وضع Shutdown السويتش بيقفل المنفذ تماماً ويحطه في حالة `err-disabled` فمبيبعتش ولا يستقبل أي بيانات.",
-      "pageRef": 42,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u18_q118",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "complete",
-      "tpkCode": "TPK18",
-      "promptEn": "Before enabling port security on a dynamic switch port, you must change it to static access mode using the command __________.",
-      "promptArHint": "قبل ما تفعل Port Security على بورت في وضع Dynamic، لازم تحوله لوضع Static Access بالأمر إيه؟",
-      "correctAnswer": "switchport mode access",
-      "acceptedAnswers": [
-        "switchport mode access"
-      ],
-      "explanationAr": "في ص 46، الـ Port Security مش بيشتغل على dynamic auto أو dynamic desirable؛ لازم الأول تكتب `switchport mode access`.",
-      "pageRef": 46,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u18_q119",
-      "unit": 18,
-      "lessonId": "u18_l4",
-      "type": "match",
-      "tpkCode": "TPK18",
-      "promptEn": "Match each Switch Port Security feature or violation mode with its correct behavior.",
-      "promptArHint": "وصّل كل وضع أو خاصية في Switch Port Security بالسلوك الصح بتاعها.",
-      "matchPairs": [
-        {
-          "left": "Shutdown Mode",
-          "right": "Puts the port in err-disabled state, discards all traffic, and sends a log message"
-        },
-        {
-          "left": "Restrict Mode",
-          "right": "Blocks unauthorized traffic, keeps the port up, sends logs/SNMP, and increments the violation counter"
-        },
-        {
-          "left": "Protect Mode",
-          "right": "Quietly discards unauthorized traffic without sending logs or incrementing the violation counter"
-        },
-        {
-          "left": "Sticky MAC Address",
-          "right": "Dynamically learns secure MAC addresses and saves them into the running configuration"
-        },
-        {
-          "left": "ErrDisable Recovery",
-          "right": "Automatically re-enables an err-disabled port after a configured time interval (default 300 seconds)"
-        }
-      ],
-      "correctAnswer": "Shutdown Mode -> err-disabled + log; Restrict Mode -> blocks offending traffic + logs + increments counter; Protect Mode -> quietly drops without logs/counter; Sticky MAC Address -> dynamically learns MACs into running-config; ErrDisable Recovery -> automatically re-enables port after interval (default 300s)",
-      "explanationAr": "ملخص كامل لخصائص وأوضاع Port Security من ص 50 إلى 53: Shutdown (الافتراضي ويعطل المنفذ)، Restrict (يسجل ويعد المخالفات)، Protect (يحجب بصمت)، Sticky MAC (يتعلم تلقائياً)، و ErrDisable Recovery (يستعيد المنفذ تلقائياً بعد 300 ثانية افتراضياً).",
-      "pageRef": 52,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u18_q120",
+      "id": "u18_qb_118",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "complete",
-      "tpkCode": "TPK16",
-      "promptEn": "The __________ interface subcommand overrides the default untrusted setting for DHCP Snooping.",
-      "promptArHint": "إيه الأمر اللي بنكتبه تحت الـ Interface عشان نخلّي البورت Trusted في DHCP Snooping؟",
-      "correctAnswer": "ip dhcp snooping trust",
+      "promptEn": "ARP stands for __________.",
+      "correctAnswer": "Address Resolution Protocol",
       "acceptedAnswers": [
-        "ip dhcp snooping trust"
+        "address resolution protocol"
       ],
-      "explanationAr": "في ص 69 (وبنك الأسئلة النهائي 2026)، كل البورتات Untrusted افتراضياً، وبنستخدم `ip dhcp snooping trust` على بورتات الـ Uplink المتجهة لسيرفر الـ DHCP الموثوق.",
-      "pageRef": 69,
-      "sourceFlag": "Final QB 2026"
+      "explanationAr": "اختصار ARP هو `Address Resolution Protocol` (بروتوكول تحليل العناوين).",
+      "pageRef": 71
     },
     {
-      "id": "u18_q121",
+      "id": "u18_qb_119",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "complete",
-      "tpkCode": "TPK16",
-      "promptEn": "Dynamic ARP Inspection (DAI) allows ARP messages on untrusted ports that match the entries in the __________.",
-      "promptArHint": "نظام DAI بيسمح برسائل الـ ARP اللي بتطابق البيانات المسجلة في جدول ____.",
-      "correctAnswer": "DHCP Snooping binding table",
+      "promptEn": "The main purpose of ARP is to discover the __________ address associated with an IPv4 address.",
+      "correctAnswer": "MAC",
       "acceptedAnswers": [
-        "DHCP Snooping binding table",
-        "DHCP Snooping binding tables",
-        "binding table"
+        "mac"
       ],
-      "explanationAr": "في ص 73 (وبنك الأسئلة النهائي 2026)، الـ DAI بيقارن رسائل الـ ARP على الـ Untrusted ports بجدول الـ DHCP Snooping binding table عشان يمنع ARP Spoofing.",
-      "pageRef": 73,
-      "sourceFlag": "Final QB 2026"
+      "explanationAr": "الوظيفة الأساسية لبروتوكول ARP هي معرفة عنوان الـ `MAC` المقابل لعنوان IPv4 معروف داخل الشبكة المحلية.",
+      "pageRef": 71
     },
     {
-      "id": "u18_q122",
+      "id": "u18_qb_120",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "complete",
-      "tpkCode": "TPK16",
-      "promptEn": "__________ is a special ARP message that can be exploited by attackers to manipulate ARP tables on other devices.",
-      "promptArHint": "رسالة ARP خاصة بيستغلها المهاجمون عشان يغيّروا جداول الـ ARP على الأجهزة التانية.",
-      "correctAnswer": "Gratuitous ARP",
+      "promptEn": "A Gratuitous ARP is used to make other hosts update their __________ tables.",
+      "correctAnswer": "ARP",
       "acceptedAnswers": [
-        "Gratuitous ARP",
-        "gratuitous arp"
+        "arp"
       ],
-      "explanationAr": "في ص 71 (وبنك الأسئلة النهائي 2026)، المهاجم يقدر يبعت رسالة Gratuitous ARP مزيفة لتضليل الراوتر وتغيير جدول الـ ARP لعمل هجوم Man-in-the-Middle.",
-      "pageRef": 71,
-      "sourceFlag": "Final QB 2026"
+      "explanationAr": "رسالة Gratuitous ARP تُرسل لتنبيه باقي الأجهزة على الشبكة لتحديث جداول الـ `ARP` الخاصة بها.",
+      "pageRef": 71
     },
     {
-      "id": "u18_q123",
+      "id": "u18_qb_121",
       "unit": 18,
       "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
       "type": "complete",
-      "tpkCode": "TPK16",
-      "promptEn": "In a __________ attack, an attacker floods fake DHCP Discover messages with different MAC addresses to use up all available IP addresses.",
-      "promptArHint": "الهجوم اللي فيه المهاجم بيبعت رسائل DHCP Discover مزيفة بـ MAC Addresses مختلفة عشان يخلّص كل الـ IPs المتاحة اسمه ____.",
-      "correctAnswer": "DHCP Starvation",
+      "promptEn": "DAI prevents ARP attacks by comparing ARP messages with the __________ Snooping binding table.",
+      "correctAnswer": "DHCP",
       "acceptedAnswers": [
-        "DHCP Starvation",
-        "DHCP exhaustion",
-        "DHCP starvation attack"
+        "dhcp"
       ],
-      "explanationAr": "في ص 62، هجوم DHCP Starvation (أو DHCP Exhaustion) بيستهدف استنفاد كل عناوين الـ IP المتاحة في سيرفر الـ DHCP باستخدام رسائل Discover مزيفة.",
-      "pageRef": 62,
-      "sourceFlag": "Student Guide"
+      "explanationAr": "تقنية DAI (Dynamic ARP Inspection) تمنع هجمات ARP عن طريق مطابقة رسائل ARP مع جدول الربط الذي أنشأه `DHCP` Snooping.",
+      "pageRef": 75
     },
     {
-      "id": "u18_q124",
+      "id": "u18_qb_122",
       "unit": 18,
       "lessonId": "u18_l5",
-      "type": "match",
       "tpkCode": "TPK16",
-      "promptEn": "Match each DHCP/ARP attack or security feature with its correct description.",
-      "promptArHint": "وصّل كل هجوم أو أداة حماية في DHCP و ARP بالوصف الصح بتاعها.",
-      "matchPairs": [
-        {
-          "left": "DHCP Starvation",
-          "right": "Floods fake DHCP Discover messages with spoofed MAC/CHADDR addresses to exhaust available IPs"
-        },
-        {
-          "left": "DHCP Poisoning",
-          "right": "A rogue DHCP server assigns itself as the default gateway to intercept or alter traffic (MITM)"
-        },
-        {
-          "left": "DHCP Snooping",
-          "right": "Filters DHCP messages on untrusted switch ports and builds an IP-MAC binding table"
-        },
-        {
-          "left": "Dynamic ARP Inspection (DAI)",
-          "right": "Validates ARP packets on untrusted ports against the DHCP Snooping binding table to stop ARP spoofing"
-        },
-        {
-          "left": "ARP ACLs",
-          "right": "Manually allow valid ARP messages for devices configured with static IP addresses"
-        }
+      "type": "complete",
+      "promptEn": "A host normally uses ARP __________ completing the DHCP process",
+      "correctAnswer": "After",
+      "acceptedAnswers": [
+        "after"
       ],
-      "correctAnswer": "DHCP Starvation -> floods Discover to exhaust IPs; DHCP Poisoning -> rogue DHCP server as gateway (MITM); DHCP Snooping -> filters DHCP on untrusted ports & builds binding table; DAI -> validates ARP against binding table; ARP ACLs -> allow static IP devices",
-      "explanationAr": "توصيل مباشر لمفاهيم الدرس الخامس (ص 62–74): DHCP Starvation لاستنفاد الـ IPs، DHCP Poisoning للسيرفر المزيف، DHCP Snooping للفلترة وبناء جدول الـ Binding، DAI للتحقق من الـ ARP، و ARP ACLs للأجهزة ذات الـ Static IP.",
-      "pageRef": 73,
-      "sourceFlag": "Student Guide"
+      "explanationAr": "الجهاز يحصل على عنوان IP أولاً عبر DHCP، ثم يستخدم بروتوكول ARP بعدها (`After`) لمعرفة عناوين MAC الخاصة بالأجهزة أو الراوتر.",
+      "pageRef": 73
     },
     {
-      "id": "u18_q125",
+      "id": "u18_qb_123",
       "unit": 18,
       "lessonId": "u18_l5",
-      "type": "short",
       "tpkCode": "TPK16",
-      "promptEn": "Describe a DHCP starvation attack.",
-      "promptArHint": "اشرح إزاي بيحصل هجوم DHCP Starvation.",
-      "correctAnswer": "A DHCP starvation (exhaustion) attack occurs when an attacker sends a large number of fake DHCP Discover messages using different fake MAC (CHADDR) addresses to exhaust all available IP addresses on the DHCP server so legitimate devices cannot connect.",
-      "explanationAr": "في ص 62 (وبنك الأسئلة النهائي 2026)، المهاجم بيبعت عدد ضخم من رسائل DHCP Discover بـ MAC addresses مزيفة لاستنفاد كل عناوين الـ IP في السيرفر ومنع الأجهزة الحقيقية من الاتصال.",
-      "pageRef": 62,
-      "sourceFlag": "Final QB 2026"
+      "type": "complete",
+      "promptEn": "DAI uses both the origin __________ address and origin __________ address to verify an ARP message.",
+      "correctAnswer": "IP, MAC",
+      "acceptedAnswers": [
+        "ip, mac"
+      ],
+      "explanationAr": "تتحقق DAI من صحة كل رسالة ARP بفحص عنوان الـ `IP` المصدر وعنوان الـ `MAC` المصدر معاً ومطابقتهما بجدول DHCP Snooping.",
+      "pageRef": 73
     },
     {
-      "id": "u18_q126",
+      "id": "u18_qb_124",
       "unit": 18,
       "lessonId": "u18_l5",
-      "type": "short",
       "tpkCode": "TPK16",
-      "promptEn": "Explain how Dynamic ARP Inspection (DAI) works to protect a network.",
-      "promptArHint": "اشرح إزاي نظام Dynamic ARP Inspection (DAI) بيشتغل لحماية الشبكة.",
-      "correctAnswer": "DAI inspects the sender MAC and IP addresses of ARP packets arriving on untrusted ports and compares them against the DHCP Snooping binding table (or ARP ACLs for static IPs). Matching ARP messages are forwarded, while mismatched ones are blocked to prevent ARP spoofing and MITM attacks.",
-      "explanationAr": "في ص 73–74 (وبنك الأسئلة النهائي 2026)، الـ DAI بيعتمد على جدول الـ DHCP Snooping binding table (أو ARP ACLs للـ Static IP) لفحص رسائل الـ ARP على البورتات الـ Untrusted وحجب أي رسالة مزيفة.",
-      "pageRef": 73,
-      "sourceFlag": "Final QB 2026"
+      "type": "complete",
+      "promptEn": "The DHCP Snooping binding table is used by DAI to confirm the __________ of ARP messages.",
+      "correctAnswer": "Correctness",
+      "acceptedAnswers": [
+        "correctness"
+      ],
+      "explanationAr": "يُستخدم جدول ربط DHCP Snooping كمرجع موثوق لتأكيد صحة (`Correctness`) رسائل ARP الواردة على المنافذ غير الموثوقة.",
+      "pageRef": 73
     },
     {
-      "id": "u18_q127",
+      "id": "u18_qb_125",
       "unit": 18,
       "lessonId": "u18_l5",
-      "type": "short",
       "tpkCode": "TPK16",
-      "promptEn": "How does DHCP Snooping handle DHCP server messages versus DHCP client messages received on an untrusted port?",
-      "promptArHint": "إزاي DHCP Snooping بيتعامل مع رسائل الـ DHCP Server مقابل رسائل الـ DHCP Client على بورت Untrusted؟",
-      "correctAnswer": "DHCP server messages (such as OFFER, ACK, NAK) received on an untrusted port are discarded automatically with no further checks, whereas DHCP client messages (such as DISCOVER, REQUEST, RELEASE, DECLINE) are inspected for validity before deciding to forward or discard them.",
-      "explanationAr": "في ص 66–67، رسائل السيرفر على بورت Untrusted بتترفض فوراً بدون فحص لأن السيرفر الموثوق مش المفروض يكون هناك، أما رسائل العميل بيتم فحصها الأول قبل التمرير أو الرفض.",
-      "pageRef": 66,
-      "sourceFlag": "Student Guide"
+      "type": "complete",
+      "promptEn": "Besides the DHCP Snooping table, DAI can use static IP and MAC address pairs called __________.",
+      "correctAnswer": "ARP ACLs",
+      "acceptedAnswers": [
+        "arp acls"
+      ],
+      "explanationAr": "للأجهزة ذات العناوين الثابتة (التي لا تستخدم DHCP)، تعتمد DAI على قوائم ربط ثابتة بين IP و MAC تُسمى `ARP ACLs`.",
+      "pageRef": 73
+    },
+    {
+      "id": "u18_qb_126",
+      "unit": 18,
+      "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
+      "type": "complete",
+      "promptEn": "ARP ACLs with DAI are particularly useful when devices use __________ IP addresses.",
+      "correctAnswer": "Static",
+      "acceptedAnswers": [
+        "static"
+      ],
+      "explanationAr": "قوائم `ARP ACLs` ضرورية مع DAI عندما تستخدم الأجهزة عناوين IP ثابتة (`Static`) غير مسجلة في جدول DHCP Snooping.",
+      "pageRef": 74
+    },
+    {
+      "id": "u18_qb_127",
+      "unit": 18,
+      "lessonId": "u18_l5",
+      "tpkCode": "TPK16",
+      "type": "complete",
+      "promptEn": "DAI primarily protects against ARP __________ and man-in-the- middle attacks.",
+      "correctAnswer": "Poisoning",
+      "acceptedAnswers": [
+        "poisoning"
+      ],
+      "explanationAr": "تحمي تقنية DAI الشبكة بشكل أساسي من هجمات تسميم الـ ARP (`ARP Poisoning`) وهجمات الرجل في المنتصف (Man-in-the-Middle).",
+      "pageRef": 59
     }
   ]
 }

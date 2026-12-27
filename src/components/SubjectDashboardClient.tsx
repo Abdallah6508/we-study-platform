@@ -357,6 +357,77 @@ export function SubjectDashboardClient({
                   );
                 })}
               </div>
+
+              {/* Dedicated Interactive Unit Question Bank Footer Banner */}
+              {unit.questions.length > 0 && (() => {
+                const mcqC = unit.questions.filter((q) => q.type === "mcq").length;
+                const tfC = unit.questions.filter((q) => q.type === "tf").length;
+                const compC = unit.questions.filter((q) => q.type === "complete").length;
+                const matchC = unit.questions.filter((q) => q.type === "match").length;
+                const shortC = unit.questions.filter((q) => q.type === "short").length;
+
+                return (
+                  <div className="mt-4 flex flex-col justify-between gap-4 rounded-xl border border-[var(--accent)]/30 bg-[var(--bg-accent-soft)]/55 p-4 sm:flex-row sm:items-center">
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-white">
+                          <ClipboardCheck className="h-4 w-4" />
+                        </span>
+                        <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                          بنك أسئلة Unit {unit.unitNumber} التفاعلي ({unit.questions.length} سؤال)
+                        </h3>
+                      </div>
+                      <p className="text-xs text-[var(--text-secondary)]">
+                        حل أسئلة بنك الوحدة كلها بتصحيح فوري ذكي + شرح واضح ليه كل إجابة صح من الكتاب.
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px] text-[var(--text-secondary)]">
+                        {mcqC > 0 && (
+                          <span className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2 py-0.5 font-medium">
+                            اختياري: {mcqC}
+                          </span>
+                        )}
+                        {tfC > 0 && (
+                          <span className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2 py-0.5 font-medium">
+                            صح وغلط: {tfC}
+                          </span>
+                        )}
+                        {compC > 0 && (
+                          <span className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2 py-0.5 font-medium">
+                            أكمل: {compC}
+                          </span>
+                        )}
+                        {matchC > 0 && (
+                          <span className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2 py-0.5 font-medium">
+                            توصيل: {matchC}
+                          </span>
+                        )}
+                        {shortC > 0 && (
+                          <span className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2 py-0.5 font-medium">
+                            مقالي: {shortC}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      <Link
+                        href={`/subjects/${subject.id}/quiz?unit=${unit.unitNumber}&mode=practice&limit=0&autostart=1`}
+                        className="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold shadow-sm"
+                      >
+                        <ClipboardCheck className="h-4 w-4" />
+                        <span>حل البنك الآن (مع الشرح)</span>
+                      </Link>
+                      <Link
+                        href={`/subjects/${subject.id}/quiz?unit=${unit.unitNumber}`}
+                        className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-medium"
+                        title="اختار TPK معين أو نوع أسئلة أو امتحان بوقت"
+                      >
+                        <span>تخصيص / امتحان</span>
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })()}
             </section>
           );
         })}

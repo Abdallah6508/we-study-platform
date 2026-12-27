@@ -1203,13 +1203,78 @@
   ],
   "questions": [
     {
-      "id": "u20_q001",
+      "id": "u20_qb_001",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "tf",
+      "promptEn": "In IPsec, Tunnel Mode can be likened to an added layer of security compared to Transport Mode.",
+      "correctAnswer": "True",
+      "explanationAr": "صح! لأن Tunnel Mode بيشفّر الـ Original IP Header مع الـ Payload ويغلفهم بـ IP Header جديد (ص 37-38).",
+      "pageRef": 37
+    },
+    {
+      "id": "u20_qb_002",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "tf",
+      "promptEn": "In IPsec Transport Mode, a new IP header is added to the packet being encrypted.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط! الـ Transport Mode بيحتفظ بالـ Original IP Header ومبيضيفش Header جديد؛ إضافة New IP Header بتحصل في Tunnel Mode بس (ص 37).",
+      "pageRef": 37
+    },
+    {
+      "id": "u20_qb_003",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "tf",
+      "promptEn": "Tunnel Mode in IPsec utilizes the original IP header for packet transportation",
+      "correctAnswer": "False",
+      "explanationAr": "غلط! Tunnel Mode بيخفي ويشفّر الـ Original IP Header وبيضيف New IP Header جديد لنقل الـ Packet بين الـ Gateways (ص 37).",
+      "pageRef": 37
+    },
+    {
+      "id": "u20_qb_004",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "tf",
+      "promptEn": "In Tunnel Mode, IP addresses of the originating and destination hosts are used in the new IP header.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط! الـ New IP Header في Tunnel Mode بيحتوي على عناوين الـ Gateways/Routers اللي بتدير النفق، مش عناوين الراسل والمستقبل الأصليين (ص 37).",
+      "pageRef": 37
+    },
+    {
+      "id": "u20_qb_005",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "tf",
+      "promptEn": "The primary difference between Transport Mode and Tunnel Mode in IPsec is the usage of encryption.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط! الاتنين بيستخدموا التشفير؛ الفرق الأساسي هو إن Transport Mode يشفّر الـ Payload فقط، أما Tunnel Mode فيشفّر الـ Payload والـ Original IP Header ويضيف Header جديد (ص 37-38).",
+      "pageRef": 38
+    },
+    {
+      "id": "u20_qb_006",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "tf",
+      "promptEn": "Tunnelling in a VPN ensures that data packets are visible to anyone on the public network.",
+      "correctAnswer": "False",
+      "explanationAr": "غلط! العكس تماماً؛ الـ Tunnelling بيحمي ويخفي كل الترافيك ويخليه سري أثناء عبوره على الإنترنت (ص 33).",
+      "pageRef": 33
+    },
+    {
+      "id": "u20_qb_007",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK22",
       "type": "mcq",
       "promptEn": "Which mode in IPsec can be considered as an additional security layer due to encapsulation?",
-      "promptArHint": "أنهي وضع في IPsec بيُعتبر طبقة أمان إضافية بسبب التغليف (Encapsulation)؟",
       "options": [
         "Transport Mode.",
         "Both Transport and Tunnel Modes.",
@@ -1221,32 +1286,30 @@
       "pageRef": 37
     },
     {
-      "id": "u20_q002",
+      "id": "u20_qb_008",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK22",
       "type": "mcq",
-      "promptEn": "Which two statements accurately describe a remote access (client-to-site) VPN?",
-      "promptArHint": "أنهي جملتين مع بعض بيوصفوا الـ Remote Access (Client-to-Site) VPN صح؟",
+      "promptEn": "Which two statements describe a remote access VPN? (Choose two.)",
       "options": [
-        "It may require VPN client software on hosts, AND it is used to connect individual hosts securely to a company network over the Internet.",
-        "It connects entire networks to each other, AND it requires static configuration of the VPN tunnel.",
-        "It requires hosts to send TCP/IP traffic through a VPN gateway, AND it connects entire networks to each other.",
-        "It requires static configuration of the VPN tunnel, AND it may require VPN client software on hosts."
+        "It may require VPN client software on hosts.",
+        "It requires hosts to send TCP/IP traffic through a VPN gateway.",
+        "It connects entire networks to each other.",
+        "It is used to connect individual hosts securely to a company network over the Internet.",
+        "It requires static configuration of the VPN tunnel."
       ],
-      "correctAnswer": "A",
-      "explanationAr": "الـ Remote Access (Client-to-Site) VPN بيربط أجهزة الأفراد (Individual hosts) بأمان بشبكة الشركة عبر الإنترنت وغالباً بيحتاج VPN Client software على الجهاز (ص 34).",
-      "pageRef": 34,
-      "sourceFlag": "في بنك الأسئلة الأصلي (ص 3) كان السؤال اختيار متعدد من 5 خيارات (A–E، Choose two: A & D)، وتم دمجه في 4 خيارات زوجية لتوافق نظام الاختيار الفردي مع الحفاظ على نفس النص والإجابة الدقيقة."
+      "correctAnswer": "A, D",
+      "explanationAr": "الـ Remote Access VPN يربط الأجهزة الفردية (مثل موظف يعمل من المنزل) بشبكة الشركة بأمان عبر الإنترنت (D)، وغالباً يحتاج برنامج عميل VPN على جهاز المستخدم (A)؛ بينما ربط شبكتين كاملتين يخص Site-to-Site VPN.",
+      "pageRef": 33
     },
     {
-      "id": "u20_q003",
+      "id": "u20_qb_009",
       "unit": 20,
       "lessonId": "u20_l4",
       "tpkCode": "TPK22",
       "type": "mcq",
       "promptEn": "What is needed to define interesting traffic in the creation of an IPsec tunnel?",
-      "promptArHint": "بنستخدم إيه عشان نحدد الـ Interesting Traffic في إعداد نفق الـ IPsec؟",
       "options": [
         "security associations",
         "hashing algorithm",
@@ -1258,13 +1321,12 @@
       "pageRef": 51
     },
     {
-      "id": "u20_q004",
+      "id": "u20_qb_010",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK22",
       "type": "mcq",
       "promptEn": "When a site-to-site VPN is used, which protocol is responsible for the transport of user data?",
-      "promptArHint": "لما نستخدم Site-to-Site VPN، أنهي بروتوكول مسؤول عن نقل بيانات المستخدمين بأمان؟",
       "options": [
         "IPsec",
         "IKEv1",
@@ -1276,13 +1338,12 @@
       "pageRef": 35
     },
     {
-      "id": "u20_q005",
+      "id": "u20_qb_011",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK22",
       "type": "mcq",
       "promptEn": "How does a VPN protect your data from your ISP and potential hackers?",
-      "promptArHint": "إزاي الـ VPN بيحمي بياناتك من مزود الإنترنت (ISP) والهاكرز؟",
       "options": [
         "By deleting browser history",
         "By using a proxy server",
@@ -1294,13 +1355,12 @@
       "pageRef": 33
     },
     {
-      "id": "u20_q006",
+      "id": "u20_qb_012",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK22",
       "type": "mcq",
       "promptEn": "When using a commercial VPN, who can see your online activities?",
-      "promptArHint": "لما تستخدم Commercial VPN، مين اللي بيقدر يشوف نشاطك على الإنترنت؟",
       "options": [
         "Your ISP",
         "The VPN server",
@@ -1312,193 +1372,210 @@
       "pageRef": 35
     },
     {
-      "id": "u20_q007",
+      "id": "u20_qb_013",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "complete",
+      "promptEn": "______ protocol is responsible for the transport of user data",
+      "correctAnswer": "IPsec",
+      "acceptedAnswers": [
+        "ipsec"
+      ],
+      "explanationAr": "بروتوكول `IPsec` هو المسؤول عن نقل بيانات المستخدمين بشكل مشفر وآمن داخل نفق Site-to-Site VPN.",
+      "pageRef": 39
+    },
+    {
+      "id": "u20_qb_014",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "complete",
+      "promptEn": "The protocol that ensures data packets come from a trusted source and have not been tampered with is __________.",
+      "correctAnswer": "Authentication Header (AH)",
+      "acceptedAnswers": [
+        "authentication header (ah)",
+        "Authentication Header",
+        "AH"
+      ],
+      "explanationAr": "بروتوكول `Authentication Header (AH)` يتحقق من مصدر الحزم وسلامتها من التلاعب، لكنه لا يوفر تشفيراً للبيانات.",
+      "pageRef": 42
+    },
+    {
+      "id": "u20_qb_015",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "complete",
+      "promptEn": "The steps of an IPsec connection include key exchange, __________, authentication, encryption, transmission, and __________.",
+      "correctAnswer": "packet headers and trailers, decryption",
+      "acceptedAnswers": [
+        "packet headers and trailers, decryption"
+      ],
+      "explanationAr": "مراحل اتصال IPsec بالترتيب: تبادل المفاتيح (Key Exchange)، إضافة ترويسات وذيول الحزم (`packet headers and trailers`)، المصادقة، التشفير، النقل، ثم فك التشفير (`decryption`).",
+      "pageRef": 38
+    },
+    {
+      "id": "u20_qb_016",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "What is the main purpose of a VPN when using a public network?",
+      "correctAnswer": "To protect data by encrypting communication and creating a secure tunnel.",
+      "explanationAr": "الهدف الرئيسي من الـ VPN على الشبكات العامة هو حماية البيانات عبر تشفير الاتصال وإنشاء نفق آمن (Secure Tunnel) يمنع التنصت.",
+      "pageRef": 35
+    },
+    {
+      "id": "u20_qb_017",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "What is the purpose of key exchange in an IPsec connection?",
+      "correctAnswer": "To securely establish the keys needed for encryption and decryption.",
+      "explanationAr": "عملية تبادل المفاتيح (Key Exchange) تهدف للاتفاق الآمن بين الطرفين على المفاتيح السرية اللازمة للتشفير وفك التشفير قبل بدء نقل البيانات.",
+      "pageRef": 38
+    },
+    {
+      "id": "u20_qb_018",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Explain the importance of site-to-site VPNs for multinational companies and how they facilitate secure communication between different locations.",
-      "promptArHint": "اشرح أهمية الـ Site-to-Site VPN للشركات متعددة الجنسيات وإزاي بتسهّل التواصل الآمن بين الفروع.",
       "correctAnswer": "Essential for secure inter-office communication across distances.",
       "explanationAr": "الـ Site-to-Site VPN ضرورية جداً للتواصل الآمن ومشاركة الموارد بين فروع الشركات البعيدة عبر الإنترنت (زي مثال شركة EgyptAir في الكتاب) بدل مد كابلات خاصة (ص 33-34).",
       "pageRef": 34
     },
     {
-      "id": "u20_q008",
+      "id": "u20_qb_019",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "How does a commercial VPN ensure online privacy and security for individual users?",
-      "promptArHint": "إزاي الـ Commercial VPN بيضمن الخصوصية والأمان للأفراد على الإنترنت؟",
-      "correctAnswer": "Encrypts user data, hiding their online activities.",
+      "correctAnswer": "Encrypts user data, hiding their online activities",
       "explanationAr": "بيعمل نفق مشفّر بين جهاز المستخدم وسيرفر الـ VPN فيشفّر البيانات ويخفي نشاط المستخدم الأونلاين عن الـ ISP والهاكرز (ص 35).",
       "pageRef": 35
     },
     {
-      "id": "u20_q009",
+      "id": "u20_qb_020",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK22",
       "type": "short",
-      "promptEn": "Compare and contrast the functionalities and use cases of site-to-site VPNs and client-to-site VPNs.",
-      "promptArHint": "قارن بين وظيفة واستخدام Site-to-Site VPN و Client-to-Site VPN.",
+      "promptEn": "Why are encryption and authentication important in VPN communication, and how do they improve VPN security?",
+      "correctAnswer": "Encryption protects data from unauthorized access, while authentication verifies trusted users or devices and helps prevent unauthorized communication.",
+      "explanationAr": "التشفير يمنع أي طرف غير مصرح له من قراءة البيانات، بينما المصادقة تتحقق من هوية المستخدمين والأجهزة الموثوقة لمنع الدخول غير المصرح به.",
+      "pageRef": 40
+    },
+    {
+      "id": "u20_qb_021",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "What is a Man-in-the-Middle (MITM) attack, and how can VPN authentication help prevent it?",
+      "correctAnswer": "It is an attack where someone tries to intercept communication; authentication helps verify the identity of the communicating parties",
+      "explanationAr": "هجوم Man-in-the-Middle هو اعتراض شخص للاتصال بين طرفين للتجسس أو التعديل؛ وتمنعه المصادقة في الـ VPN عبر التحقق الصارم من هوية كل طرف.",
+      "pageRef": 40
+    },
+    {
+      "id": "u20_qb_022",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK22",
+      "type": "short",
+      "promptEn": "Compare and contrast the functionalities and use cases of site-to-site VPNs and client- to-site VPNs",
       "correctAnswer": "Site-to-site for office networks, client-to-site for individual remote access.",
       "explanationAr": "الـ Site-to-Site بيربط شبكات فروع ومكاتب الشركة ببعضها عبر Gateways، أما الـ Client-to-Site فبيربط جهاز فردي لموظف عن بُعد بشبكة الشركة الخاصة (ص 33-34).",
       "pageRef": 33
     },
     {
-      "id": "u20_q010",
+      "id": "u20_qb_023",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK22",
-      "type": "tf",
-      "promptEn": "In IPsec Transport Mode, a new IP header is added to the packet being encrypted.",
-      "promptArHint": "هل في IPsec Transport Mode بيتضاف IP Header جديد للـ Packet؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط! الـ Transport Mode بيحتفظ بالـ Original IP Header ومبيضيفش Header جديد؛ إضافة New IP Header بتحصل في Tunnel Mode بس (ص 37).",
-      "pageRef": 37
+      "type": "short",
+      "promptEn": "What is the difference between AH and ESP?",
+      "correctAnswer": "AH provides authentication and integrity, while ESP provides encryption and can also provide authentication and integrity.",
+      "explanationAr": "بروتوكول AH يوفر المصادقة وسلامة البيانات فقط بدون تشفير، أما ESP فيوفر التشفير (السرية) ويمكنه أيضاً توفير المصادقة وسلامة البيانات.",
+      "pageRef": 40
     },
     {
-      "id": "u20_q011",
-      "unit": 20,
-      "lessonId": "u20_l3",
-      "tpkCode": "TPK22",
-      "type": "tf",
-      "promptEn": "In IPsec, Tunnel Mode can be likened to an added layer of security compared to Transport Mode.",
-      "promptArHint": "هل Tunnel Mode في IPsec بيُعتبر طبقة أمان إضافية مقارنة بـ Transport Mode؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح! لأن Tunnel Mode بيشفّر الـ Original IP Header مع الـ Payload ويغلفهم بـ IP Header جديد (ص 37-38).",
-      "pageRef": 37
-    },
-    {
-      "id": "u20_q012",
-      "unit": 20,
-      "lessonId": "u20_l3",
-      "tpkCode": "TPK22",
-      "type": "tf",
-      "promptEn": "Tunnel Mode in IPsec utilizes the original IP header for packet transportation.",
-      "promptArHint": "هل Tunnel Mode بيستخدم الـ Original IP Header في نقل الـ Packet؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط! Tunnel Mode بيخفي ويشفّر الـ Original IP Header وبيضيف New IP Header جديد لنقل الـ Packet بين الـ Gateways (ص 37).",
-      "pageRef": 37
-    },
-    {
-      "id": "u20_q013",
-      "unit": 20,
-      "lessonId": "u20_l3",
-      "tpkCode": "TPK22",
-      "type": "tf",
-      "promptEn": "In Tunnel Mode, IP addresses of the originating and destination hosts are used in the new IP header.",
-      "promptArHint": "هل في Tunnel Mode بيتحط عناوين الأجهزة الأصلية في الـ New IP Header؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط! الـ New IP Header في Tunnel Mode بيحتوي على عناوين الـ Gateways/Routers اللي بتدير النفق، مش عناوين الراسل والمستقبل الأصليين (ص 37).",
-      "pageRef": 37
-    },
-    {
-      "id": "u20_q014",
-      "unit": 20,
-      "lessonId": "u20_l3",
-      "tpkCode": "TPK22",
-      "type": "tf",
-      "promptEn": "The primary difference between Transport Mode and Tunnel Mode in IPsec is the usage of encryption.",
-      "promptArHint": "هل الفرق الأساسي بين Transport Mode و Tunnel Mode هو استخدام التشفير؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط! الاتنين بيستخدموا التشفير؛ الفرق الأساسي هو إن Transport Mode يشفّر الـ Payload فقط، أما Tunnel Mode فيشفّر الـ Payload والـ Original IP Header ويضيف Header جديد (ص 37-38).",
-      "pageRef": 38
-    },
-    {
-      "id": "u20_q015",
-      "unit": 20,
-      "lessonId": "u20_l3",
-      "tpkCode": "TPK22",
-      "type": "tf",
-      "promptEn": "Tunnelling in a VPN ensures that data packets are visible to anyone on the public network.",
-      "promptArHint": "هل الـ Tunnelling في الـ VPN بيخلي الـ Packets ظاهرة لأي حد على الشبكة العامة؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط! العكس تماماً؛ الـ Tunnelling بيحمي ويخفي كل الترافيك ويخليه سري أثناء عبوره على الإنترنت (ص 33).",
-      "pageRef": 33
-    },
-    {
-      "id": "u20_q016",
+      "id": "u20_qb_024",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK21",
       "type": "tf",
       "promptEn": "IPsec is a suite of protocols and services that offer security for IP networks.",
-      "promptArHint": "هل IPsec هو حزمة من البروتوكولات والخدمات لتأمين شبكات الـ IP؟",
       "correctAnswer": "True",
       "explanationAr": "صح! IPsec هو مجموعة أدوات وبروتوكولات (مثل AH و ESP و SA) بتوفّر الأمان لشبكات الـ IP (ص 36 و 40).",
       "pageRef": 36
     },
     {
-      "id": "u20_q017",
+      "id": "u20_qb_025",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK21",
       "type": "tf",
       "promptEn": "IPsec, SSL, GRE, PPTP, and L2TP are common VPN protocols.",
-      "promptArHint": "هل IPsec و SSL و GRE و PPTP و L2TP من بروتوكولات الـ VPN الشائعة؟",
       "correctAnswer": "True",
       "explanationAr": "صح! دي بالظبط البروتوكولات الخمسة الشائعة للـ VPN اللي الكتاب شرحها في الدرس التالت (ص 35-36).",
       "pageRef": 35
     },
     {
-      "id": "u20_q018",
+      "id": "u20_qb_026",
       "unit": 20,
       "lessonId": "u20_l4",
       "tpkCode": "TPK21",
       "type": "tf",
       "promptEn": "The configuration and networking deployment of IPsec VPN are less complex compared to other VPN technologies.",
-      "promptArHint": "هل إعداد ونشر IPsec VPN أقل تعقيداً مقارنة بتقنيات VPN التانية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! إعداد IPsec VPN بيتطلب خطوات متعددة ودقيقة (رخصة securityk9، IKE Phase 1، Phase 2 Transform-set، ACL، Crypto Map، وتطبيقها على الطرفين) فمش أقل تعقيداً.",
       "pageRef": 45
     },
     {
-      "id": "u20_q019",
+      "id": "u20_qb_027",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK21",
       "type": "tf",
       "promptEn": "Compared to other VPN technologies, IPsec VPN is less secure because it doesn't encrypt data for transmission in IPsec tunnels.",
-      "promptArHint": "هل IPsec VPN أقل أماناً لأنه مبيشفّرش البيانات في الأنفاق؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! IPsec من أقوى تقنيات الـ VPN أماناً وبيشفّر البيانات ويصادقها داخل الأنفاق باستخدام ESP و AH (ص 35-40).",
       "pageRef": 35
     },
     {
-      "id": "u20_q020",
+      "id": "u20_qb_028",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK21",
       "type": "tf",
       "promptEn": "IPsec VPN protects communication between hosts, network security gateways, and routers by encrypting and authenticating data packets.",
-      "promptArHint": "هل IPsec VPN بيحمي التواصل بين الأجهزة والـ Gateways والراوترات بتشفير ومصادقة الـ Packets؟",
       "correctAnswer": "True",
       "explanationAr": "صح! IPsec بيحمي الاتصال بتشفير ومصادقة حزم البيانات سواء بين أجهزة مباشرة (Transport Mode) أو بين راوترات و Gateways (Tunnel Mode) (ص 35-37).",
       "pageRef": 35
     },
     {
-      "id": "u20_q021",
+      "id": "u20_qb_029",
       "unit": 20,
       "lessonId": "u20_l4",
       "tpkCode": "TPK21",
       "type": "tf",
       "promptEn": "GRE tunnels can encapsulate multicast packets to allow OSPF routing over IPsec.",
-      "promptArHint": "هل أنفاق الـ GRE بتقدر تغلف الـ Multicast Packets عشان تسمح بتشغيل OSPF فوق IPsec؟",
       "correctAnswer": "True",
       "explanationAr": "صح! لأن IPsec بيدعم Unicast بس، بنستخدم GRE عشان يغلف الـ Multicast Packets بتاعة OSPF وبعدين نأمّن نفق الـ GRE بالـ IPsec (ص 56-59).",
       "pageRef": 56
     },
     {
-      "id": "u20_q022",
+      "id": "u20_qb_030",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK21",
       "type": "mcq",
       "promptEn": "Which layer does IPsec operate at to encrypt and authenticate data packets?",
-      "promptArHint": "بروتوكول IPsec بيشتغل في أنهي طبقة لتشفير ومصادقة الـ Packets؟",
       "options": [
         "Application layer",
         "Transport layer",
@@ -1510,13 +1587,12 @@
       "pageRef": 36
     },
     {
-      "id": "u20_q023",
+      "id": "u20_qb_031",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK21",
       "type": "mcq",
       "promptEn": "What is the primary purpose of a VPN?",
-      "promptArHint": "إيه الغرض الأساسي من الـ VPN؟",
       "options": [
         "Speeding up internet connections",
         "Encrypting data and ensuring private communication",
@@ -1528,13 +1604,12 @@
       "pageRef": 33
     },
     {
-      "id": "u20_q024",
+      "id": "u20_qb_032",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK21",
       "type": "mcq",
       "promptEn": "Which VPN protocol encrypts both the payload and the original IP header in tunnel mode?",
-      "promptArHint": "أنهي بروتوكول VPN بيشفّر الـ Payload والـ Original IP Header مع بعض في Tunnel Mode؟",
       "options": [
         "SSL",
         "L2TP",
@@ -1546,13 +1621,12 @@
       "pageRef": 37
     },
     {
-      "id": "u20_q025",
+      "id": "u20_qb_033",
       "unit": 20,
       "lessonId": "u20_l4",
       "tpkCode": "TPK21",
       "type": "mcq",
       "promptEn": "Which of the following steps is necessary for configuring IKE Phase 1 in IPsec VPN?",
-      "promptArHint": "أنهي خطوة من دول أساسية لإعداد IKE Phase 1 في IPsec VPN؟",
       "options": [
         "Setting the IP addresses of the remote routers",
         "Configuring the ISAKMP policy",
@@ -1564,13 +1638,12 @@
       "pageRef": 48
     },
     {
-      "id": "u20_q026",
+      "id": "u20_qb_034",
       "unit": 20,
       "lessonId": "u20_l4",
       "tpkCode": "TPK21",
       "type": "mcq",
       "promptEn": "What command is used to verify the state of IPsec security associations?",
-      "promptArHint": "إيه الأمر اللي بنستخدمه عشان نتحقق من حالة الـ IPsec Security Associations؟",
       "options": [
         "show crypto ipsec sa",
         "show ip route",
@@ -1582,13 +1655,12 @@
       "pageRef": 55
     },
     {
-      "id": "u20_q027",
+      "id": "u20_qb_035",
       "unit": 20,
       "lessonId": "u20_l4",
       "tpkCode": "TPK21",
       "type": "mcq",
       "promptEn": "Which of the following is NOT part of the ISAKMP policy configuration for IKE Phase 1?",
-      "promptArHint": "أنهي واحد من دول مش جزء من إعداد الـ ISAKMP Policy في IKE Phase 1؟",
       "options": [
         "Encryption method",
         "Diffie-Hellman group",
@@ -1600,218 +1672,346 @@
       "pageRef": 50
     },
     {
-      "id": "u20_q028",
+      "id": "u20_qb_036",
+      "unit": 20,
+      "lessonId": "u20_l4",
+      "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "SHA is an example of a __________ algorithm used to provide integrity.",
+      "correctAnswer": "hashing",
+      "acceptedAnswers": [
+        "hashing"
+      ],
+      "explanationAr": "خوارزمية SHA هي خوارزمية تجزئة (`hashing`) تُستخدم لضمان سلامة البيانات (Integrity) والتأكد من عدم تعديلها أثناء النقل.",
+      "pageRef": 48
+    },
+    {
+      "id": "u20_qb_037",
+      "unit": 20,
+      "lessonId": "u20_l4",
+      "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "GRE over IPsec allows protocols such as __________ to use multicast traffic securely.",
+      "correctAnswer": "OSPF",
+      "acceptedAnswers": [
+        "ospf"
+      ],
+      "explanationAr": "تقنية GRE over IPsec تسمح لبروتوكولات التوجيه التي تعتمد على الـ Multicast مثل `OSPF` بالعمل بشكل آمن عبر نفق IPsec.",
+      "pageRef": 44
+    },
+    {
+      "id": "u20_qb_038",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "The __________ Map combines the ISAKMP policy, transform set, and interesting traffic.",
+      "correctAnswer": "Crypto",
+      "acceptedAnswers": [
+        "crypto"
+      ],
+      "explanationAr": "خريطة التشفير (`Crypto Map`) هي التي تجمع كل عناصر الـ VPN معاً: سياسة ISAKMP، مجموعة التحويل (Transform Set)، وقائمة الترافيك المهم (Interesting Traffic).",
+      "pageRef": 40
+    },
+    {
+      "id": "u20_qb_039",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "The main purpose of encryption is to prevent __________ users from reading the data.",
+      "correctAnswer": "unauthorized",
+      "acceptedAnswers": [
+        "unauthorized"
+      ],
+      "explanationAr": "الهدف الأساسي من التشفير هو منع المستخدمين غير المصرح لهم (`unauthorized`) من قراءة البيانات حتى لو اعترضوا الحزم.",
+      "pageRef": 35
+    },
+    {
+      "id": "u20_qb_040",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK21",
+      "type": "complete",
+      "promptEn": "In a Site-to-Site VPN, VPN __________ securely connect different company locations.",
+      "correctAnswer": "gateways",
+      "acceptedAnswers": [
+        "gateways"
+      ],
+      "explanationAr": "في Site-to-Site VPN تقوم بوابات الـ VPN (`gateways`) في كل فرع بالربط الآمن والمشفر بين مواقع الشركة المختلفة.",
+      "pageRef": 33
+    },
+    {
+      "id": "u20_qb_041",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "What is the role of encryption in a VPN?",
-      "promptArHint": "إيه دور التشفير (Encryption) في الـ VPN؟",
       "correctAnswer": "Encryption makes data private and unreadable to unauthorized users.",
       "explanationAr": "التشفير بيحوّل البيانات لصيغة آمنة وغير مفهومة عشان تفضل خاصة ومحدش غير المصرح ليهم يقدر يقرأها أثناء انتقالها على الإنترنت (ص 33 و 39).",
       "pageRef": 33
     },
     {
-      "id": "u20_q029",
+      "id": "u20_qb_042",
+      "unit": 20,
+      "lessonId": "u20_l4",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "What is the security purpose of a Crypto Map?",
+      "correctAnswer": "It combines the VPN security settings and applies them to the traffic that needs protection.",
+      "explanationAr": "وظيفة Crypto Map الأمنية هي تجميع إعدادات حماية الـ VPN وتطبيقها على الترافيك المحدد الذي يحتاج إلى تشفير عبر المنفذ الخارجي.",
+      "pageRef": 51
+    },
+    {
+      "id": "u20_qb_043",
       "unit": 20,
       "lessonId": "u20_l3",
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Explain why UDP is often preferred over TCP in IPsec VPNs.",
-      "promptArHint": "اشرح ليه الـ UDP غالباً مفضّل عن الـ TCP في شبكات الـ IPsec VPN.",
       "correctAnswer": "UDP is faster and can pass through firewalls more easily compared to TCP, which prioritizes stable connections.",
       "explanationAr": "رغم إن TCP بيعمل اتصال مستقر، إلا إن IPsec بيفضّل UDP لأنه أسرع وبيقدر يعدّي من خلال الـ Firewalls بسهولة أكبر (ص 39).",
       "pageRef": 39
     },
     {
-      "id": "u20_q030",
+      "id": "u20_qb_044",
+      "unit": 20,
+      "lessonId": "u20_l4",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Why is an ISAKMP policy important for establishing a secure VPN connection?",
+      "correctAnswer": "It allows the devices to agree on encryption, hashing, authentication, and Diffie-Hellman parameters for secure key exchange.",
+      "explanationAr": "سياسة ISAKMP (المرحلة الأولى من IKE) ضرورية لأنها تجعل الجهازين يتفقان على خوارزميات التشفير والتجزئة والمصادقة ومجموعة Diffie-Hellman لتبادل المفاتيح بأمان.",
+      "pageRef": 48
+    },
+    {
+      "id": "u20_qb_045",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "How does GRE over IPsec protect multicast traffic?",
+      "correctAnswer": "GRE encapsulates the multicast traffic, and IPsec then encrypts and authenticates it.",
+      "explanationAr": "بروتوكول IPsec وحده لا يدعم الـ Multicast، لذلك يقوم GRE أولاً بتغليف ترافيك الـ Multicast داخل حزم Unicast، ثم يقوم IPsec بتشفيرها ومصادقتها.",
+      "pageRef": 35
+    },
+    {
+      "id": "u20_qb_046",
+      "unit": 20,
+      "lessonId": "u20_l4",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Why is GRE over IPsec useful when using OSPF between different sites?",
+      "correctAnswer": "GRE can carry OSPF multicast traffic, while IPsec provides security for that traffic.",
+      "explanationAr": "بروتوكول OSPF يعتمد على رسائل Multicast لتبادل التحديثات، لذا يحمل GRE هذه الرسائل بينما يتولى IPsec تشفيرها وتأمينها بين الفروع.",
+      "pageRef": 56
+    },
+    {
+      "id": "u20_qb_047",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "Why is a hashing algorithm used in VPN configuration?",
+      "correctAnswer": "To provide integrity and help detect whether information has been modified.",
+      "explanationAr": "تُستخدم خوارزميات الـ Hashing (مثل SHA) في إعدادات VPN للتحقق من سلامة البيانات (Integrity) واكتشاف أي تعديل يطرأ عليها.",
+      "pageRef": 40
+    },
+    {
+      "id": "u20_qb_048",
+      "unit": 20,
+      "lessonId": "u20_l3",
+      "tpkCode": "TPK21",
+      "type": "short",
+      "promptEn": "What is the difference between GRE and IPsec in terms of security.",
+      "correctAnswer": "GRE provides encapsulation but no encryption or authentication, while IPsec provides encryption and authentication.",
+      "explanationAr": "بروتوكول GRE يوفر تغليفاً (Encapsulation) للنقل فقط بدون أي تشفير أو مصادقة، بينما يوفر IPsec التشفير والمصادقة الكاملة للبيانات.",
+      "pageRef": 35
+    },
+    {
+      "id": "u20_qb_049",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "NAT allows multiple devices to communicate with the internet using a single public IP address.",
-      "promptArHint": "هل الـ NAT بيسمح لعدة أجهزة تتواصل مع الإنترنت باستخدام Public IP واحد؟",
       "correctAnswer": "True",
       "explanationAr": "صح! الـ NAT (خاصة PAT) بيخلي كل أجهزة الشبكة الخاصة تدخل الإنترنت باستخدام Public IP address واحد (ص 7).",
       "pageRef": 7
     },
     {
-      "id": "u20_q031",
+      "id": "u20_qb_050",
       "unit": 20,
       "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "NAT Overload (PAT) translates both IP addresses and port numbers for differentiating multiple TCP or UDP flows from different hosts into a single host.",
-      "promptArHint": "هل NAT Overload (PAT) بيترجم عناوين الـ IP وأرقام البورتات معاً للتمييز بين تدفقات الأجهزة المختلفة؟",
       "correctAnswer": "True",
       "explanationAr": "صح! الـ PAT بيترجم الـ IP address وكمان رقم الـ TCP/UDP Port عشان يفرّق بين اتصالات الأجهزة المختلفة على نفس الـ Public IP (ص 26-27).",
       "pageRef": 26
     },
     {
-      "id": "u20_q032",
+      "id": "u20_qb_051",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "NAT primarily conserves private IPv4 addresses.",
-      "promptArHint": "هل الوظيفة الأساسية للـ NAT هي الحفاظ على عناوين الـ Private IPv4؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! الوظيفة الأساسية للـ NAT هي الحفاظ على عناوين الـ Public IPv4 (مش الـ Private!) (ص 7).",
       "pageRef": 7
     },
     {
-      "id": "u20_q033",
+      "id": "u20_qb_052",
       "unit": 20,
       "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "Dynamic NAT uses ACLs to identify which inside local IP addresses should be translated and defines a pool of public IP addresses to allocate.",
-      "promptArHint": "هل Dynamic NAT بيستخدم ACLs لتحديد عناوين الـ Inside Local اللي هتتترجم وبيعمل Pool من الـ Public IPs؟",
       "correctAnswer": "True",
       "explanationAr": "صح! Dynamic NAT بيعتمد على ACL لتحديد العناوين الداخلية و NAT Pool لتوزيع العناوين العامة (ص 21-22).",
       "pageRef": 21
     },
     {
-      "id": "u20_q034",
+      "id": "u20_qb_053",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "Inside local address refers to the address of the destination device from the inside network.",
-      "promptArHint": "هل Inside Local Address بيشير لعنوان الجهاز الوجهة (Destination)؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! Inside Local Address هو عنوان الجهاز المصدر (الخاص) جوه الشبكة الداخلية، مش الوجهة (Destination) (ص 10).",
       "pageRef": 10
     },
     {
-      "id": "u20_q035",
+      "id": "u20_qb_054",
       "unit": 20,
       "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "PAT allows over 65,000 concurrent flows with a single inside global IP address.",
-      "promptArHint": "هل الـ PAT بيسمح بأكتر من 65,000 اتصال متزامن على عنوان Inside Global IP واحد؟",
       "correctAnswer": "True",
       "explanationAr": "صح! لأن في أكتر من 65,000 بورت متاح، فالـ PAT يقدر يشغّل أكتر من 65,000 اتصال متزامن بعنوان Public IP واحد (ص 27).",
       "pageRef": 27
     },
     {
-      "id": "u20_q036",
+      "id": "u20_qb_055",
+      "unit": 20,
+      "lessonId": "u20_l1",
+      "tpkCode": "TPK18",
+      "type": "tf",
+      "promptEn": "Dynamic NAT uses ACLs to identify which inside local IP addresses need translation.",
+      "correctAnswer": "True",
+      "explanationAr": "صح — في Dynamic NAT نستخدم Access Control List (ACL) لتحديد عناوين الـ Inside Local الخاصة المسموح بترجمتها.",
+      "pageRef": 8
+    },
+    {
+      "id": "u20_qb_056",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "Static NAT creates a one-to-many mapping between private and public IP addresses.",
-      "promptArHint": "هل Static NAT بيعمل ربط One-to-Many؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! Static NAT بيعمل ربط دائم One-to-One (عنوان Private واحد لـ Public واحد)، مش One-to-Many (ص 9-10).",
       "pageRef": 10
     },
     {
-      "id": "u20_q037",
+      "id": "u20_qb_057",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "Troubleshooting NAT issues may involve verifying the correct designation of inside and outside interfaces.",
-      "promptArHint": "هل حل مشاكل الـ NAT بيشمل التأكد من تحديد واجهات inside و outside بشكل صحيح؟",
       "correctAnswer": "True",
       "explanationAr": "صح! الـ NAT مبيشتغلش أوتوماتيك على الواجهات، فلازم تتأكد إن ip nat inside و ip nat outside متظبطين صح على الواجهات (ص 11 و 14).",
       "pageRef": 11
     },
     {
-      "id": "u20_q038",
+      "id": "u20_qb_058",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "Static NAT configuration requires the use of access control lists (ACLs).",
-      "promptArHint": "هل إعداد الـ Static NAT بيحتاج استخدام ACLs؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! Static NAT بيستخدم ربط يدوي مباشر (ip nat inside source static) ومبيحتاجش ACLs؛ اللي بيحتاج ACLs هو Dynamic NAT و PAT (ص 11 و 21).",
       "pageRef": 11
     },
     {
-      "id": "u20_q039",
+      "id": "u20_qb_059",
       "unit": 20,
       "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "Dynamic NAT configuration does not require identifying interfaces as inside or outside.",
-      "promptArHint": "هل إعداد Dynamic NAT مبيحتاجش تحديد الواجهات كـ inside أو outside؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! زي Static NAT و PAT، لازم في Dynamic NAT تحدد الواجهات بـ ip nat inside و ip nat outside (ص 21-22).",
       "pageRef": 21
     },
     {
-      "id": "u20_q040",
+      "id": "u20_qb_060",
       "unit": 20,
       "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "PAT requires an overload keyword to support multiple inside local IP addresses with a few public IP addresses.",
-      "promptArHint": "هل الـ PAT بيحتاج كلمة overload عشان يدعم أجهزة داخلية كتير بعدد قليل من الـ Public IPs؟",
       "correctAnswer": "True",
       "explanationAr": "صح! كلمة overload في آخر أمر ip nat inside source list هي اللي بتفعل الـ PAT وتسمح بمشاركة العناوين العامة عن طريق البورتات (ص 28).",
       "pageRef": 28
     },
     {
-      "id": "u20_q041",
+      "id": "u20_qb_061",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "Inside local addresses are typically globally routable IPv4 addresses.",
-      "promptArHint": "هل عناوين الـ Inside Local بتكون عناوين عامة قابلة للتوجيه على الإنترنت؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! الـ Inside Local Addresses هي عناوين خاصة (Private IPv4 زي 192.168.1.3) غير قابلة للتوجيه على الإنترنت (ص 10 و 14).",
       "pageRef": 10
     },
     {
-      "id": "u20_q042",
+      "id": "u20_qb_062",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "tf",
-      "promptEn": "Static NAT requires each inside local IP address to have a one-to-one mapping with the public IP address.",
-      "promptArHint": "هل Static NAT بيتطلب ربط One-to-One لكل عنوان Inside Local مع Public IP؟",
+      "promptEn": "Static NAT requires each inside local IP address to have a one-to- one mapping with the public IP address.",
       "correctAnswer": "True",
       "explanationAr": "صح! Static NAT بيربط كل Inside Local IP بعنوان Public IP واحد بشكل دائم وثابت (ص 9-10).",
       "pageRef": 10
     },
     {
-      "id": "u20_q043",
+      "id": "u20_qb_063",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "Outside local address is the address of the destination as seen from the outside network.",
-      "promptArHint": "هل Outside Local Address هو عنوان الوجهة كما يُرى من الشبكة الخارجية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! عنوان الوجهة كما يُرى من الشبكة الخارجية (الإنترنت) اسمه Outside Global Address، أما Outside Local Address فهو عنوان الوجهة كما يُرى من الشبكة الداخلية (ص 16).",
       "pageRef": 16
     },
     {
-      "id": "u20_q044",
+      "id": "u20_qb_064",
       "unit": 20,
       "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "Dynamic NAT requires a one-to-one mapping between inside local and inside global addresses.",
-      "promptArHint": "هل Dynamic NAT بيتطلب ربط One-to-One بين الـ Inside Local والـ Inside Global؟",
-      "correctAnswer": "True",
+      "correctAnswer": "False",
       "explanationAr": "صح حسب كتاب الطالب (ص 20 و 28)! الـ Dynamic NAT بيعمل ربط One-to-One بين Inside Local IP و Inside Global IP زي Static NAT بالظبط، لكن الفرق إنه مؤقت وأوتوماتيك من الـ Pool مش دائم.",
-      "pageRef": 20,
-      "sourceFlag": "في بنك الأسئلة الأصلي (ص 8) كُتبت الإجابة False، لكن كتاب الطالب (ص 20 و ص 28) ينص صراحة على أن Dynamic NAT ينشئ علاقة one-to-one بين الـ inside local والـ inside global (بشكل مؤقت من الـ Pool)، لذلك تم تصحيح الإجابة إلى True مطابقةً لكتاب الطالب."
+      "pageRef": 20
     },
     {
-      "id": "u20_q045",
+      "id": "u20_qb_065",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "Which command can you enter to display the hits counter for NAT traffic?",
-      "promptArHint": "إيه الأمر اللي بيعرض عداد الـ Hits لترافيك الـ NAT؟",
       "options": [
         "show ip nat",
         "show ip nat statistics",
@@ -1823,13 +2023,12 @@
       "pageRef": 16
     },
     {
-      "id": "u20_q046",
+      "id": "u20_qb_066",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "Which NAT type is used to translate a single inside address to a single outside address?",
-      "promptArHint": "أنهي نوع NAT بيترجم عنوان داخلي واحد لعنوان خارجي/عام واحد؟",
       "options": [
         "dynamic NAT",
         "NAT overload",
@@ -1841,35 +2040,35 @@
       "pageRef": 8
     },
     {
-      "id": "u20_q047",
+      "id": "u20_qb_067",
       "unit": 20,
-      "lessonId": "u20_l1",
+      "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "mcq",
-      "promptEn": "What are two benefits of using NAT?",
-      "promptArHint": "إيه فايدتين أساسيتين من استخدام الـ NAT؟",
+      "promptEn": "What are two benefits of using NAT? (choose two)",
       "options": [
-        "NAT accelerates routing because no modifications are made, AND NAT conserves addresses through MAC-level multiplexing.",
-        "NAT protects network security because private networks are not advertised, AND NAT eliminates the need to re-address all hosts that require external access.",
-        "Dynamic NAT facilitates connections from outside the network, AND NAT facilitates end-to-end communication with IPsec.",
-        "NAT accelerates routing because no modifications are made, AND Dynamic NAT facilitates connections from outside the network."
+        "NAT protects network security because private networks are not advertised.",
+        "NAT accelerates the routing process because no modifications are made on the packets.",
+        "Dynamic NAT facilitates connections from the outside of the network.",
+        "NAT facilitates end-to-end communication when IPsec is enable.",
+        "NAT eliminates the need to re-address all host that require external access.",
+        "NAT conserves addresses through host MAC-level",
+        "multiplexing."
       ],
-      "correctAnswer": "B",
-      "explanationAr": "الـ NAT بيحمي أمان الشبكة لأنه بيخفي العناوين الداخلية ومبيعلنهاش على الإنترنت، وكمان بيلغي الحاجة لإعادة ترقيم كل الأجهزة الداخلية بعناوين عامة عشان تدخل الإنترنت (ص 7).",
-      "pageRef": 7,
-      "sourceFlag": "في بنك الأسئلة الأصلي (ص 8) كان السؤال اختيار متعدد من 6 خيارات (A–F، choose two: A & E)، وتم دمجه في 4 خيارات زوجية لتوافق نظام الاختيار الفردي مع الحفاظ على نفس النص والإجابة الدقيقة."
+      "correctAnswer": "A, E",
+      "explanationAr": "من أبرز فوائد الـ NAT: يعزز الأمان بإخفاء الشبكة الخاصة وعدم الإعلان عنها خارجياً (A)، ويلغي الحاجة لإعادة عنونة الأجهزة الداخلية عند تغيير مزود الخدمة (E).",
+      "pageRef": 28
     },
     {
-      "id": "u20_q048",
+      "id": "u20_qb_068",
       "unit": 20,
       "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "How does NAT overloading provide one-to-many address translation?",
-      "promptArHint": "إزاي الـ NAT Overloading (PAT) بيوفّر ترجمة One-to-Many؟",
       "options": [
         "It uses a pool of addresses",
-        "It converts IPv4 addresses to unused IPv6 Addresses",
+        "It converts IPV4 addresses to unused IPv6 Addresses",
         "It assigns a unique TCP/UDP port to each session",
         "It uses virtual MAC Address and Virtual IP Addresses"
       ],
@@ -1878,13 +2077,12 @@
       "pageRef": 26
     },
     {
-      "id": "u20_q049",
+      "id": "u20_qb_069",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "What type of IP addresses are typically used within a private network?",
-      "promptArHint": "إيه نوع عناوين الـ IP اللي بنستخدمها جوه الشبكة الخاصة؟",
       "options": [
         "Public IP addresses",
         "Static IP addresses",
@@ -1896,13 +2094,12 @@
       "pageRef": 7
     },
     {
-      "id": "u20_q050",
+      "id": "u20_qb_070",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "Which protocol allows devices to communicate with the internet using a single public IP address?",
-      "promptArHint": "أنهي بروتوكول بيخلي الأجهزة تتواصل مع الإنترنت باستخدام Public IP واحد؟",
       "options": [
         "NAT",
         "DHCP",
@@ -1914,13 +2111,12 @@
       "pageRef": 7
     },
     {
-      "id": "u20_q051",
+      "id": "u20_qb_071",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "Which of the following is NOT a type of NAT address?",
-      "promptArHint": "أي واحد من دول مش من أنواع عناوين الـ NAT؟",
       "options": [
         "Inside local address",
         "Outside global address",
@@ -1932,13 +2128,12 @@
       "pageRef": 10
     },
     {
-      "id": "u20_q052",
+      "id": "u20_qb_072",
       "unit": 20,
       "lessonId": "u20_l1",
       "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "Which address type refers to the address of the source as seen from inside the network?",
-      "promptArHint": "أنهي نوع عنوان بيشير لعنوان المصدر (Source) كما يُرى من داخل الشبكة؟",
       "options": [
         "Inside global address",
         "Outside local address",
@@ -1950,31 +2145,29 @@
       "pageRef": 10
     },
     {
-      "id": "u20_q053",
+      "id": "u20_qb_073",
       "unit": 20,
       "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "What is the main benefit of PAT (Port Address Translation)?",
-      "promptArHint": "إيه الفايدة الرئيسية من الـ PAT؟",
       "options": [
         "It conserves public IP addresses.",
         "It encrypts network traffic.",
         "It restricts network access.",
-        "It increases NAT complexity."
+        "It increases NAT complexity"
       ],
       "correctAnswer": "A",
       "explanationAr": "الفايدة الرئيسية والأشهر للـ PAT هي إنه بيحافظ على عناوين الـ Public IP (Conserves public IP addresses) بتمكين أجهزة كتير تتشارك في عنوان واحد (ص 28-29).",
       "pageRef": 28
     },
     {
-      "id": "u20_q054",
+      "id": "u20_qb_074",
       "unit": 20,
       "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "In Dynamic NAT, what is used to identify which inside local IP addresses should be translated?",
-      "promptArHint": "في Dynamic NAT بنستخدم إيه عشان نحدد أنهي عناوين Inside Local هتتترجم؟",
       "options": [
         "ACL",
         "PAT",
@@ -1986,13 +2179,12 @@
       "pageRef": 21
     },
     {
-      "id": "u20_q055",
+      "id": "u20_qb_075",
       "unit": 20,
       "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "What type of NAT can support many inside local IP addresses with only a few public IP addresses?",
-      "promptArHint": "أنهي نوع NAT يقدر يدعم عناوين Inside Local كتير بعدد قليل جداً من الـ Public IPs؟",
       "options": [
         "Static NAT",
         "Dynamic NAT",
@@ -2004,13 +2196,12 @@
       "pageRef": 26
     },
     {
-      "id": "u20_q056",
+      "id": "u20_qb_076",
       "unit": 20,
       "lessonId": "u20_l2",
       "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "Which step is common in configuring Static NAT, Dynamic NAT, and PAT?",
-      "promptArHint": "إيه الخطوة المشتركة في إعداد Static NAT و Dynamic NAT و PAT؟",
       "options": [
         "Configuring ACLs",
         "Assigning MAC addresses",
@@ -2022,13 +2213,12 @@
       "pageRef": 28
     },
     {
-      "id": "u20_q057",
+      "id": "u20_qb_077",
       "unit": 20,
       "lessonId": "u20_l1",
-      "tpkCode": "TPK16",
+      "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "Which technology allows a large number of private IP addresses to be represented by a smaller number of public IP addresses?",
-      "promptArHint": "أنهي تقنية بتخلي عدد كبير من الـ Private IPs يتمثل بعدد أصغر من الـ Public IPs؟",
       "options": [
         "NAT",
         "NTP",
@@ -2040,32 +2230,31 @@
       "pageRef": 7
     },
     {
-      "id": "u20_q058",
+      "id": "u20_qb_078",
       "unit": 20,
       "lessonId": "u20_l1",
-      "tpkCode": "TPK16",
+      "tpkCode": "TPK18",
       "type": "mcq",
-      "promptEn": "Which type of address is the public IP address of a NAT device (representing an internal host on the Internet)?",
-      "promptArHint": "إيه اسم نوع العنوان اللي بيمثل الـ Public IP بتاع الجهاز الداخلي على الإنترنت؟",
+      "promptEn": "Which type of address is the public IP address of a NAT device?",
       "options": [
         "outside global",
         "outside local",
         "inside global",
-        "inside local"
+        "inside local",
+        "outside public",
+        "inside public"
       ],
       "correctAnswer": "C",
-      "explanationAr": "الـ Inside Global هو الـ Public IP address اللي بيمثل الجهاز الداخلي (أو جهاز الـ NAT) على الإنترنت (ص 10).",
-      "pageRef": 10,
-      "sourceFlag": "في بنك الأسئلة الأصلي (ص 11) كان يوجد خياران إضافيان وهميان (E. outside public و F. inside public)، وتم الاكتفاء بأنواع عناوين NAT الأربعة القياسية لتوافق الاختيار الرباعي."
+      "explanationAr": "العنوان العام (Public IP) الذي يمثّل الجهاز الداخلي على الإنترنت ويظهر من جهاز الـ NAT يُسمى `Inside Global` (C).",
+      "pageRef": 10
     },
     {
-      "id": "u20_q059",
+      "id": "u20_qb_079",
       "unit": 20,
       "lessonId": "u20_l1",
-      "tpkCode": "TPK16",
+      "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "What is the first step in the NAT configuration process?",
-      "promptArHint": "إيه أول خطوة في عملية إعداد الـ NAT؟",
       "options": [
         "Define inside and outside interfaces.",
         "Define public and private IP addresses.",
@@ -2077,13 +2266,12 @@
       "pageRef": 14
     },
     {
-      "id": "u20_q060",
+      "id": "u20_qb_080",
       "unit": 20,
       "lessonId": "u20_l2",
-      "tpkCode": "TPK16",
+      "tpkCode": "TPK18",
       "type": "mcq",
       "promptEn": "Which command can you enter to create a NAT pool of 6 addresses?",
-      "promptArHint": "أنهي أمر من دول بيعمل NAT Pool فيها 6 عناوين بالظبط؟",
       "options": [
         "Router(config)#ip nat pool test 175.17.12.69 175.17.12.74 prefix-length 24",
         "Router(config)#ip nat pool test 175.17.12.69 175.17.13.74 prefix-length 16",
@@ -2095,31 +2283,29 @@
       "pageRef": 22
     },
     {
-      "id": "u20_q061",
+      "id": "u20_qb_081",
       "unit": 20,
       "lessonId": "u20_l1",
-      "tpkCode": "TPK16",
+      "tpkCode": "TPK18",
       "type": "mcq",
-      "promptEn": "Refer to the exhibit (PC1 192.168.11.11/24 -> R1 Fa0/0 192.168.11.254/24 -> R1 S0/0/0 209.165.200.1/27 -> Internet; R1 commands entered: 'ip nat inside source static 192.168.11.11 209.165.200.1', 'interface Fastethernet0/0', 'ip nat inside'). What has to be done in order to complete the static NAT configuration on R1?",
-      "promptArHint": "في الرسم، الـ Static mapping و ip nat inside على Fa0/0 اتكتبوا — إيه الخطوة اللي ناقصة على R1؟",
+      "promptEn": "Refer to the exhibit. What has to be done in order to complete the static NAT configuration on R1?",
       "options": [
-        "R1 should be configured with the command ip nat inside source static 209.165.200.1 192.168.11.11 .",
-        "R1 should be configured with the command ip nat inside source static 209.165.200.200 192.168.11.11 .",
-        "Interface S0/0/0 should be configured with the command ip nat outside .",
-        "Interface Fa0/0 should be configured with the command no ip nat inside ."
+        "R1 should be configured with the command ip nat inside source static 209.165.200.1 192.168.11.11.",
+        "R1 should be configured with the command ip nat inside source static 209.165.200.200 192.168.11.11.",
+        "Interface S0/0/0 should be configured with the command ip nat outside.",
+        "Interface Fa0/0 should be configured with the command no ip nat inside."
       ],
       "correctAnswer": "C",
-      "explanationAr": "تم إعداد الـ Static Mapping وتحديد Fa0/0 كـ ip nat inside، لكن ناقص تحديد الواجهة الخارجية المتصلة بالإنترنت S0/0/0 بالأمر ip nat outside (ص 11).",
+      "explanationAr": "لإتمام إعداد Static NAT على R1 يجب تحديد المنفذ الخارجي المتصل بالإنترنت (S0/0/0) بالأمر `ip nat outside` (C) لكي تبدأ عملية الترجمة بين inside و outside.",
       "pageRef": 11
     },
     {
-      "id": "u20_q062",
+      "id": "u20_qb_082",
       "unit": 20,
-      "lessonId": "u20_l2",
-      "tpkCode": "TPK16",
+      "lessonId": "u20_l1",
+      "tpkCode": "TPK18",
       "type": "mcq",
-      "promptEn": "Refer to the exhibit (Output of 'R1# show ip nat translations': tcp 209.165.200.225:1405 -> 10.6.15.2:1405; tcp 209.165.200.225:1406 -> 10.6.15.1:1406). Based on the output that is shown, what type of NAT has been implemented?",
-      "promptArHint": "من مخرجات show ip nat translations، جهازين داخليين مختلفين طالعين بنفس الـ Inside Global IP ببورتين مختلفين — ده نوعه إيه؟",
+      "promptEn": "Refer to the exhibit. Based on the output that is shown, what type of NAT has been implemented?",
       "options": [
         "Dynamic NAT with a pool of two public IP addresses",
         "PAT using an external interface",
@@ -2127,17 +2313,16 @@
         "Static NAT with a NAT pool"
       ],
       "correctAnswer": "B",
-      "explanationAr": "بما إن الجهازين 10.6.15.2 و 10.6.15.1 متترجمين لنفس الـ Public IP (209.165.200.225) مع اختلاف رقم البورت (1405 و 1406)، فده PAT (NAT Overload) باستخدام واجهة خارجية (ص 27-29).",
-      "pageRef": 28
+      "explanationAr": "المخرجات تُظهر ترجمة عدة عناوين خاصة إلى نفس العنوان العام باستخدام أرقام منافذ مختلفة (Port Numbers)، وهذا يعني استخدام `PAT using an external interface` (B).",
+      "pageRef": 8
     },
     {
-      "id": "u20_q063",
+      "id": "u20_qb_083",
       "unit": 20,
       "lessonId": "u20_l1",
-      "tpkCode": "TPK16",
+      "tpkCode": "TPK18",
       "type": "mcq",
-      "promptEn": "Refer to the exhibit (R1 commands: 'ip nat inside source static 192.168.0.10 209.165.200.225', Gi0/0 ip nat inside, S0/0/0 ip nat outside; Internal LAN 192.168.0.0/24). Given the commands as shown, how many hosts on the internal LAN off R1 can have simultaneous NAT translations on R1?",
-      "promptArHint": "من أوامر R1، معمول سطر Static NAT واحد بس — كام جهاز في الشبكة الداخلية يقدر يتترجم في نفس الوقت؟",
+      "promptEn": "Refer to the exhibit. Given the commands as shown, how many hosts on the internal LAN off R1 can have simultaneous NAT translations on R1?",
       "options": [
         "1",
         "10",
@@ -2145,54 +2330,165 @@
         "255"
       ],
       "correctAnswer": "A",
-      "explanationAr": "لأن الراوتر معمول عليه أمر Static NAT واحد فقط (لجهاز 192.168.0.10 فقط)، فجهاز واحد (1) بس هو اللي يقدر يحصل له NAT Translation (ص 10).",
-      "pageRef": 10
+      "explanationAr": "في الأمر الظاهر في الرسم تم تعريف Pool يحتوي على عنوان IP عام واحد فقط بدون كلمة `overload`، لذلك يمكن لجهاز واحد فقط (`1`) إجراء ترجمة NAT في نفس اللحظة (A).",
+      "pageRef": 6
     },
     {
-      "id": "u20_q064",
+      "id": "u20_qb_084",
       "unit": 20,
       "lessonId": "u20_l2",
-      "tpkCode": "TPK16",
+      "tpkCode": "TPK18",
       "type": "mcq",
-      "promptEn": "Refer to the exhibit (R2 commands: 'ip nat pool NAT-POOL2 209.165.200.226 209.165.200.240 netmask 255.255.255.224', 'access-list 1 permit 192.168.0.0 0.0.255.255', 'ip nat inside source list 100 pool NAT-POOL2 overload', S0/0/0 inside, S0/1/0 outside). A network administrator has configured R2 for PAT. Why is the configuration incorrect?",
-      "promptArHint": "بص على رقم الـ ACL اللي اتعرّفت ورقم الـ ACL اللي اتربطت بـ NAT-POOL2 — فين الغلطة في إعداد R2؟",
+      "promptEn": "Refer to the exhibit. A network administrator has configured R2 for PAT. Why is the configuration incorrect?",
       "options": [
         "The static NAT entry is missing.",
         "NAT-POOL2 is bound to the wrong ACL.",
         "The ACL does not define the list of addresses to be translated.",
-        "The overload keyword should not have been applied."
+        "The overload keyword should not have been applied"
       ],
       "correctAnswer": "B",
-      "explanationAr": "المدير عرّف access-list 1، لكن في أمر الـ NAT كتب list 100 بدل 1! يعني NAT-POOL2 مربوط بـ ACL غلط (ص 24).",
-      "pageRef": 24
+      "explanationAr": "سبب الخطأ في إعداد PAT على R2 أن مجموعة العناوين `NAT-POOL2` تم ربطها برقم ACL خاطئ لا يطابق قائمة العناوين الداخلية المراد ترجمتها (B).",
+      "pageRef": 21
     },
     {
-      "id": "u20_q065",
+      "id": "u20_qb_085",
       "unit": 20,
       "lessonId": "u20_l1",
-      "tpkCode": "TPK16",
+      "tpkCode": "TPK18",
       "type": "mcq",
-      "promptEn": "Refer to the exhibit (PC Inside local: 192.168.1.5, Inside global: 209.165.200.245 -> RT1 -> Internet -> RT2 -> Web server Inside local: 172.16.1.10/24, Inside global: 203.0.113.10/24). NAT is configured on RT1 and RT2. The PC is sending a request to the web server. What IPv4 address is the source IP address in the packet between RT2 and the web server?",
-      "promptArHint": "الـ PC بيبعت طلب للـ Web Server عبر RT1 و RT2 — إيه هو الـ Source IP في الـ Packet بين RT2 والـ Web Server؟",
+      "promptEn": "Refer to the exhibit. NAT is configured on RT1 and RT2. The PC is sending a request to the web server. What IPv4 address is the source IP address in the packet between RT2 and the web server?",
       "options": [
         "172.16.1.10",
         "203.0.113.10",
+        "172.16.1.254",
         "192.168.1.5",
         "209.165.200.245"
       ],
-      "correctAnswer": "D",
-      "explanationAr": "لما الـ Packet خرجت من RT1، اترجم الـ Source IP بتاع الـ PC من 192.168.1.5 للـ Inside Global بتاعه 209.165.200.245. ولما وصلت RT2، راوتر RT2 بيترجم الـ Destination IP بس (من 203.0.113.10 إلى 172.16.1.10) ويسيب الـ Source IP زي ما هو 209.165.200.245 (ص 8 و 10).",
-      "pageRef": 8,
-      "sourceFlag": "في بنك الأسئلة الأصلي (ص 14) كان يوجد 5 خيارات (A–E، والإجابة E: 209.165.200.245)، وتم حذف الخيار الإضافي C (172.16.1.254) لتوافق الاختيار الرباعي فأصبحت الإجابة الصحيحة D."
+      "correctAnswer": "E",
+      "explanationAr": "بعد مرور الحزمة من RT2 المتصل بالإنترنت، يتم ترجمة عنوان المصدر الخاص إلى عنوان الـ Inside Global العام الخاص بـ RT2 وهو `209.165.200.245` (E).",
+      "pageRef": 18
     },
     {
-      "id": "u20_q066",
+      "id": "u20_qb_086",
+      "unit": 20,
+      "lessonId": "u20_l1",
+      "tpkCode": "TPK18",
+      "type": "complete",
+      "promptEn": "The command used to identify the interface connected to the private network is___________.",
+      "correctAnswer": "ip nat inside",
+      "acceptedAnswers": [
+        "ip nat inside"
+      ],
+      "explanationAr": "الأمر `ip nat inside` يُكتب على المنفذ المتصل بالشبكة الداخلية الخاصة لتعريفه للراوتر.",
+      "pageRef": 17
+    },
+    {
+      "id": "u20_qb_087",
+      "unit": 20,
+      "lessonId": "u20_l1",
+      "tpkCode": "TPK18",
+      "type": "complete",
+      "promptEn": "The command used to identify the interface connected to the Internet is __________.",
+      "correctAnswer": "ip nat outside",
+      "acceptedAnswers": [
+        "ip nat outside"
+      ],
+      "explanationAr": "الأمر `ip nat outside` يُكتب على المنفذ المتصل بالشبكة الخارجية (الإنترنت).",
+      "pageRef": 17
+    },
+    {
+      "id": "u20_qb_088",
+      "unit": 20,
+      "lessonId": "u20_l1",
+      "tpkCode": "TPK18",
+      "type": "complete",
+      "promptEn": "The command used to create a Static NAT mapping is ___.",
+      "correctAnswer": "ip nat inside source static inside-local inside-global",
+      "acceptedAnswers": [
+        "ip nat inside source static inside-local inside-global"
+      ],
+      "explanationAr": "لإنشاء ترجمة ثابتة (Static NAT) نستخدم الأمر `ip nat inside source static inside-local inside-global`.",
+      "pageRef": 11
+    },
+    {
+      "id": "u20_qb_089",
+      "unit": 20,
+      "lessonId": "u20_l1",
+      "tpkCode": "TPK18",
+      "type": "complete",
+      "promptEn": "The command used to display the current NAT translation table is __________.",
+      "correctAnswer": "show ip nat translations",
+      "acceptedAnswers": [
+        "show ip nat translations"
+      ],
+      "explanationAr": "الأمر `show ip nat translations` يعرض جدول الترجمات الحالية بين العناوين الخاصة والعامة على الراوتر.",
+      "pageRef": 15
+    },
+    {
+      "id": "u20_qb_090",
+      "unit": 20,
+      "lessonId": "u20_l1",
+      "tpkCode": "TPK18",
+      "type": "complete",
+      "promptEn": "The command used to display NAT statistics is __________.",
+      "correctAnswer": "show ip nat statistics",
+      "acceptedAnswers": [
+        "show ip nat statistics"
+      ],
+      "explanationAr": "الأمر `show ip nat statistics` يعرض إحصائيات الـ NAT مثل عدد الترجمات النشطة والمنافذ المعرّفة كـ inside و outside.",
+      "pageRef": 17
+    },
+    {
+      "id": "u20_qb_091",
+      "unit": 20,
+      "lessonId": "u20_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "How does NAT allow devices with private IP addresses to communicate with the Internet?",
+      "correctAnswer": "NAT translates their private IP addresses into valid public IP addresses",
+      "explanationAr": "يقوم NAT بترجمة عناوين الـ IP الخاصة (Private IPs) غير القابلة للتوجيه على الإنترنت إلى عناوين IP عامة صالحة (Public IPs).",
+      "pageRef": 8
+    },
+    {
+      "id": "u20_qb_092",
+      "unit": 20,
+      "lessonId": "u20_l2",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "How does Static NAT establish communication between an internal device and an external network?",
+      "correctAnswer": "It creates a permanent one-to-one mapping between the internal private IP address and a public IP address.",
+      "explanationAr": "يقوم Static NAT بإنشاء ربط دائم واحد-لواحد (One-to-One Mapping) بين عنوان IP خاص داخلي وعنوان IP عام ثابت لتمكين الوصول إليه من الخارج.",
+      "pageRef": 28
+    },
+    {
+      "id": "u20_qb_093",
+      "unit": 20,
+      "lessonId": "u20_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "How can you verify that NAT is correctly translating addresses on a router?",
+      "correctAnswer": "Use show ip nat translations to view the NAT translation table and show ip nat statistics to view NAT statistics.",
+      "explanationAr": "للتحقق من عمل NAT على الراوتر نستخدم `show ip nat translations` لعرض جدول الترجمات، و`show ip nat statistics` لعرض الإحصائيات والعدادات.",
+      "pageRef": 15
+    },
+    {
+      "id": "u20_qb_094",
+      "unit": 20,
+      "lessonId": "u20_l1",
+      "tpkCode": "TPK18",
+      "type": "short",
+      "promptEn": "What is the difference between an inside local address and an inside global address?",
+      "correctAnswer": "The inside local address is the private address used inside the network, while the inside global address is the public address representing the device on the Internet.",
+      "explanationAr": "عنوان `Inside Local` هو العنوان الخاص المستخدم داخل الشبكة المحلية، بينما `Inside Global` هو العنوان العام الذي يمثّل نفس الجهاز على الإنترنت.",
+      "pageRef": 10
+    },
+    {
+      "id": "u20_qb_095",
       "unit": 20,
       "lessonId": "u20_l5",
       "tpkCode": "TPK16",
       "type": "mcq",
       "promptEn": "What are the default credentials for accessing MikroTik devices?",
-      "promptArHint": "إيه بيانات الدخول الافتراضية لراوترات MikroTik؟",
       "options": [
         "Username: admin, Password: admin",
         "Username: admin, Password: password",
@@ -2204,13 +2500,12 @@
       "pageRef": 67
     },
     {
-      "id": "u20_q067",
+      "id": "u20_qb_096",
       "unit": 20,
       "lessonId": "u20_l5",
       "tpkCode": "TPK16",
       "type": "mcq",
       "promptEn": "Which TCP port does the Winbox application use by default to connect to RouterOS devices?",
-      "promptArHint": "تطبيق Winbox بيتصل بأجهزة RouterOS افتراضياً على أنهي TCP Port؟",
       "options": [
         "8080",
         "8291",
@@ -2222,13 +2517,12 @@
       "pageRef": 69
     },
     {
-      "id": "u20_q068",
+      "id": "u20_qb_097",
       "unit": 20,
       "lessonId": "u20_l5",
       "tpkCode": "TPK16",
       "type": "mcq",
       "promptEn": "What is the base operating system for MikroTik's RouterOS?",
-      "promptArHint": "نظام RouterOS بتاع MikroTik مبني على أنهي نظام تشغيل؟",
       "options": [
         "Linux",
         "MacOS",
@@ -2240,13 +2534,12 @@
       "pageRef": 64
     },
     {
-      "id": "u20_q069",
+      "id": "u20_qb_098",
       "unit": 20,
       "lessonId": "u20_l5",
       "tpkCode": "TPK16",
       "type": "mcq",
       "promptEn": "What is the purpose of the command '/system identity set name=WEschool' in RouterOS?",
-      "promptArHint": "إيه وظيفة الأمر /system identity set name=WEschool في RouterOS؟",
       "options": [
         "To set the system password",
         "To display the system identity",
@@ -2258,13 +2551,12 @@
       "pageRef": 67
     },
     {
-      "id": "u20_q070",
+      "id": "u20_qb_099",
       "unit": 20,
       "lessonId": "u20_l5",
       "tpkCode": "TPK16",
       "type": "mcq",
       "promptEn": "Which command in RouterOS lists all installed packages along with their version and status?",
-      "promptArHint": "إيه الأمر في RouterOS اللي بيعرض كل الحزم المثبتة وإصدارها وحالتها؟",
       "options": [
         "/system package list",
         "/system package print",
@@ -2276,13 +2568,12 @@
       "pageRef": 66
     },
     {
-      "id": "u20_q071",
+      "id": "u20_qb_100",
       "unit": 20,
       "lessonId": "u20_l5",
       "tpkCode": "TPK16",
       "type": "mcq",
       "promptEn": "How can a static IP address be assigned to an interface in RouterOS?",
-      "promptArHint": "إزاي نضيف Static IP address على واجهة في RouterOS؟",
       "options": [
         "/ip address set address=10.10.1.100/24 interface=ether1",
         "/network interface set address=10.10.1.100/24 ether1",
@@ -2292,701 +2583,6 @@
       "correctAnswer": "D",
       "explanationAr": "الصيغة الصحيحة لإضافة Static IP في RouterOS هي /ip address add address=10.10.1.100/24 interface=ether1 (أو باستخدام netmask=255.255.255.0) (ص 68).",
       "pageRef": 68
-    },
-    {
-      "id": "u20_q072",
-      "unit": 20,
-      "lessonId": "u20_l2",
-      "tpkCode": "TPK16",
-      "type": "match",
-      "promptEn": "Match the steps with the actions that are involved when an internal host with IP address 192.168.10.10 attempts to send a packet to an external server at the IP address 209.165.200.254 across a router R1 that is running dynamic NAT.",
-      "promptArHint": "رتّب خطوات عملية الترجمة في Dynamic NAT من الخطوة 1 للخطوة 5.",
-      "matchPairs": [
-        {
-          "left": "Step 1",
-          "right": "The host sends packets that request a connection to the server at the address 209.165.200.254"
-        },
-        {
-          "left": "Step 2",
-          "right": "R1 checks the NAT configuration to determine if this packet should be translated"
-        },
-        {
-          "left": "Step 3",
-          "right": "If there is no translation entry for this IP address, R1 determines that the source address 192.168.10.10 must be translated."
-        },
-        {
-          "left": "Step 4",
-          "right": "R1 selects an available global address from the dynamic address pool"
-        },
-        {
-          "left": "Step 5",
-          "right": "R1 replaces the address 192.168.10.10 with a translated inside global address"
-        }
-      ],
-      "correctAnswer": "Step 1 -> E (Host sends request to 209.165.200.254); Step 2 -> C (R1 checks NAT config); Step 3 -> F (No entry -> R1 determines 192.168.10.10 must be translated); Step 4 -> D (R1 selects available global IP from pool); Step 5 -> B (R1 replaces 192.168.10.10 with inside global IP)",
-      "explanationAr": "الترتيب المنطقي للـ Dynamic NAT: الجهاز يبعت الطلب -> الراوتر يراجع إعدادات الـ NAT والـ ACL -> لو مفيش Entry جاهز يقرر ترجمة عنوان المصدر -> يختار Public IP متاح من الـ Pool -> يستبدل الـ Inside Local بالـ Inside Global (ص 20-25).",
-      "pageRef": 20
-    },
-    {
-      "id": "u20_q073",
-      "unit": 20,
-      "lessonId": "u20_l1",
-      "type": "complete",
-      "tpkCode": "TPK18",
-      "promptEn": "NAT hides the internal IPv4 addresses of a network from the outside world, enhancing __________ and __________.",
-      "promptArHint": "الـ NAT بيخفي عناوين IPv4 الداخلية عن العالم الخارجي، وده بيعزز الـ ____ والـ ____.",
-      "correctAnswer": "privacy, security",
-      "acceptedAnswers": [
-        "privacy, security",
-        "privacy and security",
-        "security and privacy",
-        "security, privacy"
-      ],
-      "explanationAr": "في ص 7 و 17، الـ NAT بجانب الحفاظ على الـ Public IPv4، بيضيف خصوصية وأمان (Privacy and Security) بإخفاء العناوين الداخلية.",
-      "pageRef": 7,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q074",
-      "unit": 20,
-      "lessonId": "u20_l1",
-      "type": "complete",
-      "tpkCode": "TPK18",
-      "promptEn": "A NAT-enabled router connects two parts of a network: the __________ interface connects to the private network, and the __________ interface connects to the public network.",
-      "promptArHint": "راوتر الـ NAT بيربط جزئين: واجهة ____ للشبكة الخاصة، وواجهة ____ للشبكة العامة (الإنترنت).",
-      "correctAnswer": "inside, outside",
-      "acceptedAnswers": [
-        "inside, outside",
-        "inside and outside",
-        "ip nat inside, ip nat outside"
-      ],
-      "explanationAr": "في ص 11 و 18، لازم نحدد الواجهة المتصلة بالشبكة الخاصة بـ `ip nat inside`، والواجهة المتصلة بالإنترنت بـ `ip nat outside`.",
-      "pageRef": 11,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q075",
-      "unit": 20,
-      "lessonId": "u20_l1",
-      "type": "complete",
-      "tpkCode": "TPK18",
-      "promptEn": "In Cisco Static NAT configuration, permanent one-to-one mappings are created using the global command `ip nat inside source __________ <inside-local> <inside-global>`.",
-      "promptArHint": "لعمل ربط دائم واحد لواحد في Static NAT بنكتب `ip nat inside source ____ <private> <public>`.",
-      "correctAnswer": "static",
-      "acceptedAnswers": [
-        "static"
-      ],
-      "explanationAr": "في ص 11، صيغة أمر الربط الثابت في Static NAT هي `ip nat inside source static <inside-local> <inside-global>`.",
-      "pageRef": 11,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q076",
-      "unit": 20,
-      "lessonId": "u20_l1",
-      "type": "match",
-      "tpkCode": "TPK18",
-      "promptEn": "Match each Cisco NAT address term with its correct definition.",
-      "promptArHint": "وصّل كل مصطلح من مصطلحات عناوين NAT في سيسكو بالتعريف الصح بتاعه.",
-      "matchPairs": [
-        {
-          "left": "Inside Local Address",
-          "right": "The private IP address assigned to a host inside the company's internal network"
-        },
-        {
-          "left": "Inside Global Address",
-          "right": "The public IP address that represents an internal host on the Internet"
-        },
-        {
-          "left": "Outside Local Address",
-          "right": "The address of an external destination device as seen from the inside network"
-        },
-        {
-          "left": "Outside Global Address",
-          "right": "The address of an external destination device as it appears on the Internet"
-        },
-        {
-          "left": "NAT Pool",
-          "right": "A collection of public IPv4 addresses configured on a NAT router for translation"
-        }
-      ],
-      "correctAnswer": "Inside Local -> private IP inside network; Inside Global -> public IP representing internal host on Internet; Outside Local -> external destination seen from inside; Outside Global -> external destination on Internet; NAT Pool -> collection of public IPv4 addresses on NAT router",
-      "explanationAr": "دي مصطلحات الـ NAT الخمسة الأساسية في الدرس الأول (ص 7 و 10 و 16): Inside Local للـ Private IP الداخلي، Inside Global للـ Public IP اللي بيمثله، Outside Local/Global للجهاز الخارجي، و NAT Pool لمجموعة الـ Public IPs.",
-      "pageRef": 10,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q077",
-      "unit": 20,
-      "lessonId": "u20_l1",
-      "type": "short",
-      "tpkCode": "TPK18",
-      "promptEn": "Name the three main types of NAT and briefly describe Static NAT.",
-      "promptArHint": "اذكر الأنواع التلاتة الرئيسية للـ NAT واشرح Static NAT باختصار.",
-      "correctAnswer": "The three main types of NAT are Static NAT, Dynamic NAT, and PAT (Port Address Translation). Static NAT creates a permanent one-to-one mapping between one private IP address and one public IP address.",
-      "explanationAr": "في ص 8–9 و 17، أنواع الـ NAT التلاتة هي Static NAT و Dynamic NAT و PAT، و Static NAT بتعمل ربط دائم واحد لواحد بين Private IP و Public IP.",
-      "pageRef": 8,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q078",
-      "unit": 20,
-      "lessonId": "u20_l1",
-      "type": "short",
-      "tpkCode": "TPK18",
-      "promptEn": "What does the command 'show ip nat translations' display?",
-      "promptArHint": "الأمر `show ip nat translations` بيعرض إيه على الراوتر؟",
-      "correctAnswer": "It displays the NAT translation table, listing the configured static (and active dynamic) entries that show how NAT translates between inside local/global and outside local/global addresses.",
-      "explanationAr": "في ص 15 و 17 (وبنك الأسئلة النهائي 2026)، الأمر `show ip nat translations` بيعرض جدول ترجمات الـ NAT اللي بيوضح إزاي العناوين الداخلية والخارجية بتتترجم.",
-      "pageRef": 15,
-      "sourceFlag": "Final QB 2026"
-    },
-    {
-      "id": "u20_q079",
-      "unit": 20,
-      "lessonId": "u20_l1",
-      "type": "short",
-      "tpkCode": "TPK18",
-      "promptEn": "If a NAT router has the public IP 200.1.1.100 statically mapped to private IP 192.168.1.3, what source IP address will an external server see when receiving a packet from 192.168.1.3?",
-      "promptArHint": "لو راوتر الـ NAT رابط 192.168.1.3 بـ 200.1.1.100، إيه الـ Source IP اللي السيرفر الخارجي هيشوفه؟",
-      "correctAnswer": "The external server will see the inside global (public) IP address 200.1.1.100 as the source IP address.",
-      "explanationAr": "في ص 10 و 18، عند خروج الـ Packet من الشبكة الداخلية للإنترنت، الراوتر بيبدّل الـ Source IP من الـ Inside Local (192.168.1.3) إلى الـ Inside Global (200.1.1.100).",
-      "pageRef": 10,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q080",
-      "unit": 20,
-      "lessonId": "u20_l2",
-      "type": "complete",
-      "tpkCode": "TPK18",
-      "promptEn": "The command `clear ip nat translation *` is used to manually __________ dynamic NAT entries from the NAT table.",
-      "promptArHint": "الأمر `clear ip nat translation *` بيُستخدم لـ ____ ترجمات Dynamic NAT يدوياً من الجدول.",
-      "correctAnswer": "remove",
-      "acceptedAnswers": [
-        "remove",
-        "clear",
-        "delete"
-      ],
-      "explanationAr": "في ص 21 و 30، ترجمة Dynamic NAT بتتمسح تلقائياً بعد فترة خمول (Timeout) أو نقدر نمسحها يدوياً بالأمر `clear ip nat translation *`.",
-      "pageRef": 21,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q081",
-      "unit": 20,
-      "lessonId": "u20_l2",
-      "type": "complete",
-      "tpkCode": "TPK18",
-      "promptEn": "To configure PAT (NAT Overload), you must add the __________ keyword at the end of the `ip nat inside source list` command.",
-      "promptArHint": "عشان نفعّل PAT (NAT Overload) بنزود كلمة ____ في آخر أمر `ip nat inside source list`.",
-      "correctAnswer": "overload",
-      "acceptedAnswers": [
-        "overload"
-      ],
-      "explanationAr": "في ص 28، الكلمة المفتاحية الأساسية لتفعيل PAT هي `overload` في نهاية الأمر `ip nat inside source list <acl> interface <type/num> overload`.",
-      "pageRef": 28,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q082",
-      "unit": 20,
-      "lessonId": "u20_l2",
-      "type": "complete",
-      "tpkCode": "TPK18",
-      "promptEn": "In Dynamic NAT, a group of public IP addresses available for translation is defined in global configuration mode using the `ip nat __________` command.",
-      "promptArHint": "في Dynamic NAT بنعرّف مجموعة الـ Public IPs المتاحة للترجمة بالأمر `ip nat ____`.",
-      "correctAnswer": "pool",
-      "acceptedAnswers": [
-        "pool"
-      ],
-      "explanationAr": "في ص 22 و 24، بننشئ مجموعة العناوين العامة بالأمر `ip nat pool <name> <first-address> <last-address> netmask <subnet-mask>`.",
-      "pageRef": 22,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q083",
-      "unit": 20,
-      "lessonId": "u20_l2",
-      "type": "short",
-      "tpkCode": "TPK18",
-      "promptEn": "What happens in Dynamic NAT when all public IP addresses in the inside global pool are used up?",
-      "promptArHint": "إيه اللي بيحصل في Dynamic NAT لما كل الـ Public IPs في الـ Pool تخلص؟",
-      "correctAnswer": "The router drops any new packets from additional inside hosts until an active NAT entry times out and frees up a public IP address in the pool.",
-      "explanationAr": "في ص 21 و 26 و 30 (وبنك الأسئلة النهائي 2026)، لو كل العناوين في الـ Pool مشغولة، الراوتر بيعمل Drop لـ Packet الجهاز الجديد لحد ما عنوان يفضى بعد Timeout.",
-      "pageRef": 21,
-      "sourceFlag": "Final QB 2026"
-    },
-    {
-      "id": "u20_q084",
-      "unit": 20,
-      "lessonId": "u20_l2",
-      "type": "short",
-      "tpkCode": "TPK18",
-      "promptEn": "What is the main difference between Dynamic NAT and PAT (NAT Overload) in terms of public IP address usage?",
-      "promptArHint": "إيه الفرق الأساسي بين Dynamic NAT و PAT من حيث استهلاك عناوين الـ Public IP؟",
-      "correctAnswer": "Dynamic NAT requires one public IP address from a pool for each simultaneously connected private host (temporary one-to-one mapping), whereas PAT allows many private hosts to share a single public IP address at the same time using unique TCP/UDP port numbers (over 65,000 concurrent flows).",
-      "explanationAr": "في ص 26–28 و 30، Dynamic NAT بتدي كل جهاز متصل Public IP لوحده مؤقتاً من Pool، أما PAT فبتخلّي أجهزة كتير تتشارك Public IP واحد باستخدام أرقام بورتات TCP/UDP مختلفة.",
-      "pageRef": 26,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q085",
-      "unit": 20,
-      "lessonId": "u20_l2",
-      "type": "short",
-      "tpkCode": "TPK18",
-      "promptEn": "How does the 'overload' keyword in a NAT configuration benefit IP address usage?",
-      "promptArHint": "إزاي كلمة `overload` في إعدادات NAT بتفيد في توفير عناوين الـ IP؟",
-      "correctAnswer": "The 'overload' keyword enables PAT, allowing many internal devices with private IP addresses to share a single public IP address by distinguishing sessions with unique TCP/UDP port numbers, greatly conserving public IPv4 addresses.",
-      "explanationAr": "في ص 28–29 و 31، كلمة `overload` بتفعل PAT فبتسمح لعدد ضخم من الأجهزة الداخلية تتشارك Public IP واحد بتمييز كل جلسة برقم بورت مختلف، وده بيوفر عناوين Public IPv4 بشكل ممتاز.",
-      "pageRef": 28,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q086",
-      "unit": 20,
-      "lessonId": "u20_l3",
-      "type": "complete",
-      "tpkCode": "TPK22",
-      "promptEn": "A site-to-site VPN is commonly used to connect __________ over a public network like the Internet.",
-      "promptArHint": "الـ Site-to-Site VPN بيُستخدم عادةً لربط ____ عبر شبكة عامة زي الإنترنت.",
-      "correctAnswer": "company locations",
-      "acceptedAnswers": [
-        "company locations",
-        "offices",
-        "remote offices",
-        "branch offices",
-        "networks",
-        "two networks"
-      ],
-      "explanationAr": "في ص 33 و 42، الـ Site-to-Site VPN بيربط فروع ومواقع الشركات (Company locations / offices) عبر الإنترنت باستخدام VPN Gateways زي مثال EgyptAir.",
-      "pageRef": 33,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q087",
-      "unit": 20,
-      "lessonId": "u20_l3",
-      "type": "complete",
-      "tpkCode": "TPK22",
-      "promptEn": "In the IPsec framework, the protocol that ensures data packets come from a trusted source and have not been tampered with is __________.",
-      "promptArHint": "في إطار عمل IPsec، البروتوكول اللي بيتأكد إن الحزم جاية من مصدر موثوق ومتلعبش فيها هو ____.",
-      "correctAnswer": "Authentication Header (AH)",
-      "acceptedAnswers": [
-        "Authentication Header (AH)",
-        "Authentication Header",
-        "AH"
-      ],
-      "explanationAr": "في ص 40 و 42، بروتوكول Authentication Header (AH) بيتحقق من مصداقية المصدر وسلامة البيانات (مثل الختم اللي يثبت إن الطرد متفتحش).",
-      "pageRef": 40,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q088",
-      "unit": 20,
-      "lessonId": "u20_l3",
-      "type": "complete",
-      "tpkCode": "TPK22",
-      "promptEn": "In the IPsec framework, __________ encrypts the packet payload (and the original IP header in tunnel mode) and adds its own header and trailer.",
-      "promptArHint": "في إطار عمل IPsec، بروتوكول ____ هو اللي بيشفّر البيانات ويضيف Header و Trailer خاصين بيه.",
-      "correctAnswer": "Encapsulating Security Protocol (ESP)",
-      "acceptedAnswers": [
-        "Encapsulating Security Protocol (ESP)",
-        "Encapsulating Security Protocol",
-        "ESP"
-      ],
-      "explanationAr": "في ص 40، بروتوكول ESP (Encapsulating Security Protocol) مسؤول عن تشفير البيانات (والـ IP Header الأصلي في Tunnel Mode) مع إضافة Header و Trailer خاصين بيه.",
-      "pageRef": 40,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q089",
-      "unit": 20,
-      "lessonId": "u20_l3",
-      "type": "match",
-      "tpkCode": "TPK22",
-      "promptEn": "Match each VPN protocol or IPsec framework component with its correct description.",
-      "promptArHint": "وصّل كل بروتوكول VPN أو مكون في IPsec بالوصف الصح بتاعه.",
-      "matchPairs": [
-        {
-          "left": "IPsec",
-          "right": "Encrypts and authenticates data at the IP (Network) layer; common in business VPNs"
-        },
-        {
-          "left": "SSL",
-          "right": "Secures web browser-to-server communication (HTTPS) for passwords and credit cards"
-        },
-        {
-          "left": "GRE",
-          "right": "Encapsulates different types of data and is often combined with IPsec for encryption"
-        },
-        {
-          "left": "Authentication Header (AH)",
-          "right": "Ensures packets come from a trusted source and have not been altered"
-        },
-        {
-          "left": "Security Association (SA)",
-          "right": "A set of rules deciding encryption methods and keys, such as IKE"
-        }
-      ],
-      "correctAnswer": "IPsec -> IP-layer encryption/auth for business VPNs; SSL -> secures browser-to-server (HTTPS); GRE -> encapsulates varied data, paired with IPsec; AH -> source authentication & integrity; SA -> rules for encryption and keys (e.g., IKE)",
-      "explanationAr": "توصيل مباشر لبروتوكولات الـ VPN ومكونات IPsec في الدرس الثالث (ص 35–40): IPsec و SSL و GRE و AH و SA.",
-      "pageRef": 35,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q090",
-      "unit": 20,
-      "lessonId": "u20_l4",
-      "type": "mcq",
-      "tpkCode": "TPK21",
-      "promptEn": "Which licensed software package must be enabled on Cisco routers (such as C1900 or C2900) before configuring IPsec VPN?",
-      "promptArHint": "إيه حزمة السوفتوير اللي لازم تكون مفعّلة على راوترات سيسكو قبل إعداد IPsec VPN؟",
-      "options": [
-        "ipbasek9",
-        "securityk9",
-        "datak9",
-        "uck9"
-      ],
-      "correctAnswer": "B",
-      "explanationAr": "في ص 45–46، لازم نتأكد من تفعيل حزمة الأمان `securityk9` (موجودة جاهزة على ISR4331، ومحتاجة تفعيل على C1900 و C2900 بأمر `license boot module ... technology-package securityk9`).",
-      "pageRef": 45,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q091",
-      "unit": 20,
-      "lessonId": "u20_l4",
-      "type": "mcq",
-      "tpkCode": "TPK22",
-      "promptEn": "Why is GRE often combined with IPsec (GRE over IPsec) when connecting branch routers running OSPF?",
-      "promptArHint": "ليه بندمج GRE مع IPsec لما نربط راوترات شغالة ببروتوكول OSPF؟",
-      "options": [
-        "Because GRE encrypts packets faster than IPsec",
-        "Because IPsec alone only supports unicast, whereas GRE encapsulates multicast packets like OSPF and IPsec encrypts the GRE tunnel",
-        "Because OSPF cannot work with IP addresses",
-        "Because GRE replaces the need for an ACL or crypto map"
-      ],
-      "correctAnswer": "B",
-      "explanationAr": "في ص 56 و 60، الـ IPsec لوحده يدعم Unicast فقط ولا يدعم Multicast (زي OSPF)، فبنستخدم GRE لتغليف الترافيك (الأنبوبة الداخلية) مع IPsec لتشفيره وتأمينه (الأنبوبة الخارجية).",
-      "pageRef": 56,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q092",
-      "unit": 20,
-      "lessonId": "u20_l4",
-      "type": "tf",
-      "tpkCode": "TPK21",
-      "promptEn": "In a Site-to-Site IPsec VPN, the ISP router knows about the internal subnets connected to R1 and R2.",
-      "promptArHint": "هل راوتر الـ ISP بيعرف تفاصيل الشبكات الداخلية المتصلة بـ R1 و R2 في الـ Site-to-Site IPsec VPN؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — في ص 47 و 53 و 61، راوتر الـ ISP بيوجّه بين الـ Public IPs فقط وميعرفش أي حاجة عن الشبكات الداخلية (192.168.1.0/24 و 192.168.2.0/24) ولا عن الـ IPsec Tunnel.",
-      "pageRef": 47,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q093",
-      "unit": 20,
-      "lessonId": "u20_l4",
-      "type": "tf",
-      "tpkCode": "TPK22",
-      "promptEn": "IPsec alone can encapsulate multicast packets without the need for GRE.",
-      "promptArHint": "هل الـ IPsec لوحده يقدر يغلف وينقل حزم الـ Multicast بدون الحاجة لـ GRE؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — في ص 56 و 62، الـ IPsec لوحده يدعم Unicast packets فقط وميقدرش يتعامل مع Multicast (زي OSPF) أو Non-IP packets؛ عشان كده بنحتاج GRE معاه.",
-      "pageRef": 56,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q094",
-      "unit": 20,
-      "lessonId": "u20_l4",
-      "type": "complete",
-      "tpkCode": "TPK21",
-      "promptEn": "The Diffie-Hellman group in IKE Phase 1 configuration is used for secure __________.",
-      "promptArHint": "مجموعة Diffie-Hellman في IKE Phase 1 بتُستخدم لعمل ____ آمن.",
-      "correctAnswer": "key exchange",
-      "acceptedAnswers": [
-        "key exchange",
-        "cryptographic key exchange"
-      ],
-      "explanationAr": "في ص 48 و 61 و 75، Diffie-Hellman Group (زي group 5) بتُستخدم لتبادل مفاتيح التشفير بأمان (Key exchange) عبر قناة غير آمنة.",
-      "pageRef": 48,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q095",
-      "unit": 20,
-      "lessonId": "u20_l4",
-      "type": "complete",
-      "tpkCode": "TPK22",
-      "promptEn": "In the configuration of a GRE tunnel, the __________ command specifies that the tunnel operates using the GRE protocol over IP.",
-      "promptArHint": "في إعداد نفق GRE، إيه الأمر اللي بيحدد إن النفق شغال ببروتوكول GRE فوق IP؟",
-      "correctAnswer": "tunnel mode gre ip",
-      "acceptedAnswers": [
-        "tunnel mode gre ip"
-      ],
-      "explanationAr": "في ص 58 و 62، الأمر `tunnel mode gre ip` تحت `interface tunnel 0` بيحدد إن النفق يعمل ببروتوكول GRE فوق IP.",
-      "pageRef": 58,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q096",
-      "unit": 20,
-      "lessonId": "u20_l4",
-      "type": "complete",
-      "tpkCode": "TPK21",
-      "promptEn": "In Cisco IPsec configuration, a __________ acts as the 'glue' that combines the peer, transform-set, and interesting traffic ACL before being applied to the outside interface.",
-      "promptArHint": "في إعداد IPsec على سيسكو، الـ ____ بتشتغل زي الصمغ (Glue) اللي بيربط الـ Peer والـ Transform-set والـ ACL مع بعض.",
-      "correctAnswer": "crypto map",
-      "acceptedAnswers": [
-        "crypto map",
-        "Crypto Map"
-      ],
-      "explanationAr": "في ص 51، الـ Crypto Map هي اللي بتربط إعدادات الـ Peer والـ Transform-set و ACL الـ Interesting Traffic مع بعض وبعدين نطبقها على واجهة الراوتر الخارجية.",
-      "pageRef": 51,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q097",
-      "unit": 20,
-      "lessonId": "u20_l4",
-      "type": "match",
-      "tpkCode": "TPK21",
-      "promptEn": "Match each IPsec / GRE configuration component with its role.",
-      "promptArHint": "وصّل كل عنصر في إعدادات IPsec و GRE بدوره الصحيح.",
-      "matchPairs": [
-        {
-          "left": "ISAKMP Policy (IKE Phase 1)",
-          "right": "Defines encryption, hashing, pre-shared key authentication, and Diffie-Hellman group"
-        },
-        {
-          "left": "IPsec Transform-Set (IKE Phase 2)",
-          "right": "Defines how user data is encrypted and authenticated (e.g., esp-aes esp-sha-hmac)"
-        },
-        {
-          "left": "Access Control List (ACL)",
-          "right": "Identifies the interesting traffic between subnets that must be encrypted by IPsec"
-        },
-        {
-          "left": "Crypto Map",
-          "right": "Glues together the peer IP, transform-set, and ACL, then applies to the outside interface"
-        },
-        {
-          "left": "GRE Tunnel",
-          "right": "Encapsulates multicast and broadcast packets (like OSPF) inside a virtual tunnel without encryption"
-        }
-      ],
-      "correctAnswer": "ISAKMP Policy -> Phase 1 negotiation params; Transform-Set -> Phase 2 encryption/auth; ACL -> defines interesting traffic; Crypto Map -> glues peer/transform-set/ACL to interface; GRE Tunnel -> encapsulates multicast/broadcast without encryption",
-      "explanationAr": "ملخص خطوات IPsec الخمسة ونفق GRE من ص 48 إلى 60: ISAKMP Policy (المرحلة 1)، Transform-set (المرحلة 2)، ACL للـ Interesting Traffic، Crypto Map للربط، و GRE لتغليف الـ Multicast.",
-      "pageRef": 51,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q098",
-      "unit": 20,
-      "lessonId": "u20_l4",
-      "type": "short",
-      "tpkCode": "TPK21",
-      "promptEn": "Explain why IPsec VPN requires the security package (securityk9) to be enabled on a Cisco router.",
-      "promptArHint": "ليه إعداد IPsec VPN بيحتاج تفعيل حزمة الأمان `securityk9` على راوتر سيسكو؟",
-      "correctAnswer": "Without the securityk9 package enabled and properly licensed, IPsec VPN features and commands will not function on the Cisco router (e.g., C1900 and C2900 models require enabling it first).",
-      "explanationAr": "في ص 45 و 61، بدون تفعيل وترخيص حزمة `securityk9`، مميزات وأوامر الـ IPsec مش هتشتغل على الراوتر (زي موديلات C1900 و C2900).",
-      "pageRef": 45,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q099",
-      "unit": 20,
-      "lessonId": "u20_l4",
-      "type": "short",
-      "tpkCode": "TPK21",
-      "promptEn": "What is the purpose of using ACLs when defining interesting traffic for an IPsec VPN?",
-      "promptArHint": "إيه الغرض من استخدام ACLs لتحديد الـ Interesting Traffic في IPsec VPN؟",
-      "correctAnswer": "ACLs specify which traffic between internal subnets (or between GRE tunnel endpoints) must be encrypted and sent through the IPsec tunnel; without them, the router would not know which packets to protect.",
-      "explanationAr": "في ص 51 و 60–61 (وبنك الأسئلة النهائي 2026)، الـ ACL بتحدد بالضبط إيه الترافيك (Interesting Traffic) اللي لازم يتشفّر ويعدي في نفق الـ IPsec.",
-      "pageRef": 51,
-      "sourceFlag": "Final QB 2026"
-    },
-    {
-      "id": "u20_q100",
-      "unit": 20,
-      "lessonId": "u20_l4",
-      "type": "short",
-      "tpkCode": "TPK21",
-      "promptEn": "What does an IPsec transform-set define during VPN configuration?",
-      "promptArHint": "الـ IPsec Transform-set بيحدد إيه في إعدادات الـ VPN؟",
-      "correctAnswer": "An IPsec transform-set (IKE Phase 2) defines how data will be encrypted and authenticated during transmission, such as using ESP with AES for encryption and SHA for authentication.",
-      "explanationAr": "في ص 50 (وبنك الأسئلة النهائي 2026)، الـ Transform-set (المرحلة الثانية IKE Phase 2) بيحدد طرق التشفير والمصادقة للبيانات أثناء النقل (مثل `esp-aes esp-sha-hmac`).",
-      "pageRef": 50,
-      "sourceFlag": "Final QB 2026"
-    },
-    {
-      "id": "u20_q101",
-      "unit": 20,
-      "lessonId": "u20_l5",
-      "type": "tf",
-      "tpkCode": "TPK16",
-      "promptEn": "MikroTik skills are only useful for managing home networks.",
-      "promptArHint": "هل مهارات MikroTik مفيدة بس لإدارة الشبكات المنزلية؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — في ص 64 و 72، مهارات MikroTik مطلوبة جداً من أول إدارة شبكات المكاتب الصغيرة لحد العمل في شركات مزودي خدمة الإنترنت (ISPs) لأن MikroTik جزء من البنية الأساسية للإنترنت.",
-      "pageRef": 64,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q102",
-      "unit": 20,
-      "lessonId": "u20_l5",
-      "type": "tf",
-      "tpkCode": "TPK16",
-      "promptEn": "A MikroTik RouterBOARD device's built-in license can be transferred to another device.",
-      "promptArHint": "هل الرخصة المدمجة في أجهزة MikroTik RouterBOARD ينفع تتنقل لجهاز تاني؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط — في ص 65 و 72، أجهزة RouterBOARD بتيجي برخصة مدمجة غير قابلة للنقل (Built-in, non-transferable license) ومش بتتغير بعد التفعيل.",
-      "pageRef": 65,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q103",
-      "unit": 20,
-      "lessonId": "u20_l5",
-      "type": "tf",
-      "tpkCode": "TPK16",
-      "promptEn": "In RouterOS, using the [TAB] key helps auto-complete commands.",
-      "promptArHint": "في RouterOS، هل زرار [TAB] بيساعد في الإكمال التلقائي للأوامر؟",
-      "correctAnswer": "True",
-      "explanationAr": "صح — في ص 68 و 73، RouterOS بيوفر أدوات مساعدة في الـ Terminal منها زرار `[TAB]` للإكمال التلقائي و `[?]` للمساعدة وعرض الخيارات والنص الملوّن.",
-      "pageRef": 68,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q104",
-      "unit": 20,
-      "lessonId": "u20_l5",
-      "type": "complete",
-      "tpkCode": "TPK16",
-      "promptEn": "MikroTik's RouterOS is based on __________ and supports both physical and virtual devices.",
-      "promptArHint": "نظام RouterOS بتاع MikroTik مبني على نظام ____ وبيشتغل على الأجهزة المادية والافتراضية.",
-      "correctAnswer": "Linux",
-      "acceptedAnswers": [
-        "Linux",
-        "Linux kernel"
-      ],
-      "explanationAr": "في ص 64 و 72، RouterOS مبني على نظام Linux (v3.3.5 kernel as of 2017) وبيشتغل على أجهزة Physical و Virtual.",
-      "pageRef": 64,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q105",
-      "unit": 20,
-      "lessonId": "u20_l5",
-      "type": "complete",
-      "tpkCode": "TPK16",
-      "promptEn": "Winbox connects securely to RouterOS devices on the default TCP port number __________.",
-      "promptArHint": "برنامج Winbox بيتصل بأجهزة RouterOS افتراضياً على TCP port رقم ____.",
-      "correctAnswer": "8291",
-      "acceptedAnswers": [
-        "8291",
-        "TCP 8291",
-        "port 8291"
-      ],
-      "explanationAr": "في ص 69 و 72، برنامج Winbox بيتصل بشكل آمن بأجهزة RouterOS افتراضياً عبر TCP port 8291.",
-      "pageRef": 69,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q106",
-      "unit": 20,
-      "lessonId": "u20_l5",
-      "type": "complete",
-      "tpkCode": "TPK16",
-      "promptEn": "When assigning a static IP address in RouterOS, administrators can use either the __________ mask (e.g., /24) or the long-form subnet mask.",
-      "promptArHint": "لما بتدي Static IP في RouterOS، ممكن تستخدم قناع ____ المختصر زي `/24` أو الـ long-form subnet mask.",
-      "correctAnswer": "CIDR",
-      "acceptedAnswers": [
-        "CIDR",
-        "Classless Inter-Domain Routing"
-      ],
-      "explanationAr": "في ص 68 و 73، في أمر `/ip address add` ممكن تستخدم قناع CIDR زي `10.10.1.100/24` أو تكتب `netmask=255.255.255.0`.",
-      "pageRef": 68,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q107",
-      "unit": 20,
-      "lessonId": "u20_l5",
-      "type": "match",
-      "tpkCode": "TPK16",
-      "promptEn": "Match each MikroTik / RouterOS concept or command with its correct description.",
-      "promptArHint": "وصّل كل مصطلح أو أمر في MikroTik RouterOS بالوصف الصح بتاعه.",
-      "matchPairs": [
-        {
-          "left": "RouterOS",
-          "right": "MikroTik's Linux-based operating system running on physical and virtual devices"
-        },
-        {
-          "left": "RouterBOARD",
-          "right": "MikroTik hardware routers that include a built-in, non-transferable license"
-        },
-        {
-          "left": "Winbox",
-          "right": "A Windows GUI tool connecting securely to RouterOS via default TCP port 8291"
-        },
-        {
-          "left": "/system package print",
-          "right": "Lists all installed RouterOS packages along with their version and status"
-        },
-        {
-          "left": "/system identity set name=WEschool",
-          "right": "Sets the hostname (identity) of the MikroTik router"
-        }
-      ],
-      "correctAnswer": "RouterOS -> Linux-based OS; RouterBOARD -> hardware with built-in non-transferable license; Winbox -> Windows GUI on TCP 8291; /system package print -> lists installed packages; /system identity set name=WEschool -> sets router hostname",
-      "explanationAr": "توصيل مباشر لمفاهيم وأوامر MikroTik الأساسية في الدرس الخامس (ص 64–69): RouterOS و RouterBOARD و Winbox وأوامر الحزم والـ Identity.",
-      "pageRef": 66,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u20_q108",
-      "unit": 20,
-      "lessonId": "u20_l5",
-      "type": "short",
-      "tpkCode": "TPK16",
-      "promptEn": "Why is the 'system' package always checked during an installation on MikroTik RouterOS?",
-      "promptArHint": "ليه حزمة `system` بتكون دايماً محددة ومينفعش نلغيها أثناء تثبيت MikroTik؟",
-      "correctAnswer": "Because the 'system' package provides core routing and essential system functionality required for RouterOS to operate, so it is always checked and cannot be unchecked.",
-      "explanationAr": "في ص 65 و 73 (وبنك الأسئلة النهائي 2026)، حزمة `system` أساسية لضمان الوظائف الجوهرية (Core functionality) للراوتر فبتكون محددة دايماً ومينفعش إلغاؤها.",
-      "pageRef": 65,
-      "sourceFlag": "Final QB 2026"
-    },
-    {
-      "id": "u20_q109",
-      "unit": 20,
-      "lessonId": "u20_l5",
-      "type": "short",
-      "tpkCode": "TPK16",
-      "promptEn": "What is Winbox, and what default TCP port does it use to connect to RouterOS?",
-      "promptArHint": "إيه هو برنامج Winbox وإيه رقم الـ TCP Port الافتراضي اللي بيتصل عليه؟",
-      "correctAnswer": "Winbox is a MikroTik-specific graphical user interface (GUI) program for Windows used to configure and monitor RouterOS routers remotely and securely, connecting by default on TCP port 8291.",
-      "explanationAr": "في ص 69 (وبنك الأسئلة النهائي 2026)، Winbox هو برنامج GUI لنظام Windows لإدارة ومراقبة راوترات MikroTik عن بُعد بأمان عبر TCP port 8291 افتراضياً.",
-      "pageRef": 69,
-      "sourceFlag": "Final QB 2026"
-    },
-    {
-      "id": "u20_q110",
-      "unit": 20,
-      "lessonId": "u20_l5",
-      "type": "short",
-      "tpkCode": "TPK16",
-      "promptEn": "Why is it important to set a strong admin password when first logging into a MikroTik router, and which command is used?",
-      "promptArHint": "ليه مهم نحط باسوورد قوي للـ admin أول ما ندخل على MikroTik، وبنستخدم أمر إيه؟",
-      "correctAnswer": "By default, MikroTik's admin account has no password, leaving the router insecure; setting a strong password with `/user set admin password=<new-password>` protects the router from unauthorized access.",
-      "explanationAr": "في ص 67 و 72، حساب `admin` بيكون بدون باسوورد افتراضياً، وعشان نحمي الراوتر بنغير الباسوورد فوراً بالأمر `/user set admin password=...`.",
-      "pageRef": 67,
-      "sourceFlag": "Student Guide"
     }
   ]
 }
