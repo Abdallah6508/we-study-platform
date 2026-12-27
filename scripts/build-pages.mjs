@@ -298,6 +298,15 @@ function mineSynonymsFromText(text, synMap) {
   }
 }
 
+const NOISY_FACT_TITLES = new Set([
+  "example", "examples", "note", "notes", "tip", "tips", "warning",
+  "core takeaway", "takeaway", "summary", "overview", "conclusion",
+  "command breakdown", "syntax", "formula", "shape", "direction",
+  "key point", "important", "remember", "extra bytes",
+  "مثال", "امثله", "أمثلة", "ملاحظه", "ملاحظة", "ملحوظه", "ملحوظة",
+  "الخلاصه", "الخلاصة", "تنبيه", "تذكر", "الاستنتاج",
+]);
+
 function extractAtomicBoldFacts(bullets = []) {
   const facts = [];
   for (const b of bullets) {
@@ -306,7 +315,13 @@ function extractAtomicBoldFacts(bullets = []) {
     if (m) {
       const title = m[1].replace(/[:—–-]+$/, "").trim();
       const body = m[2].trim();
-      if (title.length >= 2 && body.length >= 12) {
+      const normTitle = normalizeKey(title);
+      if (
+        title.length >= 2 &&
+        body.length >= 16 &&
+        !NOISY_FACT_TITLES.has(normTitle) &&
+        !/^(?:example|note|مثال|ملاحظ)\b/i.test(normTitle)
+      ) {
         facts.push({ title, fact: body });
       }
     }

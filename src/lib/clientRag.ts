@@ -406,6 +406,17 @@ const GENERIC_FRAMING_TOKENS = new Set([
   "خطوات", "خطوه", "اهداف", "هدف", "اهميه", "مكونات", "طرق", "طريقه",
   "عوامل", "عامل", "اركان", "اداب", "صور", "حالات", "انظمه", "نظام",
   "قانون", "قوانين", "قاعده", "قواعد", "مفهوم", "معادله", "مصر",
+  "وحده", "قياس", "بورت", "منفذ", "نستخدم", "استخدام", "وضع", "فائده",
+  "وظيفه", "rule", "mode", "law", "type", "types", "unit", "port", "use",
+]);
+
+const WEAK_TITLE_TOKENS = new Set([
+  ...GENERIC_FRAMING_TOKENS,
+  "system", "protocol", "security", "service", "services", "point", "points",
+  "method", "process", "effect", "study", "data", "network", "switch",
+  "function", "basic", "introduction", "overview", "summary", "example",
+  "علم", "درس", "الدرس", "الكتاب", "المنهج", "المجال", "المغناطيسي", "الكهربي",
+  "التيار", "الكهربائي", "الشبكه", "البيانات", "الامن", "مقدمه", "اساسيات",
 ]);
 
 function normalizeText(input: string): string {
@@ -962,6 +973,9 @@ interface ParsedUserQuery {
   intent: TutorIntent;
   isListQuestion: boolean;
   isFactoidQuestion: boolean;
+  isUnitMeasureQuestion: boolean;
+  isPortQuestion: boolean;
+  isUsageQuestion: boolean;
   unitHint?: number;
   lessonHint?: number;
   subjectHint?: string;
@@ -1023,10 +1037,32 @@ function parseUserQuery(
       norm
     );
 
-  const isFactoidQuestion =
-    /(وحده\s+قياس|يقاس|بورت|رقم\s+منفذ|منفذ|سنه\s+كام|عام\s+كام|متي|امتي|اين|فين|من\s+هو|مين\s+هو|وظيفه|فائده|استخدام|فخ|مصيده|trap|port\s+number|unit\s+of|when\s+to\s+use|where\s+is)/.test(
+  const isUnitMeasureQuestion =
+    /(وحده\s+قياس|يقاس\s+ب|وحده\s+ال|ما\s+وحده|ايه\s+وحده|si\s+unit|unit\s+of\s+measure)/.test(
       norm
     );
+  const isPortQuestion =
+    /(بورت\s+|رقم\s+منفذ|منفذ\s+(?:بروتوكول|ال)|port\s+number|default\s+port)/.test(
+      norm
+    );
+  const isUsageQuestion =
+    /(امتي\s+نستخدم|متي\s+نستخدم|متي\s+يستخدم|امتي\s+بنستخدم|الفرق\s+في\s+استخدام|when\s+to\s+use)/.test(
+      norm
+    );
+
+  const isFactoidQuestion =
+    isUnitMeasureQuestion ||
+    isPortQuestion ||
+    isUsageQuestion ||
+    /(سنه\s+كام|عام\s+كام|متي|امتي|اين|فين|من\s+هو|مين\s+هو|وظيفه|فائده|استخدام|فخ|مصيده|trap|where\s+is)/.test(
+      norm
+    );
+
+  const baseFlags = {
+    isUnitMeasureQuestion,
+    isPortQuestion,
+    isUsageQuestion,
+  };
 
   // 1. Structured "Ask Bot Why" prompt coming from QuizEngine
   const qLineMatch = trimmed.match(/السؤال:\s*([^\n]+)/);
@@ -1040,6 +1076,7 @@ function parseUserQuery(
       intent: "why_question",
       isListQuestion: false,
       isFactoidQuestion: false,
+      ...baseFlags,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1082,6 +1119,7 @@ function parseUserQuery(
         intent: "compare",
         isListQuestion: false,
         isFactoidQuestion: false,
+        ...baseFlags,
         unitHint,
         lessonHint,
         subjectHint,
@@ -1104,6 +1142,7 @@ function parseUserQuery(
       intent: "practice_example",
       isListQuestion: false,
       isFactoidQuestion: false,
+      ...baseFlags,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1125,6 +1164,7 @@ function parseUserQuery(
       intent: "command",
       isListQuestion,
       isFactoidQuestion,
+      ...baseFlags,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1145,6 +1185,7 @@ function parseUserQuery(
       intent: "vocab_meaning",
       isListQuestion: false,
       isFactoidQuestion: true,
+      ...baseFlags,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1161,6 +1202,7 @@ function parseUserQuery(
       intent: "summarize",
       isListQuestion: true,
       isFactoidQuestion: false,
+      ...baseFlags,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1183,6 +1225,7 @@ function parseUserQuery(
       intent: "explain_unit",
       isListQuestion: false,
       isFactoidQuestion: false,
+      ...baseFlags,
       unitHint,
       subjectHint,
       refersToCurrentLesson: false,
@@ -1205,6 +1248,7 @@ function parseUserQuery(
       intent: "explain_lesson",
       isListQuestion: false,
       isFactoidQuestion: false,
+      ...baseFlags,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1225,6 +1269,7 @@ function parseUserQuery(
       intent: "why_question",
       isListQuestion,
       isFactoidQuestion,
+      ...baseFlags,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1238,7 +1283,10 @@ function parseUserQuery(
     /(يعني\s+ايه|ايه\s+هو|ايه\s+هي|تعريف|عرفلي|عرف\s+|ما\s+هو|ما\s+هي|ما\s+مفهوم|ما\s+المقصود|ما\s+معني|معني|what\s+is|what\s+are|define|meaning\s+of)/.test(
       norm
     ) &&
-    !isListQuestion
+    !isListQuestion &&
+    !isUnitMeasureQuestion &&
+    !isPortQuestion &&
+    !isUsageQuestion
   ) {
     return {
       raw: trimmed,
@@ -1246,6 +1294,7 @@ function parseUserQuery(
       intent: "define",
       isListQuestion: false,
       isFactoidQuestion,
+      ...baseFlags,
       unitHint,
       lessonHint,
       subjectHint,
@@ -1260,6 +1309,7 @@ function parseUserQuery(
     intent: "general",
     isListQuestion,
     isFactoidQuestion,
+    ...baseFlags,
     unitHint,
     lessonHint,
     subjectHint,
@@ -1514,10 +1564,156 @@ function searchTiered(
   };
 }
 
+function buildTokenWeights(
+  queryTokens: string[],
+  rawQueryTokens: string[],
+  index?: LoadedCurriculumIndex
+): Map<string, number> {
+  const weights = new Map<string, number>();
+  const rawSet = new Set(rawQueryTokens);
+  const N = index?.docs.length || 500;
+  for (const t of queryTokens) {
+    if (GENERIC_FRAMING_TOKENS.has(t)) {
+      weights.set(t, 0.25);
+      continue;
+    }
+    const df = index?.postings.get(t)?.length || 1;
+    let w = Math.log(1 + N / (df + 1));
+    if (WEAK_TITLE_TOKENS.has(t)) w *= 0.45;
+    // Boost words explicitly typed by the student over indirect synonym expansions!
+    if (rawSet.has(t)) w *= 1.55;
+    weights.set(t, w);
+  }
+  return weights;
+}
+
+function scoreTextByWeights(text: string, weights: Map<string, number>): number {
+  const toks = new Set(tokenize(text, false));
+  let score = 0;
+  for (const t of toks) {
+    const w = weights.get(t);
+    if (w) score += w;
+  }
+  return score;
+}
+
+/**
+ * Semantic anti-repetition tracker: prevents the tutor from repeating the same
+ * definition, table row, or formula across multiple sections of one answer!
+ */
+class SemanticDeduper {
+  private seenSets: Set<string>[] = [];
+
+  private coreTokens(text: string): Set<string> {
+    const toks = tokenize(text, false).filter((t) => t.length >= 2 && !GENERIC_FRAMING_TOKENS.has(t));
+    return new Set(toks);
+  }
+
+  isDuplicate(text: string, threshold = 0.56): boolean {
+    const cur = this.coreTokens(text);
+    if (cur.size < 2) return false;
+    for (const prev of this.seenSets) {
+      let overlap = 0;
+      for (const t of cur) {
+        if (prev.has(t)) overlap++;
+      }
+      const ratio = overlap / Math.min(cur.size, Math.max(prev.size, 1));
+      if (ratio >= threshold) return true;
+    }
+    return false;
+  }
+
+  remember(text: string) {
+    const cur = this.coreTokens(text);
+    if (cur.size >= 2) this.seenSets.push(cur);
+  }
+
+  rememberAll(lines: string[]) {
+    for (const l of lines) {
+      if (l.trim().length >= 12) this.remember(l);
+    }
+  }
+}
+
+function getSpecificQueryTokens(
+  rawQuery: string,
+  index?: LoadedCurriculumIndex
+): string[] {
+  const rawToks = Array.from(new Set(tokenize(rawQuery, false)));
+  const specific = rawToks.filter(
+    (t) => t.length >= 2 && !WEAK_TITLE_TOKENS.has(t)
+  );
+  if (specific.length > 0) {
+    if (index) {
+      specific.sort(
+        (a, b) =>
+          (index.postings.get(a)?.length || 0) -
+          (index.postings.get(b)?.length || 0)
+      );
+    }
+    return specific;
+  }
+  return rawToks.filter((t) => !GENERIC_FRAMING_TOKENS.has(t));
+}
+
+function titleStrictlyMatchesQuery(
+  titleText: string,
+  rawQuery: string,
+  expandedTokens: string[],
+  index: LoadedCurriculumIndex
+): boolean {
+  const normTitle = normalizeText(titleText);
+  if (!normTitle) return false;
+  const specific = getSpecificQueryTokens(rawQuery, index);
+  if (specific.length === 0) return false;
+
+  // Check if the rarest specific word typed by the student (or its mined synonym) is in the title!
+  const topSpecific = specific.slice(0, 2);
+  let matchedSpecific = 0;
+  for (const sp of topSpecific) {
+    if (normTitle.includes(sp)) {
+      matchedSpecific++;
+      continue;
+    }
+    // Check direct synonym translation of this specific word
+    const synFromMined = index.synonyms.get(sp) || [];
+    const synFromExp = tokenize(sp, true, index.synonyms).filter(
+      (x) => x !== sp && !WEAK_TITLE_TOKENS.has(x)
+    );
+    if ([...synFromMined, ...synFromExp].some((st) => st.length >= 2 && normTitle.includes(st))) {
+      matchedSpecific++;
+    }
+  }
+  if (matchedSpecific === 0) return false;
+
+  // Guard against wrong sibling match (e.g. asked "Product Rule" -> reject "Quotient Rule"!)
+  const rawEng = (rawQuery.toLowerCase().match(/[a-z][a-z0-9\-+]{2,}/g) || []).filter(
+    (w) => !WEAK_TITLE_TOKENS.has(w)
+  );
+  if (rawEng.length > 0) {
+    const matchedAnyRawEng = rawEng.some((ew) => normTitle.includes(ew));
+    if (!matchedAnyRawEng) return false;
+  }
+
+  return expandedTokens.some((qt) => !WEAK_TITLE_TOKENS.has(qt) && normTitle.includes(qt));
+}
+
+function pickCleanQuestion(questions: ClientSearchDoc[]): ClientSearchDoc | undefined {
+  return questions.find(
+    (q) =>
+      q.qType !== "match" &&
+      Boolean(q.qPrompt) &&
+      Boolean(q.qAnswer) &&
+      !/^\s*1\s*->\s*A/i.test(q.qAnswer || "")
+  );
+}
+
 function pickRelevantSentences(
   text: string | undefined,
   queryTokens: string[],
-  maxSentences = 3
+  maxSentences = 3,
+  weights?: Map<string, number>,
+  strictFocus = false
 ): string[] {
   if (!text) return [];
   const rawSents = text
@@ -1529,17 +1725,25 @@ function pickRelevantSentences(
 
   const qSet = new Set(queryTokens);
   const scored = rawSents.map((sent, idx) => {
-    const sToks = tokenize(sent, false);
-    let hits = 0;
-    for (const st of sToks) {
-      if (qSet.has(st)) hits++;
+    let score = 0;
+    if (weights) {
+      score = scoreTextByWeights(sent, weights);
+    } else {
+      for (const st of tokenize(sent, false)) {
+        if (qSet.has(st)) score += 1;
+      }
     }
-    const tieBonus = idx === 0 ? 0.35 : 0;
-    return { sent, idx, score: hits + tieBonus };
+    const tieBonus = idx === 0 ? 0.25 : 0;
+    return { sent, idx, score: score + tieBonus };
   });
 
   scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
-  return scored
+  const topSc = scored[0]?.score || 0;
+  const filtered =
+    strictFocus && weights && topSc >= 2.5
+      ? scored.filter((p, i) => i === 0 || p.score >= topSc * 0.35)
+      : scored;
+  return filtered
     .slice(0, maxSentences)
     .sort((a, b) => a.idx - b.idx)
     .map((p) => p.sent);
@@ -1548,21 +1752,31 @@ function pickRelevantSentences(
 function pickRelevantItems(
   items: string[] | undefined,
   queryTokens: string[],
-  maxItems = 4
+  maxItems = 4,
+  weights?: Map<string, number>,
+  strictFocus = false
 ): string[] {
   if (!items || items.length === 0) return [];
-  if (items.length <= maxItems) return items;
+  if (items.length <= maxItems && (!weights || !strictFocus)) return items;
   const qSet = new Set(queryTokens);
   const scored = items.map((item, idx) => {
-    const toks = tokenize(item, false);
-    let hits = 0;
-    for (const t of toks) {
-      if (qSet.has(t)) hits++;
+    let score = 0;
+    if (weights) {
+      score = scoreTextByWeights(item, weights);
+    } else {
+      for (const t of tokenize(item, false)) {
+        if (qSet.has(t)) score += 1;
+      }
     }
-    return { item, idx, score: hits };
+    return { item, idx, score };
   });
   scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
-  return scored
+  const topSc = scored[0]?.score || 0;
+  const filtered =
+    strictFocus && weights && topSc >= 2.5
+      ? scored.filter((x, i) => i === 0 || x.score >= topSc * 0.32)
+      : scored;
+  return filtered
     .slice(0, maxItems)
     .sort((a, b) => a.idx - b.idx)
     .map((x) => x.item);
@@ -1627,14 +1841,16 @@ function formatTableLines(tbl: { headers: string[]; rows: string[][] }): string[
 function formatCommandsSection(
   docs: ClientSearchDoc[],
   queryTokens: string[],
-  maxCmds = 3
+  maxCmds = 2,
+  weights?: Map<string, number>
 ): string[] {
   const cmds: IndexedCommand[] = [];
   const seen = new Set<string>();
   for (const d of docs) {
     for (const c of d.commands || []) {
-      const key = c.code.replace(/\s+/g, " ").trim().slice(0, 60);
-      if (seen.has(key)) continue;
+      const normCode = normalizeText(c.code).replace(/\s+/g, " ").trim();
+      const key = normCode.slice(0, 48);
+      if (!key || seen.has(key)) continue;
       seen.add(key);
       cmds.push(c);
     }
@@ -1644,19 +1860,49 @@ function formatCommandsSection(
   const qSet = new Set(queryTokens);
   const ranked = cmds
     .map((c, idx) => {
-      const toks = tokenize(`${c.label} ${c.code} ${c.noteAr}`, false);
-      const hits = toks.filter((t) => qSet.has(t)).length;
-      return { c, idx, hits };
+      const full = `${c.label} ${c.code} ${c.noteAr}`;
+      const score = weights
+        ? scoreTextByWeights(full, weights)
+        : tokenize(full, false).filter((t) => qSet.has(t)).length;
+      return { c, idx, score };
     })
-    .sort((a, b) => b.hits - a.hits || a.idx - b.idx);
+    .sort((a, b) => b.score - a.score || a.idx - b.idx);
 
-  const chosen = ranked.slice(0, maxCmds).map((r) => r.c);
-  const out: string[] = ["💻 **الأوامر / القوانين المرتبطة من الدرس:**"];
+  const topScore = ranked[0]?.score || 0;
+  // Filter out unrelated sibling formulas (e.g. Self-Induction when asked about Faraday!)
+  const deduper = new SemanticDeduper();
+  const chosen: IndexedCommand[] = [];
+  for (const r of ranked) {
+    if (chosen.length >= maxCmds) break;
+    if (chosen.length > 0 && topScore > 0 && r.score < topScore * 0.55) continue;
+    if (deduper.isDuplicate(r.c.code, 0.62)) continue;
+    deduper.remember(r.c.code);
+    chosen.push(r.c);
+  }
+  if (chosen.length === 0) return [];
+
+  const out: string[] = ["💻 **القانون / الأمر من الدرس:**"];
   for (const c of chosen) {
-    const codeLines = c.code
+    let codeLines = c.code
       .split("\n")
       .map((l) => l.trim())
       .filter(Boolean);
+    // If this is a multi-rule formula box (like 6 Differentiation Rules) and student asked about 1 specific rule, show ONLY matching lines!
+    if (codeLines.length >= 5 && weights && !/config|router|switch|interface/i.test(c.code)) {
+      const scoredLines = codeLines.map((ln) => ({
+        ln,
+        sc: scoreTextByWeights(ln, weights),
+      }));
+      const bestLineScore = Math.max(...scoredLines.map((x) => x.sc), 0);
+      if (bestLineScore > 0) {
+        const focused = scoredLines
+          .filter((x) => x.sc >= bestLineScore * 0.65)
+          .map((x) => x.ln);
+        if (focused.length > 0 && focused.length < codeLines.length) {
+          codeLines = focused;
+        }
+      }
+    }
     const preview = codeLines.slice(0, 10).join("  |  ");
     out.push(`• **${c.label || "الصيغة / الأمر"}:** \`${preview}\``);
     if (c.noteAr) out.push(`  ${c.noteAr}`);
@@ -1889,9 +2135,12 @@ function synthesizeOfflineTutorAnswer(
   const effLessonId = sameSubjectAsPage ? ctx.currentLessonId : undefined;
   const effUnitId = sameSubjectAsPage ? ctx.currentUnitId : undefined;
 
+  const rawQueryTokens = Array.from(new Set(tokenize(parsed.cleanQuery, false)));
   const qTokens = Array.from(
     new Set(tokenize(parsed.cleanQuery, true, index.synonyms))
   );
+  const tokenWeights = buildTokenWeights(qTokens, rawQueryTokens, index);
+  const deduper = new SemanticDeduper();
 
   const tiered = searchTiered(index, parsed.cleanQuery, {
     subjectId: effSubject,
@@ -2295,47 +2544,53 @@ function synthesizeOfflineTutorAnswer(
       topSections[0];
 
     if (cmdDocs.length > 0) {
-      lines.push(...formatCommandsSection(cmdDocs.slice(0, 3), qTokens, 3));
+      const cmdLines = formatCommandsSection(cmdDocs.slice(0, 3), qTokens, 2, tokenWeights);
+      lines.push(...cmdLines);
+      deduper.rememberAll(cmdLines);
       lines.push("");
     }
     if (mainSec) {
       lines.push(
-        `💡 **الشرح والخطوات من الدرس (${mainSec.lessonTitleAr || mainSec.title} — ص ${mainSec.page}):**`
+        `💡 **الشرح ببساطة (${mainSec.lessonTitleAr || mainSec.title} — ص ${mainSec.page}):**`
       );
-      for (const s of pickRelevantSentences(mainSec.excerptAr, qTokens, 3)) {
-        lines.push(s);
+      for (const s of pickRelevantSentences(mainSec.excerptAr, qTokens, 2, tokenWeights)) {
+        if (!deduper.isDuplicate(s)) {
+          lines.push(s);
+          deduper.remember(s);
+        }
       }
-      const arPts = pickRelevantItems(mainSec.keyPoints, qTokens, 3);
+      const arPts = pickRelevantItems(mainSec.keyPoints, qTokens, 3, tokenWeights).filter(
+        (p) => !deduper.isDuplicate(p)
+      );
       if (arPts.length > 0) {
         lines.push("");
-        lines.push("🔑 **أهم النقاط بالعربي من الدرس:**");
-        for (const p of arPts) lines.push(`• ${p}`);
-      }
-      const bullets = mainConcept?.bullets?.length
-        ? pickRelevantItems(mainConcept.bullets, qTokens, 3)
-        : [];
-      if (bullets.length > 0) {
-        lines.push("");
-        lines.push("📌 **تفاصيل وملاحظات مهمة من الكتاب:**");
-        for (const p of bullets) lines.push(`• ${p}`);
+        lines.push("🔑 **أهم النقاط بالعربي:**");
+        for (const p of arPts) {
+          lines.push(`• ${p}`);
+          deduper.remember(p);
+        }
       }
     }
-    if (topQuestions[0] && (tiered.questions[0]?.matchedTerms || 0) >= 2) {
+    const cleanQ = pickCleanQuestion(topQuestions);
+    if (cleanQ && (tiered.questions[0]?.matchedTerms || 0) >= 2 && lines.join("\n").length < 950) {
       lines.push("");
-      lines.push("🎯 **سؤال تطبيقي من بنك الأسئلة:**");
-      lines.push(`• **السؤال:** ${topQuestions[0].qPrompt}`);
-      lines.push(`• **الإجابة:** \`${topQuestions[0].qAnswer}\``);
-      lines.push(`• **ليه؟** ${topQuestions[0].excerptAr}`);
+      lines.push("🎯 **مثال سريع من بنك الأسئلة:**");
+      lines.push(`• **السؤال:** ${cleanQ.qPrompt}`);
+      lines.push(`• **الإجابة:** \`${cleanQ.qAnswer}\``);
+      if (cleanQ.excerptAr && !deduper.isDuplicate(cleanQ.excerptAr)) {
+        lines.push(`• **ليه؟** ${cleanQ.excerptAr}`);
+      }
     }
   }
 
   // ==================== INTENT 10: PRACTICE EXAMPLES ====================
   else if (parsed.intent === "practice_example") {
-    const qs = topQuestions.slice(0, 3);
-    if (qs.length > 0) {
+    const qs = topQuestions.filter((q) => q.qType !== "match").slice(0, 3);
+    const finalQs = qs.length > 0 ? qs : topQuestions.slice(0, 3);
+    if (finalQs.length > 0) {
       lines.push("🎯 **أسئلة حقيقية من بنك الأسئلة على النقطة دي مع الشرح:**");
       lines.push("");
-      qs.forEach((q, i) => {
+      finalQs.forEach((q, i) => {
         lines.push(`**${i + 1}) ${q.qPrompt}**`);
         lines.push(`• **الإجابة الصحيحة:** ${q.qAnswer}`);
         lines.push(`• **ليه الإجابة كده؟** ${q.excerptAr}`);
@@ -2343,7 +2598,7 @@ function synthesizeOfflineTutorAnswer(
       });
     } else if (topSections[0]) {
       lines.push("💡 **أهم النقاط المتوقعة في الامتحان من الدرس:**");
-      for (const p of pickRelevantItems(topSections[0].keyPoints, qTokens, 5)) {
+      for (const p of pickRelevantItems(topSections[0].keyPoints, qTokens, 5, tokenWeights)) {
         lines.push(`• ${p}`);
       }
     }
@@ -2355,34 +2610,40 @@ function synthesizeOfflineTutorAnswer(
     const mainSec =
       (mainConcept?.sectionId ? index.sectionById.get(mainConcept.sectionId) : undefined) ||
       topSections[0];
-    const mainTerm = topTerms[0];
+    const mainTerm =
+      topTerms[0] &&
+      titleStrictlyMatchesQuery(topTerms[0].term || "", parsed.cleanQuery, qTokens, index)
+        ? topTerms[0]
+        : undefined;
 
     lines.push("⚡ **الخلاصة السريعة من الدرس:**");
     lines.push("");
-    if (mainTerm && (tiered.terms[0]?.score || 0) >= (tiered.concepts[0]?.score || 0) * 0.7) {
-      lines.push(`• **التعريف (${mainTerm.term || mainTerm.title}):** ${mainTerm.excerptAr}`);
+    if (mainTerm) {
+      const defLine = `• **التعريف (${mainTerm.term || mainTerm.title}):** ${mainTerm.excerptAr}`;
+      lines.push(defLine);
+      deduper.remember(defLine);
     }
     if (mainSec) {
-      const pts = pickRelevantItems(mainSec.keyPoints, qTokens, 5);
+      const pts = pickRelevantItems(mainSec.keyPoints, qTokens, 5, tokenWeights);
       if (pts.length > 0) {
-        for (const p of pts) lines.push(`• ${p}`);
-      } else {
-        for (const s of pickRelevantSentences(mainSec.excerptAr, qTokens, 3)) {
-          lines.push(`• ${s}`);
+        for (const p of pts) {
+          if (!deduper.isDuplicate(p)) {
+            lines.push(`• ${p}`);
+            deduper.remember(p);
+          }
         }
-      }
-    }
-    if (mainConcept?.bullets?.length) {
-      const extras = pickRelevantItems(mainConcept.bullets, qTokens, 4);
-      if (extras.length > 0) {
-        lines.push("");
-        lines.push("📌 **تفاصيل مهمة من الشرح:**");
-        for (const b of extras) lines.push(`• ${b}`);
+      } else {
+        for (const s of pickRelevantSentences(mainSec.excerptAr, qTokens, 3, tokenWeights)) {
+          if (!deduper.isDuplicate(s)) {
+            lines.push(`• ${s}`);
+            deduper.remember(s);
+          }
+        }
       }
     }
   }
 
-  // ==================== INTENT 12: DEFINE / GENERAL (ARABIC-FIRST LESSON TEACHING!) ====================
+  // ==================== INTENT 12: DEFINE / GENERAL (RAZOR-PRECISE + SIMPLE ARABIC!) ====================
   else {
     const bestLessonScore = tiered.lessons[0]?.score || 0;
     const bestConceptScore = tiered.concepts[0]?.score || 0;
@@ -2391,165 +2652,375 @@ function synthesizeOfflineTutorAnswer(
     const bestTermScore = tiered.terms[0]?.score || 0;
     const bestQuestionScore = tiered.questions[0]?.score || 0;
 
-    if (
-      topLessons[0] &&
-      !parsed.isListQuestion &&
-      !parsed.isFactoidQuestion &&
-      bestLessonScore > bestConceptScore * 1.15 &&
-      bestLessonScore > bestFactScore * 1.1 &&
-      bestLessonScore > bestTermScore * 1.1 &&
-      parsed.intent === "general"
-    ) {
-      return buildFullLessonWalkthrough(topLessons[0], index, false);
-    }
-
-    const mainFact = topFacts[0];
-    const mainConcept = topConcepts[0];
-    const factParentSec = mainFact?.sectionId
-      ? index.sectionById.get(mainFact.sectionId)
-      : undefined;
-    const conceptParentSec = mainConcept?.sectionId
-      ? index.sectionById.get(mainConcept.sectionId)
-      : undefined;
-    const mainSec =
-      bestSectionScore > Math.max(bestConceptScore, bestFactScore) * 1.15
-        ? topSections[0]
-        : bestFactScore >= bestConceptScore && factParentSec
-        ? factParentSec
-        : conceptParentSec || topSections[0];
-    const termNorm = normalizeText(topTerms[0]?.term || "");
-    const termDirectlyMatchesQuery =
-      termNorm.length > 0 &&
-      qTokens.some((qt) => qt.length >= 2 && termNorm.includes(qt));
-    const mainTerm =
-      topTerms[0] &&
-      termDirectlyMatchesQuery &&
-      (parsed.intent === "define" ||
-        bestTermScore >= Math.max(bestConceptScore, bestSectionScore, bestFactScore) * 0.62)
-        ? topTerms[0]
-        : undefined;
-
-    // 1. Direct Definition (key_term) OR Laser-Targeted Atomic Fact (especially for factoids like units/ports/locations/rules!)
-    if (mainTerm) {
-      lines.push(`📘 **المعنى ببساطة (${mainTerm.term || mainTerm.title}):**`);
-      lines.push(mainTerm.excerptAr || "");
-      if (mainTerm.excerptEn) {
-        lines.push(`> بالتعريف الإنجليزي من الكتاب: ${mainTerm.excerptEn}`);
+    // --- PRECISION FAST-PATH A: SI UNIT MEASUREMENT QUESTIONS ("وحدة قياس X إيه؟") ---
+    if (parsed.isUnitMeasureQuestion) {
+      const unitPattern =
+        /(?:وحدت[ها]|وحدة\s+قياس|SI\s*Unit|Unit:|Weber|Tesla|Henry|Volt|Ampere|Ohm|Joule|Watt|Hertz|\bWb\b|\bHz\b|\beV\b)/i;
+      const candLines: { text: string; score: number }[] = [];
+      for (const s of topSections.slice(0, 3)) {
+        for (const sent of (s.excerptAr || "").split(/(?<=[.!؟\n])\s+/)) {
+          const clean = sent.replace(/^[•*-]\s*/, "").trim();
+          if (clean.length >= 16 && unitPattern.test(clean)) {
+            candLines.push({ text: clean, score: scoreTextByWeights(clean, tokenWeights) + 2 });
+          }
+        }
+        for (const kp of s.keyPoints || []) {
+          if (unitPattern.test(kp)) {
+            candLines.push({ text: kp, score: scoreTextByWeights(kp, tokenWeights) + 1.5 });
+          }
+        }
       }
-      lines.push("");
-    } else if (
-      mainFact &&
-      (parsed.isFactoidQuestion || bestFactScore >= bestConceptScore * 0.92)
-    ) {
-      const factBody = mainFact.excerptAr || mainFact.excerptEn || "";
-      if (factBody) {
-        lines.push(`🎯 **الإجابة المباشرة (${mainFact.title}):**`);
-        lines.push(factBody);
-        lines.push("");
+      for (const q of topQuestions.slice(0, 3)) {
+        if (q.qType !== "match" && unitPattern.test(`${q.qAnswer} ${q.excerptAr}`)) {
+          candLines.push({
+            text: `${q.excerptAr}`,
+            score: scoreTextByWeights(`${q.qPrompt} ${q.qAnswer} ${q.excerptAr}`, tokenWeights),
+          });
+        }
       }
-    }
+      candLines.sort((a, b) => b.score - a.score);
 
-    // 2. ALWAYS explain clearly in Arabic from the matching Lesson Section first!
-    if (mainSec) {
-      const headerLabel = mainSec.lessonTitleAr
-        ? `${mainSec.lessonTitleAr} — Unit ${mainSec.unitNumber}${mainSec.page ? ` • ص ${mainSec.page}` : ""}`
-        : mainSec.title || "";
-      lines.push(
-        mainTerm || (mainFact && lines.length > 0)
-          ? `📖 **الشرح بالتفصيل من الدرس (${headerLabel}):**`
-          : `💡 **الشرح من الدرس (${headerLabel}):**`
-      );
-      const sents = pickRelevantSentences(
-        mainSec.excerptAr,
-        qTokens,
-        lines.length > 1 ? 2 : 3
-      );
-      for (const s of sents) lines.push(s);
-      lines.push("");
-
-      // ALWAYS show relevant Arabic keyPoints from the lesson (never skipped by English bullets!)
-      if ((mainSec.keyPoints?.length || 0) > 0) {
-        const arPts = pickRelevantItems(
-          mainSec.keyPoints,
-          qTokens,
-          parsed.isListQuestion ? 5 : 3
-        );
-        if (arPts.length > 0) {
-          lines.push("🔑 **أهم النقاط بالعربي من الدرس:**");
-          for (const p of arPts) lines.push(`• ${p}`);
+      if (candLines.length > 0) {
+        lines.push("✅ **الإجابة الدقيقة (وحدة القياس):**");
+        lines.push(candLines[0].text);
+        deduper.remember(candLines[0].text);
+        const relatedUnits = candLines
+          .slice(1)
+          .filter((c) => !deduper.isDuplicate(c.text, 0.5))
+          .slice(0, 2);
+        if (relatedUnits.length > 0) {
           lines.push("");
+          lines.push("💡 **مقارنة سريعة عشان متتلخبطش:**");
+          for (const ru of relatedUnits) {
+            lines.push(`• ${ru.text}`);
+            deduper.remember(ru.text);
+          }
+        }
+        const cmdLines = formatCommandsSection(topSections.slice(0, 2), qTokens, 1, tokenWeights);
+        if (cmdLines.length > 0) {
+          lines.push("");
+          lines.push(...cmdLines);
         }
       }
     }
 
-    // 3. Complement with surgical atomic facts & NotebookLM details (deduplicated against what's already shown!)
-    const maxBullets = parsed.isListQuestion ? 6 : 3;
-    const shownNorm = normalizeText(lines.join(" "));
-    const extraFacts = topFacts
-      .filter((f) => f.id !== mainFact?.id || lines.length === 0)
-      .slice(0, parsed.isListQuestion ? 5 : 3)
-      .filter((f) => {
-        const txt = normalizeText(`${f.title || ""} ${f.excerptAr || f.excerptEn || ""}`);
-        return txt.length > 8 && !shownNorm.includes(txt.slice(0, 34));
-      });
-
-    if (extraFacts.length > 0 && (parsed.isFactoidQuestion || bestFactScore >= bestConceptScore * 0.85)) {
-      lines.push("📌 **تفاصيل دقيقة مرتبطة من الدرس:**");
-      for (const ef of extraFacts) {
-        lines.push(`• **${ef.title}:** ${ef.excerptAr || ef.excerptEn || ""}`);
+    // --- PRECISION FAST-PATH B: PORT NUMBER QUESTIONS ("بورت SSH كام وبورت Telnet كام؟") ---
+    if (lines.length === 0 && parsed.isPortQuestion) {
+      const portRe = /\b(?:TCP|UDP)?\s*Port\s*\d+|\bمنفذ\s*\d+|\bبورت\s*\d+/i;
+      const portLines: { text: string; score: number }[] = [];
+      for (const s of topSections.slice(0, 3)) {
+        for (const kp of s.keyPoints || []) {
+          if (portRe.test(kp)) {
+            portLines.push({ text: kp, score: scoreTextByWeights(kp, tokenWeights) + 2 });
+          }
+        }
+        for (const sent of (s.excerptAr || "").split(/(?<=[.!؟\n])\s+/)) {
+          const clean = sent.replace(/^[•*-]\s*/, "").trim();
+          if (clean.length >= 16 && portRe.test(clean)) {
+            portLines.push({ text: clean, score: scoreTextByWeights(clean, tokenWeights) + 1 });
+          }
+        }
       }
-      lines.push("");
-    } else if (mainConcept && (mainConcept.bullets?.length || 0) > 0) {
-      const matchedBullets = pickRelevantItems(mainConcept.bullets, qTokens, maxBullets).filter(
-        (b) => !shownNorm.includes(normalizeText(b).slice(0, 34))
+      portLines.sort((a, b) => b.score - a.score);
+      const pickedPorts: string[] = [];
+      for (const pl of portLines) {
+        if (pickedPorts.length >= 3) break;
+        if (!deduper.isDuplicate(pl.text, 0.52)) {
+          pickedPorts.push(pl.text);
+          deduper.remember(pl.text);
+        }
+      }
+      if (pickedPorts.length > 0) {
+        lines.push("✅ **الإجابة الدقيقة (أرقام المنافذ Ports):**");
+        for (const p of pickedPorts) lines.push(`• ${p}`);
+        const mainSec = topSections[0];
+        if (mainSec) {
+          const simpleSents = pickRelevantSentences(mainSec.excerptAr, qTokens, 2, tokenWeights).filter(
+            (s) => !deduper.isDuplicate(s, 0.5)
+          );
+          if (simpleSents.length > 0) {
+            lines.push("");
+            lines.push(`💡 **الشرح ببساطة (${mainSec.lessonTitleAr} — ص ${mainSec.page}):**`);
+            for (const s of simpleSents) lines.push(s);
+          }
+        }
+      }
+    }
+
+    // --- PRECISION FAST-PATH C: USAGE / "WHEN TO USE" QUESTIONS ("إمتى نستخدم since و for؟") ---
+    if (lines.length === 0 && parsed.isUsageQuestion) {
+      const explicitEng = (parsed.cleanQuery.toLowerCase().match(/[a-z][a-z0-9'\-]{1,}/g) || []).filter(
+        (w) => !STOPWORDS.has(w)
       );
-      if (matchedBullets.length > 0) {
-        lines.push(
-          `📌 **تفاصيل من الكتاب${mainConcept.title ? ` (${mainConcept.title})` : ""}:**`
-        );
-        for (const b of matchedBullets) lines.push(`• ${b}`);
+      const candLines: { text: string; score: number; engHits: number }[] = [];
+      for (const f of topFacts.slice(0, 6)) {
+        const txt = `**${f.title}:** ${f.excerptAr || f.excerptEn || ""}`;
+        const low = txt.toLowerCase();
+        const engHits = explicitEng.filter((ew) => new RegExp(`\\b${ew}\\b`, "i").test(low)).length;
+        if (explicitEng.length === 0 || engHits > 0) {
+          candLines.push({
+            text: txt,
+            score: scoreTextByWeights(txt, tokenWeights) + engHits * 5,
+            engHits,
+          });
+        }
+      }
+      for (const s of topSections.slice(0, 3)) {
+        for (const kp of s.keyPoints || []) {
+          const low = kp.toLowerCase();
+          const engHits = explicitEng.filter((ew) => new RegExp(`\\b${ew}\\b`, "i").test(low)).length;
+          if (explicitEng.length === 0 || engHits > 0) {
+            candLines.push({
+              text: kp,
+              score: scoreTextByWeights(kp, tokenWeights) + engHits * 5 + 1.5,
+              engHits,
+            });
+          }
+        }
+        for (const sent of (s.excerptAr || "").split(/(?<=[.!؟\n])\s+/)) {
+          const clean = sent.replace(/^[•*-]\s*/, "").trim();
+          const low = clean.toLowerCase();
+          const engHits = explicitEng.filter((ew) => new RegExp(`\\b${ew}\\b`, "i").test(low)).length;
+          if (clean.length >= 16 && (explicitEng.length === 0 || engHits > 0)) {
+            candLines.push({
+              text: clean,
+              score: scoreTextByWeights(clean, tokenWeights) + engHits * 4,
+              engHits,
+            });
+          }
+        }
+      }
+      const maxEngHits = Math.max(...candLines.map((c) => c.engHits), 0);
+      const focusedCands =
+        explicitEng.length >= 2 && maxEngHits >= 2
+          ? candLines.filter((c) => c.engHits >= 2)
+          : candLines;
+      focusedCands.sort((a, b) => b.score - a.score);
+      const picked: string[] = [];
+      for (const c of focusedCands) {
+        if (picked.length >= 3) break;
+        if (!deduper.isDuplicate(c.text, 0.52)) {
+          picked.push(c.text);
+          deduper.remember(c.text);
+        }
+      }
+      if (picked.length > 0) {
+        lines.push("✅ **الإجابة الدقيقة (متى نستخدمها؟):**");
+        for (const p of picked.slice(0, 3)) lines.push(`• ${p}`);
+        const mainSec = topSections[0];
+        if (mainSec) {
+          const extraSents = pickRelevantSentences(mainSec.excerptAr, qTokens, 2, tokenWeights).filter(
+            (s) => !deduper.isDuplicate(s, 0.5)
+          );
+          if (extraSents.length > 0) {
+            lines.push("");
+            lines.push(`💡 **الشرح ببساطة (${mainSec.lessonTitleAr} — ص ${mainSec.page}):**`);
+            for (const s of extraSents) lines.push(s);
+          }
+        }
+      }
+    }
+
+    // --- STANDARD PRECISION + SIMPLE ARABIC EXPLANATION FLOW ---
+    if (lines.length === 0) {
+      if (
+        topLessons[0] &&
+        !parsed.isListQuestion &&
+        !parsed.isFactoidQuestion &&
+        bestLessonScore > bestConceptScore * 1.15 &&
+        bestLessonScore > bestFactScore * 1.1 &&
+        bestLessonScore > bestTermScore * 1.1 &&
+        parsed.intent === "general"
+      ) {
+        return buildFullLessonWalkthrough(topLessons[0], index, false);
+      }
+
+      const mainFact =
+        topFacts[0] &&
+        titleStrictlyMatchesQuery(topFacts[0].title || "", parsed.cleanQuery, qTokens, index)
+          ? topFacts[0]
+          : undefined;
+      const mainConcept = topConcepts[0];
+      const factParentSec = (mainFact || topFacts[0])?.sectionId
+        ? index.sectionById.get((mainFact || topFacts[0])!.sectionId!)
+        : undefined;
+      const conceptParentSec = mainConcept?.sectionId
+        ? index.sectionById.get(mainConcept.sectionId)
+        : undefined;
+      const mainSec =
+        bestSectionScore > Math.max(bestConceptScore, bestFactScore) * 1.15
+          ? topSections[0]
+          : bestFactScore >= bestConceptScore && factParentSec
+          ? factParentSec
+          : conceptParentSec || topSections[0];
+
+      // STRICT guard: NEVER show a wrong sibling key_term (like Quotient Rule when asked for Product Rule!)
+      const mainTerm =
+        topTerms[0] &&
+        !parsed.isListQuestion &&
+        titleStrictlyMatchesQuery(topTerms[0].term || "", parsed.cleanQuery, qTokens, index) &&
+        (parsed.intent === "define" ||
+          bestTermScore >= Math.max(bestConceptScore, bestSectionScore, bestFactScore) * 0.6)
+          ? topTerms[0]
+          : undefined;
+
+      // PART 1: Crisp Direct Answer (key_term OR strict atomic_fact)
+      if (mainTerm) {
+        lines.push(`✅ **المعنى ببساطة (${mainTerm.term || mainTerm.title}):**`);
+        lines.push(mainTerm.excerptAr || "");
+        deduper.remember(mainTerm.excerptAr || "");
+        if (mainTerm.excerptEn && !deduper.isDuplicate(mainTerm.excerptEn)) {
+          lines.push(`> بالتعريف الإنجليزي: ${mainTerm.excerptEn}`);
+        }
+        lines.push("");
+      } else if (mainFact) {
+        const factBody = mainFact.excerptAr || mainFact.excerptEn || "";
+        if (factBody) {
+          lines.push(`✅ **الإجابة الدقيقة (${mainFact.title}):**`);
+          lines.push(factBody);
+          deduper.remember(`${mainFact.title} ${factBody}`);
+          lines.push("");
+        }
+      }
+
+      // PART 2: Simple, Clear Egyptian-Arabic Explanation from the Lesson (ZERO duplication!)
+      if (mainSec) {
+        const headerLabel = mainSec.lessonTitleAr
+          ? `${mainSec.lessonTitleAr} — Unit ${mainSec.unitNumber}${mainSec.page ? ` • ص ${mainSec.page}` : ""}`
+          : mainSec.title || "";
+
+        const strictFocus = !parsed.isListQuestion;
+        const sents = pickRelevantSentences(
+          mainSec.excerptAr,
+          qTokens,
+          parsed.isListQuestion ? 4 : lines.length > 0 ? 2 : 3,
+          tokenWeights,
+          strictFocus
+        ).filter((s) => !deduper.isDuplicate(s, 0.56));
+
+        const arPts = pickRelevantItems(
+          mainSec.keyPoints,
+          qTokens,
+          parsed.isListQuestion ? 5 : 3,
+          tokenWeights,
+          strictFocus
+        ).filter((p) => !deduper.isDuplicate(p, 0.56));
+
+        if (sents.length > 0 || arPts.length > 0) {
+          lines.push(`💡 **الشرح ببساطة (${headerLabel}):**`);
+          for (const s of sents) {
+            lines.push(s);
+            deduper.remember(s);
+          }
+          if (arPts.length > 0) {
+            if (sents.length > 0) lines.push("");
+            for (const p of arPts) {
+              if (!deduper.isDuplicate(p, 0.55)) {
+                lines.push(`• ${p}`);
+                deduper.remember(p);
+              }
+            }
+          }
+          lines.push("");
+        }
+      }
+
+      // PART 3: Focused Non-Redundant Supplement (ONLY adds NEW facts/table/formula not already explained!)
+      const extraFacts = topFacts
+        .filter((f) => f.id !== mainFact?.id)
+        .slice(0, parsed.isListQuestion ? 4 : 2)
+        .filter((f) => !deduper.isDuplicate(`${f.title || ""} ${f.excerptAr || f.excerptEn || ""}`, 0.5));
+
+      const currentLen = lines.join("\n").length;
+
+      if (extraFacts.length > 0 && (parsed.isListQuestion || parsed.isFactoidQuestion || currentLen < 450)) {
+        lines.push("📌 **نقاط مهمة إضافية من الدرس:**");
+        for (const ef of extraFacts.slice(0, parsed.isListQuestion ? 4 : 2)) {
+          const lineTxt = `• **${ef.title}:** ${ef.excerptAr || ef.excerptEn || ""}`;
+          if (!deduper.isDuplicate(lineTxt, 0.52)) {
+            lines.push(lineTxt);
+            deduper.remember(lineTxt);
+          }
+        }
+        lines.push("");
+      } else if (
+        mainConcept &&
+        (mainConcept.bullets?.length || 0) > 0 &&
+        (currentLen < 700 ||
+          (currentLen < 900 &&
+            titleStrictlyMatchesQuery(mainConcept.title || "", parsed.cleanQuery, qTokens, index)))
+      ) {
+        const matchedBullets = pickRelevantItems(
+          mainConcept.bullets,
+          qTokens,
+          parsed.isListQuestion ? 4 : 3,
+          tokenWeights
+        ).filter((b) => !deduper.isDuplicate(b, 0.52));
+        if (matchedBullets.length > 0) {
+          lines.push(`📌 **تفاصيل من الكتاب${mainConcept.title ? ` (${mainConcept.title})` : ""}:**`);
+          for (const b of matchedBullets) {
+            lines.push(`• ${b}`);
+            deduper.remember(b);
+          }
+          lines.push("");
+        }
+      }
+
+      // Only show a command/formula if directly relevant to the student's question
+      const cmdLines = formatCommandsSection(
+        [...(mainConcept ? [mainConcept] : []), ...(mainSec ? [mainSec] : [])],
+        qTokens,
+        1,
+        tokenWeights
+      );
+      if (cmdLines.length > 0 && !deduper.isDuplicate(cmdLines.join(" "), 0.65)) {
+        lines.push(...cmdLines);
+        deduper.rememberAll(cmdLines);
         lines.push("");
       }
-    }
 
-    const relTable = pickRelevantTableRows(
-      [...(mainConcept ? [mainConcept] : []), ...(mainSec ? [mainSec] : [])],
-      qTokens,
-      parsed.isListQuestion ? 6 : 4
-    );
-    if (relTable && relTable.rows.length > 0) {
-      lines.push("📋 **من جدول الدرس:**");
-      lines.push(...formatTableLines(relTable));
-      lines.push("");
-    }
+      // Only show a clean table if it adds genuinely NEW rows not already covered in the bullets above!
+      if (lines.join("\n").length < 950) {
+        const relTable = pickRelevantTableRows(
+          [...(mainConcept ? [mainConcept] : []), ...(mainSec ? [mainSec] : [])],
+          qTokens,
+          4
+        );
+        if (relTable && relTable.rows.length > 0) {
+          const tblLines = formatTableLines(relTable).filter(
+            (tl) => !deduper.isDuplicate(tl, 0.52)
+          );
+          if (tblLines.length > 0) {
+            lines.push("📋 **ملخص سريع من جدول الدرس:**");
+            lines.push(...tblLines);
+            deduper.rememberAll(tblLines);
+            lines.push("");
+          }
+        }
+      }
 
-    const cmdLines = formatCommandsSection(
-      [...(mainConcept ? [mainConcept] : []), ...(mainSec ? [mainSec] : [])],
-      qTokens,
-      2
-    );
-    if (cmdLines.length > 0) {
-      lines.push(...cmdLines);
-      lines.push("");
-    }
-
-    const strongLessonScore = Math.max(
-      bestConceptScore,
-      bestSectionScore,
-      bestFactScore,
-      bestTermScore
-    );
-    const relQ = topQuestions[0];
-    if (
-      relQ &&
-      (lines.length === 0 ||
-        (bestQuestionScore >= strongLessonScore * 0.62 &&
-          (tiered.questions[0]?.matchedTerms || 0) >= Math.min(2, qTokens.length)))
-    ) {
-      lines.push("🎯 **مثال من بنك الأسئلة على النقطة دي:**");
-      lines.push(`• **السؤال:** ${relQ.qPrompt}`);
-      lines.push(`• **الإجابة:** ${relQ.qAnswer}`);
-      lines.push(`• **ليه الإجابة كده؟** ${relQ.excerptAr}`);
+      // Optional single clean practice question ONLY if the reply is still concise and not a match question
+      const strongLessonScore = Math.max(
+        bestConceptScore,
+        bestSectionScore,
+        bestFactScore,
+        bestTermScore
+      );
+      const relQ = pickCleanQuestion(topQuestions);
+      if (
+        relQ &&
+        (lines.length === 0 ||
+          (lines.join("\n").length < 950 &&
+            bestQuestionScore >= strongLessonScore * 0.65 &&
+            (tiered.questions[0]?.matchedTerms || 0) >= Math.min(2, qTokens.length)))
+      ) {
+        lines.push("🎯 **مثال سريع من بنك الأسئلة:**");
+        lines.push(`• **السؤال:** ${relQ.qPrompt}`);
+        lines.push(`• **الإجابة:** ${relQ.qAnswer}`);
+        if (relQ.excerptAr && !deduper.isDuplicate(relQ.excerptAr, 0.58)) {
+          lines.push(`• **ليه؟** ${relQ.excerptAr}`);
+        }
+      }
     }
   }
 
