@@ -24,6 +24,10 @@ import {
 import { TRACKS, useSelectedTrack } from "@/lib/tracks";
 import type { TrackId } from "@/types/curriculum";
 import { TutorDrawer } from "@/components/TutorDrawer";
+import { prefetchSubjectIndex } from "@/lib/clientRag";
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 
 interface ShellContextValue {
   openTutor: (subjectId?: string, initialQuestion?: string) => void;
@@ -96,6 +100,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const activeSubjectId =
     subjectMatch?.[1] || trackInfo?.specialtySubjectId || "networks-cybersecurity";
   const mistakesCount = hydrated ? Object.keys(progress.mistakes).length : 0;
+
+  // Silently warm up the active subject's tiny tutor shard in the background so replies are instant (<5ms)
+  useEffect(() => {
+    if (!IS_STATIC || !activeSubjectId) return;
+    const timer = window.setTimeout(() => {
+      prefetchSubjectIndex(BASE_PATH, activeSubjectId);
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [activeSubjectId]);
 
   function handleSelectTrack(next: TrackId) {
     setTrack(next);
@@ -211,6 +224,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
               <button
                 type="button"
+                onMouseEnter={() => {
+                  if (IS_STATIC) prefetchSubjectIndex(BASE_PATH, activeSubjectId);
+                }}
                 onClick={() => openTutor(subjectMatch?.[1])}
                 className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium sm:text-sm"
               >

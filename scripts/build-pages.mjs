@@ -8,7 +8,8 @@ const API_DIR = path.join(ROOT, "src", "app", "api");
 const API_BACKUP = path.join(ROOT, ".tmp_api_backup");
 const NEXT_DIR = path.join(ROOT, ".next");
 const OUT_DIR = path.join(ROOT, "out");
-const SEARCH_INDEX_PATH = path.join(ROOT, "public", "search-index.json");
+const SEARCH_INDEX_DIR = path.join(ROOT, "public", "search-index");
+const LEGACY_SEARCH_INDEX_PATH = path.join(ROOT, "public", "search-index.json");
 
 function stripFocusFooter(md = "") {
   return md
@@ -210,8 +211,15 @@ function resolveMcqAnswerText(q) {
 }
 
 function buildSearchIndex() {
-  const docs = [];
-  const counts = {
+  if (fs.existsSync(SEARCH_INDEX_DIR)) {
+    fs.rmSync(SEARCH_INDEX_DIR, { recursive: true, force: true });
+  }
+  fs.mkdirSync(SEARCH_INDEX_DIR, { recursive: true });
+  if (fs.existsSync(LEGACY_SEARCH_INDEX_PATH)) {
+    fs.rmSync(LEGACY_SEARCH_INDEX_PATH, { force: true });
+  }
+
+  const totalCounts = {
     unit_overview: 0,
     lesson_overview: 0,
     lesson_section: 0,
@@ -219,6 +227,9 @@ function buildSearchIndex() {
     key_term: 0,
     question: 0,
   };
+  const manifestSubjects = [];
+  let totalDocs = 0;
+  let totalBytes = 0;
 
   const dirs = fs
     .readdirSync(SUBJECTS_ROOT, { withFileTypes: true })
@@ -239,6 +250,17 @@ function buildSearchIndex() {
       .readdirSync(unitsDir)
       .filter((f) => f.endsWith(".json"))
       .sort();
+    if (unitFiles.length === 0) continue;
+
+    const docs = [];
+    const counts = {
+      unit_overview: 0,
+      lesson_overview: 0,
+      lesson_section: 0,
+      lesson_concept: 0,
+      key_term: 0,
+      question: 0,
+    };
 
     for (const uf of unitFiles) {
       const unit = JSON.parse(
@@ -461,12 +483,34 @@ function buildSearchIndex() {
         counts.question++;
       }
     }
+
+    const shardPath = path.join(SEARCH_INDEX_DIR, `${subjectId}.json`);
+    const payload = JSON.stringify(docs);
+    fs.writeFileSync(shardPath, payload, "utf-8");
+    const sizeKb = Math.round(Buffer.byteLength(payload, "utf-8") / 1024);
+    totalBytes += Buffer.byteLength(payload, "utf-8");
+    totalDocs += docs.length;
+    for (const k of Object.keys(totalCounts)) {
+      totalCounts[k] += counts[k];
+    }
+    manifestSubjects.push({
+      id: subjectId,
+      track,
+      docs: docs.length,
+      sizeKb,
+    });
+    console.log(
+      `  Shard ${subjectId}.json: ${docs.length} docs (${sizeKb} KB)`
+    );
   }
 
-  fs.writeFileSync(SEARCH_INDEX_PATH, JSON.stringify(docs), "utf-8");
-  const sizeKb = Math.round(fs.statSync(SEARCH_INDEX_PATH).size / 1024);
+  fs.writeFileSync(
+    path.join(SEARCH_INDEX_DIR, "manifest.json"),
+    JSON.stringify({ subjects: manifestSubjects }),
+    "utf-8"
+  );
   console.log(
-    `Generated public/search-index.json (${docs.length} docs, ${sizeKb} KB) — breakdown: ${JSON.stringify(counts)}`
+    `Generated public/search-index/ (${manifestSubjects.length} shards, ${totalDocs} docs, ${Math.round(totalBytes / 1024)} KB total) — breakdown: ${JSON.stringify(totalCounts)}`
   );
 }
 
@@ -504,7 +548,15 @@ function main() {
     const checks = [
       "index.html",
       ".nojekyll",
-      "search-index.json",
+      "search-index/manifest.json",
+      "search-index/networks-cybersecurity.json",
+      "search-index/physics.json",
+      "search-index/arabic.json",
+      "search-index/math.json",
+      "search-index/english.json",
+      "search-index/economics.json",
+      "search-index/social-studies.json",
+      "search-index/religion.json",
       "subjects/networks-cybersecurity/units/unit-17/lessons/u17_l1/index.html",
       "subjects/physics/units/unit-9/lessons/u9_l1/index.html",
       "subjects/arabic/units/unit-01/lessons/u1_l1/index.html",
@@ -523,8 +575,8 @@ function main() {
     if (hadApi && fs.existsSync(API_BACKUP)) {
       fs.renameSync(API_BACKUP, API_DIR);
     }
-    if (fs.existsSync(SEARCH_INDEX_PATH)) {
-      fs.rmSync(SEARCH_INDEX_PATH, { force: true });
+    if (fs.existsSync(SEARCH_INDEX_DIR)) {
+      fs.rmSync(SEARCH_INDEX_DIR, { recursive: true, force: true });
     }
   }
 }

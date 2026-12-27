@@ -15,7 +15,7 @@ import {
   Check,
 } from "lucide-react";
 import { getStoredGeminiKey, setStoredGeminiKey } from "@/lib/progress";
-import { runClientTutorQuery } from "@/lib/clientRag";
+import { prefetchSubjectIndex, runClientTutorQuery } from "@/lib/clientRag";
 import type { TrackId } from "@/types/curriculum";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -227,10 +227,13 @@ export function TutorChatPanel({
 
   useEffect(() => {
     setApiKey(getStoredGeminiKey());
-  }, []);
+    if (IS_STATIC) {
+      prefetchSubjectIndex(BASE_PATH, subjectId);
+    }
+  }, [subjectId]);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    endRef.current?.scrollIntoView({ behavior: "auto" });
   }, [messages, loading]);
 
   useEffect(() => {

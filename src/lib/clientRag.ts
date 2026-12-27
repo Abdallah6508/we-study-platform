@@ -85,6 +85,19 @@ export interface ClientTutorSource {
   excerptEn?: string;
 }
 
+export const INDEXED_SUBJECTS = [
+  "arabic",
+  "economics",
+  "english",
+  "math",
+  "networks-cybersecurity",
+  "physics",
+  "religion",
+  "social-studies",
+] as const;
+
+const INDEXED_SUBJECT_SET = new Set<string>(INDEXED_SUBJECTS);
+
 type TutorIntent =
   | "explain_unit"
   | "explain_lesson"
@@ -108,16 +121,16 @@ const STOPWORDS = new Set([
   "اكتر", "أكتر", "مثال", "امثلة", "لخص", "لخصلي", "لخصهالي", "ملخص", "نقط",
   "باختصار", "هاتلي", "اديني", "عليها", "عليه", "فيها", "فيه", "درس", "الدرس",
   "وحده", "الوحدة", "الوحده", "بالتفصيل", "بالكامل", "كله", "كلها", "كلمه", "كلمة",
-  "مفرد", "جمع", "مضاد", "مرادف", "هذا", "هذه", "الحالي", "what", "is", "the",
-  "a", "an", "of", "to", "in", "for", "and", "or", "how", "why", "explain",
-  "define", "are", "do", "does", "difference", "between", "about", "compare",
-  "which", "following", "best", "describes", "true", "false", "correct", "answer",
-  "lesson", "unit", "this",
+  "مفرد", "جمع", "مضاد", "مرادف", "هذا", "هذه", "الحالي", "اذكر", "عرف", "عرفلي",
+  "فهمني", "تشرحلي", "اتكلم", "what", "is", "the", "a", "an", "of", "to", "in",
+  "for", "and", "or", "how", "why", "explain", "define", "are", "do", "does",
+  "difference", "between", "about", "compare", "which", "following", "best",
+  "describes", "true", "false", "correct", "answer", "lesson", "unit", "this",
 ]);
 
-// Comprehensive bilingual Arabic <-> English bridge covering ALL 8 WE Grade 3 subjects
+// Comprehensive bilingual & synonym bridge covering ALL 45 units across ALL 8 WE Grade 3 subjects
 const BILINGUAL_EXPANSIONS: [string, string[]][] = [
-  // Networks & Cybersecurity (Units 17–24)
+  // === Networks & Cybersecurity (Units 17–24) ===
   ["امن المعلومات", ["information", "security", "infosec", "cia"]],
   ["امن سيبراني", ["cybersecurity", "cyber", "threats"]],
   ["الامن السيبراني", ["cybersecurity", "cyber", "threats"]],
@@ -172,19 +185,28 @@ const BILINGUAL_EXPANSIONS: [string, string[]][] = [
   ["ترجمه العناوين", ["nat", "pat", "static", "dynamic", "inside", "outside", "overload"]],
   ["ميكروتيك", ["mikrotik", "routeros", "winbox", "firewall"]],
   ["محاكاه افتراضيه", ["virtualization", "hypervisor", "type", "vm", "vmware"]],
-  ["حاويات", ["containers", "docker", "virtualization"]],
+  ["حاويات", ["containers", "docker", "aci", "aks", "kubernetes"]],
   ["حوسبه سحابيه", ["cloud", "computing", "iaas", "paas", "saas", "azure"]],
   ["سحابه", ["cloud", "azure", "iaas", "paas", "saas", "storage"]],
+  ["تخزين ازور", ["azure", "storage", "blob", "file", "queue", "table", "lrs", "zrs", "grs"]],
+  ["هويه ازور", ["azure", "entra", "identity", "rbac", "mfa", "zero", "trust"]],
+  ["اداره التكاليف", ["cost", "management", "pricing", "calculator", "tco", "azure"]],
+  ["موارد ازور", ["arm", "resource", "manager", "group", "subscription", "azure"]],
+  ["مراقبه ازور", ["monitor", "advisor", "service", "health", "log", "analytics", "azure"]],
   ["اتمته الشبكات", ["automation", "api", "rest", "restful", "python", "controller", "sdn", "devnet"]],
+  ["نت ميكو", ["netmiko", "napalm", "paramiko", "python", "ssh"]],
+  ["نابالم", ["napalm", "netmiko", "python", "automation"]],
   ["بيانات منظمه", ["json", "yaml", "xml", "data", "format"]],
   ["برمجه الشبكات", ["sdn", "api", "rest", "netconf", "restconf", "ansible"]],
+  ["ويندوز", ["windows", "os", "security", "firewall", "defender"]],
+  ["لينكس", ["linux", "os", "security", "chmod", "sudo", "permissions"]],
 
-  // Physics (Units 9–12)
+  // === Physics (Units 9–12) ===
   ["كهرومغناطيس", ["electromagnetism", "electromagnetic", "magnetic", "oersted"]],
   ["اورستد", ["oersted", "compass", "deflected", "magnetic", "field"]],
   ["فيض مغناطيسي", ["magnetic", "flux", "weber", "tesla", "phi"]],
   ["كثافه الفيض", ["magnetic", "flux", "density", "tesla"]],
-  ["سلك مستقيم", ["straight", "wire", "ampere", "right-hand", "concentric"]],
+  ["سلك مستقيم", ["straight", "wire", "conductor", "ampere", "right-hand", "concentric"]],
   ["ملف دائري", ["circular", "coil", "loop", "magnetic"]],
   ["ملف لولبي", ["solenoid", "helix", "coil", "magnetic"]],
   ["براده الحديد", ["iron", "filings", "shape", "magnetic", "field"]],
@@ -208,17 +230,11 @@ const BILINGUAL_EXPANSIONS: [string, string[]][] = [
   ["حث متبادل", ["mutual", "induction", "henry", "primary", "secondary"]],
   ["حث ذاتي", ["self-induction", "self", "inductance", "henry", "back"]],
   ["دينامو", ["dynamo", "ac", "generator", "slip", "rings", "commutator"]],
-  ["مولد كهربائي", ["generator", "dynamo", "ac", "dc"]],
-  ["محول كهربائي", ["transformer", "step-up", "step-down", "efficiency", "turns"]],
+  ["مولد كهرب", ["generator", "dynamo", "ac", "dc"]],
+  ["محول كهرب", ["transformer", "step-up", "step-down", "efficiency", "turns"]],
   ["محول رافع", ["step-up", "transformer"]],
   ["محول خافض", ["step-down", "transformer"]],
-  ["محرك كهربائي", ["electric", "motor", "commutator", "torque"]],
-  ["تيار متردد", ["ac", "alternating", "current", "frequency", "effective", "rms"]],
-  ["مفاعله حثيه", ["inductive", "reactance", "xl", "inductor"]],
-  ["مفاعله سعويه", ["capacitive", "reactance", "xc", "capacitor"]],
-  ["معاوقه", ["impedance", "rlc", "phase", "angle"]],
-  ["دائره رنين", ["resonance", "resonant", "rlc", "frequency", "tuning"]],
-  ["رنين", ["resonance", "resonant", "frequency", "xl", "xc"]],
+  ["محرك كهرب", ["electric", "motor", "commutator", "torque"]],
   ["جسم اسود", ["black", "body", "radiation", "planck", "wien"]],
   ["بلانك", ["planck", "quantum", "photon", "black", "body"]],
   ["قانون فين", ["wien", "displacement", "wavelength", "temperature"]],
@@ -227,6 +243,9 @@ const BILINGUAL_EXPANSIONS: [string, string[]][] = [
   ["داله الشغل", ["work", "function", "threshold", "frequency", "photoelectric"]],
   ["تردد حرج", ["threshold", "frequency", "critical", "photoelectric"]],
   ["كومبتون", ["compton", "effect", "scattering", "photon", "momentum"]],
+  ["كومتون", ["compton", "effect", "scattering", "photon", "momentum"]],
+  ["فوتون", ["photon", "energy", "momentum", "compton", "planck"]],
+  ["اشعه سينيه", ["x-rays", "x-ray", "coolidge", "bremsstrahlung", "characteristic"]],
   ["دي برولي", ["de", "broglie", "wavelength", "wave", "particle"]],
   ["ميكروسكوب الكتروني", ["electron", "microscope", "wavelength", "resolving"]],
   ["ليزر", ["laser", "stimulated", "spontaneous", "emission", "population", "inversion", "coherent"]],
@@ -235,10 +254,10 @@ const BILINGUAL_EXPANSIONS: [string, string[]][] = [
   ["اشباه الموصلات", ["semiconductors", "silicon", "germanium", "doping", "intrinsic"]],
   ["تطعيم", ["doping", "n-type", "p-type", "donor", "acceptor"]],
   ["وصله ثنائيه", ["diode", "p-n", "junction", "forward", "reverse", "bias", "rectification"]],
-  ["ترانزستور", ["transistor", "npn", "pnp", "base", "emitter", "collector", "amplifier", "switch"]],
+  ["ترانزستور", ["transistor", "bjt", "npn", "pnp", "base", "emitter", "collector", "amplifier", "switch"]],
   ["بوابات منطقيه", ["logic", "gates", "and", "or", "not", "truth", "table"]],
 
-  // Mathematics (Units 9–14)
+  // === Mathematics (Units 9–12) ===
   ["مشتقات عليا", ["higher", "derivatives", "second", "third", "differentiation"]],
   ["مشتقات", ["derivative", "derivatives", "differentiation", "power", "product", "quotient", "chain"]],
   ["اشتقاق ضمني", ["implicit", "differentiation"]],
@@ -250,22 +269,28 @@ const BILINGUAL_EXPANSIONS: [string, string[]][] = [
   ["حاصل القسمه", ["quotient", "rule", "differentiation"]],
   ["قاعده القوه", ["power", "rule", "differentiation"]],
   ["مماس وعمودي", ["tangent", "normal", "slope", "equation"]],
-  ["معدلات زمنيه", ["related", "time", "rates", "dt"]],
-  ["تزايد وتناقص", ["increasing", "decreasing", "first", "derivative"]],
   ["نقط حرجه", ["critical", "points", "stationary"]],
   ["عظمي وصغري", ["maximum", "minimum", "local", "absolute", "extrema"]],
-  ["تحدب وانقلاب", ["concavity", "convex", "inflection", "second", "derivative"]],
-  ["نقطه انقلاب", ["inflection", "point", "concavity"]],
+  ["تحدب وانقلاب", ["concavity", "convexity", "convex", "inflection", "second", "derivative"]],
+  ["نقطه انقلاب", ["inflection", "point", "concavity", "convexity"]],
+  ["رسم المنحنيات", ["tracing", "graphs", "curve", "sketching"]],
+  ["مضروب", ["factorial", "permutations"]],
+  ["تباديل", ["permutations", "npr", "arrangement", "order"]],
+  ["توافيق", ["combinations", "ncr", "selection"]],
+  ["ذات الحدين", ["binomial", "theorem", "expansion", "general", "term"]],
+  ["محددات", ["determinants", "determinant", "cramer", "cofactor", "minor"]],
+  ["مصفوفات", ["matrices", "matrix", "transpose", "multiplication", "addition"]],
+  ["مصفوفه", ["matrix", "matrices", "inverse", "determinant"]],
+  ["معكوس ضربي", ["inverse", "matrix", "adjoint", "determinant"]],
+  ["معادلات خطيه", ["linear", "equations", "inverse", "matrix", "system"]],
+  ["دوال مثلثيه", ["trigonometric", "functions", "sin", "cos", "tan", "sec"]],
   ["تكامل بالتعويض", ["integration", "substitution"]],
   ["تكامل بالتجزيء", ["integration", "parts"]],
   ["تكامل محدد", ["definite", "integral", "integration", "limits"]],
   ["تكامل غير محدد", ["indefinite", "integral", "antiderivative"]],
   ["تكامل", ["integral", "integration", "indefinite", "definite", "area", "volume"]],
-  ["مساحات وحجوم", ["area", "volume", "revolution", "definite", "integral"]],
-  ["مضروب", ["factorial", "permutations"]],
-  ["تباديل", ["permutations", "npr", "arrangement", "order"]],
-  ["توافيق", ["combinations", "ncr", "selection"]],
-  ["ذات الحدين", ["binomial", "theorem", "expansion", "general", "term"]],
+  ["مساحه", ["area", "plane", "definite", "integral"]],
+  ["حجوم", ["volume", "revolution", "solids", "definite", "integral"]],
   ["نزعه مركزيه", ["central", "tendency", "mean", "median", "mode"]],
   ["وسط حسابي", ["mean", "arithmetic", "average"]],
   ["وسيط", ["median", "central", "tendency"]],
@@ -274,26 +299,76 @@ const BILINGUAL_EXPANSIONS: [string, string[]][] = [
   ["تباين", ["variance", "dispersion", "standard", "deviation"]],
   ["انحراف معياري", ["standard", "deviation", "variance"]],
   ["معامل الاختلاف", ["coefficient", "variation", "cv"]],
-  ["احتمال شرطي", ["conditional", "probability", "independent"]],
+  ["احداث متنافيه", ["mutually", "exclusive", "events", "probability"]],
   ["احتمال", ["probability", "sample", "space", "event", "mutually", "exclusive"]],
-  ["متغير عشوائي", ["random", "variable", "discrete", "distribution", "expectation"]],
+  ["توزيع طبيعي", ["normal", "distribution", "standard", "z-score", "bell"]],
 
-  // English Grammar & Themes (Units 1–12)
-  ["مبني للمجهول", ["passive", "voice", "past", "participle"]],
-  ["كلام غير مباشر", ["reported", "speech", "indirect", "questions", "statements"]],
-  ["مضارع تام", ["present", "perfect", "continuous", "since", "for"]],
-  ["ماضي تام", ["past", "perfect", "before", "after"]],
-  ["ماضي مستمر", ["past", "continuous", "while", "when"]],
-  ["ماضي بسيط", ["past", "simple", "used", "to"]],
-  ["ازمنه المستقبل", ["future", "will", "going", "to", "continuous", "perfect"]],
-  ["جمل شرطيه", ["conditionals", "if", "zero", "first", "second", "third"]],
-  ["سببيه", ["causative", "have", "get", "make", "let"]],
-  ["افعال ناقصه", ["modal", "verbs", "deduction", "must", "can't", "might", "obligation"]],
-  ["ضمائر الوصل", ["relative", "clauses", "who", "which", "whose", "where"]],
+  // === English Grammar & Themes (Units 1–12) ===
+  ["مبني للمجهول", ["passive", "voice", "active", "past", "participle"]],
+  ["كلام غير مباشر", ["reported", "speech", "indirect", "questions", "statements", "commands"]],
+  ["مضارع تام بسيط", ["present", "perfect", "simple"]],
+  ["مضارع تام مستمر", ["present", "perfect", "continuous"]],
+  ["مضارع تام", ["present", "perfect", "simple", "continuous", "since", "for"]],
+  ["ماضي تام بسيط", ["past", "perfect", "simple"]],
+  ["ماضي تام مستمر", ["past", "perfect", "continuous"]],
+  ["ماضي تام", ["past", "perfect", "simple", "continuous", "before", "after"]],
+  ["صفات مركبه", ["compound", "adjectives", "hyphen"]],
+  ["سببيه", ["causative", "have", "get", "make", "let", "allow"]],
+  ["افعال ناقصه", ["modal", "verbs", "deduction", "regret", "blame", "must", "can't", "might"]],
+  ["ضمائر الوصل", ["relative", "clauses", "defining", "non-defining", "reduction", "who", "which"]],
   ["سؤال مذيل", ["question", "tags"]],
-  ["مقارنه وتفضيل", ["comparative", "superlative", "adjectives", "adverbs"]],
+  ["مقارنه وتفضيل", ["comparative", "superlative", "adjectives"]],
+  ["مصدر", ["infinitive", "gerund", "verb", "patterns"]],
   ["الممرضه ساره", ["nurse", "sarah", "hospital", "shift"]],
+  ["شعاب مرجانيه", ["coral", "reefs", "ocean", "marine"]],
+  ["ثقوب سوداء", ["black", "hole", "holes", "space"]],
+  ["حمورابي", ["hammurabi", "babylon", "civilizations"]],
+  ["عداله مناخيه", ["climate", "justice", "meteorologist"]],
+
+  // === Arabic / Economics / Social Studies / Religion Concept Synonyms ===
+  ["راسمال", ["النظام الرأسمالي", "رأسمالي", "الراسمالي"]],
+  ["اشتراك", ["النظام الاشتراكي", "اشتراكي", "الاشتراكي"]],
+  ["فرصه بديله", ["تكلفة الفرصة البديلة", "الندرة"]],
+  ["جدوي", ["دراسة الجدوى", "التسويقية", "الفنية", "التمويلية"]],
+  ["احتكار", ["المنافسة الكاملة", "الاحتكار"]],
+  ["قروض", ["الاقتراض", "القروض", "البنوك"]],
+  ["نفقات", ["النفقات العامة", "المالية العامة"]],
+  ["ايرادات", ["الإيرادات العامة", "الضرائب", "الرسوم"]],
+  ["بدل", ["البدل", "مطابق", "بعض من كل", "اشتمال"]],
+  ["نعت", ["النعت", "مفرد", "جملة", "شبه جملة"]],
+  ["توكيد", ["التوكيد", "اللفظي", "المعنوي"]],
+  ["عطف", ["العطف", "حروف العطف"]],
+  ["نداء", ["النداء", "المنادى", "مضاف", "شبيه بالمضاف", "نكرة"]],
+  ["اختصاص", ["الاختصاص", "المختص"]],
+  ["تعجب", ["التعجب", "ما أفعله", "أفعل به"]],
+  ["مدح وذم", ["نعم", "بئس", "حبذا", "لا حبذا"]],
+  ["همزه قطع", ["همزة القطع", "ألف الوصل"]],
+  ["بلاغه", ["التشبيه", "الاستعارة", "الكناية", "المجاز", "الطباق", "المقابلة"]],
+  ["كلاسيكيه", ["المدرسة الكلاسيكية", "الإحياء والبعث", "البارودي", "شوقي"]],
+  ["ديوان", ["مدرسة الديوان", "العقاد", "المازني", "شكري"]],
+  ["ابولو", ["مدرسة أبولو", "أحمد زكي أبو شادي", "إبراهيم ناجي"]],
+  ["مهاجر", ["مدرسة المهاجر", "إيليا أبو ماضي", "جبران"]],
+  ["واقعيه", ["المدرسة الواقعية", "فاروق جويدة"]],
+  ["سويس", ["قناة السويس", "الملاحة", "التجارة"]],
+  ["بطاله", ["البطالة", "مقنعة", "هيكلية", "موسمية", "احتكاكية"]],
+  ["تلوث", ["التلوث", "الهواء", "الماء", "التربة", "الضوضائي"]],
+  ["زكاه", ["الزكاة", "المصارف", "النصاب"]],
+  ["ميراث", ["الميراث", "التكافل", "التركة"]],
+  ["بخاري", ["الإمام البخاري", "صحيح البخاري", "الحديث"]],
 ];
+
+const ENGLISH_IRREGULAR_STEMS: Record<string, string> = {
+  matrices: "matrix",
+  indices: "index",
+  vertices: "vertex",
+  axes: "axis",
+  analyses: "analysis",
+  crises: "crisis",
+  children: "child",
+  men: "man",
+  women: "woman",
+  thieves: "thief",
+};
 
 const ARABIC_ORDINALS: [RegExp, number][] = [
   [/الاول[ىي]?|الواحد|1\b/, 1],
@@ -310,16 +385,26 @@ const ARABIC_ORDINALS: [RegExp, number][] = [
   [/الثاني\s*عشر|12\b/, 12],
 ];
 
+// Strict whole-word subject hints so words like "التعدينية" (contains "دين") or "متماثل" (contains "ماث") NEVER trigger false subject switches!
 const SUBJECT_HINTS: [RegExp, string][] = [
-  [/فيزياء|الفيزياء|فيزيا|physics/, "physics"],
-  [/ماث|رياضيات|الرياضيات|رياضه|رياضة|math/, "math"],
-  [/عربي|العربي|اللغه العربيه|اللغة العربية|arabic/, "arabic"],
-  [/انجليزي|الانجليزي|إنجليزي|english/, "english"],
-  [/دراسات|الدراسات|جغرافيا|تاريخ|social/, "social-studies"],
-  [/اقتصاد|الاقتصاد|economics/, "economics"],
-  [/دين|الدين|تربيه دينيه|تربية دينية|religion/, "religion"],
-  [/شبكات|الشبكات|نيتورك|امن معلومات|أمن معلومات|سيبراني|networks|cyber/, "networks-cybersecurity"],
+  [/(?:^|\s)(?:ال)?(?:فيزياء|فيزيا|physics)(?:\s|$)/, "physics"],
+  [/(?:^|\s)(?:ال)?(?:ماث|رياضيات|رياضه|math)(?:\s|$)/, "math"],
+  [/(?:^|\s)(?:اللغه\s+العربيه|العربي|عربي|arabic)(?:\s|$)/, "arabic"],
+  [/(?:^|\s)(?:اللغه\s+الانجليزيه|الانجليزي|انجليزي|انجلش|english)(?:\s|$)/, "english"],
+  [/(?:^|\s)(?:الدراسات(?:\s+الاجتماعيه)?|دراسات|social)(?:\s|$)/, "social-studies"],
+  [/(?:^|\s)(?:ماده\s+الاقتصاد|في\s+الاقتصاد|economics)(?:\s|$)/, "economics"],
+  [/(?:^|\s)(?:التربيه\s+الدينيه|ماده\s+الدين|في\s+الدين|دين|religion)(?:\s|$)/, "religion"],
+  [/(?:^|\s)(?:الشبكات|شبكات|نيتورك|networks)(?:\s|$)/, "networks-cybersecurity"],
 ];
+
+// Generic question framing words weighted lower so the actual topic always dominates ranking
+const GENERIC_FRAMING_TOKENS = new Set([
+  "انواع", "نوع", "اقسام", "قسم", "خصائص", "مميزات", "عيوب", "شروط", "شرط",
+  "اسباب", "سبب", "نتائج", "نتيجه", "مناطق", "منطقه", "مراحل", "مرحله",
+  "خطوات", "خطوه", "اهداف", "هدف", "اهميه", "مكونات", "طرق", "طريقه",
+  "عوامل", "عامل", "اركان", "اداب", "صور", "حالات", "انظمه", "نظام",
+  "قانون", "قوانين", "قاعده", "قواعد", "مفهوم", "معادله", "مصر",
+]);
 
 function normalizeText(input: string): string {
   return input
@@ -331,6 +416,56 @@ function normalizeText(input: string): string {
     .replace(/[^a-z0-9\u0621-\u064A\s\-/+_.]/g, " ");
 }
 
+function pushArabicStems(word: string, out: string[]) {
+  // Strip common Arabic prefixes (keeping original word already pushed)
+  let base = word;
+  if (/^(?:وال|فال|بال|كال)/.test(word) && word.length >= 6) {
+    base = word.slice(3);
+  } else if (word.startsWith("لل") && word.length >= 5) {
+    base = word.slice(2);
+  } else if (word.startsWith("ال") && word.length >= 5) {
+    base = word.slice(2);
+  } else if (/^[وفبكل]/.test(word) && word.length >= 5) {
+    base = word.slice(1);
+  }
+  if (base !== word && base.length >= 3 && !STOPWORDS.has(base)) {
+    out.push(base);
+  }
+
+  // Strip common Arabic suffixes on words >= 5 chars (pronouns / plurals)
+  const target = base.length >= 5 ? base : word;
+  if (target.length >= 5) {
+    let stemmed = "";
+    if (/(?:ها|هم|هن|نا|كم|ات|ين|ون|ان|يه)$/.test(target) && target.length >= 5) {
+      stemmed = target.slice(0, -2);
+    } else if (/ه$/.test(target) && target.length >= 5) {
+      stemmed = target.slice(0, -1);
+    }
+    if (stemmed.length >= 3 && stemmed !== base && stemmed !== word && !STOPWORDS.has(stemmed)) {
+      out.push(stemmed);
+    }
+  }
+}
+
+function pushEnglishStems(word: string, out: string[]) {
+  if (ENGLISH_IRREGULAR_STEMS[word]) {
+    out.push(ENGLISH_IRREGULAR_STEMS[word]);
+    return;
+  }
+  if (word.length < 4) return;
+  if (word.endsWith("ies") && word.length >= 5) {
+    out.push(word.slice(0, -3) + "y");
+  } else if (word.endsWith("ing") && word.length >= 6) {
+    out.push(word.slice(0, -3));
+  } else if (word.endsWith("ed") && word.length >= 5) {
+    out.push(word.slice(0, -2));
+  } else if (/(?:ches|shes|xes|zes|ses)$/.test(word) && word.length >= 5) {
+    out.push(word.slice(0, -2));
+  } else if (word.endsWith("s") && !word.endsWith("ss") && word.length >= 4) {
+    out.push(word.slice(0, -1));
+  }
+}
+
 function tokenize(input: string, expandBilingual = false): string[] {
   const norm = normalizeText(input);
   const raw = norm.split(/\s+/).filter((t) => t.length >= 2);
@@ -340,36 +475,33 @@ function tokenize(input: string, expandBilingual = false): string[] {
     if (STOPWORDS.has(t)) continue;
     tokens.push(t);
 
-    // Arabic morphological prefix stripping for high recall on inflected words
     if (/^[\u0621-\u064A]+$/.test(t)) {
-      if (/^(?:وال|فال|بال|كال)/.test(t) && t.length >= 6) {
-        const bare = t.slice(3);
-        if (!STOPWORDS.has(bare)) tokens.push(bare);
-      } else if (t.startsWith("لل") && t.length >= 5) {
-        const bare = t.slice(2);
-        if (!STOPWORDS.has(bare)) tokens.push(bare);
-      } else if (t.startsWith("ال") && t.length >= 5) {
-        const bare = t.slice(2);
-        if (!STOPWORDS.has(bare)) tokens.push(bare);
-      } else if (/^[وفبكل]/.test(t) && t.length >= 5) {
-        const bare = t.slice(1);
-        if (!STOPWORDS.has(bare)) tokens.push(bare);
-      }
+      pushArabicStems(t, tokens);
+    } else if (/^[a-z]+$/.test(t)) {
+      pushEnglishStems(t, tokens);
     }
 
-    // Split hyphen / slash / underscore compounds like site-to-site, p-n, port-security
     if (/[\/\-_]/.test(t)) {
       for (const part of t.split(/[\/\-_]+/)) {
-        if (part.length >= 2 && !STOPWORDS.has(part)) tokens.push(part);
+        if (part.length >= 2 && !STOPWORDS.has(part)) {
+          tokens.push(part);
+          if (/^[a-z]+$/.test(part)) pushEnglishStems(part, tokens);
+        }
       }
     }
   }
 
   if (expandBilingual) {
-    for (const [arPhrase, enTerms] of BILINGUAL_EXPANSIONS) {
-      if (norm.includes(arPhrase)) {
-        for (const en of enTerms) {
-          tokens.push(en);
+    for (const [phrase, expansions] of BILINGUAL_EXPANSIONS) {
+      if (norm.includes(phrase)) {
+        for (const exp of expansions) {
+          for (const sub of normalizeText(exp).split(/\s+/)) {
+            if (sub.length >= 2 && !STOPWORDS.has(sub)) {
+              tokens.push(sub);
+              if (/^[\u0621-\u064A]+$/.test(sub)) pushArabicStems(sub, tokens);
+              else if (/^[a-z]+$/.test(sub)) pushEnglishStems(sub, tokens);
+            }
+          }
         }
       }
     }
@@ -378,17 +510,41 @@ function tokenize(input: string, expandBilingual = false): string[] {
   return tokens;
 }
 
+// Fast bounded Levenshtein distance for sub-millisecond typo recovery
+function boundedEditDistance(a: string, b: string, maxDist: number): number {
+  const la = a.length;
+  const lb = b.length;
+  if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+  const prev = new Int32Array(lb + 1);
+  const curr = new Int32Array(lb + 1);
+  for (let j = 0; j <= lb; j++) prev[j] = j;
+  for (let i = 1; i <= la; i++) {
+    curr[0] = i;
+    let rowMin = i;
+    const ca = a.charCodeAt(i - 1);
+    for (let j = 1; j <= lb; j++) {
+      const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+      const v = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      curr[j] = v;
+      if (v < rowMin) rowMin = v;
+    }
+    if (rowMin > maxDist) return maxDist + 1;
+    prev.set(curr);
+  }
+  return prev[lb];
+}
+
 interface PreparedDoc {
   doc: ClientSearchDoc;
-  tf: Map<string, number>;
   length: number;
   titleNorm: string;
   haystackNorm: string;
 }
 
-interface LoadedCurriculumIndex {
+export interface LoadedCurriculumIndex {
   docs: PreparedDoc[];
-  df: Map<string, number>;
+  postings: Map<string, [number, number][]>; // term -> [docIdx, tf][]
+  vocabByFirstChar: Map<string, string[]>;
   avgLen: number;
   unitsByKey: Map<string, ClientSearchDoc>;
   lessonsByKey: Map<string, ClientSearchDoc>;
@@ -401,7 +557,9 @@ interface LoadedCurriculumIndex {
   questionsByLesson: Map<string, ClientSearchDoc[]>;
 }
 
-let cachedIndex: LoadedCurriculumIndex | null = null;
+const shardCache = new Map<string, LoadedCurriculumIndex>();
+const inflightShards = new Map<string, Promise<LoadedCurriculumIndex | null>>();
+const queryCache = new Map<string, { answer: string; sources: ClientTutorSource[]; resolvedTopic?: string }>();
 
 function buildSearchableStrings(doc: ClientSearchDoc): {
   searchable: string;
@@ -488,7 +646,7 @@ export function buildCurriculumIndexFromDocs(
   const termsByLesson = new Map<string, ClientSearchDoc[]>();
   const questionsByLesson = new Map<string, ClientSearchDoc[]>();
 
-  // Pass 1: Collect unit & lesson metadata registries
+  // Pass 1: Unit & Lesson metadata registries
   for (const doc of rawDocs) {
     if (doc.sourceType === "unit_overview") {
       unitsByKey.set(`${doc.subjectId}::${doc.unitNumber}`, doc);
@@ -503,9 +661,9 @@ export function buildCurriculumIndexFromDocs(
     }
   }
 
-  // Pass 2: Hydrate metadata onto child docs & build inverted BM25 index + lookup maps
+  // Pass 2: Hydrate metadata & build fast inverted posting lists
   const docs: PreparedDoc[] = [];
-  const df = new Map<string, number>();
+  const postings = new Map<string, [number, number][]>();
   let totalLen = 0;
 
   for (const doc of rawDocs) {
@@ -562,25 +720,45 @@ export function buildCurriculumIndexFromDocs(
     const tokens = tokenize(searchable, false);
     if (tokens.length === 0) continue;
 
+    const docIdx = docs.length;
     const tf = new Map<string, number>();
     for (const t of tokens) tf.set(t, (tf.get(t) || 0) + 1);
     totalLen += tokens.length;
-    for (const term of tf.keys()) {
-      df.set(term, (df.get(term) || 0) + 1);
+
+    for (const [term, count] of tf) {
+      let list = postings.get(term);
+      if (!list) {
+        list = [];
+        postings.set(term, list);
+      }
+      list.push([docIdx, count]);
     }
 
     docs.push({
       doc,
-      tf,
       length: tokens.length,
       titleNorm: normalizeText(titleText),
       haystackNorm: normalizeText(haystack),
     });
   }
 
+  // Group vocabulary by first char for sub-millisecond typo recovery
+  const vocabByFirstChar = new Map<string, string[]>();
+  for (const term of postings.keys()) {
+    if (term.length < 4) continue;
+    const ch = term[0];
+    let arr = vocabByFirstChar.get(ch);
+    if (!arr) {
+      arr = [];
+      vocabByFirstChar.set(ch, arr);
+    }
+    arr.push(term);
+  }
+
   return {
     docs,
-    df,
+    postings,
+    vocabByFirstChar,
     avgLen: docs.length > 0 ? totalLen / docs.length : 1,
     unitsByKey,
     lessonsByKey,
@@ -594,19 +772,70 @@ export function buildCurriculumIndexFromDocs(
   };
 }
 
-async function loadIndex(basePath: string): Promise<LoadedCurriculumIndex> {
-  if (cachedIndex) return cachedIndex;
-  const res = await fetch(`${basePath}/search-index.json`);
-  if (!res.ok) throw new Error("Failed to load curriculum search index");
-  const rawDocs = (await res.json()) as ClientSearchDoc[];
-  cachedIndex = buildCurriculumIndexFromDocs(rawDocs);
-  return cachedIndex;
+async function loadSubjectShard(
+  basePath: string,
+  subjectId: string
+): Promise<LoadedCurriculumIndex | null> {
+  if (!INDEXED_SUBJECT_SET.has(subjectId)) return null;
+  const cached = shardCache.get(subjectId);
+  if (cached) return cached;
+
+  const inflight = inflightShards.get(subjectId);
+  if (inflight) return inflight;
+
+  const promise = (async () => {
+    try {
+      const res = await fetch(`${basePath}/search-index/${subjectId}.json`);
+      if (!res.ok) return null;
+      const rawDocs = (await res.json()) as ClientSearchDoc[];
+      const built = buildCurriculumIndexFromDocs(rawDocs);
+      shardCache.set(subjectId, built);
+      return built;
+    } catch {
+      return null;
+    } finally {
+      inflightShards.delete(subjectId);
+    }
+  })();
+
+  inflightShards.set(subjectId, promise);
+  return promise;
+}
+
+/**
+ * Call proactively when TutorDrawer opens or user visits a subject/lesson
+ * so the active subject's tiny shard is ALREADY in RAM before they press Send!
+ */
+export function prefetchSubjectIndex(basePath: string, subjectId?: string) {
+  if (typeof window === "undefined") return;
+  const target =
+    subjectId && INDEXED_SUBJECT_SET.has(subjectId)
+      ? subjectId
+      : "networks-cybersecurity";
+  void loadSubjectShard(basePath, target);
+}
+
+function getSubjectsForTrack(track?: TrackId | null): string[] {
+  const common = [
+    "arabic",
+    "economics",
+    "english",
+    "math",
+    "physics",
+    "religion",
+    "social-studies",
+  ];
+  if (!track || track === "networks") {
+    return ["networks-cybersecurity", ...common];
+  }
+  return common;
 }
 
 interface ParsedUserQuery {
   raw: string;
   cleanQuery: string;
   intent: TutorIntent;
+  isListQuestion: boolean;
   unitHint?: number;
   lessonHint?: number;
   subjectHint?: string;
@@ -617,7 +846,10 @@ interface ParsedUserQuery {
   isFollowUp: boolean;
 }
 
-function parseArabicOrdinalAfter(norm: string, prefixPattern: RegExp): number | undefined {
+function parseArabicOrdinalAfter(
+  norm: string,
+  prefixPattern: RegExp
+): number | undefined {
   const m = norm.match(prefixPattern);
   if (!m) return undefined;
   const tail = m[1].trim();
@@ -636,19 +868,16 @@ function parseUserQuery(
   const trimmed = raw.trim();
   const norm = normalizeText(trimmed);
 
-  // Detect unit hint ("Unit 17", "الوحدة 18", "الوحدة الأولى", "الوحدة التالتة")
   const unitHint = parseArabicOrdinalAfter(
     norm,
     /(?:unit|وحده|الوحده)\s+(?:رقم\s+)?([a-z0-9\u0621-\u064A]+(?:\s+عشر)?)/i
   );
 
-  // Detect lesson hint ("Lesson 2", "الدرس 3", "الدرس التاني", "درس رقم 4")
   const lessonHint = parseArabicOrdinalAfter(
     norm,
     /(?:lesson|درس|الدرس)\s+(?:رقم\s+)?([a-z0-9\u0621-\u064A]+(?:\s+عشر)?)/i
   );
 
-  // Detect optional subject hint if user mentions a subject name
   let subjectHint: string | undefined;
   for (const [re, sid] of SUBJECT_HINTS) {
     if (re.test(norm)) {
@@ -657,10 +886,14 @@ function parseUserQuery(
     }
   }
 
-  // Detect reference to the currently open lesson ("الدرس ده", "الدرس الحالي", "هذا الدرس")
   const refersToCurrentLesson =
     Boolean(opts?.hasCurrentLesson) &&
     /(الدرس\s+ده|هذا\s+الدرس|الدرس\s+الحالي|الدرس\s+دا|this\s+lesson|علي\s+الدرس\s+ده|في\s+الدرس\s+ده)/.test(
+      norm
+    );
+
+  const isListQuestion =
+    /(انواع|اقسام|خصائص|مميزات|عيوب|شروط|اسباب|نتائج|مناطق|مراحل|خطوات|اهداف|اهميه|مكونات|طرق|عوامل|اركان|اداب|صور|حالات|انظمه|اذكر|عدد|types\s+of|kinds\s+of|features|steps|advantages|disadvantages|causes|results)/.test(
       norm
     );
 
@@ -674,6 +907,7 @@ function parseUserQuery(
       raw: trimmed,
       cleanQuery: `${extractedQuestion} ${extractedAnswer || ""}`.trim(),
       intent: "why_question",
+      isListQuestion: false,
       unitHint,
       lessonHint,
       subjectHint,
@@ -684,7 +918,7 @@ function parseUserQuery(
     };
   }
 
-  // 2. Follow-up detection ("لخصهالي في نقط", "هاتلي سؤال من البنك عليها", "إيه الأوامر؟")
+  // 2. Follow-up detection
   const tokensOnly = tokenize(trimmed, true);
   const isShortFollowUp =
     !refersToCurrentLesson &&
@@ -703,7 +937,7 @@ function parseUserQuery(
 
   // 3. Compare intent
   const comparePatterns = [
-    /(?:الفرق\s+بين|قارن\s+بين|مقارن[هة]\s+بين)\s+(.+?)\s+(?:وبين\s+|مقابل\s+|ضد\s+|و(?=\s|ال|[أإآا-يa-zA-Z]))\s*(.+?)(?:[؟?!.]|$)/i,
+    /(?:الفرق\s+(?:ما\s+)?بين|قارن\s+بين|مقارن[هة]\s+بين)\s+(.+?)\s+(?:وبين\s+|مقابل\s+|ضد\s+|و(?=\s|ال|[أإآا-يa-zA-Z]))\s*(.+?)(?:[؟?!.]|$)/i,
     /(?:compare(?:\s+between)?|difference\s+between)\s+(.+?)\s+(?:and|vs\.?|versus)\s+(.+?)(?:[؟?!.]|$)/i,
     /(.+?)\s+(?:vs\.?|versus)\s+(.+?)(?:[؟?!.]|$)/i,
   ];
@@ -714,6 +948,7 @@ function parseUserQuery(
         raw: trimmed,
         cleanQuery: effectiveQuery,
         intent: "compare",
+        isListQuestion: false,
         unitHint,
         lessonHint,
         subjectHint,
@@ -734,6 +969,7 @@ function parseUserQuery(
       raw: trimmed,
       cleanQuery: effectiveQuery,
       intent: "practice_example",
+      isListQuestion: false,
       unitHint,
       lessonHint,
       subjectHint,
@@ -747,12 +983,13 @@ function parseUserQuery(
     /(امر|اوامر|الاوامر|خطوات\s+(?:ضبط|تشغيل|اعداد|تفعيل)|ازاي\s+اعمل|كيف\s+اضبط|اعدادات|قانون|قوانين|معادله|معادلات|صيغه|command|configure|config|syntax|formula)/.test(
       norm
     ) &&
-    !/(اشرحلي\s+درس|اشرح\s+درس|شرح\s+درس)/.test(norm)
+    !/(?:اشرحلي|اشرح|تشرحلي|شرح)\s+(?:ال)?درس(?:\s|$)/.test(norm)
   ) {
     return {
       raw: trimmed,
       cleanQuery: effectiveQuery,
       intent: "command",
+      isListQuestion,
       unitHint,
       lessonHint,
       subjectHint,
@@ -761,7 +998,7 @@ function parseUserQuery(
     };
   }
 
-  // 6. Vocabulary meaning / singular / plural / opposite (Arabic & English lessons)
+  // 6. Vocabulary meaning / singular / plural / opposite
   if (
     /(معني\s+كلمه|مفرد\s+(?:كلمه\s+)?|جمع\s+(?:كلمه\s+)?|مضاد\s+(?:كلمه\s+)?|مرادف\s+(?:كلمه\s+)?)/.test(
       norm
@@ -771,6 +1008,7 @@ function parseUserQuery(
       raw: trimmed,
       cleanQuery: effectiveQuery,
       intent: "vocab_meaning",
+      isListQuestion: false,
       unitHint,
       lessonHint,
       subjectHint,
@@ -785,6 +1023,7 @@ function parseUserQuery(
       raw: trimmed,
       cleanQuery: effectiveQuery,
       intent: "summarize",
+      isListQuestion: true,
       unitHint,
       lessonHint,
       subjectHint,
@@ -793,7 +1032,7 @@ function parseUserQuery(
     };
   }
 
-  // 8. Explain Unit request ("إيه دروس الوحدة 17؟", "الوحدة 18 بتتكلم عن إيه؟", "اشرحلي الوحدة 9")
+  // 8. Explain Unit request
   if (
     unitHint !== undefined &&
     lessonHint === undefined &&
@@ -805,6 +1044,7 @@ function parseUserQuery(
       raw: trimmed,
       cleanQuery: effectiveQuery,
       intent: "explain_unit",
+      isListQuestion: false,
       unitHint,
       subjectHint,
       refersToCurrentLesson: false,
@@ -812,7 +1052,7 @@ function parseUserQuery(
     };
   }
 
-  // 9. Explain Lesson request ("اشرحلي الدرس ده", "اشرحلي درس X", "اشرحلي الدرس 2 في الوحدة 17", "شرح درس ...")
+  // 9. Explain Lesson request
   if (
     refersToCurrentLesson ||
     lessonHint !== undefined ||
@@ -825,6 +1065,7 @@ function parseUserQuery(
       raw: trimmed,
       cleanQuery: effectiveQuery,
       intent: "explain_lesson",
+      isListQuestion: false,
       unitHint,
       lessonHint,
       subjectHint,
@@ -843,6 +1084,7 @@ function parseUserQuery(
       raw: trimmed,
       cleanQuery: effectiveQuery,
       intent: "why_question",
+      isListQuestion,
       unitHint,
       lessonHint,
       subjectHint,
@@ -853,14 +1095,16 @@ function parseUserQuery(
 
   // 11. Define
   if (
-    /(يعني\s+ايه|ايه\s+هو|ايه\s+هي|تعريف|ما\s+هو|ما\s+هي|ما\s+معني|معني|what\s+is|what\s+are|define|meaning\s+of)/.test(
+    /(يعني\s+ايه|ايه\s+هو|ايه\s+هي|تعريف|عرفلي|عرف\s+|ما\s+هو|ما\s+هي|ما\s+مفهوم|ما\s+المقصود|ما\s+معني|معني|what\s+is|what\s+are|define|meaning\s+of)/.test(
       norm
-    )
+    ) &&
+    !isListQuestion
   ) {
     return {
       raw: trimmed,
       cleanQuery: effectiveQuery,
       intent: "define",
+      isListQuestion: false,
       unitHint,
       lessonHint,
       subjectHint,
@@ -873,6 +1117,7 @@ function parseUserQuery(
     raw: trimmed,
     cleanQuery: effectiveQuery,
     intent: "general",
+    isListQuestion,
     unitHint,
     lessonHint,
     subjectHint,
@@ -895,8 +1140,35 @@ interface TieredSearchResults {
   terms: ScoredDoc[];
   questions: ScoredDoc[];
   allTop: ScoredDoc[];
+  bestScore: number;
 }
 
+function findFuzzyVocabMatches(
+  token: string,
+  vocabByFirstChar: Map<string, string[]>
+): string[] {
+  if (token.length < 4) return [];
+  const candidates = vocabByFirstChar.get(token[0]);
+  if (!candidates || candidates.length === 0) return [];
+  const maxDist = token.length >= 7 ? 2 : 1;
+  const hits: { term: string; dist: number }[] = [];
+  for (const cand of candidates) {
+    if (Math.abs(cand.length - token.length) > maxDist) continue;
+    const d = boundedEditDistance(token, cand, maxDist);
+    if (d <= maxDist) {
+      hits.push({ term: cand, dist: d });
+      if (hits.length >= 6) break;
+    }
+  }
+  hits.sort((a, b) => a.dist - b.dist);
+  return hits.slice(0, 3).map((h) => h.term);
+}
+
+/**
+ * Ultra-fast inverted posting-list BM25 retrieval (< 1ms per query!)
+ * with automatic fuzzy typo recovery and per-tier buckets so lessons
+ * are NEVER crowded out by Question Bank items.
+ */
 function searchTiered(
   index: LoadedCurriculumIndex,
   query: string,
@@ -920,13 +1192,67 @@ function searchTiered(
     terms: [],
     questions: [],
     allTop: [],
+    bestScore: 0,
   };
-  if (qTokens.length === 0) return empty;
+  if (qTokens.length === 0 || index.docs.length === 0) return empty;
 
   const normQ = normalizeText(query).trim();
   const k1 = 1.5;
   const b = 0.72;
   const N = index.docs.length;
+  const avgLen = index.avgLen;
+
+  // Step 1: Touch ONLY candidate docs via inverted posting lists!
+  const docScores = new Map<number, number>();
+  const docMatches = new Map<number, number>();
+  const matchedQueryTokens: string[] = [];
+
+  for (const qt of qTokens) {
+    const tokenWeight = GENERIC_FRAMING_TOKENS.has(qt) ? 0.35 : 1.0;
+    const exactList = index.postings.get(qt);
+    if (exactList && exactList.length > 0) {
+      matchedQueryTokens.push(qt);
+      const idf =
+        tokenWeight *
+        Math.log(1 + (N - exactList.length + 0.5) / (exactList.length + 0.5));
+      for (let i = 0; i < exactList.length; i++) {
+        const [docIdx, tf] = exactList[i];
+        const len = index.docs[docIdx].length;
+        const inc =
+          idf * ((tf * (k1 + 1)) / (tf + k1 * (1 - b + b * (len / avgLen))));
+        docScores.set(docIdx, (docScores.get(docIdx) || 0) + inc);
+        docMatches.set(
+          docIdx,
+          (docMatches.get(docIdx) || 0) + (GENERIC_FRAMING_TOKENS.has(qt) ? 0.35 : 1)
+        );
+      }
+    } else if (qt.length >= 4 && !GENERIC_FRAMING_TOKENS.has(qt)) {
+      // Sub-millisecond typo recovery when exact token isn't in vocabulary
+      const fuzzyTerms = findFuzzyVocabMatches(qt, index.vocabByFirstChar);
+      const seenForToken = new Set<number>();
+      for (const ft of fuzzyTerms) {
+        const fList = index.postings.get(ft);
+        if (!fList || fList.length === 0) continue;
+        matchedQueryTokens.push(ft);
+        const idf =
+          0.78 *
+          Math.log(1 + (N - fList.length + 0.5) / (fList.length + 0.5));
+        for (let i = 0; i < fList.length; i++) {
+          const [docIdx, tf] = fList[i];
+          const len = index.docs[docIdx].length;
+          const inc =
+            idf * ((tf * (k1 + 1)) / (tf + k1 * (1 - b + b * (len / avgLen))));
+          docScores.set(docIdx, (docScores.get(docIdx) || 0) + inc);
+          if (!seenForToken.has(docIdx)) {
+            seenForToken.add(docIdx);
+            docMatches.set(docIdx, (docMatches.get(docIdx) || 0) + 0.85);
+          }
+        }
+      }
+    }
+  }
+
+  if (docScores.size === 0) return empty;
 
   const buckets: Record<SearchDocType, ScoredDoc[]> = {
     unit_overview: [],
@@ -937,81 +1263,72 @@ function searchTiered(
     question: [],
   };
 
-  for (const item of index.docs) {
+  const titleCheckTokens = Array.from(new Set(matchedQueryTokens)).slice(0, 12);
+
+  // Step 2: Apply light contextual & structural boosts ONLY on touched candidates
+  for (const [docIdx, baseScore] of docScores) {
+    const item = index.docs[docIdx];
+    const d = item.doc;
+
     if (opts.subjectId) {
-      if (item.doc.subjectId !== opts.subjectId) continue;
+      if (d.subjectId !== opts.subjectId) continue;
     } else if (opts.track) {
-      if (item.doc.track !== "common" && item.doc.track !== opts.track) continue;
+      if (d.track !== "common" && d.track !== opts.track) continue;
     }
-    if (opts.onlyTypes && !opts.onlyTypes.includes(item.doc.sourceType)) continue;
+    if (opts.onlyTypes && !opts.onlyTypes.includes(d.sourceType)) continue;
 
-    let score = 0;
-    let matchedTerms = 0;
-    for (const qt of qTokens) {
-      const tf = item.tf.get(qt) || 0;
-      if (tf === 0) continue;
-      matchedTerms++;
-      const df = index.df.get(qt) || 0;
-      const idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
-      score +=
-        idf *
-        ((tf * (k1 + 1)) /
-          (tf + k1 * (1 - b + b * (item.length / index.avgLen))));
-    }
-    if (score <= 0) continue;
+    let score = baseScore;
+    const matchedTerms = docMatches.get(docIdx) || 1;
 
-    // Contextual hints
-    if (opts.unitHint !== undefined && item.doc.unitNumber === opts.unitHint) {
+    if (opts.unitHint !== undefined && d.unitNumber === opts.unitHint) {
       score *= 1.45;
     }
-    if (opts.lessonHint !== undefined && item.doc.lessonNumber === opts.lessonHint) {
+    if (opts.lessonHint !== undefined && d.lessonNumber === opts.lessonHint) {
       score *= 1.45;
     }
     if (
       opts.unitHint === undefined &&
       opts.lessonHint === undefined &&
       opts.currentLessonId &&
-      item.doc.lessonId === opts.currentLessonId
+      d.lessonId === opts.currentLessonId
     ) {
       score *= 1.24;
     } else if (
       opts.unitHint === undefined &&
       opts.currentUnitId &&
-      item.doc.unitId === opts.currentUnitId
+      d.unitId === opts.currentUnitId
     ) {
       score *= 1.08;
     }
 
-    // Multi-term co-occurrence boost
     if (matchedTerms > 1) {
       score *= 1 + 0.42 * (matchedTerms - 1) + 0.12 * matchedTerms * matchedTerms;
     }
 
-    // Direct title/term hit boost
     let titleHits = 0;
-    for (const qt of qTokens) {
-      if (item.titleNorm.includes(qt)) titleHits++;
+    for (let i = 0; i < titleCheckTokens.length; i++) {
+      const tk = titleCheckTokens[i];
+      if (item.titleNorm.includes(tk)) {
+        titleHits += GENERIC_FRAMING_TOKENS.has(tk) ? 0.25 : 1;
+      }
     }
     if (titleHits > 0) {
-      score *= 1 + 0.38 * titleHits;
+      score *= 1 + 0.52 * titleHits;
     }
 
-    // Exact phrase boost
     if (normQ.length >= 4 && normQ.length <= 80 && item.haystackNorm.includes(normQ)) {
       score *= 1.8;
     }
 
-    // Command/formula preference when intent === "command"
-    if (opts.intent === "command" && (item.doc.commands?.length || 0) > 0) {
+    if (opts.intent === "command" && (d.commands?.length || 0) > 0) {
       score *= 1.65;
     }
 
-    // Vocab table preference when intent === "vocab_meaning"
-    if (opts.intent === "vocab_meaning" && (item.doc.tables?.length || 0) > 0) {
+    if (opts.intent === "vocab_meaning" && (d.tables?.length || 0) > 0) {
       score *= 1.55;
     }
 
-    buckets[item.doc.sourceType].push({ doc: item.doc, score, matchedTerms });
+    buckets[d.sourceType].push({ doc: d, score, matchedTerms });
   }
 
   for (const k of Object.keys(buckets) as SearchDocType[]) {
@@ -1029,7 +1346,16 @@ function searchTiered(
     .sort((a, b) => b.score - a.score)
     .slice(0, 12);
 
-  return { units, lessons, sections, concepts, terms, questions, allTop };
+  return {
+    units,
+    lessons,
+    sections,
+    concepts,
+    terms,
+    questions,
+    allTop,
+    bestScore: allTop[0]?.score || 0,
+  };
 }
 
 function pickRelevantSentences(
@@ -1193,15 +1519,13 @@ function resolveTargetLesson(
     currentUnitId?: string;
   }
 ): ClientSearchDoc | null {
-  const effSubject = ctx.subjectId || parsed.subjectHint;
+  const effSubject = parsed.subjectHint || ctx.subjectId;
 
-  // 1. Explicit "this lesson" / "الدرس ده"
   if (parsed.refersToCurrentLesson && effSubject && ctx.currentLessonId) {
     const direct = index.lessonsByKey.get(`${effSubject}::${ctx.currentLessonId}`);
     if (direct) return direct;
   }
 
-  // 2. Explicit Unit + Lesson number (e.g., "الدرس التاني في الوحدة 17")
   if (parsed.unitHint !== undefined && parsed.lessonHint !== undefined) {
     if (effSubject) {
       const direct = index.lessonsByUnitAndNum.get(
@@ -1221,7 +1545,6 @@ function resolveTargetLesson(
     }
   }
 
-  // 3. Explicit Lesson number inside current unit (e.g., "اشرحلي الدرس التالت")
   if (parsed.lessonHint !== undefined && effSubject && ctx.currentUnitId) {
     const unitNumMatch = ctx.currentUnitId.match(/(\d+)/);
     if (unitNumMatch) {
@@ -1232,7 +1555,6 @@ function resolveTargetLesson(
     }
   }
 
-  // 4. Top BM25 lesson_overview vs top section/concept's parent lesson
   const topL = tiered.lessons[0];
   const topS = tiered.sections[0];
   const topC = tiered.concepts[0];
@@ -1242,7 +1564,11 @@ function resolveTargetLesson(
   }
   const bestChild = topC && (!topS || topC.score > topS.score) ? topC.doc : topS?.doc;
   if (bestChild?.lessonId) {
-    return index.lessonsByKey.get(`${bestChild.subjectId}::${bestChild.lessonId}`) || topL?.doc || null;
+    return (
+      index.lessonsByKey.get(`${bestChild.subjectId}::${bestChild.lessonId}`) ||
+      topL?.doc ||
+      null
+    );
   }
   return topL?.doc || null;
 }
@@ -1253,7 +1579,7 @@ function resolveTargetUnit(
   tiered: TieredSearchResults,
   ctx: { subjectId?: string; track?: TrackId | null; currentUnitId?: string }
 ): ClientSearchDoc | null {
-  const effSubject = ctx.subjectId || parsed.subjectHint;
+  const effSubject = parsed.subjectHint || ctx.subjectId;
   if (parsed.unitHint !== undefined) {
     if (effSubject) {
       const direct = index.unitsByKey.get(`${effSubject}::${parsed.unitHint}`);
@@ -1276,7 +1602,7 @@ function buildFullLessonWalkthrough(
   lesson: ClientSearchDoc,
   index: LoadedCurriculumIndex,
   summaryOnly = false
-): { answer: string; sources: ClientTutorSource[]; resolvedTopic: string } {
+): { answer: string; sources: ClientTutorSource[]; resolvedTopic: string; bestScore: number } {
   const lKey = `${lesson.subjectId}::${lesson.lessonId}`;
   const sections = index.sectionsByLesson.get(lKey) || [];
   const terms = index.termsByLesson.get(lKey) || [];
@@ -1312,19 +1638,18 @@ function buildFullLessonWalkthrough(
       if (pts.length > 0) {
         for (const p of pts) lines.push(`• ${p}`);
       } else {
-        const lead = pickRelevantSentences(sec.excerptAr, [], 2);
-        for (const s of lead) lines.push(`• ${s}`);
+        for (const s of pickRelevantSentences(sec.excerptAr, [], 2)) {
+          lines.push(`• ${s}`);
+        }
       }
     } else {
-      const lead = pickRelevantSentences(sec.excerptAr, [], 2);
-      for (const s of lead) lines.push(s);
-
+      for (const s of pickRelevantSentences(sec.excerptAr, [], 2)) {
+        lines.push(s);
+      }
       const pts = (sec.keyPoints || []).slice(0, 3);
       if (pts.length > 0) {
         for (const p of pts) lines.push(`• ${p}`);
       }
-
-      // Include key formula/command if this section has one
       if (sec.commands && sec.commands.length > 0) {
         const c = sec.commands[0];
         const preview = c.code
@@ -1383,6 +1708,7 @@ function buildFullLessonWalkthrough(
     answer: lines.join("\n").replace(/\n{3,}/g, "\n\n").trim(),
     sources,
     resolvedTopic: `${lesson.lessonTitleAr || ""} ${lesson.lessonTitleEn || ""}`.trim(),
+    bestScore: 99,
   };
 }
 
@@ -1395,8 +1721,18 @@ function synthesizeOfflineTutorAnswer(
     currentLessonId?: string;
     currentUnitId?: string;
   }
-): { answer: string; sources: ClientTutorSource[]; resolvedTopic?: string } {
-  const effSubject = ctx.subjectId || parsed.subjectHint;
+): {
+  answer: string;
+  sources: ClientTutorSource[];
+  resolvedTopic?: string;
+  bestScore: number;
+} {
+  // Explicit subject mentioned in user query ALWAYS takes priority!
+  const effSubject = parsed.subjectHint || ctx.subjectId;
+  const sameSubjectAsPage = !parsed.subjectHint || parsed.subjectHint === ctx.subjectId;
+  const effLessonId = sameSubjectAsPage ? ctx.currentLessonId : undefined;
+  const effUnitId = sameSubjectAsPage ? ctx.currentUnitId : undefined;
+
   const qTokens = Array.from(new Set(tokenize(parsed.cleanQuery, true)));
 
   const tiered = searchTiered(index, parsed.cleanQuery, {
@@ -1404,20 +1740,22 @@ function synthesizeOfflineTutorAnswer(
     track: ctx.track,
     unitHint: parsed.unitHint,
     lessonHint: parsed.lessonHint,
-    currentLessonId: ctx.currentLessonId,
-    currentUnitId: ctx.currentUnitId,
+    currentLessonId: effLessonId,
+    currentUnitId: effUnitId,
     intent: parsed.intent,
   });
 
   // ==================== INTENT 1: EXPLAIN UNIT ====================
   if (parsed.intent === "explain_unit") {
-    const unitDoc = resolveTargetUnit(index, parsed, tiered, ctx);
+    const unitDoc = resolveTargetUnit(index, parsed, tiered, {
+      ...ctx,
+      subjectId: effSubject,
+      currentUnitId: effUnitId,
+    });
     if (unitDoc) {
       const lines: string[] = [];
       lines.push(`📘 **خريطة ${unitDoc.title}**`);
-      if (unitDoc.excerptAr) {
-        lines.push(unitDoc.excerptAr);
-      }
+      if (unitDoc.excerptAr) lines.push(unitDoc.excerptAr);
       lines.push("");
       if (unitDoc.unitLessons && unitDoc.unitLessons.length > 0) {
         lines.push("📑 **دروس الوحدة بالترتيب:**");
@@ -1435,6 +1773,7 @@ function synthesizeOfflineTutorAnswer(
       return {
         answer: lines.join("\n").trim(),
         resolvedTopic: unitDoc.title,
+        bestScore: 99,
         sources: (unitDoc.unitLessons || []).slice(0, 4).map((l) => ({
           id: `lesson_${unitDoc.subjectId}_${l.lessonId}`,
           subjectId: unitDoc.subjectId,
@@ -1453,20 +1792,30 @@ function synthesizeOfflineTutorAnswer(
 
   // ==================== INTENT 2: EXPLAIN LESSON ====================
   if (parsed.intent === "explain_lesson") {
-    const targetLesson = resolveTargetLesson(index, parsed, tiered, ctx);
+    const targetLesson = resolveTargetLesson(index, parsed, tiered, {
+      ...ctx,
+      subjectId: effSubject,
+      currentLessonId: effLessonId,
+      currentUnitId: effUnitId,
+    });
     if (targetLesson) {
       return buildFullLessonWalkthrough(targetLesson, index, false);
     }
   }
 
-  // ==================== INTENT 3: SUMMARIZE LESSON (explicit or current) ====================
+  // ==================== INTENT 3: SUMMARIZE LESSON ====================
   if (
     parsed.intent === "summarize" &&
     (parsed.refersToCurrentLesson ||
       parsed.lessonHint !== undefined ||
       /(?:^|\s)(?:درس|الدرس)(?:\s|$)/.test(normalizeText(parsed.raw)))
   ) {
-    const targetLesson = resolveTargetLesson(index, parsed, tiered, ctx);
+    const targetLesson = resolveTargetLesson(index, parsed, tiered, {
+      ...ctx,
+      subjectId: effSubject,
+      currentLessonId: effLessonId,
+      currentUnitId: effUnitId,
+    });
     if (targetLesson) {
       return buildFullLessonWalkthrough(targetLesson, index, true);
     }
@@ -1477,7 +1826,12 @@ function synthesizeOfflineTutorAnswer(
     parsed.intent === "practice_example" &&
     (parsed.refersToCurrentLesson || parsed.lessonHint !== undefined)
   ) {
-    const targetLesson = resolveTargetLesson(index, parsed, tiered, ctx);
+    const targetLesson = resolveTargetLesson(index, parsed, tiered, {
+      ...ctx,
+      subjectId: effSubject,
+      currentLessonId: effLessonId,
+      currentUnitId: effUnitId,
+    });
     if (targetLesson?.lessonId) {
       const qs = (
         index.questionsByLesson.get(`${targetLesson.subjectId}::${targetLesson.lessonId}`) || []
@@ -1496,6 +1850,7 @@ function synthesizeOfflineTutorAnswer(
         return {
           answer: lines.join("\n").trim(),
           resolvedTopic: targetLesson.lessonTitleAr,
+          bestScore: 95,
           sources: [
             {
               id: targetLesson.id,
@@ -1516,10 +1871,10 @@ function synthesizeOfflineTutorAnswer(
   }
 
   // ==================== INTENT 5: COMMANDS/LAWS FOR CURRENT LESSON ====================
-  if (parsed.intent === "command" && parsed.refersToCurrentLesson && effSubject && ctx.currentLessonId) {
-    const secs = index.sectionsByLesson.get(`${effSubject}::${ctx.currentLessonId}`) || [];
-    const concepts = index.conceptsByLesson.get(`${effSubject}::${ctx.currentLessonId}`) || [];
-    const terms = index.termsByLesson.get(`${effSubject}::${ctx.currentLessonId}`) || [];
+  if (parsed.intent === "command" && parsed.refersToCurrentLesson && effSubject && effLessonId) {
+    const secs = index.sectionsByLesson.get(`${effSubject}::${effLessonId}`) || [];
+    const concepts = index.conceptsByLesson.get(`${effSubject}::${effLessonId}`) || [];
+    const terms = index.termsByLesson.get(`${effSubject}::${effLessonId}`) || [];
     const cmdLines = formatCommandsSection([...secs, ...concepts], qTokens, 5);
     if (cmdLines.length > 0 || terms.length > 0) {
       const lines: string[] = [];
@@ -1533,10 +1888,11 @@ function synthesizeOfflineTutorAnswer(
           lines.push(`• **${kt.term}:** ${kt.excerptAr}`);
         }
       }
-      const lessonMeta = index.lessonsByKey.get(`${effSubject}::${ctx.currentLessonId}`);
+      const lessonMeta = index.lessonsByKey.get(`${effSubject}::${effLessonId}`);
       return {
         answer: lines.join("\n").trim(),
         resolvedTopic: lessonMeta?.lessonTitleAr,
+        bestScore: 95,
         sources: secs.slice(0, 3).map((s) => ({
           id: s.id,
           subjectId: s.subjectId,
@@ -1556,6 +1912,7 @@ function synthesizeOfflineTutorAnswer(
   if (tiered.allTop.length === 0) {
     return {
       sources: [],
+      bestScore: 0,
       answer: `ملقتش شرح مطابق مباشرة لسؤالك ("${parsed.raw}") جوه كتب المنهج الحالية.\n\nجرّب تكتب اسم الدرس أو المصطلح زي ما هو في الكتاب (مثلاً: \`اشرحلي درس المواطنة والانتماء\`، \`تجربة أورستد\`، \`Product Rule\`، \`DAI\`، \`NAT\`، \`Hypervisor\`).`,
     };
   }
@@ -1576,7 +1933,12 @@ function synthesizeOfflineTutorAnswer(
       (mainConcept?.sectionId ? index.sectionById.get(mainConcept.sectionId) : undefined) ||
       topSections[0];
 
-    if (matchedQ) {
+    const strongQuestionMatch =
+      matchedQ &&
+      (Boolean(parsed.extractedQuestion) ||
+        (tiered.questions[0]?.score || 0) >= Math.max(tiered.concepts[0]?.score || 0, tiered.sections[0]?.score || 0) * 0.7);
+
+    if (strongQuestionMatch && matchedQ) {
       lines.push("🎯 **ليه الإجابة دي هي الصح؟ (الشرح من الكتاب):**");
       lines.push(matchedQ.excerptAr || "");
       lines.push("");
@@ -1591,18 +1953,19 @@ function synthesizeOfflineTutorAnswer(
 
     if (mainSec) {
       lines.push(
-        `📖 **توضيح أكتر من شرح الدرس (${mainSec.lessonTitleAr || mainSec.title} — Unit ${mainSec.unitNumber}${mainSec.page ? ` • ص ${mainSec.page}` : ""}):**`
+        `📖 **الشرح والتعليل من الدرس (${mainSec.lessonTitleAr || mainSec.title} — Unit ${mainSec.unitNumber}${mainSec.page ? ` • ص ${mainSec.page}` : ""}):**`
       );
-      const sents = pickRelevantSentences(mainSec.excerptAr, qTokens, 2);
-      for (const s of sents) lines.push(s);
+      for (const s of pickRelevantSentences(mainSec.excerptAr, qTokens, strongQuestionMatch ? 2 : 3)) {
+        lines.push(s);
+      }
 
       const conceptBullets = mainConcept
-        ? pickRelevantItems(mainConcept.bullets, qTokens, 3)
+        ? pickRelevantItems(mainConcept.bullets, qTokens, 4)
         : [];
       const pts =
         conceptBullets.length > 0
           ? conceptBullets
-          : pickRelevantItems(mainSec.keyPoints, qTokens, 3);
+          : pickRelevantItems(mainSec.keyPoints, qTokens, 4);
       if (pts.length > 0) {
         lines.push("");
         lines.push("🔑 **نقاط تثبّت بيها الفكرة من الدرس:**");
@@ -1624,7 +1987,7 @@ function synthesizeOfflineTutorAnswer(
     }
   }
 
-  // ==================== INTENT 7: VOCABULARY MEANING / SINGULAR / PLURAL ====================
+  // ==================== INTENT 7: VOCABULARY MEANING ====================
   else if (parsed.intent === "vocab_meaning") {
     const tbl = pickRelevantTableRows([...topConcepts, ...topSections], qTokens, 5);
     if (tbl && tbl.rows.length > 0) {
@@ -1663,7 +2026,15 @@ function synthesizeOfflineTutorAnswer(
 
   // ==================== INTENT 8: COMPARE ====================
   else if (parsed.intent === "compare" && parsed.compareTerms) {
-    const [termA, termB] = parsed.compareTerms;
+    const [termA, rawTermB] = parsed.compareTerms;
+    // If termB is a short modifier ("المستمر", "الخافض", "النشط"), carry over the shared noun stem from termA!
+    const wordsA = termA.split(/\s+/).filter(Boolean);
+    const wordsB = rawTermB.split(/\s+/).filter(Boolean);
+    const searchTermB =
+      wordsB.length <= 2 && wordsA.length >= 2
+        ? `${wordsA.slice(0, -1).join(" ")} ${rawTermB}`
+        : rawTermB;
+    const termB = rawTermB;
 
     const compareQ = topQuestions.find(
       (q) =>
@@ -1672,7 +2043,7 @@ function synthesizeOfflineTutorAnswer(
           tokenize(termA, true).includes(t)
         ) &&
         tokenize(`${q.qPrompt} ${q.qAnswer} ${q.excerptAr}`, false).some((t) =>
-          tokenize(termB, true).includes(t)
+          tokenize(searchTermB, true).includes(t)
         )
     );
 
@@ -1683,7 +2054,7 @@ function synthesizeOfflineTutorAnswer(
       intent: "define",
       onlyTypes: ["key_term", "lesson_concept", "lesson_section"],
     });
-    const hitsB = searchTiered(index, termB, {
+    const hitsB = searchTiered(index, searchTermB, {
       subjectId: effSubject,
       track: ctx.track,
       unitHint: parsed.unitHint,
@@ -1694,8 +2065,12 @@ function synthesizeOfflineTutorAnswer(
     lines.push(`⚖️ **الفرق بين (${termA}) و (${termB}) من الدروس:**`);
     lines.push("");
 
-    // Check for an actual comparison table from the lessons first!
-    const cmpTable = pickRelevantTableRows([...topConcepts, ...topSections], qTokens, 5);
+    // Only pull a comparison table from the top-2 matched lesson sections/concepts so unrelated tables never bleed in!
+    const cmpTable = pickRelevantTableRows(
+      [...topConcepts.slice(0, 2), ...topSections.slice(0, 2)],
+      qTokens,
+      5
+    );
     if (cmpTable && cmpTable.rows.length > 0) {
       lines.push("📋 **نقاط المقارنة من جدول الدرس:**");
       lines.push(...formatTableLines(cmpTable));
@@ -1707,22 +2082,24 @@ function synthesizeOfflineTutorAnswer(
       if (res.terms[0] && res.terms[0].score >= (res.concepts[0]?.score || 0) * 0.85) {
         return res.terms[0].doc.excerptAr || res.terms[0].doc.excerptEn || "";
       }
-      const sec = res.sections[0]?.doc;
       const con = res.concepts[0]?.doc;
+      const sec =
+        (con?.sectionId ? index.sectionById.get(con.sectionId) : undefined) ||
+        res.sections[0]?.doc;
       const parts: string[] = [];
       if (sec) {
         const sents = pickRelevantSentences(sec.excerptAr, tToks, 2);
         if (sents.length) parts.push(sents.join(" "));
       }
-      if (con?.bullets?.length) {
-        const b = pickRelevantItems(con.bullets, tToks, 1);
-        if (b.length && parts.length === 0) parts.push(b[0]);
+      if (con?.bullets?.length && parts.length === 0) {
+        const b = pickRelevantItems(con.bullets, tToks, 2);
+        if (b.length) parts.push(b.join(" — "));
       }
       return parts.join(" ");
     };
 
     const descA = pickSideDesc(hitsA, termA);
-    const descB = pickSideDesc(hitsB, termB);
+    const descB = pickSideDesc(hitsB, searchTermB);
     if (descA) {
       lines.push(`📌 **أولاً — ${termA}:**`);
       lines.push(descA);
@@ -1765,8 +2142,8 @@ function synthesizeOfflineTutorAnswer(
         lines.push(s);
       }
       const bullets = mainConcept?.bullets?.length
-        ? pickRelevantItems(mainConcept.bullets, qTokens, 3)
-        : pickRelevantItems(mainSec.keyPoints, qTokens, 3);
+        ? pickRelevantItems(mainConcept.bullets, qTokens, 4)
+        : pickRelevantItems(mainSec.keyPoints, qTokens, 4);
       if (bullets.length > 0) {
         lines.push("");
         lines.push("🔑 **خطوات ونقاط مهمة من الدرس:**");
@@ -1782,7 +2159,7 @@ function synthesizeOfflineTutorAnswer(
     }
   }
 
-  // ==================== INTENT 10: PRACTICE / QUESTION BANK EXAMPLES ====================
+  // ==================== INTENT 10: PRACTICE EXAMPLES ====================
   else if (parsed.intent === "practice_example") {
     const qs = topQuestions.slice(0, 3);
     if (qs.length > 0) {
@@ -1796,7 +2173,7 @@ function synthesizeOfflineTutorAnswer(
       });
     } else if (topSections[0]) {
       lines.push("💡 **أهم النقاط المتوقعة في الامتحان من الدرس:**");
-      for (const p of pickRelevantItems(topSections[0].keyPoints, qTokens, 4)) {
+      for (const p of pickRelevantItems(topSections[0].keyPoints, qTokens, 5)) {
         lines.push(`• ${p}`);
       }
     }
@@ -1816,7 +2193,7 @@ function synthesizeOfflineTutorAnswer(
       lines.push(`• **التعريف (${mainTerm.term || mainTerm.title}):** ${mainTerm.excerptAr}`);
     }
     if (mainSec) {
-      const pts = pickRelevantItems(mainSec.keyPoints, qTokens, 4);
+      const pts = pickRelevantItems(mainSec.keyPoints, qTokens, 5);
       if (pts.length > 0) {
         for (const p of pts) lines.push(`• ${p}`);
       } else {
@@ -1826,7 +2203,7 @@ function synthesizeOfflineTutorAnswer(
       }
     }
     if (mainConcept?.bullets?.length) {
-      const extras = pickRelevantItems(mainConcept.bullets, qTokens, 3);
+      const extras = pickRelevantItems(mainConcept.bullets, qTokens, 4);
       if (extras.length > 0) {
         lines.push("");
         lines.push("📌 **تفاصيل مهمة من الشرح:**");
@@ -1835,7 +2212,7 @@ function synthesizeOfflineTutorAnswer(
     }
   }
 
-  // ==================== INTENT 12: DEFINE / GENERAL (LESSON-FIRST TEACHING!) ====================
+  // ==================== INTENT 12: DEFINE / GENERAL (LESSON-FIRST!) ====================
   else {
     const bestLessonScore = tiered.lessons[0]?.score || 0;
     const bestConceptScore = tiered.concepts[0]?.score || 0;
@@ -1843,9 +2220,9 @@ function synthesizeOfflineTutorAnswer(
     const bestTermScore = tiered.terms[0]?.score || 0;
     const bestQuestionScore = tiered.questions[0]?.score || 0;
 
-    // If user typed a lesson's exact title (e.g. "المواطنة والانتماء" or "Higher derivatives of a function")
     if (
       topLessons[0] &&
+      !parsed.isListQuestion &&
       bestLessonScore > bestConceptScore * 1.15 &&
       bestLessonScore > bestTermScore * 1.1 &&
       parsed.intent === "general"
@@ -1863,7 +2240,8 @@ function synthesizeOfflineTutorAnswer(
         : conceptParentSec || topSections[0];
     const mainTerm =
       topTerms[0] &&
-      (parsed.intent === "define" || bestTermScore >= Math.max(bestConceptScore, bestSectionScore) * 0.62)
+      (parsed.intent === "define" ||
+        bestTermScore >= Math.max(bestConceptScore, bestSectionScore) * 0.62)
         ? topTerms[0]
         : undefined;
 
@@ -1894,9 +2272,10 @@ function synthesizeOfflineTutorAnswer(
       lines.push("");
     }
 
-    // Pull exact matching NotebookLM concept bullets (unlocks every experiment, rule, formula, & detail!)
+    // Show richer structured bullets (up to 6 for list questions like أنواع/شروط/خصائص/أسباب!)
+    const maxBullets = parsed.isListQuestion ? 6 : 4;
     if (mainConcept && (mainConcept.bullets?.length || 0) > 0) {
-      const matchedBullets = pickRelevantItems(mainConcept.bullets, qTokens, 4);
+      const matchedBullets = pickRelevantItems(mainConcept.bullets, qTokens, maxBullets);
       if (matchedBullets.length > 0) {
         lines.push(
           `📌 **تفاصيل النقطة من الدرس${mainConcept.title ? ` (${mainConcept.title})` : ""}:**`
@@ -1905,7 +2284,7 @@ function synthesizeOfflineTutorAnswer(
         lines.push("");
       }
     } else if (mainSec && (mainSec.keyPoints?.length || 0) > 0) {
-      const pts = pickRelevantItems(mainSec.keyPoints, qTokens, 4);
+      const pts = pickRelevantItems(mainSec.keyPoints, qTokens, maxBullets);
       if (pts.length > 0) {
         lines.push("🔑 **أهم النقاط اللي تفهمها وتحفظها:**");
         for (const p of pts) lines.push(`• ${p}`);
@@ -1913,11 +2292,10 @@ function synthesizeOfflineTutorAnswer(
       }
     }
 
-    // Include matching table rows if the matched concept/section has a relevant table
     const relTable = pickRelevantTableRows(
       [...(mainConcept ? [mainConcept] : []), ...(mainSec ? [mainSec] : [])],
       qTokens,
-      4
+      parsed.isListQuestion ? 6 : 4
     );
     if (relTable && relTable.rows.length > 0) {
       lines.push("📋 **من جدول الدرس:**");
@@ -1925,7 +2303,6 @@ function synthesizeOfflineTutorAnswer(
       lines.push("");
     }
 
-    // Include commands / formulas if present
     const cmdLines = formatCommandsSection(
       [...(mainConcept ? [mainConcept] : []), ...(mainSec ? [mainSec] : [])],
       qTokens,
@@ -1936,13 +2313,12 @@ function synthesizeOfflineTutorAnswer(
       lines.push("");
     }
 
-    // Add 1 focused Question Bank example ONLY if strongly relevant to this exact query
     const strongLessonScore = Math.max(bestConceptScore, bestSectionScore, bestTermScore);
     const relQ = topQuestions[0];
     if (
       relQ &&
       (lines.length === 0 ||
-        (bestQuestionScore >= strongLessonScore * 0.58 &&
+        (bestQuestionScore >= strongLessonScore * 0.6 &&
           (tiered.questions[0]?.matchedTerms || 0) >= Math.min(2, qTokens.length)))
     ) {
       lines.push("🎯 **مثال من بنك الأسئلة على النقطة دي:**");
@@ -1986,6 +2362,7 @@ function synthesizeOfflineTutorAnswer(
   return {
     answer: lines.join("\n").replace(/\n{3,}/g, "\n\n").trim(),
     sources: dedupedSources,
+    bestScore: tiered.bestScore,
   };
 }
 
@@ -2004,6 +2381,7 @@ export function runTutorQueryOnIndex(
   sources: ClientTutorSource[];
   resolvedTopic?: string;
   intent: TutorIntent;
+  bestScore: number;
 } {
   const parsed = parseUserQuery(params.question, {
     previousTopic: params.previousTopic,
@@ -2043,27 +2421,100 @@ export async function runClientTutorQuery({
   sources: ClientTutorSource[];
   resolvedTopic?: string;
 }> {
-  const index = await loadIndex(basePath);
   const parsed = parseUserQuery(question, {
     previousTopic,
     hasCurrentLesson: Boolean(currentLessonId),
   });
 
-  const offline = synthesizeOfflineTutorAnswer(parsed, index, {
-    subjectId,
-    track,
-    currentLessonId,
-    currentUnitId,
-  });
-  if (offline.sources.length === 0) {
-    return { mode: "offline", answer: offline.answer, sources: [] };
+  // Fast LRU cache lookup for offline queries (< 0.1ms!)
+  const cacheKey = `${subjectId || ""}|${track || ""}|${currentLessonId || ""}|${previousTopic || ""}|${question.trim()}`;
+  if (!apiKey?.trim()) {
+    const hit = queryCache.get(cacheKey);
+    if (hit) {
+      return { mode: "offline", ...hit };
+    }
   }
 
+  const preferredSubject = parsed.subjectHint || subjectId;
+  let winningIndex: LoadedCurriculumIndex | null = null;
+  let offline: {
+    answer: string;
+    sources: ClientTutorSource[];
+    resolvedTopic?: string;
+    bestScore: number;
+  } = {
+    answer: "",
+    sources: [],
+    bestScore: 0,
+  };
+
+  // Fast path: query ONLY the single active/mentioned subject shard (~100-310 KB gzipped, usually already prefetched!)
+  if (preferredSubject && INDEXED_SUBJECT_SET.has(preferredSubject)) {
+    const shard = await loadSubjectShard(basePath, preferredSubject);
+    if (shard) {
+      winningIndex = shard;
+      offline = synthesizeOfflineTutorAnswer(parsed, shard, {
+        subjectId: preferredSubject,
+        track,
+        currentLessonId:
+          !parsed.subjectHint || parsed.subjectHint === subjectId
+            ? currentLessonId
+            : undefined,
+        currentUnitId:
+          !parsed.subjectHint || parsed.subjectHint === subjectId
+            ? currentUnitId
+            : undefined,
+      });
+    }
+  }
+
+  // Automatic cross-subject fallback if active subject had no strong match (e.g. student on Physics asking an Arabic question)
+  if (offline.sources.length === 0 || (!parsed.subjectHint && offline.bestScore < 18)) {
+    const candidateSubjects = getSubjectsForTrack(track).filter(
+      (sid) => sid !== preferredSubject
+    );
+    const loadedShards = (
+      await Promise.all(candidateSubjects.map((sid) => loadSubjectShard(basePath, sid)))
+    ).filter((x): x is LoadedCurriculumIndex => x !== null);
+
+    for (const shard of loadedShards) {
+      const alt = synthesizeOfflineTutorAnswer(parsed, shard, {
+        subjectId: undefined,
+        track,
+      });
+      if (alt.sources.length > 0 && alt.bestScore > offline.bestScore) {
+        offline = alt;
+        winningIndex = shard;
+      }
+    }
+  }
+
+  if (offline.sources.length === 0) {
+    return {
+      mode: "offline",
+      answer:
+        offline.answer ||
+        `ملقتش شرح مطابق مباشرة لسؤالك ("${parsed.raw}") جوه كتب المنهج الحالية.\n\nجرّب تكتب اسم الدرس أو المصطلح زي ما هو في الكتاب.`,
+      sources: [],
+    };
+  }
+
+  // Save offline result in LRU cache
+  if (queryCache.size >= 80) {
+    const firstKey = queryCache.keys().next().value;
+    if (firstKey) queryCache.delete(firstKey);
+  }
+  queryCache.set(cacheKey, {
+    answer: offline.answer,
+    sources: offline.sources,
+    resolvedTopic: offline.resolvedTopic,
+  });
+
   // Optional direct browser Gemini API call if user provided their own free key
-  if (apiKey && apiKey.trim()) {
+  if (apiKey && apiKey.trim() && winningIndex) {
     try {
-      const effSubject = subjectId || parsed.subjectHint;
-      const tiered = searchTiered(index, parsed.cleanQuery, {
+      const effSubject = offline.sources[0]?.subjectId || preferredSubject;
+      const tiered = searchTiered(winningIndex, parsed.cleanQuery, {
         subjectId: effSubject,
         track,
         unitHint: parsed.unitHint,
@@ -2073,7 +2524,6 @@ export async function runClientTutorQuery({
         intent: parsed.intent,
       });
 
-      // Build rich lesson-first context (lessons, sections, concepts, terms, questions)
       const richDocs: ClientSearchDoc[] = [];
       const seenIds = new Set<string>();
       const pushDoc = (d?: ClientSearchDoc) => {
@@ -2083,15 +2533,19 @@ export async function runClientTutorQuery({
       };
 
       if (parsed.intent === "explain_lesson") {
-        const targetLesson = resolveTargetLesson(index, parsed, tiered, {
-          subjectId,
+        const targetLesson = resolveTargetLesson(winningIndex, parsed, tiered, {
+          subjectId: effSubject,
           track,
           currentLessonId,
           currentUnitId,
         });
         if (targetLesson?.lessonId) {
           pushDoc(targetLesson);
-          for (const s of (index.sectionsByLesson.get(`${targetLesson.subjectId}::${targetLesson.lessonId}`) || []).slice(0, 5)) {
+          for (const s of (
+            winningIndex.sectionsByLesson.get(
+              `${targetLesson.subjectId}::${targetLesson.lessonId}`
+            ) || []
+          ).slice(0, 5)) {
             pushDoc(s);
           }
         }
@@ -2173,7 +2627,7 @@ export async function runClientTutorQuery({
         }
       }
     } catch {
-      // Fall back cleanly to our trained offline synthesizer
+      // Fall back cleanly to offline synthesizer
     }
   }
 
