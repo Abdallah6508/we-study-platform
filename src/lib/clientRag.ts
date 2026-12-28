@@ -126,6 +126,7 @@ const STOPWORDS = new Set([
   "في", "من", "على", "الى", "إلى", "عن", "مع", "هل", "ما", "ماذا", "كيف",
   "لماذا", "ليه", "ايه", "إيه", "هو", "هي", "هم", "ده", "دي", "دول", "اللي",
   "الذي", "التي", "او", "أو", "و", "ان", "أن", "إن", "كان", "تكون", "يكون",
+  "ال", "الـ", "وال", "والـ",
   "عشان", "علشان", "يعني", "بسيط", "بسيطة", "ببساطة", "ببساطه", "اشرح", "اشرحلي",
   "اشرحها", "اشرحهالي", "شرح", "قولي", "ممكن", "عايز", "اعرف", "الفرق", "بين",
   "تعريف", "معنى", "معني", "قارن", "سؤال", "السؤال", "اجابة", "اجابه", "الاجابة",
@@ -157,10 +158,21 @@ const BILINGUAL_EXPANSIONS: [string, string[]][] = [
   ["بروكسي", ["proxy", "server"]],
   ["تشفير متماثل", ["symmetric", "encryption", "aes", "des", "3des"]],
   ["تشفير غير متماثل", ["asymmetric", "encryption", "rsa", "public", "private"]],
-  ["تشفير", ["encryption", "cryptography", "cipher", "aes", "rsa"]],
+  ["تشفير", ["encryption", "cryptography", "cipher", "plaintext", "ciphertext", "decryption"]],
+  ["encryption", ["تشفير", "cryptography", "plaintext", "ciphertext", "decryption", "cipher"]],
   ["فك التشفير", ["decryption", "ciphertext", "plaintext"]],
   ["توقيع رقمي", ["digital", "signature", "pki", "certificate"]],
-  ["تجزئه", ["hash", "hashing", "sha", "md5", "integrity"]],
+  ["تجزئه", ["hash", "hashing", "message", "digest", "one-way", "sha", "md5", "integrity"]],
+  ["hashing", ["hash", "message", "digest", "one-way", "تجزئه", "sha", "md5", "integrity"]],
+  ["hash", ["hashing", "message", "digest", "one-way", "تجزئه", "sha", "md5", "integrity"]],
+  ["symmetric", ["متماثل", "secret-key", "aes", "des", "3des"]],
+  ["asymmetric", ["غير متماثل", "public-key", "rsa", "private"]],
+  ["infosec", ["information", "security", "امن المعلومات", "cia"]],
+  ["cybersecurity", ["امن سيبراني", "cyber", "digital"]],
+  ["telnet", ["tcp", "23", "plain", "unencrypted"]],
+  ["ssh", ["secure", "shell", "tcp", "22", "encrypted"]],
+  ["tacacs", ["tcp", "49", "separates", "entire"]],
+  ["radius", ["udp", "1645", "1812", "merges"]],
   ["برامج خبيثه", ["malware", "virus", "worm", "trojan", "ransomware", "spyware"]],
   ["برمجيات خبيثه", ["malware", "ransomware", "spyware", "trojan", "worm"]],
   ["فيروس", ["virus", "malware"]],
@@ -1129,28 +1141,42 @@ function parseUserQuery(
   }
 
   // 3. Compare intent
+  const cleanCompareTerm = (s: string): string =>
+    s
+      .trim()
+      .replace(/^(?:وبين|بين|عن)\s+/i, "")
+      .replace(/^(?:والـ|الـ|وال|ال)\s+(?=[A-Za-z0-9])/i, "")
+      .replace(/^(?:و)\s+(?=[A-Za-z0-9])/i, "")
+      .replace(/[؟?!.,،؛:]+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
   const comparePatterns = [
-    /(?:الفرق\s+(?:ما\s+)?بين|قارن\s+بين|مقارن[هة]\s+بين)\s+(.+?)\s+(?:وبين\s+|مقابل\s+|ضد\s+|و(?=\s|ال|[أإآا-يa-zA-Z]))\s*(.+?)(?:[؟?!.]|$)/i,
+    /(?:الفرق\s+(?:ما\s+)?بين|قارن\s+بين|مقارن[هة]\s+بين)\s+(.+?)\s+(?:وبين\s+|مقابل\s+|ضد\s+|والـ\s+|وال\s+|و(?=\s|ال|[أإآا-يa-zA-Z]))\s*(.+?)(?:[؟?!.]|$)/i,
     /(?:compare(?:\s+between)?|difference\s+between)\s+(.+?)\s+(?:and|vs\.?|versus)\s+(.+?)(?:[؟?!.]|$)/i,
     /(.+?)\s+(?:vs\.?|versus)\s+(.+?)(?:[؟?!.]|$)/i,
   ];
   for (const re of comparePatterns) {
     const m = trimmed.match(re);
-    if (m && m[1].trim().length >= 2 && m[2].trim().length >= 2) {
-      return {
-        raw: trimmed,
-        cleanQuery: effectiveQuery,
-        intent: "compare",
-        isListQuestion: false,
-        isFactoidQuestion: false,
-        ...baseFlags,
-        unitHint,
-        lessonHint,
-        subjectHint,
-        refersToCurrentLesson: false,
-        compareTerms: [m[1].trim(), m[2].trim()],
-        isFollowUp: false,
-      };
+    if (m) {
+      const tA = cleanCompareTerm(m[1]);
+      const tB = cleanCompareTerm(m[2]);
+      if (tA.length >= 2 && tB.length >= 2) {
+        return {
+          raw: trimmed,
+          cleanQuery: `${tA} ${tB}`,
+          intent: "compare",
+          isListQuestion: false,
+          isFactoidQuestion: false,
+          ...baseFlags,
+          unitHint,
+          lessonHint,
+          subjectHint,
+          refersToCurrentLesson: false,
+          compareTerms: [tA, tB],
+          isFollowUp: false,
+        };
+      }
     }
   }
 
@@ -1806,6 +1832,143 @@ function pickRelevantItems(
     .map((x) => x.item);
 }
 
+function isComparisonRowFact(doc: ClientSearchDoc): boolean {
+  if (doc.sourceType !== "atomic_fact") return false;
+  const body = `${doc.excerptAr || ""} ${doc.excerptEn || ""}`.trim();
+  // Serialized multi-column comparison table rows have the shape: "ColA: valA | ColB: valB"
+  return /\s\|\s/.test(body) && /^[^|]{2,48}:\s.+?\s\|\s[^|]{2,48}:\s/.test(body);
+}
+
+function getDistinctiveTokensForSide(
+  term: string,
+  otherTerm: string,
+  index: LoadedCurriculumIndex
+): { raw: string[]; expanded: string[] } {
+  const rawSelf = Array.from(new Set(tokenize(term, false))).filter(
+    (t) => t.length >= 2 && !GENERIC_FRAMING_TOKENS.has(t)
+  );
+  const rawOther = new Set(tokenize(otherTerm, false));
+  const distRaw = rawSelf.filter((t) => !rawOther.has(t));
+  const baseRaw = distRaw.length > 0 ? distRaw : rawSelf;
+
+  const expSelf = Array.from(new Set(tokenize(term, true, index.synonyms))).filter(
+    (t) => t.length >= 2 && !GENERIC_FRAMING_TOKENS.has(t)
+  );
+  const expOther = new Set(tokenize(otherTerm, true, index.synonyms));
+  const distExp = expSelf.filter((t) => !expOther.has(t) || baseRaw.includes(t));
+
+  return {
+    raw: baseRaw,
+    expanded: distExp.length > 0 ? distExp : expSelf,
+  };
+}
+
+function scoreLabelMatchForSide(
+  label: string,
+  sideTokens: { raw: string[]; expanded: string[] }
+): number {
+  const norm = normalizeText(label).trim();
+  if (!norm) return 0;
+  const labelToks = new Set(tokenize(label, false));
+  let score = 0;
+  for (const rt of sideTokens.raw) {
+    if (labelToks.has(rt)) score += 3.5;
+    else if (rt.length >= 3 && norm.includes(rt)) score += 2.2;
+  }
+  for (const et of sideTokens.expanded) {
+    if (sideTokens.raw.includes(et)) continue;
+    if (labelToks.has(et)) score += 1.4;
+    else if (et.length >= 4 && norm.includes(et)) score += 0.8;
+  }
+  return score;
+}
+
+/**
+ * Finds a textbook table ONLY if it genuinely compares BOTH termA and termB:
+ *   1) Two distinct column headers match termA vs termB (e.g., | Aspect | Telnet | SSH |), OR
+ *   2) Two distinct rows match termA vs termB in their first column (e.g., Static NAT vs Dynamic NAT).
+ * Returns null if no table explicitly compares both terms (never bleeds in an unrelated table!).
+ */
+function pickComparisonTableForPair(
+  docs: ClientSearchDoc[],
+  termA: string,
+  termB: string,
+  index: LoadedCurriculumIndex,
+  maxRows = 6
+): { headers: string[]; rows: string[][] } | null {
+  const tokA = getDistinctiveTokensForSide(termA, termB, index);
+  const tokB = getDistinctiveTokensForSide(termB, termA, index);
+  if (tokA.raw.length === 0 || tokB.raw.length === 0) return null;
+
+  let bestTable: { headers: string[]; rows: string[][]; score: number } | null = null;
+  const seenTables = new Set<string>();
+
+  for (const d of docs) {
+    for (const tbl of d.tables || []) {
+      if (!tbl || tbl.rows.length === 0) continue;
+      const sig = `${tbl.headers.join("|")}::${tbl.rows.length}`;
+      if (seenTables.has(sig)) continue;
+      seenTables.add(sig);
+
+      // Case 1: Column-wise comparison table (headers[1..] represent the compared items)
+      if (tbl.headers.length >= 3) {
+        let bestColA = { idx: -1, sc: 0 };
+        let bestColB = { idx: -1, sc: 0 };
+        for (let ci = 1; ci < tbl.headers.length; ci++) {
+          const h = tbl.headers[ci];
+          const sA = scoreLabelMatchForSide(h, tokA);
+          const sB = scoreLabelMatchForSide(h, tokB);
+          if (sA >= 2.0 && sA > sB && sA > bestColA.sc) {
+            bestColA = { idx: ci, sc: sA };
+          }
+          if (sB >= 2.0 && sB > sA && sB > bestColB.sc) {
+            bestColB = { idx: ci, sc: sB };
+          }
+        }
+        if (bestColA.idx !== -1 && bestColB.idx !== -1 && bestColA.idx !== bestColB.idx) {
+          const totalScore = bestColA.sc + bestColB.sc + 10;
+          if (!bestTable || totalScore > bestTable.score) {
+            const headers = [tbl.headers[0], tbl.headers[bestColA.idx], tbl.headers[bestColB.idx]];
+            const rows = tbl.rows
+              .slice(0, maxRows)
+              .map((r) => [r[0] || "", r[bestColA.idx] || "", r[bestColB.idx] || ""]);
+            bestTable = { headers, rows, score: totalScore };
+          }
+          continue;
+        }
+      }
+
+      // Case 2: Row-wise table where row[0] names each concept (pick ONLY the 2 rows matching A and B!)
+      let bestRowA: { row: string[]; sc: number; idx: number } | null = null;
+      let bestRowB: { row: string[]; sc: number; idx: number } | null = null;
+      for (let ri = 0; ri < tbl.rows.length; ri++) {
+        const row = tbl.rows[ri];
+        const label = row[0] || "";
+        const sA = scoreLabelMatchForSide(label, tokA);
+        const sB = scoreLabelMatchForSide(label, tokB);
+        if (sA >= 2.2 && sA > sB && (!bestRowA || sA > bestRowA.sc)) {
+          bestRowA = { row, sc: sA, idx: ri };
+        }
+        if (sB >= 2.2 && sB > sA && (!bestRowB || sB > bestRowB.sc)) {
+          bestRowB = { row, sc: sB, idx: ri };
+        }
+      }
+      if (bestRowA && bestRowB && bestRowA.idx !== bestRowB.idx) {
+        const totalScore = bestRowA.sc + bestRowB.sc + 4;
+        if (!bestTable || totalScore > bestTable.score) {
+          bestTable = {
+            headers: tbl.headers,
+            rows: [bestRowA.row, bestRowB.row],
+            score: totalScore,
+          };
+        }
+      }
+    }
+  }
+
+  return bestTable ? { headers: bestTable.headers, rows: bestTable.rows } : null;
+}
+
 function pickRelevantTableRows(
   docs: ClientSearchDoc[],
   queryTokens: string[],
@@ -2357,6 +2520,7 @@ function synthesizeOfflineTutorAnswer(
   const topLessons = tiered.lessons.map((x) => x.doc);
 
   const lines: string[] = [];
+  const compareSourceDocs: ClientSearchDoc[] = [];
 
   // ==================== INTENT 6: WHY QUESTION ====================
   if (parsed.intent === "why_question") {
@@ -2460,25 +2624,22 @@ function synthesizeOfflineTutorAnswer(
   // ==================== INTENT 8: COMPARE ====================
   else if (parsed.intent === "compare" && parsed.compareTerms) {
     const [termA, rawTermB] = parsed.compareTerms;
-    // If termB is a short modifier ("المستمر", "الخافض", "النشط"), carry over the shared noun stem from termA!
-    const wordsA = termA.split(/\s+/).filter(Boolean);
-    const wordsB = rawTermB.split(/\s+/).filter(Boolean);
-    const searchTermB =
-      wordsB.length <= 2 && wordsA.length >= 2
-        ? `${wordsA.slice(0, -1).join(" ")} ${rawTermB}`
-        : rawTermB;
+    // Only carry over shared Arabic noun stem when termA has 2+ Arabic words and rawTermB is a 1-word Arabic modifier
+    // (e.g. "المحول الرافع" و "الخافض", "المضارع التام البسيط" و "المستمر", "الاستطلاع السلبي" و "النشط")
+    const wordsA = termA.split(/\s+/).filter((w) => w && !STOPWORDS.has(normalizeText(w)));
+    const wordsB = rawTermB.split(/\s+/).filter((w) => w && !STOPWORDS.has(normalizeText(w)));
+    const isArabicModifierCarry =
+      wordsB.length === 1 &&
+      wordsA.length >= 2 &&
+      /^[\u0621-\u064A]+$/.test(wordsB[0]) &&
+      wordsA.every((w) => /^[\u0621-\u064A]+$/.test(w));
+    const searchTermB = isArabicModifierCarry
+      ? `${wordsA.slice(0, -1).join(" ")} ${rawTermB}`
+      : rawTermB;
     const termB = rawTermB;
 
-    const compareQ = topQuestions.find(
-      (q) =>
-        /compare|difference|الفرق|قارن/i.test(q.qPrompt || "") &&
-        tokenize(`${q.qPrompt} ${q.qAnswer} ${q.excerptAr}`, false).some((t) =>
-          tokenize(termA, true).includes(t)
-        ) &&
-        tokenize(`${q.qPrompt} ${q.qAnswer} ${q.excerptAr}`, false).some((t) =>
-          tokenize(searchTermB, true).includes(t)
-        )
-    );
+    const tokA = getDistinctiveTokensForSide(termA, searchTermB, index);
+    const tokB = getDistinctiveTokensForSide(searchTermB, termA, index);
 
     const hitsA = searchTiered(index, termA, {
       subjectId: effSubject,
@@ -2495,56 +2656,247 @@ function synthesizeOfflineTutorAnswer(
       onlyTypes: ["key_term", "atomic_fact", "lesson_concept", "lesson_section"],
     });
 
+    // Cross-side lesson & unit affinity: prefer definitions from the SAME lesson/unit where BOTH concepts are taught!
+    const collectScopeSets = (res: TieredSearchResults) => {
+      const lessons = new Set<string>();
+      const units = new Set<string>();
+      for (const sd of [...res.terms, ...res.facts, ...res.concepts, ...res.sections]) {
+        if (isComparisonRowFact(sd.doc)) continue;
+        if (sd.doc.lessonId) lessons.add(`${sd.doc.subjectId}::${sd.doc.lessonId}`);
+        units.add(`${sd.doc.subjectId}::${sd.doc.unitNumber}`);
+      }
+      return { lessons, units };
+    };
+    const scopeA = collectScopeSets(hitsA);
+    const scopeB = collectScopeSets(hitsB);
+    const sharedLessons = new Set(
+      Array.from(scopeA.lessons).filter((l) => scopeB.lessons.has(l))
+    );
+    const sharedUnits = new Set(
+      Array.from(scopeA.units).filter((u) => scopeB.units.has(u))
+    );
+
+    // Build candidate pool for strict dual-term comparison table lookup
+    const tableSearchPool: ClientSearchDoc[] = [];
+    const seenTblDocIds = new Set<string>();
+    const pushTblDoc = (d?: ClientSearchDoc) => {
+      if (!d || seenTblDocIds.has(d.id)) return;
+      seenTblDocIds.add(d.id);
+      tableSearchPool.push(d);
+    };
+    // Prioritize concepts & sections from shared lessons first, then top combined hits
+    for (const lKey of sharedLessons) {
+      for (const c of index.conceptsByLesson.get(lKey) || []) pushTblDoc(c);
+      for (const s of index.sectionsByLesson.get(lKey) || []) pushTblDoc(s);
+    }
+    for (const d of [...topConcepts.slice(0, 4), ...topSections.slice(0, 4)]) pushTblDoc(d);
+    for (const sd of [...hitsA.concepts.slice(0, 3), ...hitsB.concepts.slice(0, 3), ...hitsA.sections.slice(0, 2), ...hitsB.sections.slice(0, 2)]) {
+      pushTblDoc(sd.doc);
+    }
+
+    const cmpTable = pickComparisonTableForPair(
+      tableSearchPool,
+      termA,
+      searchTermB,
+      index,
+      6
+    );
+
+    // Strict exam comparison question: BOTH termA and termB MUST appear in the question's PROMPT itself!
+    const questionCandidates: ClientSearchDoc[] = [...topQuestions];
+    for (const lKey of sharedLessons) {
+      for (const q of index.questionsByLesson.get(lKey) || []) {
+        if (!questionCandidates.some((x) => x.id === q.id)) {
+          questionCandidates.push(q);
+        }
+      }
+    }
+    const compareQ = questionCandidates.find((q) => {
+      if (q.qType === "match" || !q.qPrompt) return false;
+      if (!/compare|difference|vs\.?|versus|الفرق|قارن|مقارن/i.test(q.qPrompt)) return false;
+      const pScoreA = scoreLabelMatchForSide(q.qPrompt, tokA);
+      const pScoreB = scoreLabelMatchForSide(q.qPrompt, tokB);
+      return pScoreA >= 2.0 && pScoreB >= 2.0;
+    });
+
+    const pickSideExplanation = (
+      res: TieredSearchResults,
+      sideTerm: string,
+      sideTokens: { raw: string[]; expanded: string[] },
+      otherTokens: { raw: string[]; expanded: string[] }
+    ): { text: string; refLabel: string; sourceDoc?: ClientSearchDoc } => {
+      const sideRawToks = Array.from(new Set(tokenize(sideTerm, false)));
+      const sideExpToks = Array.from(
+        new Set([...sideTokens.expanded, ...tokenize(sideTerm, true, index.synonyms)])
+      );
+      const sideWeights = buildTokenWeights(sideExpToks, sideRawToks, index);
+
+      const rankCandidates = (list: ScoredDoc[]) =>
+        list
+          .filter((sd) => !isComparisonRowFact(sd.doc))
+          .map((sd) => {
+            const d = sd.doc;
+            let adj = sd.score;
+            const lKey = d.lessonId ? `${d.subjectId}::${d.lessonId}` : "";
+            const uKey = `${d.subjectId}::${d.unitNumber}`;
+            if (lKey && sharedLessons.has(lKey)) adj *= 2.35;
+            else if (sharedUnits.has(uKey)) adj *= 1.45;
+
+            const ownLabel = d.term || d.title || "";
+            const selfTitleScore = scoreLabelMatchForSide(ownLabel, sideTokens);
+            const otherTitleScore = scoreLabelMatchForSide(ownLabel, otherTokens);
+            // Penalize subtype key_terms that introduce an unasked specific modifier (e.g. "Symmetric Encryption" when user asked general "encryption")
+            const labelCoreToks = Array.from(new Set(tokenize(ownLabel, false))).filter(
+              (t) => t.length >= 2 && !WEAK_TITLE_TOKENS.has(t)
+            );
+            const unaskedLabelToks = labelCoreToks.filter(
+              (t) => !sideTokens.expanded.includes(t) && !sideTokens.raw.includes(t)
+            );
+            const isSubtypeMismatch =
+              d.sourceType === "key_term" &&
+              sideTokens.raw.length === 1 &&
+              unaskedLabelToks.length >= 1 &&
+              !sideTokens.expanded.some((et) => unaskedLabelToks.includes(et));
+
+            if (selfTitleScore >= 2.2) {
+              adj *= 1 + selfTitleScore * (isSubtypeMismatch ? 0.12 : 0.45);
+            }
+            // Demote docs whose title is specifically about the OTHER side
+            if (otherTitleScore > selfTitleScore + 1.5 && selfTitleScore < 2.0) adj *= 0.35;
+            // Prefer exact textbook key_terms over secondary mentions, unless it's a narrower unasked subtype
+            if (d.sourceType === "key_term" && selfTitleScore >= 2.0 && !isSubtypeMismatch) {
+              adj *= 1.5;
+            }
+            if (isSubtypeMismatch) adj *= 0.45;
+            return { doc: d, adj, selfTitleScore, isSubtypeMismatch };
+          })
+          .sort((a, b) => b.adj - a.adj);
+
+      const rankedTerms = rankCandidates(res.terms);
+      const rankedFacts = rankCandidates(res.facts);
+      const rankedSections = rankCandidates(res.sections);
+      const rankedConcepts = rankCandidates(res.concepts);
+
+      const bestTerm = rankedTerms[0];
+      const bestFact = rankedFacts[0];
+      const bestSec = rankedSections[0];
+      const bestCon = rankedConcepts[0];
+
+      const fmtRef = (d?: ClientSearchDoc): string => {
+        if (!d) return "";
+        const parts: string[] = [];
+        if (d.unitNumber) parts.push(`Unit ${d.unitNumber}`);
+        if (d.page) parts.push(`ص ${d.page}`);
+        return parts.length > 0 ? ` *(${parts.join(" • ")})*` : "";
+      };
+
+      const sideParts: string[] = [];
+      const sideDeduper = new SemanticDeduper();
+      let primaryDoc: ClientSearchDoc | undefined;
+
+      // 1. Direct matching Key Term (gives crisp Egyptian-Arabic definition!) — skip unasked narrower subtypes!
+      if (bestTerm && bestTerm.selfTitleScore >= 2.0 && !bestTerm.isSubtypeMismatch) {
+        const defText = bestTerm.doc.excerptAr || bestTerm.doc.excerptEn || "";
+        if (defText) {
+          const termLabel = bestTerm.doc.term ? `**${bestTerm.doc.term}:** ` : "";
+          sideParts.push(`${termLabel}${defText}`);
+          sideDeduper.remember(defText);
+          primaryDoc = bestTerm.doc;
+        }
+      }
+
+      // 2. Direct matching Atomic Fact (non-table-row!) if its title directly names this concept
+      if (
+        bestFact &&
+        bestFact.selfTitleScore >= 2.5 &&
+        (!bestTerm || bestFact.adj >= bestTerm.adj * 0.8)
+      ) {
+        const fBody = bestFact.doc.excerptAr || bestFact.doc.excerptEn || "";
+        if (fBody && !sideDeduper.isDuplicate(fBody, 0.55)) {
+          sideParts.push(`**${bestFact.doc.title}:** ${fBody}`);
+          sideDeduper.remember(fBody);
+          if (!primaryDoc) primaryDoc = bestFact.doc;
+        }
+      }
+
+      // 3. Parent or best Lesson Section Arabic explanation + focused key points
+      const parentSec = primaryDoc?.sectionId
+        ? index.sectionById.get(primaryDoc.sectionId)
+        : bestCon?.doc.sectionId
+          ? index.sectionById.get(bestCon.doc.sectionId)
+          : undefined;
+      const targetSec =
+        bestSec && (!parentSec || bestSec.adj >= (bestCon?.adj || 0) * 0.9)
+          ? bestSec.doc
+          : parentSec || bestSec?.doc;
+
+      if (targetSec) {
+        const sents = pickRelevantSentences(
+          targetSec.excerptAr,
+          sideExpToks,
+          sideParts.length > 0 ? 1 : 2,
+          sideWeights,
+          true
+        ).filter((s) => !sideDeduper.isDuplicate(s, 0.52));
+
+        if (sents.length > 0) {
+          sideParts.push(sents.join(" "));
+          sideDeduper.rememberAll(sents);
+          if (!primaryDoc) primaryDoc = targetSec;
+        }
+
+        // Add up to 2 crisp bullet points specifically explaining this side (especially if no table matched)
+        const maxExtraPts = cmpTable ? 1 : 2;
+        const pts = pickRelevantItems(
+          targetSec.keyPoints,
+          sideExpToks,
+          maxExtraPts,
+          sideWeights,
+          true
+        ).filter((p) => !sideDeduper.isDuplicate(p, 0.52));
+        for (const p of pts) {
+          sideParts.push(`• ${p}`);
+          sideDeduper.remember(p);
+        }
+      }
+
+      // 4. Fallback to best Concept bullets if still empty
+      if (sideParts.length === 0 && bestCon?.doc.bullets?.length) {
+        const b = pickRelevantItems(bestCon.doc.bullets, sideExpToks, 2, sideWeights, true);
+        for (const item of b) sideParts.push(`• ${item}`);
+        primaryDoc = bestCon.doc;
+      }
+
+      return {
+        text: sideParts.join("\n").trim(),
+        refLabel: fmtRef(primaryDoc || targetSec),
+        sourceDoc: primaryDoc || targetSec,
+      };
+    };
+
+    const sideA = pickSideExplanation(hitsA, termA, tokA, tokB);
+    const sideB = pickSideExplanation(hitsB, searchTermB, tokB, tokA);
+
+    if (sideA.sourceDoc) compareSourceDocs.push(sideA.sourceDoc);
+    if (sideB.sourceDoc) compareSourceDocs.push(sideB.sourceDoc);
+
     lines.push(`⚖️ **الفرق بين (${termA}) و (${termB}) من الدروس:**`);
     lines.push("");
 
-    // Only pull a comparison table from the top-2 matched lesson sections/concepts so unrelated tables never bleed in!
-    const cmpTable = pickRelevantTableRows(
-      [...topConcepts.slice(0, 2), ...topSections.slice(0, 2)],
-      qTokens,
-      5
-    );
     if (cmpTable && cmpTable.rows.length > 0) {
       lines.push("📋 **نقاط المقارنة من جدول الدرس:**");
       lines.push(...formatTableLines(cmpTable));
       lines.push("");
     }
 
-    const pickSideDesc = (res: TieredSearchResults, term: string): string => {
-      const tToks = tokenize(term, true, index.synonyms);
-      if (res.terms[0] && res.terms[0].score >= Math.max(res.concepts[0]?.score || 0, res.facts[0]?.score || 0) * 0.85) {
-        return res.terms[0].doc.excerptAr || res.terms[0].doc.excerptEn || "";
-      }
-      if (res.facts[0] && res.facts[0].score >= (res.concepts[0]?.score || 0) * 0.9) {
-        const f = res.facts[0].doc;
-        return `**${f.title}:** ${f.excerptAr || f.excerptEn || ""}`;
-      }
-      const con = res.concepts[0]?.doc;
-      const sec =
-        (con?.sectionId ? index.sectionById.get(con.sectionId) : undefined) ||
-        res.sections[0]?.doc;
-      const parts: string[] = [];
-      if (sec) {
-        const sents = pickRelevantSentences(sec.excerptAr, tToks, 2);
-        if (sents.length) parts.push(sents.join(" "));
-      }
-      if (con?.bullets?.length && parts.length === 0) {
-        const b = pickRelevantItems(con.bullets, tToks, 2);
-        if (b.length) parts.push(b.join(" — "));
-      }
-      return parts.join(" ");
-    };
-
-    const descA = pickSideDesc(hitsA, termA);
-    const descB = pickSideDesc(hitsB, searchTermB);
-    if (descA) {
-      lines.push(`📌 **أولاً — ${termA}:**`);
-      lines.push(descA);
+    if (sideA.text) {
+      lines.push(`📌 **أولاً — ${termA}${sideA.refLabel}:**`);
+      lines.push(sideA.text);
       lines.push("");
     }
-    if (descB && descB !== descA) {
-      lines.push(`📌 **ثانياً — ${termB}:**`);
-      lines.push(descB);
+    if (sideB.text && sideB.text !== sideA.text) {
+      lines.push(`📌 **ثانياً — ${termB}${sideB.refLabel}:**`);
+      lines.push(sideB.text);
       lines.push("");
     }
 
@@ -2861,6 +3213,7 @@ function synthesizeOfflineTutorAnswer(
 
       const mainFact =
         topFacts[0] &&
+        !isComparisonRowFact(topFacts[0]) &&
         titleStrictlyMatchesQuery(topFacts[0].title || "", parsed.cleanQuery, qTokens, index)
           ? topFacts[0]
           : undefined;
@@ -3048,9 +3401,14 @@ function synthesizeOfflineTutorAnswer(
     }
   }
 
-  // Deduplicate clean clickable textbook sources (atomic facts & lesson sections first!)
+  // Deduplicate clean clickable textbook sources (compare sides & atomic facts & lesson sections first!)
   const navPool = [
-    ...topFacts.map((f) => (f.sectionId ? index.sectionById.get(f.sectionId) || f : f)),
+    ...compareSourceDocs.map((d) =>
+      d.sectionId ? index.sectionById.get(d.sectionId) || d : d
+    ),
+    ...topFacts
+      .filter((f) => !isComparisonRowFact(f))
+      .map((f) => (f.sectionId ? index.sectionById.get(f.sectionId) || f : f)),
     ...topConcepts.map((c) => (c.sectionId ? index.sectionById.get(c.sectionId) || c : c)),
     ...topSections,
     ...topLessons,
