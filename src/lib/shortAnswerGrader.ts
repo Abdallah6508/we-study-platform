@@ -21,6 +21,7 @@ const EN_STOP_WORDS = new Set([
   "all", "many", "much", "than", "so", "too", "often", "used", "using",
   "called", "known", "means", "mean", "refers", "refer", "stands", "stand",
   "because", "since", "therefore", "thus", "hence", "example", "like", "etc",
+  "one", "else", "someone", "anyone", "everyone", "something", "anything",
   "keep", "keeps", "kept", "make", "makes", "made", "help", "helps", "helped",
   "ensure", "ensures", "ensuring", "allow", "allows", "allowing",
   "provide", "provides", "providing", "stay", "stays", "become", "becomes",
@@ -613,10 +614,10 @@ function detectPolarityContradiction(
     const promptHasA = hasWord(promptTokens, a);
     const promptHasB = hasWord(promptTokens, b);
 
-    if (modelHasA && userHasB && (!userHasA || !promptHasB)) {
+    if (modelHasA && userHasB && (!userHasA || promptHasA)) {
       return true;
     }
-    if (modelHasB && userHasA && (!userHasB || !promptHasA)) {
+    if (modelHasB && userHasA && (!userHasB || promptHasB)) {
       return true;
     }
   }

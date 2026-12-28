@@ -2158,6 +2158,9 @@
       "type": "short",
       "promptEn": "Give reasons why asymmetric encryption is more secure.",
       "correctAnswer": "Because no one else can read the message without the private key.",
+      "acceptedAnswers": [
+        "It uses two keys: a public key to encrypt and a secret private key to decrypt."
+      ],
       "explanationAr": "التشفير غير المتماثل أكثر أماناً لأن الرسالة تُشفّر بالمفتاح العام ولا يمكن لأي شخص فك تشفيرها وقراءتها إلا من يملك المفتاح الخاص (Private Key).",
       "explanationEn": "Asymmetric encryption is more secure because messages encrypted with the public key can only be decrypted and read by the holder of the secret private key (p. 51).",
       "pageRef": 51
