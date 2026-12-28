@@ -395,21 +395,17 @@ ${p.r1Name}(config-line)# transport input ssh`,
       device: p.sw1Name,
       unitNumber: 18,
       titleAr: `إعداد Management SVI على VLAN ${p.mgmtVlan} وتجنّب VLAN 1`,
-      promptAr: `على السويتش ${p.sw1Name}: أنشئ واجهة إدارة SVI لـ VLAN ${p.mgmtVlan} باسم ${p.mgmtVlanName} وأعطها العنوان ${p.mgmtNet}.2/24 مع تفعيلها، ثم اضبط الـ Default Gateway على ${p.mgmtNet}.1.`,
+      promptAr: `على السويتش ${p.sw1Name}: أنشئ واجهة إدارة SVI لـ VLAN ${p.mgmtVlan} بوصف ${p.mgmtVlanName} وأعطها العنوان ${p.mgmtNet}.2/24، ثم اضبط الـ Default Gateway على ${p.mgmtNet}.1.`,
       hintAr: "انتبه: أمر ip default-gateway يُكتب في Global Config Mode بعد الخروج من interface vlan!",
       requiredChecks: [
         { labelAr: `الدخول على interface vlan ${p.mgmtVlan}`, patterns: [`interface vlan ${p.mgmtVlan}`] },
+        { labelAr: `إضافة وصف description ${p.mgmtVlanName}`, patterns: [`description ${p.mgmtVlanName}`] },
         { labelAr: `إعطاء IP العنوان ${p.mgmtNet}.2`, patterns: [`ip address ${p.mgmtNet}.2 255.255.255.0`] },
-        { labelAr: "تفعيل الواجهة بـ no shutdown", patterns: ["no shutdown"] },
         { labelAr: `ضبط ip default-gateway ${p.mgmtNet}.1`, patterns: [`ip default-gateway ${p.mgmtNet}.1`] },
       ],
-      solutionCode: `${p.sw1Name}(config)# vlan ${p.mgmtVlan}
-${p.sw1Name}(config-vlan)# name ${p.mgmtVlanName}
-${p.sw1Name}(config-vlan)# exit
-${p.sw1Name}(config)# interface vlan ${p.mgmtVlan}
+      solutionCode: `${p.sw1Name}(config)# interface vlan ${p.mgmtVlan}
 ${p.sw1Name}(config-if)# description ${p.mgmtVlanName}
 ${p.sw1Name}(config-if)# ip address ${p.mgmtNet}.2 255.255.255.0
-${p.sw1Name}(config-if)# no shutdown
 ${p.sw1Name}(config-if)# exit
 ${p.sw1Name}(config)# ip default-gateway ${p.mgmtNet}.1`,
       solutionLanguage: "cisco",
@@ -455,14 +451,14 @@ ${p.sw1Name}# write memory`,
       device: `${p.r1Name} & ${p.sw1Name}`,
       unitNumber: 18,
       titleAr: "إعداد DHCP Server على الراوتر + DHCP Snooping و DAI على السويتش",
-      promptAr: `1) على ${p.r1Name}: استثنِ العناوين ${p.lanNet}.1 إلى ${p.lanNet}.10 وأنشئ حوض DHCP باسم ${p.dhcpPool} للشبكة ${p.lanNet}.0/24 مع البوابة ${p.lanNet}.1 و DNS 8.8.8.8.\n2) على ${p.sw1Name}: فعّل DHCP Snooping عالمياً وعلى VLAN 1، عطّل Option 82، حدّد بورت الـ Uplink e0/0 كـ Trusted لكل من DHCP Snooping و DAI، وفعّل Dynamic ARP Inspection على VLAN 1.`,
+      promptAr: `1) على ${p.r1Name}: استثنِ العناوين ${p.lanNet}.1 إلى ${p.lanNet}.10 وأنشئ حوض DHCP باسم ${p.dhcpPool} للشبكة ${p.lanNet}.0/24 مع البوابة ${p.lanNet}.1 و DNS 8.8.8.8.\n2) على ${p.sw1Name}: فعّل DHCP Snooping عالمياً وعلى VLAN 1، عطّل Option 82، حدّد بورت الـ Uplink e0/0 كـ Trusted في DHCP Snooping، وفعّل Dynamic ARP Inspection على VLAN 1.`,
       hintAr: "أمر تعطيل Option 82 هو no ip dhcp snooping information option، ويجب تفعيل DHCP Snooping قبل DAI.",
       requiredChecks: [
         { labelAr: "استثناء العناوين ip dhcp excluded-address", patterns: [`ip dhcp excluded-address ${p.lanNet}.1 ${p.lanNet}.10`] },
         { labelAr: `إنشاء DHCP Pool (${p.dhcpPool}) + network + default-router`, patterns: [`ip dhcp pool ${p.dhcpPool}`, `network ${p.lanNet}.0 255.255.255.0`] },
         { labelAr: "تفعيل ip dhcp snooping عالمياً وعلى VLAN 1", patterns: ["ip dhcp snooping", "ip dhcp snooping vlan 1"] },
         { labelAr: "تعطيل Option 82", patterns: ["no ip dhcp snooping information option"] },
-        { labelAr: "توثيق Uplink e0/0 لـ Snooping و DAI", patterns: ["ip dhcp snooping trust", "ip arp inspection trust"] },
+        { labelAr: "توثيق Uplink e0/0 لـ DHCP Snooping", patterns: ["ip dhcp snooping trust"] },
         { labelAr: "تفعيل ip arp inspection vlan 1", patterns: ["ip arp inspection vlan 1"] },
       ],
       solutionCode: `! === على ${p.r1Name} ===
@@ -480,7 +476,6 @@ ${p.sw1Name}(config)# ip dhcp snooping vlan 1
 ${p.sw1Name}(config)# no ip dhcp snooping information option
 ${p.sw1Name}(config)# interface e0/0
 ${p.sw1Name}(config-if)# ip dhcp snooping trust
-${p.sw1Name}(config-if)# ip arp inspection trust
 ${p.sw1Name}(config-if)# exit
 ${p.sw1Name}(config)# ip arp inspection vlan 1`,
       solutionLanguage: "cisco",
@@ -629,22 +624,22 @@ whois ${p.targetDomain}`,
       points: 35,
       device: "Kali Linux",
       unitNumber: 19,
-      titleAr: "تنفيذ فحوصات Nmap النشطة (Host Discovery, TCP Connect, UDP, Version)",
-      promptAr: `اكتب أوامر Nmap المطلوبة لـ:\n1) اكتشاف الأجهزة الشغالة في الشبكة ${p.scanSubnet} بدون فحص كامل للمنافذ.\n2) تنفيذ TCP Connect Scan على الخادم ${p.scanTargetIp}.\n3) تنفيذ UDP Scan (بصلاحيات root) لفحص DNS/SNMP على ${p.scanTargetIp}.\n4) معرفة إصدار خدمة الويب على منفذ 80 في ${p.scanTargetIp}.`,
-      hintAr: "تذكّر: -sn للاكتشاف، -sT لـ TCP Connect، و sudo nmap -sU لـ UDP، و -sV -p 80 للإصدار.",
+      titleAr: "تنفيذ فحوصات Nmap النشطة (Host Discovery, TCP Connect, SYN, UDP)",
+      promptAr: `اكتب أوامر Nmap المطلوبة لـ:\n1) اكتشاف الأجهزة الشغالة في الشبكة ${p.scanSubnet} بدون فحص كامل للمنافذ.\n2) تنفيذ TCP Connect Scan على الخادم ${p.scanTargetIp}.\n3) تنفيذ SYN Scan (Half-Open) بصلاحية root على ${p.scanTargetIp}.\n4) تنفيذ UDP Scan (بصلاحية root) لفحص DNS/SNMP/DHCP على ${p.scanTargetIp}.`,
+      hintAr: "تذكّر: -sn للاكتشاف، -sT لـ TCP Connect، و sudo nmap -sS لـ SYN Scan، و sudo nmap -sU لـ UDP.",
       requiredChecks: [
         { labelAr: `Host Discovery (-sn ${p.scanSubnet})`, patterns: [`nmap -sn ${p.scanSubnet}`] },
         { labelAr: `TCP Connect Scan (-sT ${p.scanTargetIp})`, patterns: [`nmap -sT ${p.scanTargetIp}`] },
+        { labelAr: `SYN Scan النصف مفتوح (sudo nmap -sS ${p.scanTargetIp})`, patterns: [`sudo nmap -sS ${p.scanTargetIp}`, `nmap -sS ${p.scanTargetIp}`] },
         { labelAr: `UDP Scan مع sudo (-sU ${p.scanTargetIp})`, patterns: [`sudo nmap -sU ${p.scanTargetIp}`] },
-        { labelAr: `Version Detection على بورت 80 (-sV -p 80)`, patterns: [`nmap -sV -p 80 ${p.scanTargetIp}`, `nmap -p 80 -sV ${p.scanTargetIp}`] },
       ],
       solutionCode: `nmap -sn ${p.scanSubnet}
 nmap -sT ${p.scanTargetIp}
-sudo nmap -sU ${p.scanTargetIp}
-nmap -sV -p 80 ${p.scanTargetIp}`,
+sudo nmap -sS ${p.scanTargetIp}
+sudo nmap -sU ${p.scanTargetIp}`,
       solutionLanguage: "bash",
       explanationAr:
-        "أمر -sn يعتمد على ICMP، و -sT يكمل الـ 3-Way Handshake، و -sU يحتاج root (sudo) لإرسال Raw Packets، و -sV يحدد إصدار السيرفر لمطابقته بقاعدة CVE.",
+        "أمر -sn يعتمد على ICMP، و -sT يكمل الـ 3-Way Handshake (وقد ينبّه الـ IDS)، و -sS فحص SYN النصف مفتوح، و -sU يحتاج root (sudo) لفحص خدمات UDP مثل DNS و SNMP و DHCP.",
     },
     {
       id: `u19_t3_${variantIdx}`,
@@ -1144,11 +1139,10 @@ ${p.r1Name}(config-line)# transport input ssh`,
         { labelAr: `SVI VLAN ${p.mgmtVlan} + ip default-gateway`, patterns: [`interface vlan ${p.mgmtVlan}`, `ip default-gateway ${p.mgmtNet}.1`] },
         { labelAr: "Port Security (access + max + sticky + violation)", patterns: ["switchport mode access", `switchport port-security maximum ${p.maxMacs}`, "switchport port-security mac-address sticky", `switchport port-security violation ${p.violationMode}`] },
         { labelAr: "DHCP Snooping + no option 82 + Trust", patterns: ["ip dhcp snooping", "no ip dhcp snooping information option", "ip dhcp snooping trust"] },
-        { labelAr: "DAI + Trust + write memory", patterns: ["ip arp inspection vlan 1", "ip arp inspection trust", "write memory"] },
+        { labelAr: "DAI (vlan 1) + write memory", patterns: ["ip arp inspection vlan 1", "write memory"] },
       ],
       solutionCode: `${p.sw1Name}(config)# interface vlan ${p.mgmtVlan}
 ${p.sw1Name}(config-if)# ip address ${p.mgmtNet}.2 255.255.255.0
-${p.sw1Name}(config-if)# no shutdown
 ${p.sw1Name}(config-if)# exit
 ${p.sw1Name}(config)# ip default-gateway ${p.mgmtNet}.1
 ${p.sw1Name}(config)# interface e0/1
@@ -1164,7 +1158,6 @@ ${p.sw1Name}(config)# no ip dhcp snooping information option
 ${p.sw1Name}(config)# ip arp inspection vlan 1
 ${p.sw1Name}(config)# interface e0/0
 ${p.sw1Name}(config-if)# ip dhcp snooping trust
-${p.sw1Name}(config-if)# ip arp inspection trust
 ${p.sw1Name}(config-if)# end
 ${p.sw1Name}# write memory`,
       solutionLanguage: "cisco",

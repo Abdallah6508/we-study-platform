@@ -163,8 +163,7 @@ R1(config-line)# end`,
           { cmd: "transport input ssh", explainAr: "السماح بـ SSH فقط (TCP 22) ومنع Telnet غير الآمن" },
         ],
         verifyCommands: `R1# show ip ssh
-R1# show users
-R1# show running-config`,
+R1# show users`,
         expectedOutput: `SSH Enabled - version 1.99
 Authentication timeout: 120 secs; Authentication retries: 3`,
       },
@@ -318,29 +317,27 @@ SW1(config-line)# exit`,
         titleAr: "2) إنشاء واجهة الإدارة SVI على VLAN 99 وضبط البوابة الافتراضية",
         device: "SW1",
         explanationAr:
-          "أنشئ VLAN 99 (بدل VLAN 1)، ادخل على interface vlan 99 واديلها وصف و IP وافتحها بـ no shutdown، وبعدين اخرج للـ Global Config واضبط ip default-gateway.",
-        commands: `SW1(config)# vlan 99
-SW1(config-vlan)# name management_VLAN
-SW1(config-vlan)# exit
+          "ادخل على interface vlan 99 (بدل VLAN 1)، اديلها وصف management_VLAN و IP 192.168.3.2/24، وبعدين اخرج للـ Global Config واضبط ip default-gateway 192.168.3.1 (تأكد إن الواجهة مفعّلة).",
+        commands: `SW1# configure terminal
 SW1(config)# interface vlan 99
 SW1(config-if)# description management_VLAN
 SW1(config-if)# ip address 192.168.3.2 255.255.255.0
-SW1(config-if)# no shutdown
 SW1(config-if)# exit
 SW1(config)# ip default-gateway 192.168.3.1`,
         language: "cisco",
         lineNotes: [
-          { cmd: "vlan 99 / name management_VLAN", explainAr: "إنشاء VLAN مستقلة للإدارة بعيداً عن VLAN 1" },
-          { cmd: "interface vlan 99", explainAr: "إنشاء واجهة السويتش الافتراضية (SVI)" },
+          { cmd: "interface vlan 99", explainAr: "إنشاء واجهة السويتش الافتراضية (SVI) بعيداً عن VLAN 1" },
+          { cmd: "description management_VLAN", explainAr: "إضافة وصف توضيحي لواجهة الإدارة" },
           { cmd: "ip address 192.168.3.2 255.255.255.0", explainAr: "تعيين عنوان الإدارة الثابت للسويتش" },
-          { cmd: "no shutdown", explainAr: "تفعيل واجهة SVI لأنها مطفية افتراضياً" },
           { cmd: "ip default-gateway 192.168.3.1", explainAr: "تحديد البوابة في Global Config عشان يرد على شبكات أخرى" },
         ],
-        verifyCommands: `SW1# show ip interface brief
-SW1# show running-config`,
-        expectedOutput: `Interface              IP-Address      OK? Method Status                Protocol
-Vlan99                 192.168.3.2     YES manual up                    up`,
-        warningAr: "تأكد إن فيه على الأقل بورت واحد شغال (up) تابع لـ VLAN 99 أو Trunk بيمرر VLAN 99 عشان الـ Protocol بتاع SVI يبقى up.",
+        verifyCommands: `SW1# show running-config`,
+        expectedOutput: `interface Vlan99
+ description management_VLAN
+ ip address 192.168.3.2 255.255.255.0
+!
+ip default-gateway 192.168.3.1`,
+        warningAr: "لازم تتأكد إن واجهة SVI مفعّلة (أحياناً بتكون مطفية افتراضياً) وإن أمر ip default-gateway مكتوب في Global Config مش جوه الواجهة.",
       },
     ],
     troubleshootingAr: [
@@ -350,9 +347,9 @@ Vlan99                 192.168.3.2     YES manual up                    up`,
         fixCommand: "SW1(config)# ip default-gateway 192.168.3.1",
       },
       {
-        problemAr: "حالة Interface VLAN 99 ظاهرة administratively down",
-        causeAr: "الـ SVI بتكون مطفية افتراضياً ولم يتم تفعيلها.",
-        fixCommand: "SW1(config-if)# no shutdown",
+        problemAr: "حالة Interface VLAN 99 مطفية افتراضياً",
+        causeAr: "واجهة الـ SVI أحياناً تكون غير مفعّلة افتراضياً (كما ذُكر في الكتاب ص 24).",
+        fixCommand: "تأكد من تفعيل واجهة interface vlan 99 ومراجعة الإعدادات بـ show running-config.",
       },
     ],
   },
@@ -837,14 +834,13 @@ R1(dhcp-config)# exit`,
         titleAr: "2) تفعيل DHCP Snooping و DAI على SW1 و SW2 وتوثيق بورتات الـ Uplink فقط",
         device: "SW1 & SW2",
         explanationAr:
-          "فعّل DHCP Snooping عالمياً وعلى VLAN 1، عطّل Option 82، ثم اجعل بورت الـ Uplink فقط Trusted (على SW1 هو e0/0 وعلى SW2 هو e0/1)، وبعدها فعّل DAI على نفس الـ VLAN والبورتات الموثوقة.",
+          "فعّل DHCP Snooping عالمياً وعلى VLAN 1، عطّل Option 82، ثم اجعل بورت الـ Uplink فقط Trusted (على SW1 هو e0/0 وعلى SW2 هو e0/1)، وبعدها فعّل DAI على VLAN 1 وتأكد من حالة البورتات بـ show ip arp inspection interfaces.",
         commands: `! === على SW1 ===
 SW1(config)# ip dhcp snooping
 SW1(config)# ip dhcp snooping vlan 1
 SW1(config)# no ip dhcp snooping information option
 SW1(config)# interface e0/0
 SW1(config-if)# ip dhcp snooping trust
-SW1(config-if)# ip arp inspection trust
 SW1(config-if)# exit
 SW1(config)# ip arp inspection vlan 1
 
@@ -854,7 +850,6 @@ SW2(config)# ip dhcp snooping vlan 1
 SW2(config)# no ip dhcp snooping information option
 SW2(config)# interface e0/1
 SW2(config-if)# ip dhcp snooping trust
-SW2(config-if)# ip arp inspection trust
 SW2(config-if)# exit
 SW2(config)# ip arp inspection vlan 1`,
         language: "cisco",
@@ -863,7 +858,7 @@ SW2(config)# ip arp inspection vlan 1`,
           { cmd: "ip dhcp snooping vlan 1", explainAr: "تفعيل الحماية على VLAN 1" },
           { cmd: "no ip dhcp snooping information option", explainAr: "تعطيل Option 82 حتى لا يرفض الراوتر طلبات نفس الـ LAN" },
           { cmd: "ip dhcp snooping trust", explainAr: "توثيق بورت الـ Uplink فقط (e0/0 على SW1 و e0/1 على SW2)" },
-          { cmd: "ip arp inspection vlan 1 & trust", explainAr: "تفعيل DAI لمنع ARP Spoofing مع توثيق نفس بورتات الـ Uplink" },
+          { cmd: "ip arp inspection vlan 1", explainAr: "تفعيل DAI لمنع ARP Spoofing (بعد تجهيز البورتات الموثوقة كما في الكتاب ص 74)" },
         ],
         verifyCommands: `SW1# show ip dhcp snooping binding
 SW1# show ip arp inspection interfaces`,
@@ -898,7 +893,7 @@ SW1# show ip arp inspection interfaces`,
     titleAr: "الاستطلاع السلبي والنشط على Kali Linux (DNSRecon • Dig • Whois • Nmap • Wireshark)",
     titleEn: "Kali Linux Passive & Active Reconnaissance — DNS, Whois, Nmap & Wireshark",
     summaryAr:
-      "تنفيذ جميع أوامر Kali Linux العملية في الوحدة 19 على الأهداف المصرح بها في الكتاب (h4cker.org و tesla.com و 10.6.6.0/24 و 172.17.0.2): الاستطلاع السلبي (dnsrecon, dig, dig mx, whois, nslookup) ثم الاستطلاع النشط بـ Nmap (-sn, -sT, sudo -sU, sudo -sS, -sV) وتحليل الحزم بـ Wireshark.",
+      "تنفيذ جميع أوامر Kali Linux العملية في الوحدة 19 على الأهداف المصرح بها في الكتاب (h4cker.org و tesla.com و 10.6.6.0/24 و 172.17.0.2): الاستطلاع السلبي (dnsrecon, dig, dig mx, whois, nslookup) ثم الاستطلاع النشط بـ Nmap (-sn, -sT, sudo -sU, sudo -sS) وتحليل الحزم بـ Wireshark.",
     pageRefs: "Unit 19 • ص 11–25",
     difficulty: "متوسط",
     durationMinutes: 25,
@@ -910,7 +905,7 @@ SW1# show ip arp inspection interfaces`,
     skillsAr: [
       "جمع سجلات DNS والـ MX Records بـ dnsrecon و dig و nslookup",
       "معرفة بيانات ملكية الدومين بـ whois",
-      "تنفيذ فحوصات Nmap (-sn و -sT و sudo -sU و sudo -sS و -sV)",
+      "تنفيذ فحوصات Nmap المقررة في الكتاب (-sn و -sT و sudo -sU و sudo -sS)",
       "تحليل استجابات SYN Scan (SYN/ACK, RST, No Reply)",
       "التقاط وتحليل حزم الشبكة باستخدام Wireshark للاستخدامات الشرعية",
     ],
@@ -969,7 +964,7 @@ SW1# show ip arp inspection interfaces`,
         },
       ],
       links: [
-        { from: "kali", to: "target_net", label: "nmap -sT / -sU / -sV", style: "danger" },
+        { from: "kali", to: "target_net", label: "nmap -sT / -sU / -sS", style: "danger" },
         { from: "kali", to: "lan_sub", label: "nmap -sn", style: "wan" },
         { from: "target_net", to: "dns_web", label: "dig / dnsrecon / whois", style: "dashed" },
       ],
@@ -980,7 +975,7 @@ SW1# show ip arp inspection interfaces`,
     },
     addressingTable: [
       { device: "Kali Linux VM", iface: "eth0", ipAddress: "10.6.6.10", subnetMask: "255.255.255.0", gatewayOrRole: "Reconnaissance, Nmap & Wireshark Host" },
-      { device: "Target Host", iface: "eth0", ipAddress: "172.17.0.2", subnetMask: "255.255.0.0", gatewayOrRole: "Active Scan Target (-sT, sudo -sU, -sV)" },
+      { device: "Target Host", iface: "eth0", ipAddress: "172.17.0.2", subnetMask: "255.255.0.0", gatewayOrRole: "Active Scan Target (-sT, sudo -sU, sudo -sS)" },
       { device: "Lab Subnet", iface: "LAN", ipAddress: "10.6.6.0/24", subnetMask: "255.255.255.0", gatewayOrRole: "Host Discovery Target (nmap -sn)" },
       { device: "h4cker.org", iface: "Public DNS", ipAddress: "185.199.108.153", subnetMask: "Public", gatewayOrRole: "Authorized Passive DNS & Whois Target" },
     ],
@@ -1009,36 +1004,33 @@ nslookup h4cker.org`,
 ;; ANSWER SECTION: h4cker.org. IN MX 10 mail.h4cker.org.`,
       },
       {
-        titleAr: "2) أوامر الاستطلاع النشط وفحص المنافذ بـ Nmap (-sn, -sT, sudo -sU, -sS, -sV)",
+        titleAr: "2) أوامر الاستطلاع النشط وفحص المنافذ بـ Nmap (-sn, -sT, sudo -sU, sudo -sS)",
         device: "Kali Linux",
         explanationAr:
-          "اكتشف الأجهزة الشغالة أولاً بـ -sn، وبعدين افحص منافذ TCP بـ -sT (أو -sS النصف مفتوح)، ومنافذ UDP (مثل DNS/SNMP/DHCP) بـ sudo -sU، وحدّد إصدار الخدمة بـ -sV.",
-        commands: `# 1. Host Discovery (ICMP Ping Sweep):
+          "اكتشف الأجهزة الشغالة أولاً بـ -sn، وبعدين افحص منافذ TCP بـ -sT (أو -sS النصف مفتوح)، ومنافذ UDP (مثل DNS/SNMP/DHCP) بـ sudo -sU.",
+        commands: `# 1. Host Discovery (ICMP Ping Sweep — ص 23):
 nmap -sn 10.6.6.0/24
 
-# 2. Full TCP Connect Scan (No root privileges needed):
+# 2. Full TCP Connect Scan (No root privileges needed — ص 24):
 nmap -sT 172.17.0.2
 
-# 3. Half-Open SYN Scan (Needs sudo/root):
+# 3. Half-Open SYN Scan (Needs sudo/root — ص 21 و 27):
 sudo nmap -sS 172.17.0.2
 
-# 4. UDP Port Scan (Requires root / sudo):
-sudo nmap -sU 172.17.0.2
-
-# 5. Service Version Detection on Port 80 (or 21):
-nmap -sV -p 80 172.17.0.2`,
+# 4. UDP Port Scan (Requires root / sudo — ص 25):
+sudo nmap -sU 172.17.0.2`,
         language: "bash",
         lineNotes: [
           { cmd: "nmap -sn 10.6.6.0/24", explainAr: "اكتشاف الأجهزة النشطة (Host Discovery) بـ ICMP بدون فحص منافذ" },
           { cmd: "nmap -sT 172.17.0.2", explainAr: "فحص TCP Connect كامل (يكمّل 3-Way Handshake ولا يحتاج root)" },
           { cmd: "sudo nmap -sS 172.17.0.2", explainAr: "فحص SYN النصف مفتوح (SYN/ACK=Open, RST=Closed, No Reply=Filtered)" },
           { cmd: "sudo nmap -sU 172.17.0.2", explainAr: "فحص منافذ UDP (يحتاج sudo؛ ICMP unreachable = Closed)" },
-          { cmd: "nmap -sV -p 80 172.17.0.2", explainAr: "تحديد اسم وإصدار الخدمة على بورت 80 (أو 21)" },
         ],
-        expectedOutput: `PORT   STATE         SERVICE  VERSION
-21/tcp open          ftp      vsftpd 2.3.4
-80/tcp open          http     Apache httpd 2.4.x
-53/udp open|filtered domain`,
+        expectedOutput: `PORT   STATE         SERVICE
+21/tcp open          ftp
+22/tcp open          ssh
+80/tcp open          http
+69/udp open|filtered tftp`,
         warningAr: "الفحص النشط العنيف (Aggressive Scan) ممكن يسبب Crash للأجهزة القديمة أو الضعيفة!",
       },
     ],
@@ -1051,7 +1043,7 @@ nmap -sV -p 80 172.17.0.2`,
       {
         problemAr: "بعض الأجهزة الشغالة لا تظهر في nmap -sn",
         causeAr: "الجدار الناري على تلك الأجهزة يمنع رسائل ICMP (Ping).",
-        fixCommand: "استخدم فحص TCP/Version مثل nmap -sT أو nmap -sV على البورتات المفتوحة.",
+        fixCommand: "استخدم فحص TCP Connect مثل nmap -sT أو SYN Scan (sudo nmap -sS).",
       },
     ],
   },
@@ -1681,11 +1673,8 @@ R2(config)# access-list 101 permit gre host 200.0.200.1 host 200.0.100.1`,
           { cmd: "router ospf 1 + network 9.0.0.0 0.0.0.3 area 0", explainAr: "تشغيل OSPF عبر النفق لإذاعة Loopback وشبكات الفروع" },
           { cmd: "access-list 101 permit gre host ...", explainAr: "تغليف وتشفير نفق GRE نفسه داخل نفق IPsec" },
         ],
-        verifyCommands: `R1# show ip interface brief
-R1# show ip ospf neighbor
-R1# show ip route`,
-        expectedOutput: `Neighbor ID     Pri   State           Dead Time   Address         Interface
-2.2.2.2           0   FULL/  -        00:00:35    9.0.0.2         Tunnel0
+        verifyCommands: `R1# show ip route`,
+        expectedOutput: `*May 1 00:05:12: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on Tunnel0 from LOADING to FULL, Loading Done
 O    2.2.2.2/32 [110/1001] via 9.0.0.2, 00:01:12, Tunnel0`,
       },
     ],
@@ -1696,9 +1685,9 @@ O    2.2.2.2/32 [110/1001] via 9.0.0.2, 00:01:12, Tunnel0`,
         fixCommand: "show crypto isakmp sa ثم show crypto ipsec sa بعد عمل ping من PC1 إلى 192.168.2.2.",
       },
       {
-        problemAr: "جيرة OSPF عبر نفق GRE مش بتقوم (show ip ospf neighbor فاضي)",
+        problemAr: "جيرة OSPF عبر نفق GRE مش بتقوم ومفيش رسالة ADJCHG FULL",
         causeAr: "خطأ في tunnel destination أو نسيان شبكة 9.0.0.0 0.0.0.3 داخل router ospf 1 أو مفيش Routing أساسي بين 200.0.100.1 و 200.0.200.1.",
-        fixCommand: "جرّب ping 200.0.200.1 أولاً ثم show ip interface brief للتأكد إن Tunnel0 حالتها up/up.",
+        fixCommand: "جرّب ping 200.0.200.1 أولاً ثم show ip route وتأكد من إعدادات tunnel source و tunnel destination.",
       },
     ],
   },
@@ -2215,10 +2204,10 @@ for device in devices:
           { cmd: 'find_prompt().strip("#")', explainAr: "استخراج اسم الجهاز تلقائياً لتسمية ملف الـ Backup" },
           { cmd: 'with open(f"config_{hostname}.txt", "w")', explainAr: "حفظ show running-config داخل ملف نصي لكل جهاز" },
         ],
-        verifyCommands: `python3 conf.py
-ls -l config_*.txt`,
+        verifyCommands: `nano conf.py
+python3 conf.py`,
         expectedOutput: `Configuration saved for R1 in config_R1.txt
-Configuration saved for IOU1 in config_IOU1.txt`,
+Configuration saved for SW-Main in config_SW-Main.txt`,
       },
     ],
     troubleshootingAr: [

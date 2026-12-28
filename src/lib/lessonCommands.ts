@@ -487,24 +487,6 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
     expectedOutputAr: "يطلب Password: وبعد إدخاله يفتح موجه أوامر الراوتر R1> بشكل مشفّر.",
     pageRef: 15,
   },
-  {
-    id: "u18_l1_cmd_17",
-    unitNumber: 18,
-    lessonId: "u18_l1",
-    category: "troubleshoot",
-    prompt: "R1#",
-    command: "show running-config",
-    syntax: "Router# show running-config",
-    mode: "Privileged EXEC",
-    example: "R1# show running-config",
-    explanationAr:
-      "بيعرض كل الإعدادات الفعّالة حالياً في الذاكرة (RAM) لمراجعة أوامر VTY و exec-timeout و username والواجهات وحل أي خطأ في الإعداد.",
-    parts: [
-      { token: "show running-config", meaningAr: "عرض ملف الإعدادات النشط حالياً (اختصاره sh run)" },
-    ],
-    expectedOutputAr: "تظهر كل الأوامر المطبقة بما فيها line vty و exec-timeout و transport input ssh.",
-    pageRef: 11,
-  },
 
   // =========================================================================
   // UNIT 18 — LESSON 2: Securing Console Port & L2 Switch Management SVI (pp. 22–25)
@@ -592,16 +574,15 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
     category: "config",
     prompt: "SW1(config)#",
     command: "interface vlan <id>",
-    syntax: "Switch(config)# vlan <VLAN_ID>\nSwitch(config-vlan)# name <vlan-name>\nSwitch(config)# interface vlan <VLAN_ID>",
+    syntax: "Switch(config)# interface vlan <VLAN_ID>",
     mode: "Global Config",
-    example: "SW1(config)# vlan 99\nSW1(config-vlan)# name management_VLAN\nSW1(config-vlan)# exit\nSW1(config)# interface vlan 99",
+    example: "SW1(config)# interface vlan 99",
     explanationAr:
       "بينشئ واجهة افتراضية SVI (Switch Virtual Interface) على سويتش Layer 2 عشان نديله Management IP للتحكم فيه عن بُعد عبر Telnet أو SSH.",
     parts: [
-      { token: "vlan 99", meaningAr: "إنشاء VLAN مخصصة للإدارة بعيداً عن VLAN 1 الافتراضية" },
-      { token: "interface vlan 99", meaningAr: "الدخول على الواجهة الافتراضية (SVI) الخاصة بـ VLAN 99" },
+      { token: "interface vlan <VLAN_ID>", meaningAr: "إنشاء والدخول على الواجهة الافتراضية (SVI) الخاصة بـ VLAN الإدارة (مثل VLAN 99)" },
     ],
-    expectedOutputAr: "يتغير الـ Prompt إلى SW1(config-if)# لإعطاء الـ IP وتفعيل الواجهة.",
+    expectedOutputAr: "يتغير الـ Prompt إلى SW1(config-if)# لإعطاء الوصف والـ IP.",
     examTipAr: "ابعد عن VLAN 1 الافتراضية دايماً واستخدم Management VLAN مخصصة زي VLAN 99!",
     pageRef: 24,
   },
@@ -621,7 +602,7 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
       { token: "description", meaningAr: "إضافة وصف نصي للواجهة (لا يؤثر على الترافيك)" },
       { token: "<text>", meaningAr: "النص التوضيحي مثل management_VLAN" },
     ],
-    expectedOutputAr: "يظهر الوصف عند تشغيل show running-config أو show interfaces description.",
+    expectedOutputAr: "يظهر الوصف عند تشغيل show running-config.",
     pageRef: 25,
   },
   {
@@ -630,17 +611,17 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
     lessonId: "u18_l2",
     category: "config",
     prompt: "SW1(config-if)#",
-    command: "ip address & no shutdown",
-    syntax: "Switch(config-if)# ip address <ip> <subnet-mask>\nSwitch(config-if)# no shutdown",
+    command: "ip address",
+    syntax: "Switch(config-if)# ip address <ip> <subnet-mask>",
     mode: "Interface Config",
-    example: "SW1(config-if)# ip address 192.168.3.2 255.255.255.0\nSW1(config-if)# no shutdown",
+    example: "SW1(config-if)# ip address 192.168.3.2 255.255.255.0",
     explanationAr:
-      "بيدي عنوان IP وقناع شبكة لواجهة الإدارة (SVI) على السويتش أو لواجهة الراوتر، و no shutdown بيفتح الواجهة لأنها بتكون مطفية افتراضياً.",
+      "بيدي عنوان IP وقناع شبكة لواجهة الإدارة (SVI) على السويتش أو لواجهة الراوتر (وتأكد إن الواجهة مفعّلة لأنها أحياناً بتكون مطفية افتراضياً).",
     parts: [
-      { token: "ip address <ip> <mask>", meaningAr: "تعيين عنوان الـ IP وقناع الشبكة (مثل 192.168.3.2 255.255.255.0)" },
-      { token: "no shutdown", meaningAr: "تفعيل الواجهة وإلغاء حالة administratively down" },
+      { token: "ip address", meaningAr: "تعيين عنوان IPv4 للواجهة" },
+      { token: "<ip> <subnet-mask>", meaningAr: "العنوان وقناع الشبكة (مثل 192.168.3.2 255.255.255.0)" },
     ],
-    expectedOutputAr: "تظهر رسالة %LINK-3-UPDOWN: Interface Vlan99, changed state to up.",
+    expectedOutputAr: "تصبح واجهة VLAN 99 جاهزة لاستقبال اتصالات الإدارة على العنوان 192.168.3.2.",
     pageRef: 25,
   },
   {
@@ -668,19 +649,18 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
     unitNumber: 18,
     lessonId: "u18_l2",
     category: "verify",
-    prompt: "SW1#",
-    command: "show ip interface brief",
-    syntax: "Switch# show ip interface brief",
+    prompt: "R1#",
+    command: "show running-config",
+    syntax: "Router# show running-config",
     mode: "Privileged EXEC",
-    example: "SW1# show ip interface brief",
+    example: "R1# show running-config",
     explanationAr:
-      "بيعرض جدول ملخص لكل واجهات الراوتر أو السويتش وعناوين الـ IP وحالة كل واجهة (Status / Protocol: up / up).",
+      "بيعرض كل الإعدادات الفعّالة حالياً في الذاكرة (RAM) عشان تتأكد إن الباسووردات اتشفرت بعد service password-encryption وإن إعدادات Console و SVI سليمة.",
     parts: [
-      { token: "show ip interface brief", meaningAr: "عرض ملخص سريع للواجهات والـ IPs وحالتها (اختصاره sh ip int br)" },
+      { token: "show running-config", meaningAr: "عرض ملف الإعدادات النشط حالياً (ص 23–24)" },
     ],
-    expectedOutputAr: "تتأكد من أن Vlan99 واخدة 192.168.3.2 وحالتها up / up.",
-    expectedOutputCode: "Interface    IP-Address      OK? Method Status                Protocol\nVlan99       192.168.3.2     YES manual up                    up",
-    pageRef: 25,
+    expectedOutputAr: "تظهر إعدادات line con 0 و login local و exec-timeout وكلمات المرور مشفرة.",
+    pageRef: 23,
   },
 
   // =========================================================================
@@ -1028,12 +1008,13 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
     mode: "Interface Config",
     example: "SW1(config-if)# ip dhcp snooping limit rate 15",
     explanationAr:
-      "أمر اختياري على البورتات الـ Untrusted بيحدد أقصى عدد رسائل DHCP في الثانية الواحدة للحد من هجوم DHCP Starvation.",
+      "أمر اختياري على البورتات الـ Untrusted (ورد في بنك أسئلة الوحدة 18 الرسمي — Q134) بيحدد أقصى عدد رسائل DHCP في الثانية الواحدة للحد من هجوم DHCP Starvation.",
     parts: [
-      { token: "limit rate", meaningAr: "تحديد سقف لسرعة استقبال حزم DHCP" },
-      { token: "<pps>", meaningAr: "عدد حزم DHCP المسموح بها في الثانية (Packets Per Second مثل 15)" },
+      { token: "limit rate", meaningAr: "تحديد سقف لسرعة استقبال حزم DHCP (اختياري)" },
+      { token: "<pps>", meaningAr: "عدد حزم DHCP المسموح بها في الثانية (Packets Per Second)" },
     ],
-    expectedOutputAr: "إذا تجاوز الجهاز المعدل المحدد يوضع البورت في حالة err-disabled.",
+    expectedOutputAr: "يحد من عدد رسائل DHCP في الثانية على البورت الـ Untrusted.",
+    examTipAr: "سؤال بنك الوحدة 18 (Q133 و Q134): ضبط Rate Limit اختياري، وأمر ip dhcp snooping limit rate يحدد عدد رسائل DHCP في الثانية.",
     pageRef: 69,
   },
   {
@@ -1115,24 +1096,6 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
     ],
     expectedOutputAr: "يُسقط السويتش أي رسالة ARP مزوّرة لا تطابق جدول DHCP Snooping Binding.",
     examTipAr: "لازم تفعل DHCP Snooping الأول وإلا DAI مش هيبقى عنده Binding Table يتحقق منه!",
-    pageRef: 74,
-  },
-  {
-    id: "u18_l5_cmd_10",
-    unitNumber: 18,
-    lessonId: "u18_l5",
-    category: "security",
-    prompt: "SW1(config-if)#",
-    command: "ip arp inspection trust",
-    syntax: "Switch(config-if)# ip arp inspection trust",
-    mode: "Interface Config",
-    example: "SW1(config-if)# ip arp inspection trust",
-    explanationAr:
-      "بيخلي بورتات الـ Uplink المتصلة بالراوترات أو السويتشات الموثوقة Trusted في الـ DAI عشان تمرر ARP بدون فحص.",
-    parts: [
-      { token: "ip arp inspection trust", meaningAr: "استثناء بورت الـ Uplink الموثوق من فحص DAI (باقي البورتات تظل Untrusted)" },
-    ],
-    expectedOutputAr: "تظهر حالة البورت Trusted في مخرجات show ip arp inspection interfaces.",
     pageRef: 74,
   },
   {
@@ -1328,39 +1291,19 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
     unitNumber: 19,
     lessonId: "u19_l2",
     category: "recon",
-    prompt: "kali@kali:~$",
+    prompt: "(weschools@Kali)-[~] $",
     command: "sudo nmap -sS <target>",
     syntax: "sudo nmap -sS <target-ip>",
     mode: "Kali Linux",
     example: "sudo nmap -sS 172.17.0.2",
     explanationAr:
-      "SYN Scan (Half-Open Scanning) — بيبعت حزمة SYN بس بدون إكمال الـ Handshake: لو رد SYN/ACK يبقى Open، لو RST يبقى Closed، لو مفيش رد يبقى Filtered.",
+      "SYN Scan (Half-Open Scanning — ورد في الوحدة 19 ص 21 و 27 وبنك الأسئلة): بيبعت حزمة SYN بس بدون إكمال الـ Handshake؛ لو رد SYN/ACK يبقى Open، لو RST يبقى Closed، لو مفيش رد يبقى Filtered.",
     parts: [
       { token: "sudo", meaningAr: "صلاحية Root لإرسال حزم Raw SYN" },
-      { token: "-sS", meaningAr: "فحص نصف مفتوح (Half-Open SYN Scan — أسرع وأهدأ من -sT)" },
+      { token: "-sS", meaningAr: "فحص SYN النصف مفتوح (Half-Open Scanning)" },
     ],
     expectedOutputAr: "SYN/ACK = Open | RST = Closed | No Reply = Filtered (محجوب بـ Firewall).",
     pageRef: 21,
-  },
-  {
-    id: "u19_l2_cmd_05",
-    unitNumber: 19,
-    lessonId: "u19_l2",
-    category: "recon",
-    prompt: "kali@kali:~$",
-    command: "nmap -sV -p <port> <target>",
-    syntax: "nmap -sV -p <port> <target-ip>",
-    mode: "Kali Linux",
-    example: "nmap -sV -p 80 172.17.0.2",
-    explanationAr:
-      "Version Detection Scan — بيكتشف اسم وإصدار الخدمة (Service & Version) الشغالة على منفذ معيّن (مثلاً بورت 80 للويب أو 21 للـ FTP) لمعرفة هل الإصدار قديم وبه ثغرات أم لا.",
-    parts: [
-      { token: "-sV", meaningAr: "اكتشاف اسم وإصدار البرنامج/الخدمة على المنفذ المفتوح" },
-      { token: "-p <port>", meaningAr: "تحديد منفذ بعينه (مثل -p 80 أو -p 21)" },
-      { token: "<target-ip>", meaningAr: "عنوان الجهاز الهدف" },
-    ],
-    expectedOutputAr: "يضيف عمود VERSION ويظهر اسم السيرفر وإصداره مثل Apache httpd 2.4.x.",
-    pageRef: 23,
   },
 
   // =========================================================================
@@ -1822,14 +1765,14 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
     mode: "Router Config",
     example: "R1(config)# router ospf 1\nR1(config-router)# network 9.0.0.0 0.0.0.3 area 0\nR1(config-router)# network 1.1.1.1 0.0.0.0 area 0",
     explanationAr:
-      "بيشغّل التوجيه الديناميكي OSPF عبر نفق الـ GRE عشان يذيع شبكات الفروع والـ Loopbacks تلقائياً (وتتأكد من نجاحه بأمر show ip ospf neighbor).",
+      "بيشغّل التوجيه الديناميكي OSPF عبر نفق الـ GRE عشان يذيع شبكات الفروع والـ Loopbacks تلقائياً (وتتأكد من قيام الجيرة برسالة OSPF ADJCHG في الكونسول أو show ip route).",
     parts: [
       { token: "router ospf 1", meaningAr: "تشغيل بروتوكول OSPF برقم عملية 1" },
       { token: "network 9.0.0.0 0.0.0.3 area 0", meaningAr: "تشغيل OSPF على شبكة النفق /30 داخل Area 0" },
       { token: "network 1.1.1.1 0.0.0.0 area 0", meaningAr: "إذاعة شبكة Loopback0 للراوتر المقابل" },
     ],
-    expectedOutputAr: "تقوم جيرة OSPF (FULL/-) عبر Tunnel0 وتظهر شبكات الفرع الآخر في show ip route بحرف O.",
-    expectedOutputCode: "R1# show ip ospf neighbor\nNeighbor ID     Pri   State           Dead Time   Address         Interface\n2.2.2.2           0   FULL/  -        00:00:34    9.0.0.2         Tunnel0",
+    expectedOutputAr: "تظهر رسالة قيام جيرة OSPF (LOADING to FULL) على Tunnel0 وتظهر شبكات الفرع الآخر في show ip route بحرف O.",
+    expectedOutputCode: "*May 1 00:05:12: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on Tunnel0 from LOADING to FULL, Loading Done",
     pageRef: 59,
   },
   {
@@ -1837,20 +1780,20 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
     unitNumber: 20,
     lessonId: "u20_l4",
     category: "security",
-    prompt: "R1(config)#",
+    prompt: "Router(config)#",
     command: "access-list 101 permit gre host ... host ...",
     syntax: "Router(config)# access-list 101 permit gre host <local-pub-ip> host <remote-pub-ip>",
     mode: "Global Config",
-    example: "R1(config)# access-list 101 permit gre host 200.0.100.1 host 200.0.200.1",
+    example: "Router(config)# access-list 101 permit gre host 200.0.0.1 host 200.0.0.2",
     explanationAr:
-      "في GRE over IPsec: بيحدّد ترافيك نفق الـ GRE نفسه كـ Interesting Traffic عشان IPsec يشفره ويحميه (لأن GRE لوحده غير مشفر!).",
+      "في GRE over IPsec (ورد في صندوق Extra Bytes ص 60 بالكتاب): بيحدّد ترافيك نفق الـ GRE نفسه كـ Interesting Traffic عشان IPsec يشفره ويحميه لأن GRE لوحده غير مشفر.",
     parts: [
       { token: "permit gre", meaningAr: "مطابقة حزم بروتوكول GRE نفسها بدل كل IP على حدة" },
-      { token: "host <local-pub-ip>", meaningAr: "الـ Public IP للراوتر المحلي (مصدر النفق)" },
-      { token: "host <remote-pub-ip>", meaningAr: "الـ Public IP للراوتر المقابل (وجهة النفق)" },
+      { token: "host 200.0.0.1", meaningAr: "الـ Public IP للراوتر المحلي (مصدر النفق)" },
+      { token: "host 200.0.0.2", meaningAr: "الـ Public IP للراوتر المقابل (وجهة النفق)" },
     ],
     expectedOutputAr: "عند ربط ACL 101 بالـ Crypto Map، يُشفّر كل ترافيك GRE و OSPF بداخل نفق IPsec.",
-    examTipAr: "بدون ربط هذه الـ ACL بالـ Crypto Map سيمر ترافيك GRE بدون تشفير!",
+    examTipAr: "ملاحظة الكتاب (ص 60): هذا المثال داخل صندوق Extra Bytes — وبدون ربط ACL بالـ Crypto Map سيمر ترافيك GRE بدون تشفير!",
     pageRef: 60,
   },
 
@@ -2181,6 +2124,25 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
     expectedOutputAr: "يطبع مخرجات الأمر (مثل show ip interface brief أو show version) ثم ينهي الجلسة.",
     pageRef: 45,
   },
+  {
+    id: "u24_l4_cmd_07",
+    unitNumber: 24,
+    lessonId: "u24_l4",
+    category: "verify",
+    prompt: "R1# / SW-Main#",
+    command: "show ip interface brief",
+    syntax: "Router# show ip interface brief",
+    mode: "Privileged EXEC",
+    example: "R1# show ip interface brief",
+    explanationAr:
+      "بيعرض جدول ملخص لكل واجهات الراوتر أو السويتش وعناوين الـ IP وحالة كل واجهة (Status / Protocol) — وبيُستخدم في سكربتات telnet.py و Netmiko والتحقق من Loopback0 (ص 39–45).",
+    parts: [
+      { token: "show ip interface brief", meaningAr: "عرض ملخص الواجهات وعناوين IP وحالتها (up / down)" },
+    ],
+    expectedOutputAr: "يظهر Loopback0 واخد 1.1.1.1 بحالة up / up (أو Vlan1 واخد 192.168.200.250 على SW-Main).",
+    expectedOutputCode: "Interface                  IP-Address      OK? Method Status                Protocol\nFastEthernet0/0            192.168.200.254 YES manual up                    up\nLoopback0                  1.1.1.1         YES manual up                    up",
+    pageRef: 43,
+  },
 
   // =========================================================================
   // UNIT 24 — LESSON 5: Automating VLANs & Pulling Config Backups (pp. 48–52)
@@ -2261,8 +2223,27 @@ const RAW_NETWORKS_LESSON_COMMANDS: LessonCommandItem[] = [
       { token: 'send_command("show running-config")', meaningAr: "سحب كامل إعدادات الجهاز النشطة" },
       { token: 'with open(f"config_{hostname}.txt", "w")', meaningAr: "فتح ملف نصي باسم الجهاز وحفظ النسخة الاحتياطية فيه" },
     ],
-    expectedOutputAr: "ينشئ ملفات مثل config_R1.txt و config_IOU1.txt في نفس مجلد السكربت على Kali.",
+    expectedOutputAr: "ينشئ ملفات مثل config_R1.txt و config_SW-Main.txt في نفس مجلد السكربت على Kali.",
     pageRef: 52,
+  },
+  {
+    id: "u24_l5_cmd_05",
+    unitNumber: 24,
+    lessonId: "u24_l5",
+    category: "verify",
+    prompt: "SW-Main#",
+    command: "show vlan brief",
+    syntax: "Switch# show vlan brief",
+    mode: "Privileged EXEC",
+    example: "SW-Main# show vlan brief",
+    explanationAr:
+      "بيعرض جدول الـ VLANs الموجودة على السويتش قبل وبعد تشغيل سكربت vlan.py للتأكد إن VLAN 2 و 3 و 4 اتعملت بنجاح (ص 50).",
+    parts: [
+      { token: "show vlan brief", meaningAr: "عرض ملخص كل الـ VLANs وحالتها (active) والمنافذ التابعة لها" },
+    ],
+    expectedOutputAr: "تظهر VLAN0002 و VLAN0003 و VLAN0004 بحالة active بعد تشغيل السكربت.",
+    expectedOutputCode: "VLAN Name                             Status    Ports\n1    default                          active    Et0/0, Et0/1, Et0/2, Et0/3\n2    VLAN0002                         active\n3    VLAN0003                         active\n4    VLAN0004                         active",
+    pageRef: 50,
   },
 ];
 
