@@ -170,9 +170,11 @@ function findBestMatchingLab(qNorm: string): { lab: PracticalLab; score: number 
   const labKeywords: [string, RegExp, number][] = [
     ["lab-u18-ssh", /\bssh\b|telnet|rsa|vty|domain-name|show\s+ip\s+ssh/, 10],
     ["lab-u18-console-svi", /console|line\s+con|\bsvi\b|vlan\s*99|default-gateway|management\s+ip|password-encryption/, 10],
+    ["lab-u18-firewall-dmz", /firewall|\bdmz\b|\bngfw\b|\bids\b|\bips\b|جدار\s*ناري|بورت\s*25|port\s*25|avc|amp/, 10],
     ["lab-u18-port-security", /port[\s-]*security|sticky|err[\s-]*disable|violation|restrict|protect|maximum\s+\d|امان\s+منافذ|تامين\s+المنفذ/, 11],
     ["lab-u18-dhcp-dai", /dhcp\s*snooping|\bdai\b|arp\s*inspection|option\s*82|binding\s*table|dhcp\s*pool|dhcp\s*starvation|dhcp\s*poisoning/, 11],
-    ["lab-u19-recon-aaa", /nmap|dnsrecon|\bdig\b|whois|802\.1x|tacacs|radius|\baaa\b|استطلاع|فحص\s+المنافذ/, 10],
+    ["lab-u19-recon-aaa", /nmap|dnsrecon|\bdig\b|whois|wireshark|استطلاع|فحص\s+المنافذ/, 10],
+    ["lab-u19-vuln-aaa", /openvas|nessus|cvss|\bcve\b|\bcwe\b|backport|802\.1x|tacacs|radius|\baaa\b|ثغرات/, 11],
     ["lab-u20-nat-pat", /static\s*nat|dynamic\s*nat|\bpat\b|overload|\bnat\b|inside\s+local|inside\s+global|ترجمه\s+العناوين/, 10],
     ["lab-u20-ipsec-gre", /ipsec|isakmp|transform-set|crypto\s+map|\bgre\b|site-to-site|securityk9|\bvpn\b|نفق/, 11],
     ["lab-u20-mikrotik", /mikrotik|routeros|winbox|ميكروتيك|8291/, 11],
@@ -323,9 +325,17 @@ export function tryHandlePracticalTutorQuery(params: {
           "",
         ];
         cmds.forEach((c, i) => {
-          lines.push(`**${i + 1}) \`${c.command}\`** *(${c.mode}${c.pageRef ? ` • ص ${c.pageRef}` : ""})*`);
+          lines.push(
+            `**${i + 1}) \`${c.command}\`** *(${c.prompt ? `${c.prompt} • ` : ""}${c.mode}${c.pageRef ? ` • ص ${c.pageRef}` : ""})*`
+          );
           lines.push(`• ${c.explanationAr}`);
+          if (c.parts && c.parts.length > 0) {
+            lines.push(
+              `• 🔎 **تفكيك الأمر:** ${c.parts.map((p) => `\`${p.token}\` (${p.meaningAr})`).join(" • ")}`
+            );
+          }
           lines.push(`• مثال: \`${c.example.split("\n")[0]}\``);
+          if (c.expectedOutputAr) lines.push(`• ✅ **الناتج:** ${c.expectedOutputAr}`);
           if (c.examTipAr) lines.push(`• ⚡ *${c.examTipAr}*`);
           lines.push("");
         });
@@ -515,6 +525,8 @@ export function getAllPracticalIndexDocs() {
       title: `أمر عملي (${cmd.mode}): ${cmd.command}`,
       bullets: [
         cmd.explanationAr,
+        ...(cmd.parts || []).map((p) => `${p.token}: ${p.meaningAr}`),
+        ...(cmd.expectedOutputAr ? [`الناتج المتوقع: ${cmd.expectedOutputAr}`] : []),
         ...(cmd.examTipAr ? [`تركاية امتحان: ${cmd.examTipAr}`] : []),
       ],
       commands: [

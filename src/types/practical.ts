@@ -69,12 +69,30 @@ export interface AddressingRow {
   gatewayOrRole: string;
 }
 
+export type CommandCategory =
+  | "config"
+  | "verify"
+  | "security"
+  | "troubleshoot"
+  | "recon"
+  | "automation"
+  | "gui";
+
+export interface CommandPartExplanation {
+  token: string;
+  meaningAr: string;
+}
+
 export interface LessonCommandItem {
   id: string;
   unitNumber: number;
   lessonId: string;
+  lessonTitleAr?: string;
+  lessonTitleEn?: string;
+  category?: CommandCategory;
   command: string;
   syntax: string;
+  prompt?: string;
   mode:
     | "Global Config"
     | "Interface Config"
@@ -90,8 +108,16 @@ export interface LessonCommandItem {
     | "Packet Tracer GUI";
   example: string;
   explanationAr: string;
+  parts?: CommandPartExplanation[];
+  expectedOutputAr?: string;
+  expectedOutputCode?: string;
   examTipAr?: string;
   pageRef?: number;
+}
+
+export interface PracticalStepLineNote {
+  cmd: string;
+  explainAr: string;
 }
 
 export interface PracticalStep {
@@ -100,7 +126,9 @@ export interface PracticalStep {
   explanationAr: string;
   commands: string;
   language: "cisco" | "bash" | "python" | "routeros" | "steps";
+  lineNotes?: PracticalStepLineNote[];
   verifyCommands?: string;
+  expectedOutput?: string;
   warningAr?: string;
 }
 
@@ -114,6 +142,9 @@ export interface PracticalLab {
   summaryAr: string;
   pageRefs: string;
   difficulty: "أساسي" | "متوسط" | "متقدم";
+  durationMinutes?: number;
+  toolsUsed?: string[];
+  prerequisitesAr?: string[];
   skillsAr: string[];
   topology: TopologySpec;
   addressingTable: AddressingRow[];

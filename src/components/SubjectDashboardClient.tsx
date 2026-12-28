@@ -222,16 +222,28 @@ export function SubjectDashboardClient({
                   <div className="flex flex-wrap items-center gap-2">
                     {subject.id === "networks-cybersecurity" &&
                       [18, 19, 20, 24].includes(unit.unitNumber) && (
-                        <Link
-                          href={`/subjects/${subject.id}/labs?tab=exams&scope=unit-${unit.unitNumber}`}
-                          className="btn-secondary inline-flex items-center gap-1.5 rounded-xl border-[var(--accent)]/40 bg-[var(--bg-accent-soft)]/60 px-3 py-2 text-xs font-semibold text-[var(--accent)]"
-                          title="افتح اللابات والامتحان العملي للوحدة دي"
-                        >
-                          <FlaskConical className="h-3.5 w-3.5" />
-                          <span>
-                            <BidiText text={`عملي Unit ${unit.unitNumber}`} />
-                          </span>
-                        </Link>
+                        <>
+                          <Link
+                            href={`/subjects/${subject.id}/labs?tab=labs&unit=${unit.unitNumber}`}
+                            className="btn-secondary inline-flex items-center gap-1.5 rounded-xl border-[var(--accent)]/40 bg-[var(--bg-accent-soft)]/60 px-3 py-2 text-xs font-semibold text-[var(--accent)]"
+                            title="افتح اللابات وشرح كل كوماندات الوحدة دي"
+                          >
+                            <FlaskConical className="h-3.5 w-3.5" />
+                            <span>
+                              <BidiText text={`لابات وأوامر Unit ${unit.unitNumber}`} />
+                            </span>
+                          </Link>
+                          <Link
+                            href={`/subjects/${subject.id}/labs?tab=exams&scope=unit-${unit.unitNumber}`}
+                            className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium"
+                            title="امتحن عملي على الوحدة دي"
+                          >
+                            <ClipboardCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
+                            <span>
+                              <BidiText text={`امتحان عملي Unit ${unit.unitNumber}`} />
+                            </span>
+                          </Link>
+                        </>
                       )}
                     <Link
                       href={`/subjects/${subject.id}/quiz?unit=${unit.unitNumber}`}
