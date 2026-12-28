@@ -22,6 +22,7 @@ import {
   SectionQuestionBank,
   assignLessonQuestionsToSections,
 } from "@/components/SectionQuestionBank";
+import { LessonCommandsReview } from "@/components/LessonCommandsReview";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
@@ -468,6 +469,14 @@ export function LessonStudio({
               })}
             </div>
           </article>
+
+          {/* Post-Lesson Practical Commands Cheat Sheet & Interactive Recall Drill */}
+          <LessonCommandsReview
+            subjectId={subjectId}
+            unitNumber={unit.unitNumber}
+            lessonId={lesson.id}
+            onOpenPdfPage={openPdfAtPage}
+          />
 
           {/* Compact Bottom Navigation Row */}
           <nav className="calm-card flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm">

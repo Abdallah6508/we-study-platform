@@ -10,6 +10,7 @@ import {
   Columns2,
   Download,
   FileText,
+  FlaskConical,
   PlayCircle,
   Video,
 } from "lucide-react";
@@ -79,9 +80,20 @@ export function SubjectDashboardClient({
           </div>
 
           <div className="flex flex-wrap gap-2">
+            {subject.id === "networks-cybersecurity" && (
+              <Link
+                href={`/subjects/${subject.id}/labs`}
+                className="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold shadow-sm"
+              >
+                <FlaskConical className="h-4 w-4" />
+                <span>العملي واللابات والامتحانات العملية</span>
+              </Link>
+            )}
             <Link
               href={`/subjects/${subject.id}/quiz`}
-              className="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
+              className={`${
+                subject.id === "networks-cybersecurity" ? "btn-secondary" : "btn-primary"
+              } inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold`}
             >
               <ClipboardCheck className="h-4 w-4" />
               <span>امتحان شامل ({totalQuestions} سؤال)</span>
@@ -201,6 +213,17 @@ export function SubjectDashboardClient({
 
                   {/* Unit Direct Actions */}
                   <div className="flex flex-wrap items-center gap-2">
+                    {subject.id === "networks-cybersecurity" &&
+                      [18, 19, 20, 24].includes(unit.unitNumber) && (
+                        <Link
+                          href={`/subjects/${subject.id}/labs?tab=exams&scope=unit-${unit.unitNumber}`}
+                          className="btn-secondary inline-flex items-center gap-1.5 rounded-xl border-[var(--accent)]/40 bg-[var(--bg-accent-soft)]/60 px-3 py-2 text-xs font-semibold text-[var(--accent)]"
+                          title="افتح اللابات والامتحان العملي للوحدة دي"
+                        >
+                          <FlaskConical className="h-3.5 w-3.5" />
+                          <span>عملي Unit {unit.unitNumber}</span>
+                        </Link>
+                      )}
                     <Link
                       href={`/subjects/${subject.id}/quiz?unit=${unit.unitNumber}`}
                       className="btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"

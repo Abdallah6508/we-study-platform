@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   Bot,
   BookOpen,
+  FlaskConical,
   KeyRound,
   Loader2,
   Send,
@@ -20,7 +21,13 @@ import {
   prettifyMathText,
   runClientTutorQuery,
 } from "@/lib/clientRag";
+import { TopologyDiagram } from "@/components/TopologyDiagram";
 import type { TrackId } from "@/types/curriculum";
+import type {
+  AddressingRow,
+  PracticalExam,
+  TopologySpec,
+} from "@/types/practical";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
@@ -45,16 +52,19 @@ interface ChatMessage {
   mode?: string;
   warning?: string;
   sources?: TutorSource[];
+  topology?: TopologySpec;
+  addressingTable?: AddressingRow[];
+  generatedExam?: PracticalExam;
 }
 
 const SUBJECT_SUGGESTED_QUESTIONS: Record<string, string[]> = {
   "networks-cybersecurity": [
-    "اشرحلي درس Introduction to Cybersecurity",
-    "إيه الفرق بين Information Security و Cybersecurity؟",
-    "يعني إيه DHCP Snooping وبيشتغل إزاي؟",
+    "اعمل لي امتحان عملي على الترم الأول",
+    "اعمل لي امتحان عملي على الوحدة 18",
+    "إيه اللي علينا عملي في المنهج؟",
+    "اشرحلي لاب Site-to-Site IPsec VPN خطوة بخطوة",
     "إيه أوامر Static NAT و Dynamic NAT و PAT؟",
-    "إيه الفرق بين Type 1 و Type 2 Hypervisor؟",
-    "إيه دروس الوحدة 18؟",
+    "إيه الفرق بين Information Security و Cybersecurity؟",
   ],
   physics: [
     "اشرحلي تجربة أورستد والاستنتاج منها",
@@ -108,13 +118,21 @@ const SUBJECT_SUGGESTED_QUESTIONS: Record<string, string[]> = {
 
 const CURRENT_LESSON_SUGGESTIONS = [
   "اشرحلي الدرس ده بالكامل",
+  "طلعلي كل الكوماندات اللي في الدرس ده",
   "لخصلي أهم نقاط الدرس ده",
-  "إيه القوانين أو الأوامر والمصطلحات في الدرس ده؟",
-  "هاتلي أسئلة من البنك على الدرس ده",
+  "اعمل لي امتحان عملي على الوحدة دي",
 ];
 
 function getSuggestedQuestions(subjectId?: string, hasCurrentLesson?: boolean): string[] {
-  if (hasCurrentLesson) return CURRENT_LESSON_SUGGESTIONS;
+  if (hasCurrentLesson) {
+    if (subjectId === "networks-cybersecurity") return CURRENT_LESSON_SUGGESTIONS;
+    return [
+      "اشرحلي الدرس ده بالكامل",
+      "لخصلي أهم نقاط الدرس ده",
+      "إيه القوانين أو الأوامر والمصطلحات في الدرس ده؟",
+      "هاتلي أسئلة من البنك على الدرس ده",
+    ];
+  }
   if (subjectId && SUBJECT_SUGGESTED_QUESTIONS[subjectId]) {
     return SUBJECT_SUGGESTED_QUESTIONS[subjectId];
   }
@@ -192,6 +210,11 @@ const FOLLOW_UP_CHIPS = [
   "إيه الأوامر أو القوانين المرتبطة؟",
 ];
 
+const EXAM_FOLLOW_UP_CHIPS = [
+  "اديني الحل النموذجي والشرح",
+  "اعمل لي امتحان عملي تاني جديد",
+];
+
 export function TutorChatPanel({
   subjectId,
   track,
@@ -228,6 +251,8 @@ export function TutorChatPanel({
   const endRef = useRef<HTMLDivElement | null>(null);
   const handledNonceRef = useRef<number>(0);
   const lastTopicRef = useRef<string>("");
+  const activeExamRef = useRef<PracticalExam | null>(null);
+  const examVariantNonceRef = useRef<number>(0);
 
   useEffect(() => {
     setApiKey(getStoredGeminiKey());
@@ -284,6 +309,8 @@ export function TutorChatPanel({
             previousTopic,
             currentLessonId,
             currentUnitId,
+            activeExam: activeExamRef.current,
+            examVariantNonce: examVariantNonceRef.current,
           })
         : await fetch("/api/tutor", {
             method: "POST",
@@ -295,11 +322,19 @@ export function TutorChatPanel({
               track: track || undefined,
               currentLessonId,
               currentUnitId,
+              activeExam: activeExamRef.current,
+              examVariantNonce: examVariantNonceRef.current,
               apiKey: apiKey.trim() || undefined,
             }),
           }).then((r) => r.json());
       if (data.resolvedTopic) {
         lastTopicRef.current = String(data.resolvedTopic);
+      }
+      if (data.generatedExam) {
+        if (data.generatedExam.id !== activeExamRef.current?.id) {
+          examVariantNonceRef.current += 1;
+        }
+        activeExamRef.current = data.generatedExam;
       }
       setMessages((prev) => [
         ...prev,
@@ -310,6 +345,9 @@ export function TutorChatPanel({
           mode: data.mode,
           warning: data.warning,
           sources: data.sources || [],
+          topology: data.topology,
+          addressingTable: data.addressingTable,
+          generatedExam: data.generatedExam,
         },
       ]);
     } catch {
@@ -436,9 +474,20 @@ export function TutorChatPanel({
               )}
               <div className="space-y-1.5">{renderFormattedText(m.content)}</div>
 
-              {isLatestAssistant && m.sources && m.sources.length > 0 && (
+              {m.topology && (
+                <div className="mt-3">
+                  <TopologyDiagram
+                    topology={m.topology}
+                    addressingTable={m.addressingTable}
+                    compact
+                    defaultShowTable={false}
+                  />
+                </div>
+              )}
+
+              {isLatestAssistant && (m.generatedExam || (m.sources && m.sources.length > 0)) && (
                 <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--border-soft)] pt-2.5">
-                  {FOLLOW_UP_CHIPS.map((chip) => (
+                  {(m.generatedExam ? EXAM_FOLLOW_UP_CHIPS : FOLLOW_UP_CHIPS).map((chip) => (
                     <button
                       key={chip}
                       type="button"
@@ -448,6 +497,16 @@ export function TutorChatPanel({
                       {chip}
                     </button>
                   ))}
+                  {(m.generatedExam || m.topology) && (
+                    <Link
+                      href={`/subjects/networks-cybersecurity/labs?tab=${m.generatedExam ? "exams" : "labs"}`}
+                      onClick={onNavigate}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      <FlaskConical className="h-3 w-3 text-[var(--accent)]" />
+                      <span>افتح المعمل العملي</span>
+                    </Link>
+                  )}
                 </div>
               )}
 
@@ -574,7 +633,7 @@ export function TutorDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/25 backdrop-blur-[1px]">
-      <div className="flex h-full w-full max-w-md flex-col border-r border-[var(--border-soft)] bg-[var(--bg-page)] shadow-xl">
+      <div className="flex h-full w-full max-w-xl flex-col border-r border-[var(--border-soft)] bg-[var(--bg-page)] shadow-xl">
         <div className="flex items-center justify-between border-b border-[var(--border-soft)] bg-[var(--bg-surface)] px-4 py-3.5">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--bg-accent-soft)] text-[var(--accent)]">

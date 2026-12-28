@@ -1,4 +1,13 @@
 import type { TrackId } from "@/types/curriculum";
+import type {
+  AddressingRow,
+  PracticalExam,
+  TopologySpec,
+} from "@/types/practical";
+import {
+  getAllPracticalIndexDocs,
+  tryHandlePracticalTutorQuery,
+} from "@/lib/practicalTutor";
 
 export interface IndexedCommand {
   label: string;
@@ -109,6 +118,8 @@ type TutorIntent =
   | "practice_example"
   | "summarize"
   | "define"
+  | "practical_lab"
+  | "practical_exam"
   | "general";
 
 const STOPWORDS = new Set([
@@ -668,7 +679,16 @@ export interface LoadedCurriculumIndex {
 
 const shardCache = new Map<string, LoadedCurriculumIndex>();
 const inflightShards = new Map<string, Promise<LoadedCurriculumIndex | null>>();
-const queryCache = new Map<string, { answer: string; sources: ClientTutorSource[]; resolvedTopic?: string }>();
+const queryCache = new Map<
+  string,
+  {
+    answer: string;
+    sources: ClientTutorSource[];
+    resolvedTopic?: string;
+    topology?: TopologySpec;
+    addressingTable?: AddressingRow[];
+  }
+>();
 
 function buildSearchableStrings(doc: ClientSearchDoc): {
   searchable: string;
@@ -924,7 +944,11 @@ async function loadSubjectShard(
         | { docs: ClientSearchDoc[]; synonyms?: Record<string, string[]> };
       const rawDocs = Array.isArray(parsed) ? parsed : parsed.docs || [];
       const rawSynonyms = Array.isArray(parsed) ? undefined : parsed.synonyms;
-      const built = buildCurriculumIndexFromDocs(rawDocs, rawSynonyms);
+      const mergedDocs =
+        subjectId === "networks-cybersecurity"
+          ? [...rawDocs, ...(getAllPracticalIndexDocs() as ClientSearchDoc[])]
+          : rawDocs;
+      const built = buildCurriculumIndexFromDocs(mergedDocs, rawSynonyms);
       shardCache.set(subjectId, built);
       return built;
     } catch {
@@ -3072,14 +3096,40 @@ export function runTutorQueryOnIndex(
     previousTopic?: string;
     currentLessonId?: string;
     currentUnitId?: string;
+    activeExam?: PracticalExam | null;
+    examVariantNonce?: number;
   }
 ): {
   answer: string;
   sources: ClientTutorSource[];
   resolvedTopic?: string;
+  topology?: TopologySpec;
+  addressingTable?: AddressingRow[];
+  generatedExam?: PracticalExam;
   intent: TutorIntent;
   bestScore: number;
 } {
+  const practicalHit = tryHandlePracticalTutorQuery({
+    question: params.question,
+    subjectId: params.subjectId,
+    currentUnitId: params.currentUnitId,
+    currentLessonId: params.currentLessonId,
+    activeExam: params.activeExam,
+    examVariantNonce: params.examVariantNonce,
+  });
+  if (practicalHit) {
+    return {
+      answer: practicalHit.answer,
+      sources: practicalHit.sources,
+      resolvedTopic: practicalHit.resolvedTopic,
+      topology: practicalHit.topology,
+      addressingTable: practicalHit.addressingTable,
+      generatedExam: practicalHit.generatedExam,
+      intent: practicalHit.generatedExam ? "practical_exam" : "practical_lab",
+      bestScore: 100,
+    };
+  }
+
   const parsed = parseUserQuery(params.question, {
     previousTopic: params.previousTopic,
     hasCurrentLesson: Boolean(params.currentLessonId),
@@ -3102,6 +3152,8 @@ export async function runClientTutorQuery({
   previousTopic,
   currentLessonId,
   currentUnitId,
+  activeExam,
+  examVariantNonce,
 }: {
   question: string;
   subjectId?: string;
@@ -3111,13 +3163,39 @@ export async function runClientTutorQuery({
   previousTopic?: string;
   currentLessonId?: string;
   currentUnitId?: string;
+  activeExam?: PracticalExam | null;
+  examVariantNonce?: number;
 }): Promise<{
   answer: string;
   mode: string;
   warning?: string;
   sources: ClientTutorSource[];
   resolvedTopic?: string;
+  topology?: TopologySpec;
+  addressingTable?: AddressingRow[];
+  generatedExam?: PracticalExam;
 }> {
+  // Handle Practical Exam Generation, Follow-ups, Grading, Lesson Commands & Lab Topologies instantaneously (0ms, no cache for randomized exams!)
+  const practicalHit = tryHandlePracticalTutorQuery({
+    question,
+    subjectId,
+    currentUnitId,
+    currentLessonId,
+    activeExam,
+    examVariantNonce,
+  });
+  if (practicalHit) {
+    return {
+      mode: "offline",
+      answer: practicalHit.answer,
+      sources: practicalHit.sources,
+      resolvedTopic: practicalHit.resolvedTopic,
+      topology: practicalHit.topology,
+      addressingTable: practicalHit.addressingTable,
+      generatedExam: practicalHit.generatedExam,
+    };
+  }
+
   const parsed = parseUserQuery(question, {
     previousTopic,
     hasCurrentLesson: Boolean(currentLessonId),

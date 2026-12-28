@@ -29,6 +29,9 @@ export async function POST(req: NextRequest) {
         ? rawTrack
         : undefined;
     const clientApiKey = body?.apiKey ? String(body.apiKey).trim() : "";
+    const activeExam = body?.activeExam || undefined;
+    const examVariantNonce =
+      typeof body?.examVariantNonce === "number" ? body.examVariantNonce : undefined;
 
     if (!question) {
       return NextResponse.json(
@@ -44,16 +47,21 @@ export async function POST(req: NextRequest) {
       previousTopic,
       currentLessonId,
       currentUnitId,
+      activeExam,
+      examVariantNonce,
     });
     const sources = offline.sources;
     const apiKey = clientApiKey || process.env.GEMINI_API_KEY || "";
 
-    // If no Gemini key is configured, immediately return the 100% free offline RAG answer
-    if (!apiKey) {
+    // Always return structured practical labs / generated exams immediately (with SVG topology & exam state!)
+    if (offline.generatedExam || offline.topology || !apiKey) {
       return NextResponse.json({
         mode: "offline",
         answer: offline.answer,
         resolvedTopic: offline.resolvedTopic,
+        topology: offline.topology,
+        addressingTable: offline.addressingTable,
+        generatedExam: offline.generatedExam,
         sources,
       });
     }

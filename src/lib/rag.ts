@@ -12,6 +12,8 @@ import {
   type IndexedTable,
 } from "@/lib/clientRag";
 import type { QuestionItem, TrackId } from "@/types/curriculum";
+import type { PracticalExam } from "@/types/practical";
+import { getAllPracticalIndexDocs } from "@/lib/practicalTutor";
 
 export type RetrievedSource = ClientTutorSource;
 
@@ -381,7 +383,10 @@ function getServerCurriculumIndex() {
     }
   }
 
-  const index = buildCurriculumIndexFromDocs(docs);
+  const index = buildCurriculumIndexFromDocs([
+    ...docs,
+    ...(getAllPracticalIndexDocs() as ClientSearchDoc[]),
+  ]);
   cachedServerIndex = { builtAt: Date.now(), index };
   return index;
 }
@@ -393,6 +398,8 @@ export function runServerTutorOffline(params: {
   previousTopic?: string;
   currentLessonId?: string;
   currentUnitId?: string;
+  activeExam?: PracticalExam | null;
+  examVariantNonce?: number;
 }) {
   const index = getServerCurriculumIndex();
   return runTutorQueryOnIndex(index, params);

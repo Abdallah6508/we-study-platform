@@ -747,14 +747,24 @@ function buildSearchIndex() {
   );
 }
 
+function findRouteFiles(dir) {
+  const results = [];
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...findRouteFiles(full));
+    } else if (entry.name === "route.ts" || entry.name === "route.tsx") {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
 function main() {
   if (process.argv.includes("--index-only")) {
     buildSearchIndex();
     return;
-  }
-
-  if (fs.existsSync(API_BACKUP)) {
-    throw new Error(".tmp_api_backup already exists; please resolve before building.");
   }
 
   buildSearchIndex();
@@ -762,9 +772,11 @@ function main() {
   if (fs.existsSync(NEXT_DIR)) fs.rmSync(NEXT_DIR, { recursive: true, force: true });
   if (fs.existsSync(OUT_DIR)) fs.rmSync(OUT_DIR, { recursive: true, force: true });
 
-  const hadApi = fs.existsSync(API_DIR);
-  if (hadApi) {
-    fs.renameSync(API_DIR, API_BACKUP);
+  const stashedRoutes = [];
+  for (const rf of findRouteFiles(API_DIR)) {
+    const bak = `${rf}.disabled`;
+    fs.renameSync(rf, bak);
+    stashedRoutes.push([rf, bak]);
   }
 
   try {
@@ -790,6 +802,7 @@ function main() {
       "search-index/economics.json",
       "search-index/social-studies.json",
       "search-index/religion.json",
+      "subjects/networks-cybersecurity/labs/index.html",
       "subjects/networks-cybersecurity/units/unit-17/lessons/u17_l1/index.html",
       "subjects/physics/units/unit-9/lessons/u9_l1/index.html",
       "subjects/arabic/units/unit-01/lessons/u1_l1/index.html",
@@ -805,8 +818,10 @@ function main() {
     }
     console.log("All GitHub Pages static export verification checks PASSED!");
   } finally {
-    if (hadApi && fs.existsSync(API_BACKUP)) {
-      fs.renameSync(API_BACKUP, API_DIR);
+    for (const [orig, bak] of stashedRoutes) {
+      if (fs.existsSync(bak)) {
+        fs.renameSync(bak, orig);
+      }
     }
     if (fs.existsSync(SEARCH_INDEX_DIR)) {
       fs.rmSync(SEARCH_INDEX_DIR, { recursive: true, force: true });

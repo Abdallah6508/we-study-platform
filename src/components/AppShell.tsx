@@ -8,6 +8,7 @@ import {
   BookOpen,
   Bot,
   Code2,
+  FlaskConical,
   GraduationCap,
   Layers,
   Moon,
@@ -181,6 +182,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   الاختبارات
                 </Link>
+                {(activeSubjectId === "networks-cybersecurity" ||
+                  trackInfo?.specialtySubjectId === "networks-cybersecurity") && (
+                  <Link
+                    href="/subjects/networks-cybersecurity/labs"
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                      pathname?.includes("/labs")
+                        ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
+                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+                    }`}
+                  >
+                    <FlaskConical className="h-3.5 w-3.5 text-[var(--accent)]" />
+                    <span>العملي واللابات</span>
+                  </Link>
+                )}
                 <Link
                   href={`/subjects/${activeSubjectId}/tutor`}
                   className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
