@@ -1696,25 +1696,6 @@
       "pageRef": 28
     },
     {
-      "id": "u12_q056",
-      "unit": 12,
-      "lessonId": "u12_l3",
-      "tpkCode": "TPK04",
-      "type": "mcq",
-      "promptEn": "What is the primary electrical purpose of a P-N junction diode in electronic circuits?",
-      "promptArHint": "ما هي الوظيفة الكهربية الأساسية للوصلة الثنائية (الدايود) في الدوائر الإلكترونية؟",
-      "options": [
-        "To allow electric current to flow easily in only one direction",
-        "To amplify weak audio signals",
-        "To store magnetic flux lines",
-        "To generate continuous X-rays"
-      ],
-      "correctAnswer": "A",
-      "explanationAr": "الدايود يسمح بمرور التيار الكهربي في اتجاه واحد فقط (في التوصيل الأمامي) ويمنعه في الاتجاه العكسي، لذلك يُستخدم كمفتاح وفي تقويم التيار (بنك أسئلة الوحدة 12، ص 30).",
-      "explanationEn": "A P-N junction diode conducts current easily in forward bias and blocks it in reverse bias, enabling unidirectional conduction for switching and rectification (p. 30).",
-      "pageRef": 30
-    },
-    {
       "id": "u12_q057",
       "unit": 12,
       "lessonId": "u12_l3",

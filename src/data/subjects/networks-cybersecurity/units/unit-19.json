@@ -3513,21 +3513,6 @@
       "pageRef": 40
     },
     {
-      "id": "u19_qb_144",
-      "unit": 19,
-      "lessonId": "u19_l4",
-      "tpkCode": "TPK21",
-      "type": "short",
-      "promptEn": "Develop a comprehensive vulnerability management plan.",
-      "correctAnswer": "1) Regular scans; 2) Manual verification via CVE/CVSS; 3) Prioritize by severity, scope, and critical devices; 4) Remediate top risks first; 5) Clear report.",
-      "acceptedAnswers": [
-        "Regular scans (discovery, data collection, vulnerability check); analysis with manual verification and CVE/CVSS; prioritization by severity, number of systems and critical devices; remediation starting with the most severe; and a clear report."
-      ],
-      "explanationAr": "خطة إدارة الثغرات الشاملة تبدأ بفحوصات دورية، ثم تحقق يدوي وتقييم بـ CVE/CVSS، ثم ترتيب أولويات حسب الخطورة وعدد وأهمية الأجهزة، ثم الإصلاح والتقرير الواضح.",
-      "explanationEn": "Continuous vulnerability management links routine scanning with verification, risk prioritization, ordered patching, and clear documentation (p. 39).",
-      "pageRef": 39
-    },
-    {
       "id": "u19_qb_145",
       "unit": 19,
       "lessonId": "u19_l4",

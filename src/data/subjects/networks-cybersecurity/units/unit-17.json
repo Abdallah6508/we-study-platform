@@ -2082,21 +2082,6 @@
       "pageRef": 20
     },
     {
-      "id": "u17_qb_044",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "tpkCode": "TPK21",
-      "type": "short",
-      "promptEn": "Describe insider attacks.",
-      "correctAnswer": "Attacks where someone inside an organization misuses special access to break rules or harm its information or systems.",
-      "acceptedAnswers": [
-        "Insider attacks happen when someone with special access inside the organization breaks the rules or tries to harm the organization's information or systems."
-      ],
-      "explanationAr": "الهجوم الداخلي يحدث عندما يقوم موظف أو شخص يملك صلاحيات داخل المؤسسة بإساءة استخدامها لمخالفة القواعد أو إلحاق الضرر ببيانات الشركة.",
-      "explanationEn": "Insider attacks involve authorized employees or insiders abusing their privileged access—such as stealing devices, eavesdropping, or planting malware (pp. 20–21).",
-      "pageRef": 20
-    },
-    {
       "id": "u17_qb_045",
       "unit": 17,
       "lessonId": "u17_l2",
@@ -2121,18 +2106,6 @@
       "correctAnswer": "Cybercriminals use malware to steal data, bypass security or damage a system.",
       "explanationAr": "مجرمو الإنترنت يستخدمون البرمجيات الخبيثة لـ 3 أهداف رئيسية: سرقة البيانات، تجاوز أنظمة الحماية، أو إتلاف النظام.",
       "explanationEn": "Cybercriminals deploy malware for three main goals: stealing sensitive data, bypassing security controls, or damaging target systems (p. 21).",
-      "pageRef": 21
-    },
-    {
-      "id": "u17_qb_047",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "tpkCode": "TPK21",
-      "type": "short",
-      "promptEn": "Describe malware.",
-      "correctAnswer": "Malware is malicious software or harmful code that can steal data, bypass security or damage a system.",
-      "explanationAr": "البرمجيات الخبيثة (Malware) هي برامج أو أكواد ضارة مصممة لسرقة البيانات أو تجاوز الأمان أو تدمير الأنظمة.",
-      "explanationEn": "Malware (malicious software) is harmful code crafted to steal information, bypass security defenses, or damage computer systems (p. 21).",
       "pageRef": 21
     },
     {
@@ -2727,21 +2700,6 @@
       "correctAnswer": "By using both they can better protect their systems from all kinds of threats.",
       "explanationAr": "تستعين الشركات بالـ White Hats وأحياناً بالـ Gray Hats للاستفادة من خبرة الطرفين في اكتشاف الثغرات وحماية أنظمتها من كافة التهديدات.",
       "explanationEn": "Companies—especially those with web or mobile apps—hire ethical hackers and sometimes collaborate with Gray Hats to test security thoroughly against diverse threats (p. 24).",
-      "pageRef": 24
-    },
-    {
-      "id": "u17_qb_090",
-      "unit": 17,
-      "lessonId": "u17_l2",
-      "tpkCode": "TPK22",
-      "type": "short",
-      "promptEn": "Describe the skills required for an ethical hacker.",
-      "correctAnswer": "Technical: Windows/Unix/Linux, networking, security expertise. Non-technical: problem solving, communication, following security policies, and knowing local laws/standards.",
-      "acceptedAnswers": [
-        "An ethical hacker needs strong knowledge of Windows, Unix and Linux, a deep understanding of networking concepts, expertise in security areas, problem solving, communication skills, commitment to security policies and awareness of local laws and standards."
-      ],
-      "explanationAr": "المخترق الأخلاقي يحتاج مهارات تقنية (أنظمة Windows/Unix/Linux، الشبكات، الأمان) ومهارات شخصية (حل المشكلات، التواصل، الالتزام بالسياسات والقوانين).",
-      "explanationEn": "Ethical hackers must combine technical expertise (Windows/Unix/Linux, networking, security) with non-technical skills (problem solving, communication, policy compliance, and legal awareness) (p. 24).",
       "pageRef": 24
     },
     {

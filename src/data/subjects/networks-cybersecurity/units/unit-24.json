@@ -2154,20 +2154,6 @@
       "sourceFlag": "Student Guide"
     },
     {
-      "id": "u24_q54",
-      "unit": 24,
-      "lessonId": "u24_l1",
-      "tpkCode": "TPK18",
-      "type": "tf",
-      "promptEn": "The data plane is responsible for making decisions about routing and switching.",
-      "promptArHint": "هل الـ Data plane مسؤول عن اتخاذ قرارات التوجيه والتحويل؟",
-      "correctAnswer": "False",
-      "explanationAr": "غلط، اتخاذ القرارات وبناء الجداول مهمة الـ Control plane، أما الـ Data plane فبينفذ التمرير الفعلي.",
-      "explanationEn": "False: The control plane makes routing and switching decisions and builds tables, whereas the data plane executes packet forwarding (p. 15).",
-      "pageRef": 15,
-      "sourceFlag": "Student Guide"
-    },
-    {
       "id": "u24_q55",
       "unit": 24,
       "lessonId": "u24_l1",
@@ -2452,24 +2438,6 @@
       ],
       "explanationAr": "المنصة السحابية اللي بتشمل wireless و switching و security و video surveillance هي Cisco Meraki.",
       "explanationEn": "Cisco Meraki delivers cloud-managed wireless, switching, security, and video surveillance tools controlled over the Internet (p. 26).",
-      "pageRef": 26,
-      "sourceFlag": "Student Guide"
-    },
-    {
-      "id": "u24_q72",
-      "unit": 24,
-      "lessonId": "u24_l2",
-      "tpkCode": "TPK25",
-      "type": "complete",
-      "promptEn": "Cisco _______ improves network performance by prioritizing important applications like VoIP and video conferencing while optimizing bandwidth usage.",
-      "promptArHint": "Cisco ____ بتحسن أداء الشبكة بإعطاء أولوية لـ VoIP و video conferencing.",
-      "correctAnswer": "SD-WAN",
-      "acceptedAnswers": [
-        "SD-WAN",
-        "Cisco SD-WAN"
-      ],
-      "explanationAr": "الحل المخصص لتحسين أداء الـ WAN وإعطاء أولوية لـ VoIP ومؤتمرات الفيديو هو Cisco SD-WAN.",
-      "explanationEn": "Cisco SD-WAN enhances WAN performance by optimizing bandwidth and prioritizing critical apps like VoIP and video conferencing (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },

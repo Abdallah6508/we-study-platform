@@ -1980,18 +1980,6 @@
       "pageRef": 27
     },
     {
-      "id": "u20_qb_055",
-      "unit": 20,
-      "lessonId": "u20_l1",
-      "tpkCode": "TPK18",
-      "type": "tf",
-      "promptEn": "Dynamic NAT uses ACLs to identify which inside local IP addresses need translation.",
-      "correctAnswer": "True",
-      "explanationAr": "صح — في Dynamic NAT نستخدم Access Control List (ACL) لتحديد عناوين الـ Inside Local الخاصة المسموح بترجمتها.",
-      "explanationEn": "True: Dynamic NAT relies on an access control list (ACL) to specify which private inside local addresses are permitted for translation (p. 8).",
-      "pageRef": 8
-    },
-    {
       "id": "u20_qb_056",
       "unit": 20,
       "lessonId": "u20_l1",
