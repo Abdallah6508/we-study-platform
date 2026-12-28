@@ -2703,6 +2703,9 @@
       "type": "short",
       "promptEn": "Discuss why companies hire ethical hackers and sometimes work with Gray Hats.",
       "correctAnswer": "By using both they can better protect their systems from all kinds of threats.",
+      "acceptedAnswers": [
+        "To find and fix security weaknesses before hackers exploit them and better protect their systems from threats."
+      ],
       "explanationAr": "تستعين الشركات بالـ White Hats وأحياناً بالـ Gray Hats للاستفادة من خبرة الطرفين في اكتشاف الثغرات وحماية أنظمتها من كافة التهديدات.",
       "explanationEn": "Companies—especially those with web or mobile apps—hire ethical hackers and sometimes collaborate with Gray Hats to test security thoroughly against diverse threats (p. 24).",
       "pageRef": 24
@@ -2760,6 +2763,9 @@
       "type": "short",
       "promptEn": "Explain the difference between ethical hackers and black hat hackers.",
       "correctAnswer": "Ethical hackers always work with the owner's approval, while black hat hackers break into systems without permission.",
+      "acceptedAnswers": [
+        "Ethical hackers discover and fix weaknesses with permission to protect systems, while black hat hackers exploit weaknesses without permission for personal gain."
+      ],
       "explanationAr": "المخترق الأخلاقي (White Hat) يعمل دائماً بموافقة وإذن صاحب النظام لحمايته، بينما الـ Black Hat يخترق الأنظمة بدون إذن لإلحاق الضرر أو السرقة.",
       "explanationEn": "The fundamental distinction is authorization: ethical hackers (White Hats) always operate with the owner's permission to improve security, whereas Black Hats break in illegally without permission (pp. 23–24).",
       "pageRef": 24
