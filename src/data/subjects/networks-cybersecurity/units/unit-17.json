@@ -2613,12 +2613,14 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Discuss the motives behind information security attacks.",
-      "correctAnswer": "Disrupting business continuity, stealing information, manipulating data, creating fear and chaos, and causing financial loss.",
+      "correctAnswer": "Disrupting business continuity, stealing/manipulating data, creating fear/chaos, causing financial loss, propagating religious/political beliefs, military objectives, damaging reputation, taking revenge, and demanding ransom.",
       "acceptedAnswers": [
-        "disrupting business continuity, stealing information, manipulating data, creating fear and chaos and causing financial loss."
+        "Disrupting business continuity, stealing information, manipulating data, creating fear and chaos, and causing financial loss.",
+        "disrupting business continuity, stealing information, manipulating data, creating fear and chaos and causing financial loss.",
+        "Damaging reputation, taking revenge, demanding ransom, disrupting business continuity, propagating religious or political beliefs, and achieving military objectives."
       ],
-      "explanationAr": "دوافع الهجمات تشمل: تعطيل استمرارية العمل، سرقة المعلومات، التلاعب بالبيانات، نشر الخوف والفوضى، وإحداث خسائر مالية.",
-      "explanationEn": "Attackers target valuable systems for diverse motives—including disrupting business operations, stealing or altering data, causing chaos, and inflicting financial loss (pp. 18–19).",
+      "explanationAr": "دوافع الهجمات التسعة في الكتاب (ص 18–19): تعطيل استمرارية العمل، سرقة البيانات أو التلاعب بها، نشر الخوف والفوضى، إحداث خسائر مالية، نشر أفكار دينية أو سياسية، تحقيق أهداف عسكرية، تشويه السمعة، الانتقام (Revenge)، وطلب فدية (Ransom).",
+      "explanationEn": "The textbook lists nine attack motives: disrupting business continuity, stealing/manipulating data, creating fear/chaos, financial loss, propagating religious/political beliefs, military objectives, damaging reputation, taking revenge, and demanding ransom (pp. 18–19).",
       "pageRef": 18
     },
     {

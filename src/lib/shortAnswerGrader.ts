@@ -26,7 +26,7 @@ const EN_STOP_WORDS = new Set([
   "ensure", "ensures", "ensuring", "allow", "allows", "allowing",
   "provide", "provides", "providing", "stay", "stays", "become", "becomes",
   "give", "gives", "given", "take", "takes", "get", "gets", "need", "needs",
-  "needed", "special", "role", "important", "different", "various", "main",
+  "needed", "want", "wants", "wanted", "special", "role", "important", "different", "various", "main",
   "certain", "good", "right", "proper", "properly", "well", "way", "ways",
   "thing", "things", "part", "parts",
 ]);
@@ -93,7 +93,7 @@ const SYNONYM_GROUPS: string[][] = [
   ["hide", "mask", "conceal", "anonym"],
   ["ddos", "dos"],
   ["alter", "change", "modif", "edit", "tamper", "manipulat", "تعديل", "تغيير"],
-  ["interfer", "disrupt", "interrupt", "damag", "harm", "destroy", "corrupt", "تعطيل", "تدمير"],
+  ["interfer", "disrupt", "interrupt", "stop", "damag", "harm", "destroy", "corrupt", "تعطيل", "تدمير"],
   ["break", "breach", "compromis", "infiltrat", "penetrat", "اختراق"],
   ["communicat", "interact", "اتصال", "تفاعل"],
   ["steal", "theft", "captur", "intercept", "eavesdrop", "sniff", "spy", "سرقه", "تنصت"],
