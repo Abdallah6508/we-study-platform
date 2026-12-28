@@ -102,6 +102,9 @@ const SYNONYM_GROUPS: string[][] = [
   ["check", "inspect", "examin", "scan", "analyz", "فحص"],
   ["goal", "purpos", "aim", "objectiv", "هدف"],
   ["softwar", "program", "applicat", "app", "برنامج", "تطبيق"],
+  ["data", "inform", "messag", "text", "content", "record", "بيانات", "معلومات", "رساله"],
+  ["scienc", "art", "method", "techniqu", "process", "practic", "field", "study", "علم", "فن", "طريقه", "عمليه"],
+  ["convert", "transform", "turn", "encod", "تحويل"],
   ["authent", "verif", "identit", "مصادقه", "تحقق"],
   ["monitor", "watch", "track", "observ", "مراقبه", "متابعه"],
   ["competit", "rival", "منافسه", "تنافس"],
@@ -424,6 +427,51 @@ function extractAcronymGroups(modelRaw: string): AcronymGroup[] {
       },
       expansionTokens: expTokens,
       label: rawAcr,
+    });
+  }
+
+  // Pass 2: Lowercase/mixed single-word parenthetical term glosses, e.g.:
+  // "readable text (plaintext)" or "secret code (ciphertext)" -> 1 unified concept unit
+  const glossRegex = /([A-Za-z][A-Za-z0-9\-\s]{2,50}?)\s*\(([A-Za-z][a-z]{3,20})\)/g;
+  const SKIP_PARENS = new Set([
+    "only", "both", "each", "also", "more", "less", "most", "some", "many",
+    "like", "such", "from", "into", "with", "that", "this", "then", "than",
+    "when", "where", "which", "while", "after", "before", "above", "below",
+    "true", "false", "high", "low", "fast", "slow", "good", "bad",
+  ]);
+  while ((match = glossRegex.exec(modelRaw)) !== null) {
+    const rawPrefix = match[1];
+    const rawTerm = match[2];
+    const termNorm = normalizeText(rawTerm);
+    const termStem = stemEnglish(termNorm);
+    if (
+      !termStem ||
+      termStem.length < 4 ||
+      seenAcronyms.has(termStem) ||
+      SKIP_PARENS.has(termNorm)
+    ) {
+      continue;
+    }
+
+    const parts = rawPrefix.split(
+      /(?:[,;:\.]|\band\b|\bor\b|\bby\b|\binto\b|\bto\b|\bfor\b|\bof\b|\bfrom\b|\bwith\b|\bin\b|\bon\b|\bas\b)/i
+    );
+    const phrase = (parts[parts.length - 1] || "").trim();
+    const glossTokens = extractContentTokens(phrase)
+      .filter((t) => t.stem !== termStem && !isArabicWord(t.stem))
+      .slice(-2);
+    if (glossTokens.length < 1) continue;
+
+    seenAcronyms.add(termStem);
+    groups.push({
+      acronymToken: {
+        raw: rawTerm,
+        norm: termNorm,
+        stem: termStem,
+        group: getCanonicalGroup(termStem),
+      },
+      expansionTokens: glossTokens,
+      label: rawTerm,
     });
   }
 
@@ -777,32 +825,7 @@ function gradeAgainstSingleModel(
       ? coreUngroupedTokens.length
       : ungroupedModelTokens.length);
 
-  // Match acronym concept units first (1 unit = acronym OR >= 60% of its expansion words)
-  const matchedCore: string[] = [];
-  const missingCore: string[] = [];
-  let matchedWeight = 0;
-  let totalWeight = 0;
-
-  for (const g of acronymGroups) {
-    totalWeight += 1.0;
-    const acrHit = userTokens.some((uTok) =>
-      tokensMatch(g.acronymToken, uTok, englishOnly)
-    );
-    const expHits = g.expansionTokens.filter((et) =>
-      userTokens.some((uTok) => tokensMatch(et, uTok, englishOnly))
-    ).length;
-    const expHit =
-      expHits >= Math.max(2, Math.ceil(g.expansionTokens.length * 0.6));
-
-    if (acrHit || expHit) {
-      matchedWeight += 1.0;
-      matchedCore.push(g.label);
-    } else {
-      missingCore.push(g.label);
-    }
-  }
-
-  // Also allow adjacent compound words in user text to match a single joined model token
+  // Allow adjacent compound words in user text to match a single joined model token
   // (e.g. user wrote "plain text" or "cipher text" or "fire wall" vs model "plaintext" / "ciphertext" / "firewall")
   const userJoinedTokens: TokenInfo[] = [];
   for (let i = 0; i < userTokens.length - 1; i++) {
@@ -823,6 +846,34 @@ function gradeAgainstSingleModel(
     userJoinedTokens.length > 0
       ? [...userTokens, ...userJoinedTokens]
       : userTokens;
+
+  // Match parenthetical concept units first (1 unit = acronym/term OR >= 60% of its gloss/expansion words)
+  const matchedCore: string[] = [];
+  const missingCore: string[] = [];
+  let matchedWeight = 0;
+  let totalWeight = 0;
+
+  for (const g of acronymGroups) {
+    totalWeight += 1.0;
+    const acrHit = allUserTokens.some((uTok) =>
+      tokensMatch(g.acronymToken, uTok, englishOnly)
+    );
+    const expHits = g.expansionTokens.filter((et) =>
+      allUserTokens.some((uTok) => tokensMatch(et, uTok, englishOnly))
+    ).length;
+    const expReq =
+      g.expansionTokens.length === 1
+        ? 1
+        : Math.max(2, Math.ceil(g.expansionTokens.length * 0.6));
+    const expHit = expHits >= expReq;
+
+    if (acrHit || expHit) {
+      matchedWeight += 1.0;
+      matchedCore.push(g.label);
+    } else {
+      missingCore.push(g.label);
+    }
+  }
 
   // Match remaining ungrouped model tokens
   for (const mTok of ungroupedModelTokens) {
@@ -924,7 +975,7 @@ function gradeAgainstSingleModel(
   const conciseCoreHit =
     coreCount >= 6 &&
     matchedCore.length >= 3 &&
-    precision >= 0.75 &&
+    precision >= 0.55 &&
     recall >= 0.28;
 
   const isCorrect =
