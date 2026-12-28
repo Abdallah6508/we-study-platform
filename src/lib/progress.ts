@@ -31,7 +31,8 @@ export interface StudyProgress {
 }
 
 const STORAGE_KEY = "we_study_progress_v1";
-const MISTAKES_RESET_VERSION = 2;
+const PROGRESS_SYNC_EVENT = "we_study_progress_sync";
+const MISTAKES_RESET_VERSION = 3;
 const API_KEY_STORAGE = "we_study_gemini_key_v1";
 const THEME_STORAGE = "we_study_theme_v1";
 
@@ -50,8 +51,14 @@ function loadProgress(): StudyProgress {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
-    const parsed: StudyProgress = { ...DEFAULT_PROGRESS, ...JSON.parse(raw) };
-    if ((parsed.mistakesResetVersion || 0) < MISTAKES_RESET_VERSION) {
+    const rawParsed = JSON.parse(raw) as Partial<StudyProgress> | null;
+    if (!rawParsed || typeof rawParsed !== "object") return DEFAULT_PROGRESS;
+    const prevResetVer =
+      typeof rawParsed.mistakesResetVersion === "number"
+        ? rawParsed.mistakesResetVersion
+        : 0;
+    const parsed: StudyProgress = { ...DEFAULT_PROGRESS, ...rawParsed };
+    if (prevResetVer < MISTAKES_RESET_VERSION) {
       const migrated: StudyProgress = {
         ...parsed,
         mistakes: {},
@@ -80,8 +87,15 @@ export function useStudyProgress() {
     const onStorage = (e: StorageEvent) => {
       if (e.key === STORAGE_KEY) setProgress(loadProgress());
     };
+    const onLocalSync = () => {
+      setProgress(loadProgress());
+    };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    window.addEventListener(PROGRESS_SYNC_EVENT, onLocalSync);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener(PROGRESS_SYNC_EVENT, onLocalSync);
+    };
   }, []);
 
   const persist = useCallback((updater: (prev: StudyProgress) => StudyProgress) => {
@@ -89,6 +103,7 @@ export function useStudyProgress() {
       const next = updater(prev);
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        window.dispatchEvent(new Event(PROGRESS_SYNC_EVENT));
       } catch {
         // ignore quota errors
       }

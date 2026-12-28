@@ -10,8 +10,10 @@ import {
   CheckCircle2,
   Clock,
   HelpCircle,
+  LayoutGrid,
   Play,
   RotateCcw,
+  Save,
   ShieldAlert,
   SlidersHorizontal,
   Sparkles,
@@ -152,6 +154,98 @@ function BilingualExplanationBox({
   );
 }
 
+interface SavedQuizSession {
+  version: 1;
+  savedAt: string;
+  scope: string;
+  selectedLesson: string;
+  tpkFilter: string;
+  typeFilter: QuestionType | "all";
+  mode: "practice" | "exam";
+  questionLimit: number;
+  activeQuestionIds: string[];
+  currentIndex: number;
+  secondsLeft: number;
+  answers: Record<string, string>;
+  matchSelections: Record<string, Record<string, string>>;
+  checked: Record<string, boolean>;
+  results: Record<string, boolean>;
+  shortGrades: Record<string, ShortAnswerGradeResult>;
+}
+
+const QUIZ_SESSION_PREFIX = "we_study_quiz_session_v1";
+const QUIZ_LAST_ACTIVE_PREFIX = "we_study_quiz_last_v1";
+
+function buildSessionKey(
+  subjectId: string,
+  scope: string,
+  selectedLesson: string,
+  tpkFilter: string,
+  typeFilter: QuestionType | "all",
+  mode: "practice" | "exam",
+  questionLimit: number
+): string {
+  return `${QUIZ_SESSION_PREFIX}:${subjectId}:${scope}:${selectedLesson}:${tpkFilter}:${typeFilter}:${mode}:${questionLimit}`;
+}
+
+function readSavedQuizSession(key: string): SavedQuizSession | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SavedQuizSession | null;
+    if (
+      !parsed ||
+      parsed.version !== 1 ||
+      !Array.isArray(parsed.activeQuestionIds) ||
+      parsed.activeQuestionIds.length === 0
+    ) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeSavedQuizSession(key: string, session: SavedQuizSession): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(key, JSON.stringify(session));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function removeSavedQuizSession(key: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // ignore
+  }
+}
+
+function readLastActiveSessionKey(subjectId: string): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(`${QUIZ_LAST_ACTIVE_PREFIX}:${subjectId}`);
+  } catch {
+    return null;
+  }
+}
+
+function writeLastActiveSessionKey(subjectId: string, key: string | null): void {
+  if (typeof window === "undefined") return;
+  try {
+    const k = `${QUIZ_LAST_ACTIVE_PREFIX}:${subjectId}`;
+    if (key) window.localStorage.setItem(k, key);
+    else window.localStorage.removeItem(k);
+  } catch {
+    // ignore
+  }
+}
+
 function deterministicShuffle<T>(arr: T[], seedStr: string): T[] {
   const copy = [...arr];
   let seed = 0;
@@ -233,11 +327,72 @@ export function QuizEngine({
     Record<string, ShortAnswerGradeResult>
   >({});
   const [showHint, setShowHint] = useState<Record<string, boolean>>({});
+  const [showQuestionMap, setShowQuestionMap] = useState(false);
+  const [resumedBanner, setResumedBanner] = useState(false);
+  const [savedForSetup, setSavedForSetup] = useState<SavedQuizSession | null>(null);
 
   const allQuestions = useMemo(
     () => units.flatMap((u) => u.questions || []),
     [units]
   );
+
+  const allQuestionsById = useMemo(() => {
+    const map = new Map<string, QuestionItem>();
+    for (const q of allQuestions) map.set(q.id, q);
+    return map;
+  }, [allQuestions]);
+
+  const currentSessionKey = useMemo(
+    () =>
+      buildSessionKey(
+        subjectId,
+        scope,
+        selectedLesson,
+        tpkFilter,
+        typeFilter,
+        mode,
+        questionLimit
+      ),
+    [subjectId, scope, selectedLesson, tpkFilter, typeFilter, mode, questionLimit]
+  );
+
+  function restoreSavedSession(saved: SavedQuizSession): boolean {
+    const restoredQs = saved.activeQuestionIds
+      .map((id) => allQuestionsById.get(id))
+      .filter((q): q is QuestionItem => Boolean(q));
+    if (restoredQs.length === 0) return false;
+
+    const clampedIdx = Math.min(
+      Math.max(0, saved.currentIndex || 0),
+      restoredQs.length - 1
+    );
+    setScope(saved.scope);
+    setSelectedLesson(saved.selectedLesson);
+    setTpkFilter(saved.tpkFilter);
+    setTypeFilter(saved.typeFilter);
+    setMode(saved.mode);
+    setQuestionLimit(saved.questionLimit);
+    setActiveQuestions(restoredQs);
+    setCurrentIndex(clampedIdx);
+    setAnswers(saved.answers || {});
+    setMatchSelections(saved.matchSelections || {});
+    setActiveLeftMatch(null);
+    setChecked(saved.checked || {});
+    setResults(saved.results || {});
+    setShortGrades(saved.shortGrades || {});
+    setShowHint({});
+    setFinished(false);
+    setSecondsLeft(
+      saved.secondsLeft > 0 ? saved.secondsLeft : examMinutes * 60
+    );
+    setStarted(true);
+    setResumedBanner(
+      clampedIdx > 0 ||
+        Object.keys(saved.answers || {}).length > 0 ||
+        Object.keys(saved.checked || {}).length > 0
+    );
+    return true;
+  }
 
   const mistakeIds = useMemo(() => {
     if (!hydrated) return new Set<string>();
@@ -293,19 +448,90 @@ export function QuizEngine({
     return pool;
   }, [scopePool, tpkFilter, typeFilter]);
 
-  // Auto-start when opened directly from a unit's "حل البنك الآن" button
+  // Auto-restore saved session on refresh, or auto-start from a unit's "حل البنك الآن" button
   useEffect(() => {
-    if (
-      urlAutoStart &&
-      !autoStartedRef.current &&
-      !started &&
-      filteredPool.length > 0
-    ) {
-      autoStartedRef.current = true;
-      startQuiz();
+    if (autoStartedRef.current || started) return;
+
+    // 1. If URL explicitly targets a quiz (?unit=...&autostart=1), restore its saved session if present
+    const directSaved = readSavedQuizSession(currentSessionKey);
+    if (urlAutoStart) {
+      if (directSaved && restoreSavedSession(directSaved)) {
+        autoStartedRef.current = true;
+        return;
+      }
+      if (filteredPool.length > 0) {
+        autoStartedRef.current = true;
+        startQuiz(true);
+      }
+      return;
     }
+
+    // 2. If user refreshed an in-progress quiz without URL params, resume their last active session automatically
+    const hasExplicitUrlFilter = Boolean(urlScope || urlUnit || urlLesson || urlTpk);
+    if (!hasExplicitUrlFilter) {
+      const lastKey = readLastActiveSessionKey(subjectId);
+      if (lastKey) {
+        const lastSaved = readSavedQuizSession(lastKey);
+        if (lastSaved && restoreSavedSession(lastSaved)) {
+          autoStartedRef.current = true;
+          return;
+        }
+      }
+    }
+
+    autoStartedRef.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlAutoStart, filteredPool.length]);
+  }, [urlAutoStart, filteredPool.length, currentSessionKey]);
+
+  // Keep setup screen informed if there is a saved session for the currently selected filters
+  useEffect(() => {
+    if (started) return;
+    setSavedForSetup(readSavedQuizSession(currentSessionKey));
+  }, [started, currentSessionKey]);
+
+  // Auto-save active quiz progress immediately on every answer, check, or question jump
+  useEffect(() => {
+    if (!started || finished || activeQuestions.length === 0) return;
+    const payload: SavedQuizSession = {
+      version: 1,
+      savedAt: new Date().toISOString(),
+      scope,
+      selectedLesson,
+      tpkFilter,
+      typeFilter,
+      mode,
+      questionLimit,
+      activeQuestionIds: activeQuestions.map((q) => q.id),
+      currentIndex,
+      secondsLeft,
+      answers,
+      matchSelections,
+      checked,
+      results,
+      shortGrades,
+    };
+    writeSavedQuizSession(currentSessionKey, payload);
+    writeLastActiveSessionKey(subjectId, currentSessionKey);
+  }, [
+    started,
+    finished,
+    activeQuestions,
+    currentIndex,
+    secondsLeft,
+    answers,
+    matchSelections,
+    checked,
+    results,
+    shortGrades,
+    scope,
+    selectedLesson,
+    tpkFilter,
+    typeFilter,
+    mode,
+    questionLimit,
+    currentSessionKey,
+    subjectId,
+  ]);
 
   // Timer for Exam Mode
   useEffect(() => {
@@ -319,8 +545,11 @@ export function QuizEngine({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started, finished, mode, secondsLeft]);
 
-  function startQuiz() {
+  function startQuiz(fresh = true) {
     if (filteredPool.length === 0) return;
+    if (fresh) {
+      removeSavedQuizSession(currentSessionKey);
+    }
     const list =
       questionLimit > 0 && questionLimit < filteredPool.length
         ? filteredPool.slice(0, questionLimit)
@@ -334,10 +563,38 @@ export function QuizEngine({
     setResults({});
     setShortGrades({});
     setShowHint({});
+    setShowQuestionMap(false);
+    setResumedBanner(false);
     setFinished(false);
     setSecondsLeft(examMinutes * 60);
     setStarted(true);
     incrementQuizAttempts();
+  }
+
+  function restartActiveQuizFromStart() {
+    const answeredCount =
+      Object.keys(checked).length +
+      Object.values(answers).filter((v) => Boolean(v && v.trim())).length;
+    if (
+      answeredCount > 0 &&
+      typeof window !== "undefined" &&
+      !window.confirm(
+        "هل متأكد إنك عايز تبدأ الاختبار ده من السؤال 1 وتمسح إجاباتك الحالية فيه؟"
+      )
+    ) {
+      return;
+    }
+    removeSavedQuizSession(currentSessionKey);
+    setCurrentIndex(0);
+    setAnswers({});
+    setMatchSelections({});
+    setActiveLeftMatch(null);
+    setChecked({});
+    setResults({});
+    setShortGrades({});
+    setShowHint({});
+    setResumedBanner(false);
+    setSecondsLeft(examMinutes * 60);
   }
 
   function evaluateQuestion(q: QuestionItem): boolean {
@@ -424,6 +681,8 @@ export function QuizEngine({
     setChecked(nextChecked);
     setResults(nextResults);
     setShortGrades(nextShortGrades);
+    removeSavedQuizSession(currentSessionKey);
+    writeLastActiveSessionKey(subjectId, null);
     setFinished(true);
   }
 
@@ -703,15 +962,36 @@ export function QuizEngine({
               عدد الأسئلة المطابقة لاختيارك:{" "}
               <strong className="text-[var(--accent)]">{filteredPool.length}</strong> سؤال
             </p>
-            <button
-              type="button"
-              onClick={startQuiz}
-              disabled={filteredPool.length === 0}
-              className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold disabled:opacity-45"
-            >
-              <Play className="h-4 w-4" />
-              <span>ابدأ الاختبار الآن</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {savedForSetup && (
+                <button
+                  type="button"
+                  onClick={() => restoreSavedSession(savedForSetup)}
+                  className="btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+                >
+                  <Play className="h-4 w-4" />
+                  <span>
+                    استكمال المحفوظ (سؤال {(savedForSetup.currentIndex || 0) + 1} من{" "}
+                    {savedForSetup.activeQuestionIds.length})
+                  </span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => startQuiz(true)}
+                disabled={filteredPool.length === 0}
+                className={`${
+                  savedForSetup ? "btn-secondary" : "btn-primary"
+                } inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold disabled:opacity-45`}
+              >
+                {savedForSetup ? (
+                  <RotateCcw className="h-4 w-4" />
+                ) : (
+                  <Play className="h-4 w-4" />
+                )}
+                <span>{savedForSetup ? "ابدأ من جديد (سؤال 1)" : "ابدأ الاختبار الآن"}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -904,10 +1184,18 @@ export function QuizEngine({
     <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
       {/* Top Status Strip */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs">
-          <span className="rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-1 font-bold text-[var(--accent)]">
-            سؤال {currentIndex + 1} من {activeQuestions.length}
-          </span>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <button
+            type="button"
+            onClick={() => setShowQuestionMap((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent)]/35 bg-[var(--bg-accent-soft)] px-2.5 py-1 font-bold text-[var(--accent)] transition hover:border-[var(--accent)]"
+            title="اضغط لعرض خريطة الأسئلة والانتقال المباشر لأي سؤال"
+          >
+            <LayoutGrid className="h-3.5 w-3.5" />
+            <span>
+              سؤال {currentIndex + 1} من {activeQuestions.length}
+            </span>
+          </button>
           <span dir="ltr" className="bidi-ltr calm-pill rounded-lg px-2.5 py-1">
             Unit {currentQ.unit}
           </span>
@@ -919,9 +1207,16 @@ export function QuizEngine({
               {currentQ.tpkCode}
             </span>
           )}
+          <span
+            className="inline-flex items-center gap-1 rounded-lg bg-[var(--success-soft)] px-2 py-1 text-[11px] font-medium text-[var(--success)]"
+            title="إجاباتك ورقم السؤال محفوظين تلقائياً حتى لو عملت Refresh"
+          >
+            <Save className="h-3 w-3" />
+            <span>محفوظ تلقائياً</span>
+          </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {mode === "exam" && (
             <span className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent)]">
               <Clock className="h-3.5 w-3.5" />
@@ -930,9 +1225,21 @@ export function QuizEngine({
           )}
           <button
             type="button"
-            onClick={() => setStarted(false)}
+            onClick={restartActiveQuizFromStart}
             className="btn-secondary inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-medium"
-            title="رجوع لفلترة الأسئلة أو تغيير وضع الامتحان"
+            title="البدء من السؤال 1 من جديد"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">إعادة من 1</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              writeLastActiveSessionKey(subjectId, null);
+              setStarted(false);
+            }}
+            className="btn-secondary inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-medium"
+            title="رجوع لفلترة الأسئلة أو تغيير وضع الامتحان (تقدمك محفوظ)"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">فلترة / إعدادات</span>
@@ -946,6 +1253,90 @@ export function QuizEngine({
           </button>
         </div>
       </div>
+
+      {resumedBanner && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--success)]/30 bg-[var(--success-soft)] px-3.5 py-2 text-xs text-[var(--success)]">
+          <span>
+            ✓ تم استرجاع مكانك وإجاباتك تلقائياً عند السؤال {currentIndex + 1} من{" "}
+            {activeQuestions.length} (تم تصحيح {Object.keys(checked).length} سؤال).
+          </span>
+          <button
+            type="button"
+            onClick={() => setResumedBanner(false)}
+            className="font-bold underline"
+          >
+            إخفاء
+          </button>
+        </div>
+      )}
+
+      {/* Collapsible Question Jump Map */}
+      {showQuestionMap && (
+        <div className="calm-card mb-4 p-4">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-[var(--text-primary)]">
+              خريطة الأسئلة — اضغط على أي رقم للانتقال المباشر:
+            </span>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-sm bg-[var(--success)]" /> صح
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-sm bg-[var(--danger)]" /> غلط
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-sm bg-[var(--accent)]" /> مجاب
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowQuestionMap(false)}
+                className="font-semibold text-[var(--accent)] underline"
+              >
+                إغلاق
+              </button>
+            </div>
+          </div>
+          <div className="grid max-h-48 grid-cols-8 gap-1.5 overflow-y-auto sm:grid-cols-12 md:grid-cols-15">
+            {activeQuestions.map((qItem, idx) => {
+              const isCur = idx === currentIndex;
+              const qChecked = Boolean(checked[qItem.id]);
+              const qOk = results[qItem.id];
+              const qHasAns =
+                Boolean((answers[qItem.id] || "").trim()) ||
+                Object.keys(matchSelections[qItem.id] || {}).length > 0;
+
+              let cls =
+                "border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--text-secondary)] hover:border-[var(--accent)]";
+              if (qChecked && qOk) {
+                cls =
+                  "border-[var(--success)]/50 bg-[var(--success-soft)] text-[var(--success)] font-bold";
+              } else if (qChecked && !qOk) {
+                cls =
+                  "border-[var(--danger)]/50 bg-[var(--danger-soft)] text-[var(--danger)] font-bold";
+              } else if (qHasAns) {
+                cls =
+                  "border-[var(--accent)]/50 bg-[var(--bg-accent-soft)] text-[var(--accent)] font-semibold";
+              }
+
+              return (
+                <button
+                  key={qItem.id}
+                  type="button"
+                  onClick={() => {
+                    setCurrentIndex(idx);
+                    setActiveLeftMatch(null);
+                  }}
+                  className={`rounded-lg border py-1.5 font-mono text-xs transition ${cls} ${
+                    isCur ? "ring-2 ring-[var(--accent)] ring-offset-1 ring-offset-[var(--bg-surface)]" : ""
+                  }`}
+                >
+                  {idx + 1}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Progress Bar */}
       <div className="mb-5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
