@@ -420,9 +420,10 @@ function extractAcronymGroups(modelRaw: string): AcronymGroup[] {
 
 /**
  * Smart grader for Fill-in-the-Blank (`complete`) questions:
- * - Handles multi-blank connectors ("and", "or", "و", "أو")
- * - Handles parenthetical acronyms ("UPS (Uninterruptible Power Supply)" matches "UPS" or full name)
- * - Allows 1-character Damerau-Levenshtein typo on non-numeric words >= 5 chars (strict on short acronyms like IDS/IPS)
+ * - Handles multi-blank connectors ("and", "or", "و", "أو") and articles ("a", "an", "the")
+ * - Handles compound-word spacing ("plain text, cipher text" === "plaintext, ciphertext", "fire wall" === "firewall")
+ * - Handles parenthetical acronyms ("UPS (Uninterruptible Power Supply)" or "Single Sign-On (SSO), Multifactor Authentication (MFA)")
+ * - Allows 1-character Damerau-Levenshtein typo on non-numeric words >= 5 chars (strict on short acronyms like IDS/IPS & verb tenses)
  */
 export function gradeCompleteAnswer(
   userRaw: string,
@@ -439,10 +440,17 @@ export function gradeCompleteAnswer(
       .replace(/\s+/g, " ")
       .trim();
 
+  const stripArticles = (s: string) => {
+    const out = s.replace(/\b(a|an|the)\b/g, " ").replace(/\s+/g, " ").trim();
+    return out || s;
+  };
+
   const userClean = stripConnectors(userNorm);
   if (!userClean) return false;
+  const userNoArt = stripArticles(userClean);
+  const userCompact = userNoArt.replace(/\s+/g, "");
 
-  // Build candidate strings, expanding any "Full (ACR)" into both full and ACR
+  // Build candidate strings, expanding any "Full (ACR)" (both single and comma-separated multi-blank)
   const expandedCandidates = new Set<string>();
   for (const raw of [correctAnswer, ...(acceptedAnswers || [])]) {
     if (!raw || !raw.trim()) continue;
@@ -452,24 +460,66 @@ export function gradeCompleteAnswer(
       expandedCandidates.add(acrMatch[1].trim());
       expandedCandidates.add(acrMatch[2].trim());
     }
+    // Expand parentheticals inside multi-blank answers (e.g. "Single Sign-On (SSO), Multifactor Authentication (MFA)")
+    if (/[,،]/.test(raw) && /\([A-Za-z0-9\-/\s]+\)/.test(raw)) {
+      const parts = raw.split(/[,،]/).map((p) => p.trim()).filter(Boolean);
+      const fullParts = parts.map((p) => p.replace(/\s*\([^)]+\)\s*/g, " ").trim());
+      const acrParts = parts.map((p) => {
+        const m = p.match(/\(([A-Za-z0-9\-/\s]+)\)/);
+        return m ? m[1].trim() : p;
+      });
+      expandedCandidates.add(fullParts.join(", "));
+      expandedCandidates.add(acrParts.join(", "));
+    }
   }
 
-  const userWords = userClean.split(" ").filter(Boolean);
+  const userWords = userNoArt.split(" ").filter(Boolean);
+  const userHasDigits = /\d/.test(userCompact);
 
   for (const cand of expandedCandidates) {
     const cNorm = normalizeText(cand);
     const cClean = stripConnectors(cNorm);
     if (!cClean) continue;
     if (cClean === userClean || cNorm === userNorm) return true;
-    if (cClean.length >= 4 && userClean.includes(cClean)) return true;
+
+    const cNoArt = stripArticles(cClean);
+    if (cNoArt === userNoArt) return true;
+    if (cNoArt.length >= 4 && userNoArt.includes(cNoArt)) return true;
+
+    // Compound-word / space-insensitive exact & typo check
+    // (e.g. "plain text , cipher text" === "plaintext, ciphertext", "fire wall" === "firewall")
+    const cCompact = cNoArt.replace(/\s+/g, "");
+    const cHasDigits = /\d/.test(cCompact);
+    if (cCompact.length >= 4 && userCompact === cCompact) return true;
+    if (
+      !cHasDigits &&
+      !userHasDigits &&
+      cCompact.length >= 6 &&
+      userCompact.includes(cCompact) &&
+      userCompact.length <= cCompact.length + 10
+    ) {
+      return true;
+    }
+    if (!cHasDigits && !userHasDigits) {
+      const minCompact = Math.min(cCompact.length, userCompact.length);
+      if (minCompact >= 6 && damerauLevenshtein(cCompact, userCompact) <= 1) {
+        return true;
+      }
+      if (minCompact >= 12 && damerauLevenshtein(cCompact, userCompact) <= 2) {
+        return true;
+      }
+    }
 
     // Word-by-word Damerau-Levenshtein check (strict on short words/acronyms & pure numbers)
-    const candWords = cClean.split(" ").filter(Boolean);
-    if (candWords.length === userWords.length && candWords.length <= 5) {
+    const candWords = cNoArt.split(" ").filter(Boolean);
+    if (candWords.length === userWords.length && candWords.length <= 6) {
       const allClose = candWords.every((cw, i) => {
         const uw = userWords[i];
         if (cw === uw) return true;
         if (/^\d/.test(cw) || /^\d/.test(uw)) return false;
+        if (Math.min(cw.length, uw.length) >= 5 && (cw + "s" === uw || uw + "s" === cw)) {
+          return true;
+        }
         if (Math.min(cw.length, uw.length) >= 5 && damerauLevenshtein(cw, uw) <= 1) {
           return true;
         }
@@ -740,6 +790,28 @@ function gradeAgainstSingleModel(
     }
   }
 
+  // Also allow adjacent compound words in user text to match a single joined model token
+  // (e.g. user wrote "plain text" or "cipher text" or "fire wall" vs model "plaintext" / "ciphertext" / "firewall")
+  const userJoinedTokens: TokenInfo[] = [];
+  for (let i = 0; i < userTokens.length - 1; i++) {
+    const a = userTokens[i];
+    const b = userTokens[i + 1];
+    if (!isArabicWord(a.norm) && !isArabicWord(b.norm)) {
+      const joined = a.norm + b.norm;
+      const stem = stemEnglish(joined);
+      userJoinedTokens.push({
+        raw: joined,
+        norm: joined,
+        stem,
+        group: getCanonicalGroup(stem),
+      });
+    }
+  }
+  const allUserTokens =
+    userJoinedTokens.length > 0
+      ? [...userTokens, ...userJoinedTokens]
+      : userTokens;
+
   // Match remaining ungrouped model tokens
   for (const mTok of ungroupedModelTokens) {
     const isCore =
@@ -748,7 +820,7 @@ function gradeAgainstSingleModel(
     const weight = isCore ? 1.0 : 0.15;
     totalWeight += weight;
 
-    const hit = userTokens.some((uTok) => tokensMatch(mTok, uTok, englishOnly));
+    const hit = allUserTokens.some((uTok) => tokensMatch(mTok, uTok, englishOnly));
     if (hit) {
       matchedWeight += weight;
       if (isCore) matchedCore.push(mTok.raw);
