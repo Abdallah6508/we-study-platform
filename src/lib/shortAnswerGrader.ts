@@ -60,8 +60,8 @@ const GIBBERISH_ANSWERS = new Set([
 
 // Domain-curated synonym groups (stemmed canonical ID -> equivalent terms)
 const SYNONYM_GROUPS: string[][] = [
-  ["confidential", "secret", "secrecy", "private", "privacy", "hidden", "سر", "سريه", "خصوصيه"],
-  ["integrit", "accurat", "accurac", "unmodif", "unalter", "intact", "tamper", "سلامه", "دقه"],
+  ["confidential", "secret", "secrecy", "private", "privacy", "hidden", "سر", "سريه", "خصوصيه", "خاصه"],
+  ["integrit", "accurat", "accurac", "unmodif", "unalter", "intact", "سلامه", "دقه"],
   ["availab", "accessib", "access", "reachab", "uptime", "توافر", "اتاحه", "وصول"],
   ["protect", "secur", "safeguard", "safe", "safety", "defend", "shield", "guard", "حمايه", "تامين", "حفظ"],
   ["handl", "respond", "respons", "manag", "deal", "address", "تعامل", "استجابه", "اداره"],
@@ -88,14 +88,13 @@ const SYNONYM_GROUPS: string[][] = [
   ["malici", "harmful", "unsafe", "danger"],
   ["isolat", "separat", "segregat"],
   ["store", "storag", "save", "keep", "hold"],
-  ["send", "transmit", "transfer", "deliver"],
+  ["send", "transmit", "transmiss", "transit", "transfer", "deliver", "mov", "travel", "pass"],
   ["hide", "mask", "conceal", "anonym"],
   ["ddos", "dos"],
   ["alter", "change", "modif", "edit", "tamper", "manipulat", "تعديل", "تغيير"],
   ["interfer", "disrupt", "interrupt", "damag", "harm", "destroy", "corrupt", "تعطيل", "تدمير"],
   ["break", "breach", "compromis", "infiltrat", "penetrat", "اختراق"],
   ["communicat", "interact", "اتصال", "تفاعل"],
-  ["transit", "transmiss", "mov", "travel", "transfer"],
   ["steal", "theft", "captur", "intercept", "eavesdrop", "sniff", "spy", "سرقه", "تنصت"],
   ["fake", "spoof", "forg", "impersonat", "deceiv", "trick", "خداع", "انتحال"],
   ["flood", "overwhelm", "overload", "exhaust", "crash", "اغراق"],
@@ -109,7 +108,6 @@ const SYNONYM_GROUPS: string[][] = [
   ["authent", "verif", "identit", "مصادقه", "تحقق"],
   ["monitor", "watch", "track", "observ", "مراقبه", "متابعه"],
   ["competit", "rival", "منافسه", "تنافس"],
-  ["privac", "private", "خصوصيه", "خاصه"],
   ["public", "collectiv", "عامه", "جماعيه"],
   ["easi", "simple", "facilit", "سهل", "سهوله", "يسر"],
   ["difficult", "hard", "complex", "صعب", "صعوبه", "عسر"],
@@ -243,8 +241,9 @@ function stemWord(word: string): string {
   return stemEnglish(word);
 }
 
-// Map any stem/prefix to a canonical synonym cluster ID if it belongs to one
-function getCanonicalGroup(stem: string): number {
+// Map any stem/prefix to ALL matching canonical synonym cluster IDs
+function getCanonicalGroups(stem: string): number[] {
+  const matched: number[] = [];
   for (let i = 0; i < SYNONYM_GROUPS.length; i++) {
     for (const term of SYNONYM_GROUPS[i]) {
       const tStem = stemWord(normalizeText(term));
@@ -252,11 +251,12 @@ function getCanonicalGroup(stem: string): number {
         stem === tStem ||
         (stem.length >= 4 && tStem.length >= 4 && (stem.startsWith(tStem) || tStem.startsWith(stem)))
       ) {
-        return i;
+        matched.push(i);
+        break;
       }
     }
   }
-  return -1;
+  return matched;
 }
 
 /**
@@ -299,7 +299,7 @@ interface TokenInfo {
   raw: string;
   norm: string;
   stem: string;
-  group: number;
+  groups: number[];
 }
 
 function foldEnglishNegations(text: string): string {
@@ -352,7 +352,7 @@ function extractContentTokens(text: string): TokenInfo[] {
       raw: w,
       norm: w,
       stem,
-      group: getCanonicalGroup(stem),
+      groups: getCanonicalGroups(stem),
     });
   }
 
@@ -379,7 +379,9 @@ function tokensMatch(a: TokenInfo, b: TokenInfo, sameScriptOnly = false): boolea
     return false;
   }
   if (a.stem === b.stem || a.norm === b.norm) return true;
-  if (a.group !== -1 && a.group === b.group) return true;
+  if (a.groups.length > 0 && b.groups.length > 0 && a.groups.some((g) => b.groups.includes(g))) {
+    return true;
+  }
 
   // Prefix containment for long stems (e.g. "cybersecur" vs "cybersecurity", "اقتصاد" vs "اقتصادي")
   const minLen = Math.min(a.stem.length, b.stem.length);
@@ -449,7 +451,7 @@ function extractAcronymGroups(modelRaw: string): AcronymGroup[] {
         raw: rawAcr,
         norm: acrNorm,
         stem: acrStem,
-        group: getCanonicalGroup(acrStem),
+        groups: getCanonicalGroups(acrStem),
       },
       expansionTokens: expTokens,
       label: rawAcr,
@@ -494,7 +496,7 @@ function extractAcronymGroups(modelRaw: string): AcronymGroup[] {
         raw: rawTerm,
         norm: termNorm,
         stem: termStem,
-        group: getCanonicalGroup(termStem),
+        groups: getCanonicalGroups(termStem),
       },
       expansionTokens: glossTokens,
       label: rawTerm,
@@ -908,7 +910,7 @@ function gradeAgainstSingleModel(
         raw: joined,
         norm: joined,
         stem,
-        group: getCanonicalGroup(stem),
+        groups: getCanonicalGroups(stem),
       });
     }
   }
