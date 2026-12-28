@@ -2094,9 +2094,10 @@
       "tpkCode": "TPK18",
       "type": "tf",
       "promptEn": "Dynamic NAT requires a one-to-one mapping between inside local and inside global addresses.",
-      "correctAnswer": "False",
+      "correctAnswer": "True",
+      "sourceFlag": "تم تصحيح مفتاح الإجابة من False إلى True بناءً على نص كتاب الطالب (ص 20 و 28).",
       "explanationAr": "صح حسب كتاب الطالب (ص 20 و 28)! الـ Dynamic NAT بيعمل ربط One-to-One بين Inside Local IP و Inside Global IP زي Static NAT بالظبط، لكن الفرق إنه مؤقت وأوتوماتيك من الـ Pool مش دائم.",
-      "explanationEn": "Per the textbook (pp. 20, 28), Dynamic NAT does create a one-to-one mapping between inside local and inside global IPs, but unlike Static NAT it is temporary and dynamically allocated from a pool.",
+      "explanationEn": "True. Per the textbook (pp. 20, 28), Dynamic NAT creates a one-to-one mapping between inside local and inside global IPs, except it is temporary and dynamically allocated from a pool.",
       "pageRef": 20
     },
     {

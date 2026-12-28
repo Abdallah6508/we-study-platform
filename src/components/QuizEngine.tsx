@@ -24,6 +24,7 @@ import { useAppShell } from "@/components/AppShell";
 import { BidiText } from "@/components/BidiText";
 import { detectParagraphDir, wrapBidiUnicode } from "@/lib/bidi";
 import {
+  gradeCompleteAnswer,
   gradeShortAnswer,
   type ShortAnswerGradeResult,
 } from "@/lib/shortAnswerGrader";
@@ -151,18 +152,6 @@ function BilingualExplanationBox({
   );
 }
 
-function normalizeAnswer(str: string): string {
-  return str
-    .toLowerCase()
-    .replace(/[\u064B-\u065F\u0670]/g, "")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ة/g, "ه")
-    .replace(/ى/g, "ي")
-    .replace(/[^a-z0-9\u0621-\u064A\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function deterministicShuffle<T>(arr: T[], seedStr: string): T[] {
   const copy = [...arr];
   let seed = 0;
@@ -200,6 +189,7 @@ export function QuizEngine({
     hydrated,
     recordAnswer,
     removeMistake,
+    clearMistakes,
     incrementQuizAttempts,
   } = useStudyProgress();
   const { openTutor } = useAppShell();
@@ -364,12 +354,11 @@ export function QuizEngine({
       return (answers[q.id] || "").toLowerCase() === q.correctAnswer.toLowerCase();
     }
     if (q.type === "complete") {
-      const user = normalizeAnswer(answers[q.id] || "");
-      if (!user) return false;
-      const validList = [q.correctAnswer, ...(q.acceptedAnswers || [])].map(
-        normalizeAnswer
+      return gradeCompleteAnswer(
+        answers[q.id] || "",
+        q.correctAnswer,
+        q.acceptedAnswers || []
       );
-      return validList.some((v) => v === user || (v.length >= 4 && user.includes(v)));
     }
     if (q.type === "match" && q.matchPairs) {
       const sel = matchSelections[q.id] || {};
@@ -473,8 +462,24 @@ export function QuizEngine({
               <BidiText text="كل أسئلة بنوك مدارس WE بجميع أنواعها (MCQ، صح وغلط، أكمل، توصيل، مقالي) مع شرح الإجابة من الكتاب." />
             </p>
           </div>
-          <div className="calm-pill rounded-xl px-3.5 py-2 text-xs font-medium">
-            إجمالي الأسئلة المتاحة: {allQuestions.length} سؤال
+          <div className="flex flex-wrap items-center gap-2">
+            {mistakeIds.size > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  clearMistakes(subjectId);
+                  if (scope === "mistakes") setScope("all");
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--danger)]/35 bg-[var(--danger-soft)] px-3 py-2 text-xs font-semibold text-[var(--danger)] transition hover:opacity-85"
+                title="تصفير كل الأسئلة المحفوظة في بنك الأخطاء لهذه المادة"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>تصفير بنك الأخطاء ({mistakeIds.size})</span>
+              </button>
+            )}
+            <div className="calm-pill rounded-xl px-3.5 py-2 text-xs font-medium">
+              إجمالي الأسئلة المتاحة: {allQuestions.length} سؤال
+            </div>
           </div>
         </div>
 

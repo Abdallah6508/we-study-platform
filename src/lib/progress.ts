@@ -27,9 +27,11 @@ export interface StudyProgress {
   quizAttempts: number;
   correctAnswersTotal: number;
   answeredTotal: number;
+  mistakesResetVersion?: number;
 }
 
 const STORAGE_KEY = "we_study_progress_v1";
+const MISTAKES_RESET_VERSION = 2;
 const API_KEY_STORAGE = "we_study_gemini_key_v1";
 const THEME_STORAGE = "we_study_theme_v1";
 
@@ -40,6 +42,7 @@ const DEFAULT_PROGRESS: StudyProgress = {
   quizAttempts: 0,
   correctAnswersTotal: 0,
   answeredTotal: 0,
+  mistakesResetVersion: MISTAKES_RESET_VERSION,
 };
 
 function loadProgress(): StudyProgress {
@@ -47,7 +50,21 @@ function loadProgress(): StudyProgress {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
-    return { ...DEFAULT_PROGRESS, ...JSON.parse(raw) };
+    const parsed: StudyProgress = { ...DEFAULT_PROGRESS, ...JSON.parse(raw) };
+    if ((parsed.mistakesResetVersion || 0) < MISTAKES_RESET_VERSION) {
+      const migrated: StudyProgress = {
+        ...parsed,
+        mistakes: {},
+        mistakesResetVersion: MISTAKES_RESET_VERSION,
+      };
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+      } catch {
+        // ignore quota errors
+      }
+      return migrated;
+    }
+    return parsed;
   } catch {
     return DEFAULT_PROGRESS;
   }
@@ -157,6 +174,22 @@ export function useStudyProgress() {
     [persist]
   );
 
+  const clearMistakes = useCallback(
+    (subjectId?: string) => {
+      persist((prev) => {
+        if (!subjectId) {
+          return { ...prev, mistakes: {} };
+        }
+        const next: Record<string, MistakeEntry> = {};
+        for (const [k, v] of Object.entries(prev.mistakes)) {
+          if (v.subjectId !== subjectId) next[k] = v;
+        }
+        return { ...prev, mistakes: next };
+      });
+    },
+    [persist]
+  );
+
   const incrementQuizAttempts = useCallback(() => {
     persist((prev) => ({ ...prev, quizAttempts: prev.quizAttempts + 1 }));
   }, [persist]);
@@ -169,6 +202,7 @@ export function useStudyProgress() {
     recordVisit,
     recordAnswer,
     removeMistake,
+    clearMistakes,
     incrementQuizAttempts,
   };
 }

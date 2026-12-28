@@ -21,6 +21,13 @@ const EN_STOP_WORDS = new Set([
   "all", "many", "much", "than", "so", "too", "often", "used", "using",
   "called", "known", "means", "mean", "refers", "refer", "stands", "stand",
   "because", "since", "therefore", "thus", "hence", "example", "like", "etc",
+  "keep", "keeps", "kept", "make", "makes", "made", "help", "helps", "helped",
+  "ensure", "ensures", "ensuring", "allow", "allows", "allowing",
+  "provide", "provides", "providing", "stay", "stays", "become", "becomes",
+  "give", "gives", "given", "take", "takes", "get", "gets", "need", "needs",
+  "needed", "special", "role", "important", "different", "various", "main",
+  "certain", "good", "right", "proper", "properly", "well", "way", "ways",
+  "thing", "things", "part", "parts",
 ]);
 
 const AR_STOP_WORDS = new Set([
@@ -82,6 +89,7 @@ const SYNONYM_GROUPS: string[][] = [
   ["store", "storag", "save", "keep", "hold"],
   ["send", "transmit", "transfer", "deliver"],
   ["hide", "mask", "conceal", "anonym"],
+  ["ddos", "dos"],
   ["authent", "verif", "identit", "مصادقه", "تحقق"],
   ["monitor", "watch", "track", "observ", "مراقبه", "متابعه"],
   ["competit", "rival", "منافسه", "تنافس"],
@@ -233,23 +241,40 @@ function getCanonicalGroup(stem: string): number {
   return -1;
 }
 
-function levenshtein(a: string, b: string): number {
+/**
+ * Optimal String Alignment (Damerau-Levenshtein) distance:
+ * treats adjacent character transpositions (e.g. "portect" <-> "protect") as 1 edit.
+ */
+function damerauLevenshtein(a: string, b: string): number {
   if (a === b) return 0;
   if (Math.abs(a.length - b.length) > 2) return 3;
   const m = a.length;
   const n = b.length;
-  const dp: number[] = Array.from({ length: n + 1 }, (_, j) => j);
+  const dp: number[][] = Array.from({ length: m + 1 }, () =>
+    new Array<number>(n + 1).fill(0)
+  );
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
   for (let i = 1; i <= m; i++) {
-    let prev = dp[0];
-    dp[0] = i;
     for (let j = 1; j <= n; j++) {
-      const temp = dp[j];
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + cost);
-      prev = temp;
+      let val = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost
+      );
+      if (
+        i > 1 &&
+        j > 1 &&
+        a[i - 1] === b[j - 2] &&
+        a[i - 2] === b[j - 1]
+      ) {
+        val = Math.min(val, dp[i - 2][j - 2] + 1);
+      }
+      dp[i][j] = val;
     }
   }
-  return dp[n];
+  return dp[m][n];
 }
 
 interface TokenInfo {
@@ -322,10 +347,136 @@ function tokensMatch(a: TokenInfo, b: TokenInfo, sameScriptOnly = false): boolea
     if (diff <= 3) return true;
   }
 
-  // Typo tolerance via edit distance (same script only)
+  // Typo tolerance via Damerau-Levenshtein edit distance (same script only; keeps short acronyms <= 4 strict)
   if (isArabicWord(a.stem) === isArabicWord(b.stem)) {
-    if (minLen >= 5 && levenshtein(a.stem, b.stem) <= 1) return true;
-    if (minLen >= 8 && levenshtein(a.stem, b.stem) <= 2) return true;
+    if (minLen >= 5 && damerauLevenshtein(a.stem, b.stem) <= 1) return true;
+    if (minLen >= 7 && damerauLevenshtein(a.stem, b.stem) <= 2) return true;
+  }
+
+  return false;
+}
+
+interface AcronymGroup {
+  acronymToken: TokenInfo;
+  expansionTokens: TokenInfo[];
+  label: string;
+}
+
+/**
+ * Extracts parenthetical acronym-expansion pairs from a model answer, e.g.:
+ * "Intrusion Prevention Systems (IPS)" -> acronym "ips" <=> expansion ["intrusion", "prevention", "system"]
+ * so students who write either the acronym OR the full name get full credit without double-counting.
+ */
+function extractAcronymGroups(modelRaw: string): AcronymGroup[] {
+  const groups: AcronymGroup[] = [];
+  const seenAcronyms = new Set<string>();
+  const regex = /([A-Za-z][A-Za-z0-9\-\/\s]{3,70}?)\s*\(([A-Z][A-Za-z0-9]{1,7}s?)\)/g;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(modelRaw)) !== null) {
+    const rawPrefix = match[1];
+    const rawAcr = match[2];
+    const acrNorm = normalizeText(rawAcr);
+    const acrStem = stemEnglish(acrNorm);
+    if (!acrStem || acrStem.length < 2 || seenAcronyms.has(acrStem)) continue;
+
+    // Trim prefix to the clause immediately preceding the parenthesis
+    const parts = rawPrefix.split(/(?:[,;:\.]|\band\b|\bor\b|\bsuch as\b|\blike\b|\bincluding\b)/i);
+    const phrase = (parts[parts.length - 1] || "").trim();
+    const expTokens = extractContentTokens(phrase).filter(
+      (t) => t.stem !== acrStem && !isArabicWord(t.stem)
+    );
+    if (expTokens.length < 2 || expTokens.length > 6) continue;
+
+    // Verify acronym initials overlap with the phrase words (prevents false matches like "algorithms (AES)")
+    const phraseWords = phrase
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, " ")
+      .split(/[\s-]+/)
+      .filter((w) => w.length > 0);
+    const initials = phraseWords.map((w) => w[0]).join("");
+    const acrLetters = acrNorm.replace(/s$/, "");
+    let initialMatches = 0;
+    for (const ch of acrLetters) {
+      if (initials.includes(ch)) initialMatches++;
+    }
+    if (initialMatches < Math.min(2, acrLetters.length)) continue;
+
+    seenAcronyms.add(acrStem);
+    groups.push({
+      acronymToken: {
+        raw: rawAcr,
+        norm: acrNorm,
+        stem: acrStem,
+        group: getCanonicalGroup(acrStem),
+      },
+      expansionTokens: expTokens,
+      label: rawAcr,
+    });
+  }
+
+  return groups;
+}
+
+/**
+ * Smart grader for Fill-in-the-Blank (`complete`) questions:
+ * - Handles multi-blank connectors ("and", "or", "و", "أو")
+ * - Handles parenthetical acronyms ("UPS (Uninterruptible Power Supply)" matches "UPS" or full name)
+ * - Allows 1-character Damerau-Levenshtein typo on non-numeric words >= 5 chars (strict on short acronyms like IDS/IPS)
+ */
+export function gradeCompleteAnswer(
+  userRaw: string,
+  correctAnswer: string,
+  acceptedAnswers: string[] = []
+): boolean {
+  const userNorm = normalizeText(userRaw || "");
+  if (!userNorm) return false;
+
+  const stripConnectors = (s: string) =>
+    s
+      .replace(/\b(and|or)\b/g, " ")
+      .replace(/(?:^|\s)(و|او)(?=\s|$)/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  const userClean = stripConnectors(userNorm);
+  if (!userClean) return false;
+
+  // Build candidate strings, expanding any "Full (ACR)" into both full and ACR
+  const expandedCandidates = new Set<string>();
+  for (const raw of [correctAnswer, ...(acceptedAnswers || [])]) {
+    if (!raw || !raw.trim()) continue;
+    expandedCandidates.add(raw);
+    const acrMatch = raw.match(/^(.+?)\s*\(([A-Za-z0-9\-/\s]+)\)$/);
+    if (acrMatch) {
+      expandedCandidates.add(acrMatch[1].trim());
+      expandedCandidates.add(acrMatch[2].trim());
+    }
+  }
+
+  const userWords = userClean.split(" ").filter(Boolean);
+
+  for (const cand of expandedCandidates) {
+    const cNorm = normalizeText(cand);
+    const cClean = stripConnectors(cNorm);
+    if (!cClean) continue;
+    if (cClean === userClean || cNorm === userNorm) return true;
+    if (cClean.length >= 4 && userClean.includes(cClean)) return true;
+
+    // Word-by-word Damerau-Levenshtein check (strict on short words/acronyms & pure numbers)
+    const candWords = cClean.split(" ").filter(Boolean);
+    if (candWords.length === userWords.length && candWords.length <= 5) {
+      const allClose = candWords.every((cw, i) => {
+        const uw = userWords[i];
+        if (cw === uw) return true;
+        if (/^\d/.test(cw) || /^\d/.test(uw)) return false;
+        if (Math.min(cw.length, uw.length) >= 5 && damerauLevenshtein(cw, uw) <= 1) {
+          return true;
+        }
+        return false;
+      });
+      if (allClose) return true;
+    }
   }
 
   return false;
@@ -539,23 +690,61 @@ function gradeAgainstSingleModel(
     };
   }
 
-  // 3. Separate model concepts into "new core answer concepts" vs "words already in prompt"
-  // Use direct stem/norm equality (not broad synonym groups) so genuine answer words aren't misclassified as prompt echo
+  // 3. Separate model concepts into "new core answer concepts" vs "words already in prompt",
+  // and collapse parenthetical acronym-expansion pairs (e.g. "Intrusion Prevention Systems (IPS)")
+  // into single unified concept units so writing "IPS" isn't penalized for omitting the expanded words.
   const isPromptToken = (tok: TokenInfo) =>
     promptTokens.some((pt) => tok.stem === pt.stem || tok.norm === pt.norm);
 
-  const coreModelTokens = modelTokens.filter((t) => !isPromptToken(t));
-  const effectiveModelTokens =
-    coreModelTokens.length >= 2 ? coreModelTokens : modelTokens;
+  const acronymGroups = extractAcronymGroups(modelRaw);
+  const groupedStems = new Set<string>();
+  for (const g of acronymGroups) {
+    groupedStems.add(g.acronymToken.stem);
+    for (const et of g.expansionTokens) groupedStems.add(et.stem);
+  }
 
-  // Match user tokens against model tokens
+  const ungroupedModelTokens = modelTokens.filter(
+    (t) => !groupedStems.has(t.stem)
+  );
+  const coreUngroupedTokens = ungroupedModelTokens.filter(
+    (t) => !isPromptToken(t)
+  );
+  const totalCoreUnits =
+    acronymGroups.length +
+    (coreUngroupedTokens.length >= 1
+      ? coreUngroupedTokens.length
+      : ungroupedModelTokens.length);
+
+  // Match acronym concept units first (1 unit = acronym OR >= 60% of its expansion words)
   const matchedCore: string[] = [];
   const missingCore: string[] = [];
   let matchedWeight = 0;
   let totalWeight = 0;
 
-  for (const mTok of modelTokens) {
-    const isCore = coreModelTokens.length < 2 || !isPromptToken(mTok);
+  for (const g of acronymGroups) {
+    totalWeight += 1.0;
+    const acrHit = userTokens.some((uTok) =>
+      tokensMatch(g.acronymToken, uTok, englishOnly)
+    );
+    const expHits = g.expansionTokens.filter((et) =>
+      userTokens.some((uTok) => tokensMatch(et, uTok, englishOnly))
+    ).length;
+    const expHit =
+      expHits >= Math.max(2, Math.ceil(g.expansionTokens.length * 0.6));
+
+    if (acrHit || expHit) {
+      matchedWeight += 1.0;
+      matchedCore.push(g.label);
+    } else {
+      missingCore.push(g.label);
+    }
+  }
+
+  // Match remaining ungrouped model tokens
+  for (const mTok of ungroupedModelTokens) {
+    const isCore =
+      (coreUngroupedTokens.length === 0 && acronymGroups.length === 0) ||
+      !isPromptToken(mTok);
     const weight = isCore ? 1.0 : 0.15;
     totalWeight += weight;
 
@@ -585,7 +774,7 @@ function gradeAgainstSingleModel(
   }
 
   // Anti-prompt-echo guard: if user literally echoed the question without adding core answer words
-  if (matchedCore.length === 0 && effectiveModelTokens.length > 0) {
+  if (matchedCore.length === 0 && totalCoreUnits > 0) {
     return {
       isCorrect: false,
       score: 0,
@@ -604,6 +793,11 @@ function gradeAgainstSingleModel(
   for (const uTok of userTokens) {
     if (
       modelTokens.some((mTok) => tokensMatch(uTok, mTok, englishOnly)) ||
+      acronymGroups.some(
+        (g) =>
+          tokensMatch(uTok, g.acronymToken, englishOnly) ||
+          g.expansionTokens.some((et) => tokensMatch(uTok, et, englishOnly))
+      ) ||
       promptTokens.some((pTok) => tokensMatch(uTok, pTok, englishOnly))
     ) {
       userRelevantCount++;
@@ -622,15 +816,15 @@ function gradeAgainstSingleModel(
 
   recall = Math.max(0, recall - numPenalty);
 
-  // Adaptive pass threshold based on how many core concepts exist in the model answer
-  const coreCount = effectiveModelTokens.length;
+  // Adaptive pass threshold based on how many core concept units exist in the model answer
+  const coreCount = totalCoreUnits;
   let requiredRecall: number;
   let minCoreHits: number;
 
   if (coreCount <= 2) {
     requiredRecall = 0.7;
     minCoreHits = coreCount;
-  } else if (coreCount <= 5) {
+  } else if (coreCount <= 6) {
     requiredRecall = 0.58;
     minCoreHits = Math.min(2, coreCount);
   } else if (coreCount <= 12) {

@@ -1566,7 +1566,8 @@
       "promptEn": "Give reasons why choosing the right security tools is important.",
       "correctAnswer": "To keep the network safe from attacks and protect data moving across it.",
       "acceptedAnswers": [
-        "To keep a network safe."
+        "To keep a network safe.",
+        "To protect systems and networks securely."
       ],
       "explanationAr": "اختيار أدوات الأمان المناسبة ضروري لحماية الشبكة من الهجمات وضمان أمان البيانات المتنقلة عبرها.",
       "explanationEn": "Choosing the right security tools keeps a network safe from attacks and ensures data moving across it remains protected (p. 8).",
@@ -1702,7 +1703,8 @@
         "Ignore the issue if it's not related to company profits",
         "Go ahead if you can justify it to yourself"
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "B",
+      "sourceFlag": "تم تصحيح مفتاح الإجابة من A إلى B بناءً على نص كتاب الطالب (ص 35).",
       "explanationAr": "لو إجابتك \"لا\" أو مش متأكد، لازم تقف وتفكر تاني وتسأل المشرف/المدير بتاعك عشان تتجنب المشاكل القانونية (ص 35).",
       "explanationEn": "When unsure whether an action is both legal and ethical, pause, reconsider, and ask your supervisor for advice to avoid legal or ethical problems (p. 35).",
       "pageRef": 35
