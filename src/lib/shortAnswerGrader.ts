@@ -226,6 +226,8 @@ function stemEnglish(word: string): string {
   if (w.endsWith("tion") && w.length > 6) return w.slice(0, -4);
   if (w.endsWith("ment") && w.length > 6) return w.slice(0, -4);
   if (w.endsWith("ness") && w.length > 6) return w.slice(0, -4);
+  if (w.endsWith("able") && w.length >= 7) return w.slice(0, -4);
+  if (w.endsWith("ible") && w.length >= 7) return w.slice(0, -4);
   if (w.endsWith("ing") && w.length > 5) return w.slice(0, -3);
   if (w.endsWith("ied") && w.length > 4) return w.slice(0, -3) + "y";
   if (w.endsWith("ed") && w.length > 4) return w.slice(0, -2);
@@ -300,9 +302,32 @@ interface TokenInfo {
   group: number;
 }
 
+function foldEnglishNegations(text: string): string {
+  return text
+    .replace(
+      /\b(?:can\s*not|cannot|can'?t|not|no|never)\s+(?:be\s+)?read(?:able|ed|ing)?\b/gi,
+      " unreadable "
+    )
+    .replace(
+      /\b(?:can\s*not|cannot|can'?t|not|no)\s+(?:be\s+)?(?:chang(?:ed|e)|alter(?:ed|s)?|modif(?:ied|y))\b/gi,
+      " unmodified "
+    )
+    .replace(
+      /\b(?:can\s*not|cannot|can'?t|not|no)\s+(?:be\s+)?(?:revers(?:ed|e|ible)|undone)\b/gi,
+      " irreversible "
+    )
+    .replace(/\b(?:not|no)\s+(?:be\s+)?authoriz(?:ed|e)\b/gi, " unauthorized ")
+    .replace(/\b(?:not|no)\s+(?:be\s+)?encrypt(?:ed|s)?\b/gi, " unencrypted ")
+    .replace(/\b(?:not|no)\s+trusted\b/gi, " untrusted ")
+    .replace(/\b(?:not|no)\s+reliable\b/gi, " unreliable ")
+    .replace(/\b(?:not|no)\s+(?:available|reachable|accessible)\b/gi, " unavailable ");
+}
+
 function extractContentTokens(text: string): TokenInfo[] {
-  // Strip list numbering like "1)" or "(1)" before tokenizing
-  const cleaned = text.replace(/(?:^|\s)\(?\d{1,2}\)\s*/g, " ");
+  // Strip list numbering like "1)" or "(1)" and fold English negations ("cant read" -> "unreadable")
+  const cleaned = foldEnglishNegations(
+    text.replace(/(?:^|\s)\(?\d{1,2}\)\s*/g, " ")
+  );
   const norm = normalizeText(cleaned);
   const rawWords = norm.match(/[a-z\u0621-\u064a]+/g) || [];
   const seen = new Set<string>();
