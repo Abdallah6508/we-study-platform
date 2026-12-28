@@ -665,6 +665,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "المجموع = 8+1+10+4+1+1+14+26+25 = 90، وعددهم 9 ⇐ الوسط = 90 / 9 = 10 (تمرين 12-1 ص 29 وبنك الأسئلة 62).",
+      "explanationEn": "Summing all 9 values gives 8 + 1 + 10 + 4 + 1 + 1 + 14 + 26 + 25 = 90, so the mean is 90 / 9 = 10 (Exercise 12-1, p. 29).",
       "pageRef": 29
     },
     {
@@ -683,6 +684,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بعد الترتيب: 3, 5, 7, [8], 9, 10, 12 ⇐ الوسيط = 8 (بنك الأسئلة سؤال 51).",
+      "explanationEn": "Arranging the 7 values in ascending order gives 3, 5, 7, 8, 9, 10, 12; the middle (4th) value is the median, 8.",
       "pageRef": 28
     },
     {
@@ -701,6 +703,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "ولا رقم اتكرر أكتر من مرة ⇐ لا يوجد منوال (no mode) (ص 28 وبنك الأسئلة 52).",
+      "explanationEn": "Because every value in 10, 12, 3, 5, 9, 8, 7 appears only once with no repetitions, the sample has no mode (p. 28).",
       "pageRef": 28
     },
     {
@@ -719,6 +722,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "بعد الترتيب: 10, 10, [12, 14], 15, 17 ⇐ الوسيط = (12 + 14) / 2 = 13 (بنك الأسئلة سؤال 53).",
+      "explanationEn": "Sorting the 6 values gives 10, 10, 12, 14, 15, 17; averaging the two middle values gives median = (12 + 14) / 2 = 13.",
       "pageRef": 28
     },
     {
@@ -737,6 +741,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الرقم 2 اتكرر 3 مرات (أكثر من 30 اللي اتكرر مرتين) ⇐ المنوال = 2 (تمرين 12-1 ص 29 وبنك الأسئلة 64).",
+      "explanationEn": "In the sample 2, 30, 3, 2, 30, 2, 9, 10, the value 2 occurs 3 times (more than 30, which occurs twice), so the mode is 2 (Exercise 12-1, p. 29).",
       "pageRef": 29
     },
     {
@@ -755,6 +760,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "أكبر قيمة = المدى + أصغر قيمة = 36 + 10 = 46 (تمرين 12-2 رقم 1 ص 32 وبنك الأسئلة المختصر).",
+      "explanationEn": "Since Range = Largest - Smallest, we get Largest = Range + Smallest = 36 + 10 = 46 (Exercise 12-2, No. 1, p. 32).",
       "pageRef": 32
     },
     {
@@ -773,6 +779,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "معامل الاختلاف (Coefficient of variation) هو الأنسب للمقارنة بين تشتت مجموعتين مختلفتين (تمرين 12-2 رقم 3 ص 32).",
+      "explanationEn": "The coefficient of variation (c.v = (σ/μ) × 100%) is dimensionless, making it the best measure to compare dispersion across two different series (Exercise 12-2, No. 3, p. 32).",
       "pageRef": 32
     },
     {
@@ -791,6 +798,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "الوسط = الوسيط = المنوال = 25، أما الانحراف المعياري σ = 0 لأن مفيش أي تشتت بين القيم (اختبار الوحدة ص 51 رقم 1).",
+      "explanationEn": "For identical values 25, 25, 25, 25, 25, the mean, median, and mode all equal 25, while there is zero spread so the standard deviation σ = 0 (unit test, p. 51).",
       "pageRef": 51
     },
     {
@@ -809,6 +817,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "Variance = σ² = 4² = 16 (اختبار الوحدة ص 51 رقم 2).",
+      "explanationEn": "Variance is the square of the standard deviation: Variance = σ² = 4² = 16 (unit test, No. 2, p. 51).",
       "pageRef": 51
     },
     {
@@ -827,6 +836,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الوسيط (The median) مقياس للنزعة المركزية وليس للتشتت (اختبار الوحدة ص 51 رقم 3).",
+      "explanationEn": "The median is a measure of central tendency, whereas range, variance, and standard deviation are measures of variation/dispersion (unit test, No. 3, p. 51).",
       "pageRef": 51
     },
     {
@@ -845,6 +855,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الأعداد الأقل من 5 عددها 4 من أصل 6 ⇐ P = 4/6 = 2/3 (تمرين 12-4 ص 38 رقم 1).",
+      "explanationEn": "Out of 6 equally likely die outcomes {1, 2, 3, 4, 5, 6}, the 4 numbers {1, 2, 3, 4} are less than 5, giving P = 4/6 = 2/3 (Exercise 12-4, No. 1, p. 38).",
       "pageRef": 38
     },
     {
@@ -863,6 +874,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "النتائج اللي فيها صورة واحدة بالظبط هما HT و TH (2 من 4) ⇐ P = 2/4 = 1/2 (بنك الأسئلة سؤال 76).",
+      "explanationEn": "Out of the 4 equally likely outcomes {HH, HT, TH, TT}, exactly 2 outcomes (HT and TH) have one head, giving P = 2/4 = 1/2.",
       "pageRef": 33
     },
     {
@@ -881,6 +893,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "P(boy) = 12 / 30 = 2/5 (بنك الأسئلة سؤال 78).",
+      "explanationEn": "There are 12 boys out of 30 total students, so P(boy) = 12 / 30 = 2/5.",
       "pageRef": 33
     },
     {
@@ -899,6 +912,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "P(A ∪ B) = 0.4 + 0.7 - 0.2 = 0.9 (بنك الأسئلة سؤال 89).",
+      "explanationEn": "By the addition rule of probability, P(A ∪ B) = P(A) + P(B) - P(A ∩ B) = 0.4 + 0.7 - 0.2 = 0.9.",
       "pageRef": 34
     },
     {
@@ -917,6 +931,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "P(B ∪ C) = 75% + 85% - 65% = 95% = 0.95 (بنك الأسئلة سؤال 93).",
+      "explanationEn": "Using the addition rule, P(Biology ∪ Chemistry) = 75% + 85% - 65% = 95% = 0.95.",
       "pageRef": 35
     },
     {
@@ -935,6 +950,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بما إن A و B متنافيان (A ∩ B = ∅)، إذن P(A ∩ B) = 0 (تمرين 12-4 ص 38 وبنك الأسئلة 95).",
+      "explanationEn": "Mutually exclusive events cannot happen together (A ∩ B = ∅), so the probability of their intersection is P(A ∩ B) = 0 (Exercise 12-4, p. 38).",
       "pageRef": 37
     },
     {
@@ -953,6 +969,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من جدول ص 34: P(A − B) = P(A) − P(A ∩ B) (بنك الأسئلة سؤال 97).",
+      "explanationEn": "From the Venn diagram probability table (p. 34), the probability of A occurring without B is P(A - B) = P(A) - P(A ∩ B).",
       "pageRef": 34
     },
     {
@@ -971,6 +988,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الأعداد الزوجية من 1 إلى 25 عددها 12 عدداً ⇐ P = 12/25 (تمرين 12-4 ص 38 رقم 2).",
+      "explanationEn": "Among integers 1 to 25, there are 12 even numbers (2, 4, ..., 24), so P(even) = 12/25 (Exercise 12-4, No. 2, p. 38).",
       "pageRef": 38
     },
     {
@@ -989,6 +1007,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الاحتمال دايماً يحقق 0 ≤ P(A) ≤ 1، ومستحيل يكون أكبر من 1 أو أقل من 0 (اختبار الوحدة ص 51 رقم 4).",
+      "explanationEn": "Every probability satisfies 0 ≤ P(A) ≤ 1, so claiming probability can exceed 1 or fall below 0 is false (unit test, No. 4, p. 51).",
       "pageRef": 51
     },
     {
@@ -1007,6 +1026,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من التماثل حول المحور الرأسي (ص 40): مساحة كل نصف = 0.5 ⇐ P(Z ≥ 0) = 0.5 (اختبار الوحدة ص 51 رقم 7).",
+      "explanationEn": "Because the standard normal curve is symmetric about Z = 0 with total area 1 (p. 40), each half has area 0.5, so P(Z ≥ 0) = 0.5 (unit test, p. 51).",
       "pageRef": 51
     },
     {
@@ -1025,6 +1045,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "P(-1 ≤ Z ≤ 1) = 2 · P(0 ≤ Z ≤ 1) = 2 × 0.3413 = 0.6826 (اختبار الوحدة ص 51 رقم 8).",
+      "explanationEn": "By symmetry about Z = 0, P(-1 ≤ Z ≤ 1) = 2 · P(0 ≤ Z ≤ 1) = 2 × 0.3413 = 0.6826 (unit test, No. 8, p. 51).",
       "pageRef": 51
     },
     {
@@ -1043,6 +1064,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "P(X ≤ μ - 0.5σ) = P(Z ≤ -0.5) = 0.5 - P(0 ≤ Z ≤ 0.5) = 0.5 - 0.1915 = 0.3085 (اختبار الوحدة ص 51 رقم 9).",
+      "explanationEn": "Standardizing gives P(X ≤ μ - 0.5σ) = P(Z ≤ -0.5) = 0.5 - P(0 ≤ Z ≤ 0.5) = 0.5 - 0.1915 = 0.3085 (unit test, No. 9, p. 51).",
       "pageRef": 51
     },
     {
@@ -1061,6 +1083,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "P(Z ≤ 1.4) = 0.5 + P(0 ≤ Z ≤ 1.4) = 0.5 + 0.4192 = 0.9192 (اختبار الوحدة ص 51 رقم 10).",
+      "explanationEn": "Adding the left half (0.5) and the table area from 0 to 1.4 gives P(Z ≤ 1.4) = 0.5 + 0.4192 = 0.9192 (unit test, No. 10, p. 51).",
       "pageRef": 51
     },
     {
@@ -1079,6 +1102,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "P(Z ≥ 1.4) = 0.5 - 0.4192 = 0.0808 (مثال 2c ص 43).",
+      "explanationEn": "Subtracting the table area from the right half gives P(Z ≥ 1.4) = 0.5 - P(0 ≤ Z ≤ 1.4) = 0.5 - 0.4192 = 0.0808 (Example 2c, p. 43).",
       "pageRef": 43
     },
     {
@@ -1091,6 +1115,7 @@
       "promptArHint": "راجع الخاصية رقم 4 في ص 40.",
       "correctAnswer": "True",
       "explanationAr": "صح! المساحة الكلية تحت منحنى التوزيع الطبيعي المعياري وفوق المحور الأفقي تساوي 1 (ص 40).",
+      "explanationEn": "True: a defining property of the standard normal curve (p. 40) is that the total area under it and above the horizontal axis equals 1.",
       "pageRef": 40
     },
     {
@@ -1103,6 +1128,7 @@
       "promptArHint": "هل فيه وجه عليه رقم أكبر من 6 على حجر النرد؟",
       "correctAnswer": "True",
       "explanationAr": "صح! ده حدث مستحيل (Impossible event) لأن الأوجه من 1 إلى 6 فقط، إذن احتماله = 0 (بنك الأسئلة سؤال 87).",
+      "explanationEn": "True: a fair six-sided die only has faces 1 through 6, so rolling a number greater than 6 is an impossible event with probability 0.",
       "pageRef": 33
     },
     {
@@ -1115,6 +1141,7 @@
       "promptArHint": "راجع قاعدة المنوال في ص 28.",
       "correctAnswer": "True",
       "explanationAr": "صح! من نص الكتاب ص 28: إذا لم يتكرر أي عدد أكثر من مرة فلا يوجد منوال (No mode).",
+      "explanationEn": "True: as stated in the textbook (p. 28), if no value repeats more than once, the data set has no mode.",
       "pageRef": 28
     },
     {
@@ -1127,6 +1154,7 @@
       "promptArHint": "لما تكون واحدة سالبة وواحدة موجبة بنجمع ولا بنطرح؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! لما يكون الحدين بإشارتين مختلفتين (-C و +E) بنجمع المساحتين: P(0 ≤ Z ≤ C) + P(0 ≤ Z ≤ E) (ص 43).",
+      "explanationEn": "False: when the bounds have opposite signs (-C and +E), we ADD the two areas from 0: P(-C ≤ Z ≤ E) = P(0 ≤ Z ≤ C) + P(0 ≤ Z ≤ E) (p. 43).",
       "pageRef": 43
     },
     {
@@ -1142,6 +1170,7 @@
         "24"
       ],
       "explanationAr": "Range = 30 - 6 = 24 (بنك الأسئلة سؤال 67).",
+      "explanationEn": "Subtracting the minimum value (6) from the maximum value (30) gives Range = 30 - 6 = 24 (p. 30).",
       "pageRef": 30
     },
     {
@@ -1160,6 +1189,7 @@
         "7/10"
       ],
       "explanationAr": "P(losing) = 1 - 0.3 = 0.7 (اختبار الوحدة ص 52 سؤال 2 رقم 3).",
+      "explanationEn": "Using the complement rule, P(losing) = 1 - P(winning) = 1 - 0.3 = 0.7 (unit test, p. 52).",
       "pageRef": 52
     },
     {
@@ -1177,6 +1207,7 @@
         "87.5%"
       ],
       "explanationAr": "عدد النواتج الكلي 2³ = 8، وحالة عدم ظهور صورة واحدة فقط (TTT) ⇐ P(at least one head) = 1 - 1/8 = 7/8 (اختبار الوحدة ص 52 رقم 1).",
+      "explanationEn": "Three coins have 2³ = 8 outcomes, with only 1 outcome (TTT) having no heads, so P(at least one head) = 1 - 1/8 = 7/8 (unit test, p. 52).",
       "pageRef": 52
     },
     {
@@ -1193,6 +1224,7 @@
         "15/21"
       ],
       "explanationAr": "P(not blue) = (8 + 7) / (8 + 7 + 6) = 15/21 = 5/7 (اختبار الوحدة ص 52 رقم 6).",
+      "explanationEn": "There are 8 + 7 = 15 non-blue balls out of 8 + 7 + 6 = 21 total balls, giving P(not blue) = 15/21 = 5/7 (unit test, p. 52).",
       "pageRef": 52
     },
     {
@@ -1223,6 +1255,7 @@
       ],
       "correctAnswer": "1->1-P(A), 2->P(A)+P(B)-P(A∩B), 3->P(A)-P(A∩B), 4->1-P(A∪B)",
       "explanationAr": "القوانين الأربعة دول من جدول ص 34 بالكتاب المدرسي وأسئلة بنك الأسئلة Group 8.",
+      "explanationEn": "These four identities directly match the Venn diagram probability rules table on p. 34: complement, union, difference, and De Morgan's non-occurrence of both.",
       "pageRef": 34
     },
     {
@@ -1235,6 +1268,7 @@
       "promptArHint": "احسب P(good) = 1 - 0.15 واضربها في نفسها.",
       "correctAnswer": "0.7225 (or 72.25%)",
       "explanationAr": "P(good) = 1 - 0.15 = 0.85. إذن احتمال أن يكون المصباحان سليمين = 0.85 × 0.85 = 0.7225 = 72.25% (بنك الأسئلة سؤال 101).",
+      "explanationEn": "Since P(good) = 1 - 0.15 = 0.85, the probability that two randomly selected bulbs are both good is 0.85 × 0.85 = 0.7225 (72.25%).",
       "pageRef": 35
     },
     {
@@ -1247,6 +1281,7 @@
       "promptArHint": "حوّل 51 و 60 إلى Z باستخدام (X - 56)/2 ثم اضرب الاحتمال × 1000.",
       "correctAnswer": "971 cylinders",
       "explanationAr": "P(51 < X < 60) = P(-2.5 < Z < 2) = P(0<Z<2.5) + P(0<Z<2) = 0.4938 + 0.4772 = 0.9710. إذن العدد المتوقع = 1000 × 0.9710 = 971 أسطوانة (مثال 1 ص 49).",
+      "explanationEn": "Standardizing gives P(51 < X < 60) = P(-2.5 < Z < 2) = 0.4938 + 0.4772 = 0.9710, so expected valid cylinders = 1000 × 0.9710 = 971 (Example 1, p. 49).",
       "pageRef": 49
     },
     {
@@ -1259,6 +1294,7 @@
       "promptArHint": "احسب Z = (90 - 80)/10 = 1، ثم P(Z > 1) = 0.5 - 0.3413 واضرب في 100.",
       "correctAnswer": "About 16 students (15.87).",
       "explanationAr": "P(X > 90) = P(Z > (90 - 80)/10) = P(Z > 1) = 0.5 - 0.3413 = 0.1587. إذن العدد المتوقع = 100 × 0.1587 = 15.87 ≈ 16 طالباً (اختبار الوحدة ص 52 رقم 3).",
+      "explanationEn": "Standardizing gives Z = (90 - 80)/10 = 1, so P(Z > 1) = 0.5 - 0.3413 = 0.1587; multiplying by 100 gives 15.87 ≈ 16 students (unit test, p. 52).",
       "pageRef": 52
     },
     {
@@ -1271,6 +1307,7 @@
       "promptArHint": "راجع ملاحظات المنوال (mode) في ص 28.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 28: إذا تكررت عدة قيم نفس العدد من المرات وأكثر من باقي القيم، فكلها تُعتبر منوالاً (مثال 3b ص 28: المنوالان 2 و 3).",
+      "explanationEn": "True: when two or more values share the highest frequency (greater than 1), each of those values is a mode (Example 3b, p. 28).",
       "pageRef": 28
     },
     {
@@ -1283,6 +1320,7 @@
       "promptArHint": "هل لازم نرتب القيم تصاعدياً أو تنازلياً الأول عشان نجيب الوسيط؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! حسب تعريف الوسيط (ص 27): لازم الأول نرتب القيم تصاعدياً أو تنازلياً ثم نختار القيمة الوسطى (أو متوسط القيمتين الوسطيين).",
+      "explanationEn": "False: by definition (p. 27), you must first sort the data in ascending or descending order before taking the middle value (or average of the two middle values).",
       "pageRef": 27
     },
     {
@@ -1298,6 +1336,7 @@
         "40"
       ],
       "explanationAr": "مثال محلول (1b) ص 27: مجموع القيم = 360 وعددها = 9، إذن الوسط الحسابي x̄ = 360 / 9 = 40.",
+      "explanationEn": "Summing the 9 observations gives 360, so the arithmetic mean is x̄ = 360 / 9 = 40 (Example 1b, p. 27).",
       "pageRef": 27
     },
     {
@@ -1314,6 +1353,7 @@
         "9/2"
       ],
       "explanationAr": "مثال محلول (2b) ص 28: بعد الترتيب 2, 3, 4, 5, 5, 6، القيمتان الوسطيان 4 و 5، إذن الوسيط = (4 + 5) / 2 = 4.5.",
+      "explanationEn": "Sorting gives 2, 3, 4, 5, 5, 6; averaging the two middle values 4 and 5 gives median = (4 + 5) / 2 = 4.5 (Example 2b, p. 28).",
       "pageRef": 28
     },
     {
@@ -1329,6 +1369,7 @@
         "4"
       ],
       "explanationAr": "مثال محلول (3a) ص 28: الرقم 4 يتكرر 3 مرات (أكثر من أي رقم آخر)، إذن المنوال = 4.",
+      "explanationEn": "In the data set 2, 3, 4, 1, 3, 4, 5, 6, 4, the number 4 occurs 3 times (more than any other value), so the mode is 4 (Example 3a, p. 28).",
       "pageRef": 28
     },
     {
@@ -1363,6 +1404,7 @@
       ],
       "correctAnswer": "1->Sum of values divided by number of values (Σx / n), 2->Middle value after arranging data in order, 3->Value(s) occurring most frequently, 4->(n + 1) / 2, 5->n / 2 and (n + 2) / 2",
       "explanationAr": "تعريفات وقوانين مقاييس النزعة المركزية (الوسط والوسيط والمنوال) من دليل الطالب (ص 27-28).",
+      "explanationEn": "These match the textbook definitions and position formulas for mean, median, and mode (pp. 27–28).",
       "pageRef": 27
     },
     {
@@ -1375,6 +1417,7 @@
       "promptArHint": "احسب Σx/6 للوسط، ورتّب القيم للوسيط، وحدد الأكثر تكراراً للمنوال.",
       "correctAnswer": "Mean = (10 + 14 + 15 + 17 + 10 + 12) / 6 = 78 / 6 = 13. Sorted data: 10, 10, 12, 14, 15, 17 => Median = (12 + 14) / 2 = 13. Mode = 10 (occurs twice).",
       "explanationAr": "بنك الأسئلة (س 53-55، ص 27-28): الوسط = 78 / 6 = 13؛ بعد الترتيب 10, 10, 12, 14, 15, 17 يكون الوسيط = (12 + 14)/2 = 13؛ والمنوال = 10.",
+      "explanationEn": "Mean = 78 / 6 = 13; sorting 10, 10, 12, 14, 15, 17 gives Median = (12 + 14)/2 = 13; and 10 occurs twice, so Mode = 10 (pp. 27–28).",
       "pageRef": 28
     },
     {
@@ -1385,9 +1428,13 @@
       "type": "short",
       "promptEn": "Find the mean, median, and mode(s) of the sample: 18, 24, 22, 18, 24, 32.",
       "promptArHint": "احسب الوسط، ورتّب القيم الستة للوسيط، ولاحظ أن 18 و 24 كلاهما تكرر مرتين!",
-      "correctAnswer": "Mean = (18 + 24 + 22 + 18 + 24 + 32) / 6 = 138 / 6 = 23. Sorted data: 18, 18, 22, 24, 24, 32 => Median = (22 + 24) / 2 = 23. Modes = 18 and 24 (each occurs twice).",
+      "correctAnswer": "Mean = 138 / 6 = 23. Sorted: 18, 18, 22, 24, 24, 32 => Median = (22 + 24) / 2 = 23. Modes = 18 and 24 (each occurs twice).",
       "explanationAr": "بنك الأسئلة (س 56-58، ص 28): الوسط = 138 / 6 = 23؛ الوسيط = (22 + 24)/2 = 23؛ والمنوالان هما 18 و 24 لأن كلاً منهما تكرر مرتين.",
-      "pageRef": 28
+      "explanationEn": "Mean = 138 / 6 = 23; sorting 18, 18, 22, 24, 24, 32 gives Median = (22 + 24)/2 = 23; both 18 and 24 occur twice, so Modes = 18 and 24 (p. 28).",
+      "pageRef": 28,
+      "acceptedAnswers": [
+        "Mean = (18 + 24 + 22 + 18 + 24 + 32) / 6 = 138 / 6 = 23. Sorted data: 18, 18, 22, 24, 24, 32 => Median = (22 + 24) / 2 = 23. Modes = 18 and 24 (each occurs twice)."
+      ]
     },
     {
       "id": "math_u12_q45",
@@ -1399,6 +1446,7 @@
       "promptArHint": "راجع العلاقة بين الانحراف المعياري والتباين في ص 30.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 30: الانحراف المعياري σ هو الجذر التربيعي الموجب للتباين: σ = √(σ²).",
+      "explanationEn": "True: by definition (p. 30), the standard deviation σ is the non-negative square root of the variance: σ = √(σ²).",
       "pageRef": 30
     },
     {
@@ -1411,6 +1459,7 @@
       "promptArHint": "راجع تعريف المدى (Range) في ص 30.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 30: المدى = أكبر قيمة - أصغر قيمة (max - min).",
+      "explanationEn": "True: the range measures total spread as the difference between the largest and smallest values (max - min) (p. 30).",
       "pageRef": 30
     },
     {
@@ -1423,6 +1472,7 @@
       "promptArHint": "التباين يساوي مجموع مربعات الانحرافات مقسوماً على n — هل مجموع المربعات ممكن يكون سالب؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! التباين σ² = Σ(x - μ)² / n هو مجموع مربعات (دائماً ≥ 0) مقسوماً على n، فلا يمكن أبداً أن يكون سالباً (ص 30).",
+      "explanationEn": "False: variance σ² = Σ(x - μ)² / n averages squared deviations, which are always ≥ 0, so variance can never be negative (p. 30).",
       "pageRef": 30
     },
     {
@@ -1438,6 +1488,7 @@
         "6"
       ],
       "explanationAr": "مثال ص 30: المدى = 7 - 1 = 6.",
+      "explanationEn": "Subtracting the smallest value (1) from the largest value (7) gives Range = 7 - 1 = 6 (p. 30).",
       "pageRef": 30
     },
     {
@@ -1456,6 +1507,7 @@
         "0.52"
       ],
       "explanationAr": "مثال محلول (1) ص 31: معامل الاختلاف c.v = (6.5 / 12.5) × 100% = 52%.",
+      "explanationEn": "Applying c.v = (σ / μ) × 100% gives (6.5 / 12.5) × 100% = 52% (Example 1, p. 31).",
       "pageRef": 31
     },
     {
@@ -1486,6 +1538,7 @@
       ],
       "correctAnswer": "1->Maximum value - Minimum value, 2->Σ(x - μ)² / n, 3->√[Σ(x - μ)² / n], 4->(σ / μ) × 100%",
       "explanationAr": "قوانين مقاييس التشتت الأربعة من دليل الطالب (ص 30-31).",
+      "explanationEn": "These match the four dispersion formulas from the Student's Guide (pp. 30–31): range, variance, standard deviation, and coefficient of variation.",
       "pageRef": 30
     },
     {
@@ -1496,9 +1549,13 @@
       "type": "short",
       "promptEn": "For the data set 10, 15, 20, 25, 30, calculate the mean (μ), range, variance (σ²), standard deviation (σ), and coefficient of variation (c.v) using the guide formulas (p. 30–31).",
       "promptArHint": "احسب الوسط μ = 20 أولاً ثم (x - μ)² ومجموعها مقسوماً على n = 5.",
-      "correctAnswer": "Mean μ = (10 + 15 + 20 + 25 + 30) / 5 = 20. Range = 30 - 10 = 20. Deviations (x - μ): -10, -5, 0, 5, 10; squared: 100, 25, 0, 25, 100; sum = 250. Variance σ² = 250 / 5 = 50. Standard deviation σ = √50 ≈ 7.07. Coefficient of variation c.v = (7.07 / 20) × 100% ≈ 35.36%.",
+      "correctAnswer": "μ = 100/5 = 20; Range = 30 - 10 = 20; σ² = 250/5 = 50; σ = √50 ≈ 7.07; c.v = (7.07/20) × 100% ≈ 35.36%.",
       "explanationAr": "بنك الأسئلة (س 72، ص 30-31): μ = 20، المدى = 20، Σ(x - μ)² = 250، التباين σ² = 250 / 5 = 50، الانحراف المعياري σ = √50 ≈ 7.07، ومعامل الاختلاف ≈ 35.36%.",
-      "pageRef": 30
+      "explanationEn": "Mean μ = 100/5 = 20, Range = 30 - 10 = 20, Σ(x - μ)² = 250 => σ² = 250/5 = 50, σ = √50 ≈ 7.07, and c.v = (7.07/20) × 100% ≈ 35.36% (pp. 30–31).",
+      "pageRef": 30,
+      "acceptedAnswers": [
+        "Mean μ = (10 + 15 + 20 + 25 + 30) / 5 = 20. Range = 30 - 10 = 20. Deviations (x - μ): -10, -5, 0, 5, 10; squared: 100, 25, 0, 25, 100; sum = 250. Variance σ² = 250 / 5 = 50. Standard deviation σ = √50 ≈ 7.07. Coefficient of variation c.v = (7.07 / 20) × 100% ≈ 35.36%."
+      ]
     },
     {
       "id": "math_u12_q52",
@@ -1508,9 +1565,13 @@
       "type": "short",
       "promptEn": "From Exercise (12-2) #4, compare the four sets: (a) 30,40,50,60,70; (b) 56,58,60,62,64; (c) 38,39,40,41,42; (d) 50,60,70,80,90. Identify which set has the minimum variation and calculate its range and standard deviation.",
       "promptArHint": "قارن تباعد القيم (المدى) بين المجموعات الأربع ثم احسب التباين والانحراف المعياري لأقلها تشتتاً.",
-      "correctAnswer": "Set (c) {38, 39, 40, 41, 42} has the minimum variation because its values are closest together (step = 1). Its range = 42 - 38 = 4, mean μ = 40, variance σ² = [(-2)² + (-1)² + 0² + 1² + 2²] / 5 = 10 / 5 = 2, and standard deviation σ = √2 ≈ 1.41.",
+      "correctAnswer": "Set (c) {38, 39, 40, 41, 42} has minimum variation (closest values). Range = 42 - 38 = 4; μ = 40; σ² = 10/5 = 2; σ = √2 ≈ 1.41.",
       "explanationAr": "تمرين (12-2) س 4 (ص 32): المجموعة (c) هي الأقل تشتتاً لأن قيمها متقاربة جداً (الفرق 1 فقط). مداها = 4، وسطها = 40، تباينها = 10/5 = 2، وانحرافها المعياري = √2 ≈ 1.41.",
-      "pageRef": 32
+      "explanationEn": "Set (c) {38, 39, 40, 41, 42} has the tightest spacing (step = 1), giving Range = 4, μ = 40, σ² = 10/5 = 2, and σ = √2 ≈ 1.41 (Exercise 12-2, No. 4, p. 32).",
+      "pageRef": 32,
+      "acceptedAnswers": [
+        "Set (c) {38, 39, 40, 41, 42} has the minimum variation because its values are closest together (step = 1). Its range = 42 - 38 = 4, mean μ = 40, variance σ² = [(-2)² + (-1)² + 0² + 1² + 2²] / 5 = 10 / 5 = 2, and standard deviation σ = √2 ≈ 1.41."
+      ]
     },
     {
       "id": "math_u12_q53",
@@ -1522,6 +1583,7 @@
       "promptArHint": "راجع تعريف الحدث المؤكد والحدث المستحيل في ص 33.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 33 (وبنك الأسئلة س 99-100): احتمال الحدث المؤكد = 1 واحتمال الحدث المستحيل = 0.",
+      "explanationEn": "True: by the axioms of probability (p. 33), a certain event has probability 1 and an impossible event has probability 0.",
       "pageRef": 33
     },
     {
@@ -1534,6 +1596,7 @@
       "promptArHint": "راجع مقدمة الاحتمالات في ص 33.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 33: إذا كان الحدث متساوي الفرصة في الحدوث أو عدم الحدوث، فإن احتماله يساوي 1/2 (50%).",
+      "explanationEn": "True: when an event is equally likely to occur or not occur, its probability is 1/2 (50%) (p. 33).",
       "pageRef": 33
     },
     {
@@ -1551,6 +1614,7 @@
         "19/20"
       ],
       "explanationAr": "تمرين (12-3) س 3 (ص 36): P(not defective) = 1 - P(defective) = 1 - 0.05 = 0.95 (أو 95%).",
+      "explanationEn": "By the complement rule, P(not defective) = 1 - P(defective) = 1 - 0.05 = 0.95 (Exercise 12-3, No. 3, p. 36).",
       "pageRef": 36
     },
     {
@@ -1568,6 +1632,7 @@
         "1/400"
       ],
       "explanationAr": "تمرين (12-3) س 4 (ص 36): احتمال غياب الطالبين معاً = 0.05 × 0.05 = 0.0025 (أي 0.25%).",
+      "explanationEn": "Since the two selections are independent, P(both absent) = 0.05 × 0.05 = 0.0025 (Exercise 12-3, No. 4, p. 36).",
       "pageRef": 36
     },
     {
@@ -1580,6 +1645,7 @@
       "promptArHint": "أوجد احتمال أن يكون الإطار سليماً P(G) = 1 - 0.1 ثم اضرب P(G) × P(G).",
       "correctAnswer": "P(defective) = 10/100 = 1/10, so P(good) = 1 - 1/10 = 9/10. Therefore, P(both good) = (9/10) × (9/10) = 81/100 = 0.81 (81%).",
       "explanationAr": "مثال محلول (2) ص 35 (وبنك الأسئلة المختصر س 2): P(G) = 1 - 1/10 = 9/10، إذن احتمال أن يكون الإطاران سليمين = (9/10) × (9/10) = 81/100 = 81%.",
+      "explanationEn": "With P(good) = 1 - 1/10 = 9/10, the probability that both independently chosen tires are good is (9/10) × (9/10) = 81/100 = 0.81 (Example 2, p. 35).",
       "pageRef": 35
     },
     {
@@ -1598,6 +1664,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "تمرين (12-4) س 6 (ص 38): الأرقام الفردية من 1 إلى 15 هي {1, 3, 5, 7, 9, 11, 13, 15} وعددها 8، إذن الاحتمال = 8/15.",
+      "explanationEn": "The odd numbers from 1 to 15 are {1, 3, 5, 7, 9, 11, 13, 15}—8 numbers out of 15—so P(odd) = 8/15 (Exercise 12-4, No. 6, p. 38).",
       "pageRef": 38
     },
     {
@@ -1616,6 +1683,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "تمرين (12-4) س 7 (ص 38): P(A ∪ B) = 5/8 + 1/2 - 1/3 = 15/24 + 12/24 - 8/24 = 19/24.",
+      "explanationEn": "Applying the addition rule with a common denominator of 24 gives P(A ∪ B) = 5/8 + 1/2 - 1/3 = 15/24 + 12/24 - 8/24 = 19/24 (Exercise 12-4, No. 7, p. 38).",
       "pageRef": 38
     },
     {
@@ -1634,6 +1702,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "تمرين (12-4) ثالثاً (ص 39): لأن السحب مع الإرجاع، عدد عناصر فضاء العينة = 8 × 8 = 64 عنصراً.",
+      "explanationEn": "Because the first card is replaced before drawing the second, each draw has 8 choices, giving 8 × 8 = 64 outcomes in S (Exercise 12-4, p. 39).",
       "pageRef": 39
     },
     {
@@ -1646,6 +1715,7 @@
       "promptArHint": "راجع تعريف الأحداث المتنافية في ص 37.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 37: الحدثان A و B متنافيان إذا كان تقاطعهما فاي (A ∩ B = ∅)، وبالتالي P(A ∩ B) = 0.",
+      "explanationEn": "True: events A and B are mutually exclusive if and only if they share no common outcomes (A ∩ B = ∅), meaning P(A ∩ B) = 0 (p. 37).",
       "pageRef": 37
     },
     {
@@ -1658,6 +1728,7 @@
       "promptArHint": "عوّض بـ P(A ∩ B) = 0 في قانون الاتحاد.",
       "correctAnswer": "True",
       "explanationAr": "صح! لأن P(A ∩ B) = 0 للأحداث المتنافية، يصبح قانون الاتحاد P(A ∪ B) = P(A) + P(B) (ص 37-38).",
+      "explanationEn": "True: when A and B are mutually exclusive, P(A ∩ B) = 0, so the addition rule simplifies to P(A ∪ B) = P(A) + P(B) (pp. 37–38).",
       "pageRef": 37
     },
     {
@@ -1670,6 +1741,7 @@
       "promptArHint": "التجربة تقف فور ظهور صورة واحدة! فهل ممكن ظهور صورتين؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! مثال محلول (1) ص 37: التجربة تتوقف فور ظهور أول صورة، إذن لا يمكن أبداً ظهور صورتين، فالحدث D = ∅ (حدث مستحيل وليس مؤكداً).",
+      "explanationEn": "False: the experiment stops as soon as the first head appears, so getting at least two heads can never occur; D = ∅ is an impossible event (Example 1, p. 37).",
       "pageRef": 37
     },
     {
@@ -1687,6 +1759,7 @@
         "70%"
       ],
       "explanationAr": "مثال محلول (2) ص 37: عدد الكرات غير الخضراء 5 بيضاء + 2 حمراء = 7، إذن P(C) = 7/10 = 0.7.",
+      "explanationEn": "There are 5 white + 2 red = 7 non-green balls out of 10 total balls, so P(not green) = 7/10 = 0.7 (Example 2, p. 37).",
       "pageRef": 37
     },
     {
@@ -1704,6 +1777,7 @@
         "7/20"
       ],
       "explanationAr": "تمرين (12-4) رابعاً (ص 39): لأن A ∩ B = ∅ فإن P(A) = P(A - B) = 0.25، ومنها P(B) = 0.6 - 0.25 = 0.35.",
+      "explanationEn": "Because A ∩ B = ∅, P(A) = P(A - B) = 0.25 and P(A ∪ B) = P(A) + P(B), so P(B) = 0.6 - 0.25 = 0.35 (Exercise 12-4, p. 39).",
       "pageRef": 39
     },
     {
@@ -1719,6 +1793,7 @@
         "5/36"
       ],
       "explanationAr": "تمرين (12-4) خامساً س 2 (ص 39): عدد الأزواج التي مجموعها 8 هو 5 من أصل 36 نتيجة، إذن الاحتمال = 5/36.",
+      "explanationEn": "Out of 36 ordered pairs from two dice, 5 pairs—(2,6), (3,5), (4,4), (5,3), (6,2)—have sum 8, giving P = 5/36 (Exercise 12-4, p. 39).",
       "pageRef": 39
     },
     {
@@ -1753,6 +1828,7 @@
       ],
       "correctAnswer": "1->1/5, 2->1/2, 3->7/10, 4->5/18 (10/36), 5->1/6 (6/36)",
       "explanationAr": "من مثال (2) ص 37 وتمرين (12-4) خامساً ص 39.",
+      "explanationEn": "These probabilities come directly from counting favorable outcomes in Example 2 (p. 37, 10 balls) and Exercise 12-4 V (p. 39, 36 two-dice outcomes).",
       "pageRef": 37
     },
     {
@@ -1763,9 +1839,13 @@
       "type": "short",
       "promptEn": "In the experiment of tossing a coin until a head or three tails appear, write the sample space S and determine the events: A (at most one head), B (at least two tails), C (at least one head), and D (at least two heads).",
       "promptArHint": "ارسم شجرة التجربة التي تتوقف عند أول H أو عند 3 كتابات TTT (مثال 1 ص 37).",
-      "correctAnswer": "S = {H, (T,H), (T,T,H), (T,T,T)}. A = {H, (T,H), (T,T,H), (T,T,T)} = S (certain event). B = {(T,T,H), (T,T,T)}. C = {H, (T,H), (T,T,H)}. D = ∅ (impossible event).",
+      "correctAnswer": "S = {H, (T,H), (T,T,H), (T,T,T)}; A = S (certain); B = {(T,T,H), (T,T,T)}; C = {H, (T,H), (T,T,H)}; D = ∅ (impossible).",
       "explanationAr": "مثال محلول (1) ص 37: فضاء العينة له 4 نتائج فقط، والحدث A يساوي S بالكامل، و B نتيجتان، و C ثلاث نتائج، و D مستحيل ∅.",
-      "pageRef": 37
+      "explanationEn": "The sample space has 4 outcomes S = {H, (T,H), (T,T,H), (T,T,T)}; A includes all 4 (certain), B has 2, C has 3, and D is empty ∅ (impossible) (Example 1, p. 37).",
+      "pageRef": 37,
+      "acceptedAnswers": [
+        "S = {H, (T,H), (T,T,H), (T,T,T)}. A = {H, (T,H), (T,T,H), (T,T,T)} = S (certain event). B = {(T,T,H), (T,T,T)}. C = {H, (T,H), (T,T,H)}. D = ∅ (impossible event)."
+      ]
     },
     {
       "id": "math_u12_q69",
@@ -1775,9 +1855,13 @@
       "type": "short",
       "promptEn": "A fair six-sided die is rolled two consecutive times. Find the probability of: (1) getting 4 on the first roll, (2) getting two numbers whose sum equals 8, and (3) getting two numbers whose sum is less than or equal to 5.",
       "promptArHint": "عدد عناصر فضاء العينة = 6 × 6 = 36، عدّ الأزواج المرتبة لكل حدث واقسم على 36.",
-      "correctAnswer": "Total outcomes = 36. (1) First roll is 4: {(4,1), (4,2), (4,3), (4,4), (4,5), (4,6)} => P = 6/36 = 1/6. (2) Sum = 8: {(2,6), (3,5), (4,4), (5,3), (6,2)} => P = 5/36. (3) Sum ≤ 5: {(1,1),(1,2),(1,3),(1,4),(2,1),(2,2),(2,3),(3,1),(3,2),(4,1)} => P = 10/36 = 5/18.",
+      "correctAnswer": "n(S) = 36. (1) First roll is 4 (6 pairs): P = 6/36 = 1/6. (2) Sum = 8 (5 pairs): P = 5/36. (3) Sum ≤ 5 (10 pairs): P = 10/36 = 5/18.",
       "explanationAr": "تمرين (12-4) خامساً (ص 39): فضاء العينة 36 زوجاً؛ (1) 6/36 = 1/6؛ (2) 5/36؛ (3) 10/36 = 5/18.",
-      "pageRef": 39
+      "explanationEn": "Out of 36 two-dice outcomes (Exercise 12-4, p. 39): (1) 6 pairs start with 4 => 6/36 = 1/6; (2) 5 pairs sum to 8 => 5/36; (3) 10 pairs have sum ≤ 5 => 10/36 = 5/18.",
+      "pageRef": 39,
+      "acceptedAnswers": [
+        "Total outcomes = 36. (1) First roll is 4: {(4,1), (4,2), (4,3), (4,4), (4,5), (4,6)} => P = 6/36 = 1/6. (2) Sum = 8: {(2,6), (3,5), (4,4), (5,3), (6,2)} => P = 5/36. (3) Sum ≤ 5: {(1,1),(1,2),(1,3),(1,4),(2,1),(2,2),(2,3),(3,1),(3,2),(4,1)} => P = 10/36 = 5/18."
+      ]
     },
     {
       "id": "math_u12_q70",
@@ -1795,6 +1879,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الخاصية (2) ص 40: منحنى التوزيع الطبيعي المعياري متماثل حول المحور الرأسي (محور الصادات Y-axis أي Z = 0).",
+      "explanationEn": "By Property 2 (p. 40), the standard normal curve is symmetric about the vertical Y-axis (the line Z = 0).",
       "pageRef": 40
     },
     {
@@ -1807,6 +1892,7 @@
       "promptArHint": "راجع الملاحظات الهامة في ص 43.",
       "correctAnswer": "True",
       "explanationAr": "صح! من خواص التماثل (ص 43): المساحة من -k إلى 0 تساوي المساحة من 0 إلى k.",
+      "explanationEn": "True: by symmetry of the standard normal curve about Z = 0, the area over [-k, 0] equals the area over [0, k] for any k > 0 (p. 43).",
       "pageRef": 43
     },
     {
@@ -1825,6 +1911,7 @@
         "1/2"
       ],
       "explanationAr": "الخاصية (5) ص 40: المحور الرأسي يقسم المساحة الكلية (1) إلى منطقتين متساويتين مساحة كل منهما 0.5.",
+      "explanationEn": "By Property 5 (p. 40), the vertical axis Z = 0 bisects the total area of 1 into two equal halves of area 0.5 each.",
       "pageRef": 40
     },
     {
@@ -1841,6 +1928,7 @@
         ".1554"
       ],
       "explanationAr": "مثال محلول (1b) ص 42: من جدول التوزيع الطبيعي المعياري عند 0.4 نجد P(0 ≤ Z ≤ 0.4) = 0.1554.",
+      "explanationEn": "Looking up Z = 0.40 directly in the standard normal table gives P(0 ≤ Z ≤ 0.4) = 0.1554 (Example 1b, p. 42).",
       "pageRef": 42
     },
     {
@@ -1857,6 +1945,7 @@
         ".4949"
       ],
       "explanationAr": "مثال محلول (1d) ص 42: من الجدول عند الصف 2.5 والعمود 0.07 نجد P(0 ≤ Z ≤ 2.57) = 0.4949.",
+      "explanationEn": "Reading row 2.5 and column 0.07 in the standard normal table gives P(0 ≤ Z ≤ 2.57) = 0.4949 (Example 1d, p. 42).",
       "pageRef": 42
     },
     {
@@ -1891,6 +1980,7 @@
       ],
       "correctAnswer": "1->P(0 ≤ Z ≤ k), 2->2 · P(0 ≤ Z ≤ k), 3->P(0 ≤ Z ≤ C) + P(0 ≤ Z ≤ E), 4->P(0 ≤ Z ≤ E) - P(0 ≤ Z ≤ C), 5->0.5 - P(0 ≤ Z ≤ k)",
       "explanationAr": "قواعد حساب المساحات تحت منحنى التوزيع الطبيعي المعياري (ص 43).",
+      "explanationEn": "These five identities are the core standard-normal area rules on p. 43: symmetry, double-interval, opposite-sign sum, same-sign difference, and right-tail complement.",
       "pageRef": 43
     },
     {
@@ -1901,9 +1991,13 @@
       "type": "short",
       "promptEn": "List four key properties of the Standard Normal Distribution (Z) curve from the Student's Guide (p. 40).",
       "promptArHint": "اذكر أربع خواص من الست خواص المذكورة في ص 40.",
-      "correctAnswer": "1) The curve lies entirely above the horizontal (X) axis. 2) It is symmetrical about the vertical (Y) axis. 3) Both tails extend infinitely without touching the horizontal axis. 4) The total area under the curve equals 1 (and each symmetric half has area 0.5).",
+      "correctAnswer": "1) Lies above the X-axis. 2) Symmetrical about the Y-axis. 3) Both tails extend infinitely without touching X-axis. 4) Total area = 1 (each half = 0.5).",
       "explanationAr": "خواص منحنى التوزيع الطبيعي المعياري من دليل الطالب (ص 40): يقع أعلى محور x، متماثل حول محور y، طرفاه يمتدان لمالانهاية دون تقاطع مع محور x، والمساحة الكلية تحته = 1 (ونصفها = 0.5).",
-      "pageRef": 40
+      "explanationEn": "From p. 40, the Z-curve lies wholly above the X-axis, is symmetric about the Y-axis, has tails approaching the X-axis asymptotically, and encloses total area 1 (0.5 per half).",
+      "pageRef": 40,
+      "acceptedAnswers": [
+        "1) The curve lies entirely above the horizontal (X) axis. 2) It is symmetrical about the vertical (Y) axis. 3) Both tails extend infinitely without touching the horizontal axis. 4) The total area under the curve equals 1 (and each symmetric half has area 0.5)."
+      ]
     },
     {
       "id": "math_u12_q77",
@@ -1913,9 +2007,13 @@
       "type": "short",
       "promptEn": "Given from the standard normal table that P(0 ≤ Z ≤ 1.5) = 0.4332 and P(0 ≤ Z ≤ 0.5) = 0.1915, compute: (a) P(-1.5 ≤ Z ≤ 0.5) and (b) P(0.5 ≤ Z ≤ 1.5).",
       "promptArHint": "لما الطرفين بإشارات مختلفة بنجمع المساحتين، ولما نفس الإشارة بنطرحهم (ص 43).",
-      "correctAnswer": "(a) P(-1.5 ≤ Z ≤ 0.5) = P(0 ≤ Z ≤ 1.5) + P(0 ≤ Z ≤ 0.5) = 0.4332 + 0.1915 = 0.6247. (b) P(0.5 ≤ Z ≤ 1.5) = P(0 ≤ Z ≤ 1.5) - P(0 ≤ Z ≤ 0.5) = 0.4332 - 0.1915 = 0.2417.",
+      "correctAnswer": "(a) P(-1.5 ≤ Z ≤ 0.5) = 0.4332 + 0.1915 = 0.6247. (b) P(0.5 ≤ Z ≤ 1.5) = 0.4332 - 0.1915 = 0.2417.",
       "explanationAr": "باستخدام قواعد ص 43: (a) إشارتان مختلفتان فنجمع: 0.4332 + 0.1915 = 0.6247؛ (b) نفس الإشارة فنطرح: 0.4332 - 0.1915 = 0.2417.",
-      "pageRef": 43
+      "explanationEn": "By the p. 43 rules: (a) opposite-sign limits add, 0.4332 + 0.1915 = 0.6247; (b) same-sign limits subtract, 0.4332 - 0.1915 = 0.2417.",
+      "pageRef": 43,
+      "acceptedAnswers": [
+        "(a) P(-1.5 ≤ Z ≤ 0.5) = P(0 ≤ Z ≤ 1.5) + P(0 ≤ Z ≤ 0.5) = 0.4332 + 0.1915 = 0.6247. (b) P(0.5 ≤ Z ≤ 1.5) = P(0 ≤ Z ≤ 1.5) - P(0 ≤ Z ≤ 0.5) = 0.4332 - 0.1915 = 0.2417."
+      ]
     },
     {
       "id": "math_u12_q78",
@@ -1933,6 +2031,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "قانون التحويل إلى المتغير الطبيعي المعياري (ص 46): Z = (X - μ) / σ.",
+      "explanationEn": "To convert any normal variable X to the standard normal variable Z, subtract the mean and divide by the standard deviation: Z = (X - μ) / σ (p. 46).",
       "pageRef": 46
     },
     {
@@ -1951,6 +2050,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مثال محلول (1a) ص 46: Z = (172 - 160)/4 = 3 ← P(Z > 3) = 0.5 - 0.4987 = 0.0013.",
+      "explanationEn": "Standardizing gives Z = (172 - 160)/4 = 3, so P(X > 172) = P(Z > 3) = 0.5 - 0.4987 = 0.0013 (Example 1a, p. 46).",
       "pageRef": 46
     },
     {
@@ -1969,6 +2069,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "مثال محلول (1b) ص 46: Z = (156 - 160)/4 = -1 ← P(Z < -1) = 0.5 - 0.3413 = 0.1587.",
+      "explanationEn": "Standardizing gives Z = (156 - 160)/4 = -1, so P(X < 156) = P(Z < -1) = 0.5 - 0.3413 = 0.1587 (Example 1b, p. 46).",
       "pageRef": 46
     },
     {
@@ -1987,6 +2088,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مثال محلول (2c) ص 47: P(600 ≤ X ≤ 800) = P(-1.5 ≤ Z ≤ 0.5) = 0.4332 + 0.1915 = 0.6247 = 62.47%.",
+      "explanationEn": "Standardizing 600 and 800 gives Z = -1.5 and Z = 0.5, so P(-1.5 ≤ Z ≤ 0.5) = 0.4332 + 0.1915 = 0.6247 = 62.47% (Example 2c, p. 47).",
       "pageRef": 47
     },
     {
@@ -1999,6 +2101,7 @@
       "promptArHint": "راجع وصف منحنى التوزيع الطبيعي في ص 40.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 40: منحنى التوزيع الطبيعي يشبه الجرس ومتماثل حول المستقيم الرأسي x = μ.",
+      "explanationEn": "True: any normal distribution curve is bell-shaped and symmetrical around the vertical line through its mean, x = μ (p. 40).",
       "pageRef": 40
     },
     {
@@ -2011,6 +2114,7 @@
       "promptArHint": "راجع الإشارة في البسط: هل هي X - μ ولا X + μ؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! القانون الصحيح (ص 46) هو Z = (X - μ) / σ (نطرح الوسط μ وليس نجمعه).",
+      "explanationEn": "False: standardizing subtracts the mean μ rather than adding it: Z = (X - μ) / σ (p. 46).",
       "pageRef": 46
     },
     {
@@ -2023,6 +2127,7 @@
       "promptArHint": "احسب Z = (550 - 750)/100 = -2 ثم 0.5 - 0.4772.",
       "correctAnswer": "True",
       "explanationAr": "صح! مثال محلول (2b) ص 47: Z = (550 - 750)/100 = -2 ← P(Z < -2) = 0.5 - 0.4772 = 0.0228.",
+      "explanationEn": "True: Z = (550 - 750)/100 = -2, so P(X < 550) = P(Z < -2) = 0.5 - 0.4772 = 0.0228 (Example 2b, p. 47).",
       "pageRef": 47
     },
     {
@@ -2040,6 +2145,7 @@
         "3.0"
       ],
       "explanationAr": "مثال محلول (1a) ص 46: Z = (172 - 160) / 4 = 12 / 4 = 3.",
+      "explanationEn": "Substituting X = 172, μ = 160, and σ = 4 into Z = (X - μ)/σ gives Z = (172 - 160)/4 = 12/4 = 3 (Example 1a, p. 46).",
       "pageRef": 46
     },
     {
@@ -2057,6 +2163,7 @@
         "6.68%"
       ],
       "explanationAr": "مثال محلول (2a) ص 47: Z = 1.5 ← P(Z > 1.5) = 0.5 - 0.4332 = 0.0668 (أي 6.68%).",
+      "explanationEn": "Standardizing gives Z = (900 - 750)/100 = 1.5, so P(Z > 1.5) = 0.5 - 0.4332 = 0.0668 (Example 2a, p. 47).",
       "pageRef": 47
     },
     {
@@ -2073,6 +2180,7 @@
         "61.7"
       ],
       "explanationAr": "تمرين (12-6) س 3 (ص 48): Z = -0.5 ← P(Z < -0.5) = 0.5 - 0.1915 = 0.3085 ← العدد المتوقع = 200 × 0.3085 = 61.7 ≈ 62 طالباً.",
+      "explanationEn": "Standardizing gives Z = (16 - 16.6)/1.2 = -0.5 => P(Z < -0.5) = 0.5 - 0.1915 = 0.3085; multiplying by 200 gives 61.7 ≈ 62 students (Exercise 12-6, No. 3, p. 48).",
       "pageRef": 48
     },
     {
@@ -2103,6 +2211,7 @@
       ],
       "correctAnswer": "1->0.0013, 2->0.1587, 3->0.1498, 4->0.5000",
       "explanationAr": "من مثال محلول (1) ص 46: (1) 0.5 - 0.4987 = 0.0013؛ (2) 0.5 - 0.3413 = 0.1587؛ (3) 0.3413 - 0.1915 = 0.1498؛ (4) 0.5000.",
+      "explanationEn": "From Example 1 (p. 46): P(Z > 3) = 0.5 - 0.4987 = 0.0013, P(Z < -1) = 0.5 - 0.3413 = 0.1587, P(-1 < Z < -0.5) = 0.3413 - 0.1915 = 0.1498, and P(Z > 0) = 0.5000.",
       "pageRef": 46
     },
     {
@@ -2113,9 +2222,13 @@
       "type": "short",
       "promptEn": "The salaries of 1000 families follow a normal distribution with mean μ = 170 LE and standard deviation σ = 20 LE. Find: (a) the probability that a randomly chosen family has a salary between 160 LE and 200 LE, and (b) the expected number of families with salaries more than 150 LE.",
       "promptArHint": "حوّل القيم إلى Z باستخدام (X - 170)/20 واستخدم قيم الجدول عند 0.5 و 1 و 1.5.",
-      "correctAnswer": "(a) Z₁ = (160 - 170)/20 = -0.5 and Z₂ = (200 - 170)/20 = 1.5. P(-0.5 ≤ Z ≤ 1.5) = P(0 ≤ Z ≤ 0.5) + P(0 ≤ Z ≤ 1.5) = 0.1915 + 0.4332 = 0.6247. (b) Z = (150 - 170)/20 = -1. P(Z > -1) = 0.5 + 0.3413 = 0.8413. Expected families = 1000 × 0.8413 ≈ 841 families.",
+      "correctAnswer": "(a) P(-0.5 ≤ Z ≤ 1.5) = 0.1915 + 0.4332 = 0.6247. (b) P(Z > -1) = 0.5 + 0.3413 = 0.8413 => 1000 × 0.8413 ≈ 841 families.",
       "explanationAr": "تمرين (12-6) س 1 وبنك الأسئلة س 111 (ص 48): (a) 0.1915 + 0.4332 = 0.6247؛ (b) 0.5 + 0.3413 = 0.8413 ومنها 1000 × 0.8413 ≈ 841 أسرة.",
-      "pageRef": 48
+      "explanationEn": "For (a), Z₁ = -0.5 and Z₂ = 1.5 give 0.1915 + 0.4332 = 0.6247. For (b), Z = -1 gives P(Z > -1) = 0.5 + 0.3413 = 0.8413 => 1000 × 0.8413 ≈ 841 families (Exercise 12-6, No. 1, p. 48).",
+      "pageRef": 48,
+      "acceptedAnswers": [
+        "(a) Z₁ = (160 - 170)/20 = -0.5 and Z₂ = (200 - 170)/20 = 1.5. P(-0.5 ≤ Z ≤ 1.5) = P(0 ≤ Z ≤ 0.5) + P(0 ≤ Z ≤ 1.5) = 0.1915 + 0.4332 = 0.6247. (b) Z = (150 - 170)/20 = -1. P(Z > -1) = 0.5 + 0.3413 = 0.8413. Expected families = 1000 × 0.8413 ≈ 841 families."
+      ]
     },
     {
       "id": "math_u12_q90",
@@ -2125,9 +2238,13 @@
       "type": "short",
       "promptEn": "The heights of 2000 students at a faculty follow a normal distribution with mean μ = 170 cm and standard deviation σ = 8 cm. Given P(0 ≤ Z ≤ 0.75) = 0.2734, find the expected number of students whose heights are less than 176 cm.",
       "promptArHint": "احسب Z = (176 - 170)/8 = 0.75 ثم P(Z < 0.75) = 0.5 + 0.2734 واضرب في 2000.",
-      "correctAnswer": "Z = (176 - 170) / 8 = 6 / 8 = 0.75. P(X < 176) = P(Z < 0.75) = 0.5 + P(0 ≤ Z ≤ 0.75) = 0.5 + 0.2734 = 0.7734. Expected number of students = 2000 × 0.7734 = 1546.8 ≈ 1,547 students.",
+      "correctAnswer": "Z = (176 - 170)/8 = 0.75 => P(Z < 0.75) = 0.5 + 0.2734 = 0.7734. Expected students = 2000 × 0.7734 ≈ 1,547 students.",
       "explanationAr": "تمرين (12-6) س 4 (ص 48): Z = 0.75 ← P(Z < 0.75) = 0.5 + 0.2734 = 0.7734 ← العدد المتوقع = 2000 × 0.7734 ≈ 1547 طالباً.",
-      "pageRef": 48
+      "explanationEn": "Standardizing gives Z = (176 - 170)/8 = 0.75, so P(Z < 0.75) = 0.5 + 0.2734 = 0.7734 => 2000 × 0.7734 = 1546.8 ≈ 1,547 students (Exercise 12-6, No. 4, p. 48).",
+      "pageRef": 48,
+      "acceptedAnswers": [
+        "Z = (176 - 170) / 8 = 6 / 8 = 0.75. P(X < 176) = P(Z < 0.75) = 0.5 + P(0 ≤ Z ≤ 0.75) = 0.5 + 0.2734 = 0.7734. Expected number of students = 2000 × 0.7734 = 1546.8 ≈ 1,547 students."
+      ]
     },
     {
       "id": "math_u12_q91",
@@ -2145,6 +2262,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "مثال محلول (2a) ص 49: Z = 1.5 ← P(Z > 1.5) = 0.5 - 0.4332 = 0.0668 = 6.68%.",
+      "explanationEn": "Standardizing gives Z = (90 - 75)/10 = 1.5, so P(Z > 1.5) = 0.5 - 0.4332 = 0.0668 = 6.68% (Example 2a, p. 49).",
       "pageRef": 49
     },
     {
@@ -2163,6 +2281,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مثال محلول (2b) ص 49: Z = -2 ← P(Z < -2) = 0.5 - 0.4772 = 0.0228 = 2.28%.",
+      "explanationEn": "Standardizing gives Z = (55 - 75)/10 = -2, so P(Z < -2) = 0.5 - 0.4772 = 0.0228 = 2.28% (Example 2b, p. 49).",
       "pageRef": 49
     },
     {
@@ -2181,6 +2300,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "تمرين (12-7) س 2a (ص 50): Z = (1 - 3)/2 = -1 ← P(Z > -1) = 0.5 + 0.3413 = 0.8413.",
+      "explanationEn": "Standardizing gives Z = (1 - 3)/2 = -1, so P(Z > -1) = 0.5 + 0.3413 = 0.8413 (Exercise 12-7, No. 2a, p. 50).",
       "pageRef": 50
     },
     {
@@ -2199,6 +2319,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "تمرين (12-7) س 4a وبنك الأسئلة س 115a (ص 50): Z = 2 ← P(Z < 2) = 0.5 + 0.4772 = 0.9772 ← العدد ≈ 1000 × 0.9772 = 977.",
+      "explanationEn": "Standardizing gives Z = (190 - 170)/10 = 2, so P(Z < 2) = 0.5 + 0.4772 = 0.9772 => 1000 × 0.9772 ≈ 977 adults (Exercise 12-7, No. 4a, p. 50).",
       "pageRef": 50
     },
     {
@@ -2217,6 +2338,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "تمرين (12-7) س 4b وبنك الأسئلة س 115b (ص 50): Z = (155 - 170)/10 = -1.5 ← P(Z < -1.5) = 0.5 - 0.4332 = 0.0668 ← العدد ≈ 1000 × 0.0668 = 67.",
+      "explanationEn": "Standardizing gives Z = (155 - 170)/10 = -1.5, so P(Z < -1.5) = 0.5 - 0.4332 = 0.0668 => 1000 × 0.0668 ≈ 67 unaccepted applicants (Exercise 12-7, No. 4b, p. 50).",
       "pageRef": 50
     },
     {
@@ -2229,6 +2351,7 @@
       "promptArHint": "كيف نحسب العدد المتوقع من عينة حجمها N بعد إيجاد الاحتمال؟ (ص 49-50).",
       "correctAnswer": "True",
       "explanationAr": "صح! العدد المتوقع = العدد الكلي N × احتمال تحقق الشرط (ص 49-50).",
+      "explanationEn": "True: in practical normal-distribution problems (pp. 49–50), Expected count = Total sample size N × Probability of the interval.",
       "pageRef": 49
     },
     {
@@ -2241,6 +2364,7 @@
       "promptArHint": "0.5 - 0.1056 = 0.3944 ⇐ Z = -1.25، حل المعادلة (45 - 50)/σ = -1.25.",
       "correctAnswer": "True",
       "explanationAr": "صح! تمرين (12-7) س 5 وبنك الأسئلة س 116 (ص 50): المساحة من Z إلى 0 هي 0.5 - 0.1056 = 0.3944 ⇐ Z = -1.25 ← (45 - 50)/σ = -1.25 ⇐ σ = 4 سم.",
+      "explanationEn": "True: the area between Z and 0 is 0.5 - 0.1056 = 0.3944 => Z = -1.25. Solving (45 - 50)/σ = -1.25 gives σ = 4 cm (Exercise 12-7, No. 5, p. 50).",
       "pageRef": 50
     },
     {
@@ -2253,6 +2377,7 @@
       "promptArHint": "احسب Z = (71 - 68.5)/2.5 = 1 ثم 1000 × P(Z > 1).",
       "correctAnswer": "False",
       "explanationAr": "غلط! تمرين (12-7) س 7b (ص 50): Z = 1 ← P(Z > 1) = 0.5 - 0.3413 = 0.1587 ← العدد المتوقع ≈ 159 طالباً وهو أكبر من 100.",
+      "explanationEn": "False: Z = (71 - 68.5)/2.5 = 1 => P(Z > 1) = 0.5 - 0.3413 = 0.1587, so expected students = 1000 × 0.1587 ≈ 159, which is greater than 100 (Exercise 12-7, No. 7b, p. 50).",
       "pageRef": 50
     },
     {
@@ -2270,6 +2395,7 @@
         "21.19%"
       ],
       "explanationAr": "تمرين (12-7) س 3b (ص 50): Z = (39 - 35)/5 = 0.8 ← P(Z > 0.8) = 0.5 - 0.2881 = 0.2119.",
+      "explanationEn": "Standardizing gives Z = (39 - 35)/5 = 0.8, so P(Z > 0.8) = 0.5 - 0.2881 = 0.2119 (Exercise 12-7, No. 3b, p. 50).",
       "pageRef": 50
     },
     {
@@ -2286,6 +2412,7 @@
         "4 cm"
       ],
       "explanationAr": "تمرين (12-7) س 5 (ص 50): Z = -1.25 ⇐ -5 / σ = -1.25 ⇐ σ = 5 / 1.25 = 4 سم.",
+      "explanationEn": "Since 0.5 - 0.1056 = 0.3944 corresponds to Z = -1.25, solving (45 - 50)/σ = -1.25 gives σ = 5 / 1.25 = 4 cm (Exercise 12-7, No. 5, p. 50).",
       "pageRef": 50
     },
     {
@@ -2302,6 +2429,7 @@
         "158.7"
       ],
       "explanationAr": "تمرين (12-7) س 7b (ص 50): Z = 1 ← P(Z > 1) = 0.1587 ← العدد ≈ 1000 × 0.1587 = 158.7 ≈ 159 طالباً.",
+      "explanationEn": "Standardizing gives Z = (71 - 68.5)/2.5 = 1, so P(Z > 1) = 0.5 - 0.3413 = 0.1587 => 1000 × 0.1587 = 158.7 ≈ 159 students (Exercise 12-7, No. 7b, p. 50).",
       "pageRef": 50
     },
     {
@@ -2336,6 +2464,7 @@
       ],
       "correctAnswer": "1->6.68%, 2->2.28%, 3->62.47%, 4->0.8413, 5->971 cylinders",
       "explanationAr": "نتائج الأمثلة المحلولة وتمرين (12-7) (ص 49-50).",
+      "explanationEn": "These match the exact numerical answers to the practical normal-distribution examples and exercises in Lesson 7 (pp. 49–50).",
       "pageRef": 49
     },
     {
@@ -2346,9 +2475,13 @@
       "type": "short",
       "promptEn": "The weights of 1000 students at a faculty follow a normal distribution with mean μ = 68.5 kg and standard deviation σ = 2.5 kg. Given P(0 ≤ Z ≤ 0.4) = 0.1554 and P(0 ≤ Z ≤ 1) = 0.3413, find: (a) the percentage of students weighing between 67.5 kg and 71 kg, and (b) the expected number of students weighing more than 71 kg.",
       "promptArHint": "حوّل 67.5 إلى Z = -0.4 و 71 إلى Z = 1 ثم احسب النسبة والعدد المتوقع.",
-      "correctAnswer": "(a) Z₁ = (67.5 - 68.5)/2.5 = -0.4 and Z₂ = (71 - 68.5)/2.5 = 1. P(-0.4 ≤ Z ≤ 1) = 0.1554 + 0.3413 = 0.4967 = 49.67%. (b) P(X > 71) = P(Z > 1) = 0.5 - 0.3413 = 0.1587. Expected students = 1000 × 0.1587 = 158.7 ≈ 159 students.",
+      "correctAnswer": "(a) P(-0.4 ≤ Z ≤ 1) = 0.1554 + 0.3413 = 0.4967 (49.67%). (b) P(Z > 1) = 0.5 - 0.3413 = 0.1587 => 1000 × 0.1587 ≈ 159 students.",
       "explanationAr": "تمرين (12-7) س 7 وبنك الأسئلة س 112 (ص 50): (a) 0.1554 + 0.3413 = 49.67%؛ (b) 0.5 - 0.3413 = 0.1587 ومنها 1000 × 0.1587 ≈ 159 طالباً.",
-      "pageRef": 50
+      "explanationEn": "In (a), Z₁ = -0.4 and Z₂ = 1 give 0.1554 + 0.3413 = 0.4967 = 49.67%. In (b), P(Z > 1) = 0.5 - 0.3413 = 0.1587 => 1000 × 0.1587 ≈ 159 students (Exercise 12-7, No. 7, p. 50).",
+      "pageRef": 50,
+      "acceptedAnswers": [
+        "(a) Z₁ = (67.5 - 68.5)/2.5 = -0.4 and Z₂ = (71 - 68.5)/2.5 = 1. P(-0.4 ≤ Z ≤ 1) = 0.1554 + 0.3413 = 0.4967 = 49.67%. (b) P(X > 71) = P(Z > 1) = 0.5 - 0.3413 = 0.1587. Expected students = 1000 × 0.1587 = 158.7 ≈ 159 students."
+      ]
     },
     {
       "id": "math_u12_q104",
@@ -2366,6 +2499,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "اختبار الوحدة 12 س 6 (ص 51): μ = Σx / n = 100 / n.",
+      "explanationEn": "By definition of the arithmetic mean, μ = Σx / n = 100 / n (Unit 12 Test, No. 6, p. 51).",
       "pageRef": 51
     },
     {
@@ -2384,6 +2518,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "اختبار الوحدة 12 س 5 (ص 51 و ص 30): الانحراف المعياري σ = √[Σ(x - μ)² / n].",
+      "explanationEn": "The standard deviation is the positive square root of the average squared deviation from the mean: σ = √[Σ(x - μ)² / n] (Unit 12 Test, No. 5, pp. 30, 51).",
       "pageRef": 51
     },
     {
@@ -2402,6 +2537,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "اختبار الوحدة 12 ثانياً س 4 (ص 52): الأعداد التي تحقق x² > 0 هي {-2, -1, 1, 2} وعددها 4 من أصل 5، إذن الاحتمال = 4/5.",
+      "explanationEn": "Out of the 5 numbers {-2, -1, 0, 1, 2}, the 4 non-zero values {-2, -1, 1, 2} satisfy x² > 0, giving P = 4/5 (Unit 12 Test, No. 4, p. 52).",
       "pageRef": 52
     },
     {
@@ -2420,6 +2556,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "اختبار الوحدة 12 ثانياً س 5 (ص 52): بغض النظر عن يوم ميلاد الأول، احتمال أن يوافق الثاني نفس اليوم = 1/7 (أو 7/49 = 1/7).",
+      "explanationEn": "Regardless of the first person's birth day, the second person matches that exact day with probability 1/7 (equivalently 7/49 = 1/7) (Unit 12 Test, No. 5, p. 52).",
       "pageRef": 52
     },
     {
@@ -2438,6 +2575,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "اختبار الوحدة 12 ثانياً س 2 (ص 52): عدد الأزواج التي مجموعها أولي (2→1، 3→2، 5→4، 7→6، 11→2) = 15 من 36، إذن الاحتمال = 15/36 = 5/12.",
+      "explanationEn": "Out of 36 two-dice outcomes, the prime sums (2: 1, 3: 2, 5: 4, 7: 6, 11: 2) total 15 pairs, so P = 15/36 = 5/12 (Unit 12 Test, No. 2, p. 52).",
       "pageRef": 52
     },
     {
@@ -2450,6 +2588,7 @@
       "promptArHint": "كل القيم متساوية فلا يوجد أي تشتت حول الوسط!",
       "correctAnswer": "True",
       "explanationAr": "صح! اختبار الوحدة 12 س 1 (ص 51): عندما تتساوى كل القيم فإن الوسط = الوسيط = المنوال = 25، بينما الانحراف المعياري = 0.",
+      "explanationEn": "True: when all observations equal 25, the mean, median, and mode are all 25, while the deviations are all 0 so σ = 0 (Unit 12 Test, No. 1, p. 51).",
       "pageRef": 51
     },
     {
@@ -2462,6 +2601,7 @@
       "promptArHint": "الانحراف المعياري = √التباين، مش نصف التباين!",
       "correctAnswer": "False",
       "explanationAr": "غلط! الانحراف المعياري = √16 = 4 وليس 8 (ص 30 و 51).",
+      "explanationEn": "False: standard deviation is the square root of variance, not half of it, so σ = √16 = 4 rather than 8 (pp. 30, 51).",
       "pageRef": 51
     },
     {
@@ -2474,6 +2614,7 @@
       "promptArHint": "الرقم الوحيد الذي لا يحقق x² > 0 هو الصفر.",
       "correctAnswer": "True",
       "explanationAr": "صح! اختبار الوحدة 12 ثانياً س 4 (ص 52): 4 أعداد من 5 تحقق x² > 0، إذن الاحتمال = 4/5.",
+      "explanationEn": "True: 4 of the 5 elements in {-2, -1, 0, 1, 2} have x² > 0 (all except 0), so the probability is 4/5 (Unit 12 Test, No. 4, p. 52).",
       "pageRef": 52
     },
     {
@@ -2490,6 +2631,7 @@
         "15/36"
       ],
       "explanationAr": "اختبار الوحدة 12 ثانياً س 2 (ص 52): 15 / 36 = 5 / 12.",
+      "explanationEn": "Counting the 15 outcomes with a prime sum (2, 3, 5, 7, or 11) out of 36 total outcomes gives 15/36 = 5/12 (Unit 12 Test, No. 2, p. 52).",
       "pageRef": 52
     },
     {
@@ -2524,6 +2666,7 @@
       ],
       "correctAnswer": "1->Σx / n, 2->√[Σ(x - μ)² / n], 3->P(A ∪ B) = P(A) + P(B) - P(A ∩ B), 4->P(A ∩ B) = 0, 5->Z = (X - μ) / σ",
       "explanationAr": "مراجعة شاملة لقوانين الوحدة الثانية عشرة (ص 27-52).",
+      "explanationEn": "This summarizes the core Unit 12 formulas (pp. 27–52): mean, standard deviation, probability addition rule, mutually exclusive condition, and Z-score standardization.",
       "pageRef": 51
     },
     {
@@ -2536,6 +2679,7 @@
       "promptArHint": "حوّل 62.5 إلى Z = (62.5 - 64)/1 = -1.5 ثم احسب P(Z > -1.5) = 0.5 + P(0 ≤ Z ≤ 1.5).",
       "correctAnswer": "Z = (62.5 - 64) / 1 = -1.5. Therefore, P(X > 62.5) = P(Z > -1.5) = 0.5 + P(0 ≤ Z ≤ 1.5) = 0.5 + 0.4332 = 0.9332 (93.32%).",
       "explanationAr": "اختبار الوحدة 12 س 4 (ص 52): Z = (62.5 - 64) / 1 = -1.5، إذن P(Z > -1.5) = 0.5 + 0.4332 = 0.9332.",
+      "explanationEn": "Standardizing gives Z = (62.5 - 64)/1 = -1.5, so P(X > 62.5) = P(Z > -1.5) = 0.5 + 0.4332 = 0.9332 (93.32%) (Unit 12 Test, No. 4, p. 52).",
       "pageRef": 52
     }
   ]

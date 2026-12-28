@@ -1416,6 +1416,7 @@
       "promptEn": "A firewall can only block traffic based on its source and destination addresses.",
       "correctAnswer": "False",
       "explanationAr": "غلط — الـ Firewall بيفحص الترافيك بعمق أكبر عشان يكتشف السلوك الخبيث ويطبق سياسات أمنية متقدمة، مش مجرد العناوين بس (ص 42).",
+      "explanationEn": "False. Firewalls look deeper into network traffic to detect malicious behavior and enforce sophisticated security policies, not just filter by source and destination addresses (p. 42).",
       "pageRef": 42
     },
     {
@@ -1427,6 +1428,7 @@
       "promptEn": "Virtual Private Networks (VPNs) can only be used by employees in the office.",
       "correctAnswer": "False",
       "explanationAr": "غلط — الـ VPN معمولة أساساً للموظفين اللي شغالين عن بُعد (Remote Employees) ولربط الفروع بالمقر الرئيسي عبر نفق مشفر (ص 43).",
+      "explanationEn": "False. VPNs are specifically designed to let remote employees connect securely through an encrypted tunnel and to link branch offices to the central office network (p. 43).",
       "pageRef": 43
     },
     {
@@ -1444,6 +1446,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الـ IPS بيراقب الترافيك ويدور على علامات الهجمات ويحجبها فوراً في الوقت الحقيقي (Real-Time) (ص 42).",
+      "explanationEn": "An Intrusion Prevention System (IPS) watches traffic entering or leaving a network for signs of attacks and actively blocks harmful activity in real time (p. 42).",
       "pageRef": 42
     },
     {
@@ -1461,6 +1464,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الـ Proxy Server بيفلتر الترافيك ويحجب المواقع الضارة ويخفي هوية المستخدمين وبيساعد في صد هجمات زي DDoS (ص 43).",
+      "explanationEn": "A proxy server filters traffic, blocks unsafe websites, hides user identities, guards against viruses, and helps stop attacks such as DDoS (p. 43).",
       "pageRef": 43
     },
     {
@@ -1475,6 +1479,7 @@
         "ids"
       ],
       "explanationAr": "الـ IDS (Intrusion Detection System) بيكتشف التهديدات ويبعت تنبيهات بس بدون حجب الترافيك (ص 42).",
+      "explanationEn": "An Intrusion Detection System (IDS) inspects network traffic and system logs to spot threats and send alerts, without blocking traffic (p. 42).",
       "pageRef": 42
     },
     {
@@ -1489,6 +1494,7 @@
         "proxy"
       ],
       "explanationAr": "الـ Proxy Server بيفلتر الترافيك ويحجب المواقع غير الآمنة ويحمي من الفيروسات (ص 43).",
+      "explanationEn": "A proxy server protects the network by filtering traffic, controlling access, blocking unsafe websites, and protecting against viruses (p. 43).",
       "pageRef": 43
     },
     {
@@ -1518,6 +1524,7 @@
       ],
       "correctAnswer": "VPN → Connects remote employees securely; Proxy server → Hides user identities; IPS → Blocks harmful activities in real-time; Router → Connects different parts of a network",
       "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (VPN ← Connects remote employees securely) | (Proxy server ← Hides user identities) | (IPS ← Blocks harmful activities in real-time) | (Router ← Connects different parts of a network) (ص 44).",
+      "explanationEn": "Textbook pairings: VPN connects remote employees securely; Proxy server hides user identities; IPS blocks harmful activities in real time; Router connects different parts of a network (p. 44).",
       "pageRef": 44
     },
     {
@@ -1527,8 +1534,12 @@
       "tpkCode": "TPK16",
       "type": "short",
       "promptEn": "What is a router?",
-      "correctAnswer": "A router is a device that connects different parts of a network together and helps send information from one part of the network to another.",
+      "correctAnswer": "A device that connects different parts of a network and forwards data between them.",
+      "acceptedAnswers": [
+        "A router is a device that connects different parts of a network together and helps send information from one part of the network to another."
+      ],
       "explanationAr": "الراوتر (Router) هو الجهاز الأساسي اللي بيربط أجزاء الشبكة المختلفة ببعضها ويوجه البيانات من شبكة لأخرى.",
+      "explanationEn": "Routers interconnect different network segments, forward data between them, and can filter traffic using Access Control Lists (ACLs) (p. 41).",
       "pageRef": 41
     },
     {
@@ -1538,8 +1549,12 @@
       "tpkCode": "TPK16",
       "type": "short",
       "promptEn": "List the main security tools used to protect networks.",
-      "correctAnswer": "routers, firewalls, Intrusion Prevention Systems (IPS), Intrusion Detection Systems (IDS), Virtual Private Networks (VPN) and Proxy servers. Each tool has a special role in protecting networks.",
+      "correctAnswer": "Routers, firewalls, Intrusion Prevention Systems (IPS), Intrusion Detection Systems (IDS), Virtual Private Networks (VPN), and proxy servers.",
+      "acceptedAnswers": [
+        "routers, firewalls, Intrusion Prevention Systems (IPS), Intrusion Detection Systems (IDS), Virtual Private Networks (VPN) and Proxy servers. Each tool has a special role in protecting networks."
+      ],
       "explanationAr": "الكتاب بيذكر 6 أدوات رئيسية لحماية الشبكات: الراوترات، الجدران النارية (Firewalls)، أنظمة منع التسلل (IPS)، أنظمة كشف التسلل (IDS)، شبكات VPN، وسيرفرات البروكسي (Proxy servers).",
+      "explanationEn": "No single tool secures an entire network; organizations combine six main tools—routers, firewalls, IPS, IDS, VPNs, and proxy servers—each with a specialized role (pp. 41–44).",
       "pageRef": 44
     },
     {
@@ -1549,8 +1564,12 @@
       "tpkCode": "TPK16",
       "type": "short",
       "promptEn": "Give reasons why choosing the right security tools is important.",
-      "correctAnswer": "To keep a network safe.",
+      "correctAnswer": "To keep the network safe from attacks and protect data moving across it.",
+      "acceptedAnswers": [
+        "To keep a network safe."
+      ],
       "explanationAr": "اختيار أدوات الأمان المناسبة ضروري لحماية الشبكة من الهجمات وضمان أمان البيانات المتنقلة عبرها.",
+      "explanationEn": "Choosing the right security tools keeps a network safe from attacks and ensures data moving across it remains protected (p. 8).",
       "pageRef": 8
     },
     {
@@ -1560,8 +1579,12 @@
       "tpkCode": "TPK16",
       "type": "short",
       "promptEn": "Give reasons why organizations use VPN systems.",
-      "correctAnswer": "Because they allow remote employees to securely connect to the organization's network through an encrypted tunnel and securely connect branch offices with the central office network.",
+      "correctAnswer": "To let remote employees connect securely via an encrypted tunnel and securely connect branch offices to the central office.",
+      "acceptedAnswers": [
+        "Because they allow remote employees to securely connect to the organization's network through an encrypted tunnel and securely connect branch offices with the central office network."
+      ],
       "explanationAr": "المؤسسات بتستخدم الـ VPN لأنه ينشئ نفق مشفر (Encrypted Tunnel) يتيح للموظفين عن بُعد الاتصال بشبكة الشركة بأمان، ويربط الفروع بالمقر الرئيسي بشكل آمن.",
+      "explanationEn": "VPNs create a secure encrypted tunnel for remote employees and safely interconnect branch offices with the central office network (p. 43).",
       "pageRef": 43
     },
     {
@@ -1571,8 +1594,12 @@
       "tpkCode": "TPK16",
       "type": "short",
       "promptEn": "Describe the functions of a proxy server.",
-      "correctAnswer": "A proxy server helps keep a network safe by filtering traffic, controlling access, checking harmful content, blocking unsafe websites, protecting against viruses, stopping attacks like DDoS, hiding user identities and tracking activities for monitoring.",
+      "correctAnswer": "Filters traffic, controls access, checks harmful content, blocks unsafe websites, guards against viruses and DDoS attacks, hides user identities, and logs activities.",
+      "acceptedAnswers": [
+        "A proxy server helps keep a network safe by filtering traffic, controlling access, checking harmful content, blocking unsafe websites, protecting against viruses, stopping attacks like DDoS, hiding user identities and tracking activities for monitoring."
+      ],
       "explanationAr": "سيرفر البروكسي يعمل كوسيط يحمي الشبكة عن طريق فلترة الترافيك، حجب المواقع الضارة، فحص الفيروسات، الحماية من هجمات DDoS، إخفاء هوية المستخدمين، ومراقبة النشاط.",
+      "explanationEn": "A proxy server acts as a protective intermediary that filters traffic, controls access, blocks unsafe sites and viruses, mitigates DDoS attacks, hides identities, and monitors activity (p. 43).",
       "pageRef": 43
     },
     {
@@ -1582,8 +1609,12 @@
       "tpkCode": "TPK16",
       "type": "short",
       "promptEn": "Compare between IPS and IDS.",
-      "correctAnswer": "IPS watches network traffic, looks for signs of attacks and blocks harmful activity in real time, while IDS checks network traffic, system logs and other information to find threats and sends alerts without blocking traffic.",
+      "correctAnswer": "IPS monitors traffic for attacks and actively blocks harmful activity in real time; IDS inspects traffic and logs to alert without blocking.",
+      "acceptedAnswers": [
+        "IPS watches network traffic, looks for signs of attacks and blocks harmful activity in real time, while IDS checks network traffic, system logs and other information to find threats and sends alerts without blocking traffic."
+      ],
       "explanationAr": "الفرق الجوهري: الـ IPS (منع التسلل) يراقب الترافيك ويمنع الهجمات فوراً في الوقت الفعلي، بينما الـ IDS (كشف التسلل) يراقب ويكتشف التهديدات ويرسل تنبيهات فقط دون حجب الترافيك.",
+      "explanationEn": "The key difference is active blocking: an IPS detects attacks and blocks harmful traffic in real time, whereas an IDS only detects threats in traffic/logs and sends alerts (p. 42).",
       "pageRef": 42
     },
     {
@@ -1595,6 +1626,7 @@
       "promptEn": "Code of Conduct provides guidelines for behavior that all employees must follow.",
       "correctAnswer": "True",
       "explanationAr": "صح — ميثاق السلوك (Code of Conduct) يضع القواعد الأخلاقية والمهنية التي يلتزم بها جميع الموظفين داخل المؤسسة.",
+      "explanationEn": "True. A Code of Conduct (or Ethics) establishes the ethical and behavioral guidelines that all employees in an organization must follow (p. 34).",
       "pageRef": 34
     },
     {
@@ -1606,6 +1638,7 @@
       "promptEn": "Every employee must follow the cybersecurity policies set by the company.",
       "correctAnswer": "True",
       "explanationAr": "صح — الكتاب ص 33 بيأكد إن كل موظف لازم يلتزم بقواعد السياسة الأمنية.",
+      "explanationEn": "True. A cybersecurity policy is a high-level set of rules established by management that every employee is required to follow (p. 33).",
       "pageRef": 33
     },
     {
@@ -1617,6 +1650,7 @@
       "promptEn": "Information Security protects information only when it is stored digitally.",
       "correctAnswer": "False",
       "explanationAr": "غلط — Information Security بتحمي المعلومات في أي مكان، سواء على كمبيوتر أو على ورق أو أثناء نقلها على الإنترنت؛ اللي بيركز على الرقمي بس هو Cybersecurity (ص 9).",
+      "explanationEn": "False. Information Security protects information everywhere—on computers, on paper, or in transit online—whereas Cybersecurity focuses only on digital systems and data (p. 9).",
       "pageRef": 9
     },
     {
@@ -1634,6 +1668,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "التوافر (Availability) معناه إن المستخدمين المصرح لهم يقدروا يوصلوا للنظام والبيانات وقت الحاجة (ص 31).",
+      "explanationEn": "Availability ensures that systems and data remain accessible to authorized users whenever needed, supported by maintenance, updates, and backups (p. 31).",
       "pageRef": 31
     },
     {
@@ -1651,6 +1686,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "السياسة الأمنية هي مجموعة قواعد بتحطها الإدارة لحماية المعلومات والأنظمة (ص 33).",
+      "explanationEn": "A cybersecurity policy outlines management's high-level rules to protect organizational information and systems and guide employee responsibilities (p. 33).",
       "pageRef": 33
     },
     {
@@ -1668,6 +1704,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "لو إجابتك \"لا\" أو مش متأكد، لازم تقف وتفكر تاني وتسأل المشرف/المدير بتاعك عشان تتجنب المشاكل القانونية (ص 35).",
+      "explanationEn": "When unsure whether an action is both legal and ethical, pause, reconsider, and ask your supervisor for advice to avoid legal or ethical problems (p. 35).",
       "pageRef": 35
     },
     {
@@ -1697,6 +1734,7 @@
       ],
       "correctAnswer": "Password Policy → Sets rules for password length and strength; Data Retention Policy → Explains how long the company keeps information; Monitoring Policy → Explains how the company watches over employee actions; Asset Management Policy → Shows how the company tracks physical and digital items",
       "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (Password Policy ← Sets rules for password length and strength) | (Data Retention Policy ← Explains how long the company keeps information) | (Monitoring Policy ← Explains how the company watches over employee actions) | (Asset Management Policy ← Shows how the company tracks physical and digital items) (ص 34).",
+      "explanationEn": "Textbook pairings: Password Policy sets password length/strength; Data Retention sets data storage duration; Monitoring tracks employee actions; Asset Management tracks physical and digital items (p. 34).",
       "pageRef": 34
     },
     {
@@ -1708,6 +1746,7 @@
       "promptEn": "List the CIA principles.",
       "correctAnswer": "Confidentiality, Integrity, Availability.",
       "explanationAr": "مثلث الـ CIA يتكون من 3 مبادئ أساسية لأمن المعلومات: السرية (Confidentiality)، السلامة/الدقة (Integrity)، والتوافر (Availability).",
+      "explanationEn": "The CIA triad consists of three foundational information security principles: Confidentiality (secrecy), Integrity (accuracy), and Availability (timely authorized access) (p. 31).",
       "pageRef": 31
     },
     {
@@ -1717,8 +1756,12 @@
       "tpkCode": "TPK20",
       "type": "short",
       "promptEn": "What is a cybersecurity policy?",
-      "correctAnswer": "A cybersecurity policy is a high level plan made by management that shows the company's commitment to security and must be followed by every employee.",
+      "correctAnswer": "A high-level plan made by management showing the company's commitment to security that all employees must follow.",
+      "acceptedAnswers": [
+        "A cybersecurity policy is a high level plan made by management that shows the company's commitment to security and must be followed by every employee."
+      ],
       "explanationAr": "سياسة الأمن السيبراني هي خطة عليا تضعها الإدارة العليا توضح التزام الشركة بالأمان ويجب على كل موظف الالتزام بها.",
+      "explanationEn": "A cybersecurity policy is management's formal set of security rules demonstrating commitment to protecting information and systems, binding on every employee (p. 33).",
       "pageRef": 33
     },
     {
@@ -1730,6 +1773,7 @@
       "promptEn": "List common security policies used by companies.",
       "correctAnswer": "Data Retention Policy, Password Policy, Monitoring Policy, Code of Conduct or Ethics and Asset Management Policy.",
       "explanationAr": "من أشهر السياسات الأمنية في الشركات: سياسة الاحتفاظ بالبيانات، سياسة كلمات المرور، سياسة المراقبة، ميثاق السلوك والأخلاقيات، وسياسة إدارة الأصول.",
+      "explanationEn": "Organizations commonly enforce five policies: Data Retention, Password, Monitoring, Code of Conduct/Ethics, and Asset Management policies (p. 34).",
       "pageRef": 34
     },
     {
@@ -1739,8 +1783,12 @@
       "tpkCode": "TPK20",
       "type": "short",
       "promptEn": "What is a cybersecurity audit?",
-      "correctAnswer": "A cybersecurity audit is a way to check how well an organization is protecting its data and systems.",
+      "correctAnswer": "A review that checks how well an organization protects its data and systems.",
+      "acceptedAnswers": [
+        "A cybersecurity audit is a way to check how well an organization is protecting its data and systems."
+      ],
       "explanationAr": "التدقيق الأمني (Cybersecurity Audit) هو عملية فحص وتقييم لمدى كفاءة المؤسسة في حماية بياناتها وأنظمتها.",
+      "explanationEn": "A cybersecurity audit evaluates an organization's security rules, practices, and tools to measure how effectively it protects data and systems (p. 34).",
       "pageRef": 34
     },
     {
@@ -1750,8 +1798,12 @@
       "tpkCode": "TPK20",
       "type": "short",
       "promptEn": "Give reasons why cybersecurity audits are important.",
-      "correctAnswer": "Because they check how well an organization protects its data and systems and help find areas that need improvement.",
+      "correctAnswer": "They evaluate how well an organization protects its data and systems and identify areas needing improvement.",
+      "acceptedAnswers": [
+        "Because they check how well an organization protects its data and systems and help find areas that need improvement."
+      ],
       "explanationAr": "أهمية التدقيق الأمني إنه يفحص فعالية الحماية الموجودة ويكشف نقاط الضعف والمجالات اللي محتاجة تطوير قبل ما يستغلها المهاجمون.",
+      "explanationEn": "Cybersecurity audits are important because they assess the effectiveness of existing protections and uncover weaknesses or areas requiring improvement (p. 34).",
       "pageRef": 34
     },
     {
@@ -1761,8 +1813,12 @@
       "tpkCode": "TPK20",
       "type": "short",
       "promptEn": "Compare between confidentiality, integrity and Availability.",
-      "correctAnswer": "Confidentiality means keeping sensitive information secret using methods like encryption. Integrity means keeping information correct and safe from changes using a hash function or checksum. Availability means that only authorized users can access the system when needed.",
+      "correctAnswer": "Confidentiality keeps data secret (e.g., encryption); Integrity keeps data accurate and unchanged (e.g., hash/checksum); Availability ensures authorized access when needed.",
+      "acceptedAnswers": [
+        "Confidentiality means keeping sensitive information secret using methods like encryption. Integrity means keeping information correct and safe from changes using a hash function or checksum. Availability means that only authorized users can access the system when needed."
+      ],
       "explanationAr": "السرية تحمي البيانات من الاطلاع غير المصرح (بالتشفير)، السلامة تضمن عدم تعديلها (بالـ Hash/Checksum)، والتوافر يضمن وصول المصرح لهم للنظام وقت الحاجة.",
+      "explanationEn": "Confidentiality protects secrecy via encryption/2FA, Integrity prevents unauthorized alteration via hashes or checksums, and Availability guarantees authorized access when needed (p. 31).",
       "pageRef": 31
     },
     {
@@ -1772,8 +1828,12 @@
       "tpkCode": "TPK20",
       "type": "short",
       "promptEn": "Explain the difference between internal and external audits.",
-      "correctAnswer": "Internal audits are done by the organization's own team or a hired auditor to check security controls, policies and practices, while external audits are done by outside experts or regulators to make sure the organization follows industry rules and standards.",
+      "correctAnswer": "Internal audits are done by internal staff or a hired auditor to check controls/policies; external audits use outside experts or regulators to check industry compliance.",
+      "acceptedAnswers": [
+        "Internal audits are done by the organization's own team or a hired auditor to check security controls, policies and practices, while external audits are done by outside experts or regulators to make sure the organization follows industry rules and standards."
+      ],
       "explanationAr": "التدقيق الداخلي يقوم به فريق المؤسسة أو مدقق معيّن من طرفها لمراجعة الضوابط والسياسات، بينما التدقيق الخارجي يقوم به خبراء أو جهات رقابية خارجية للتأكد من الالتزام بالمعايير والقوانين.",
+      "explanationEn": "Internal audits review internal security controls and policies using the organization's own team or a hired auditor, while external audits use outside experts or regulators to verify compliance (p. 34).",
       "pageRef": 34
     },
     {
@@ -1785,6 +1845,7 @@
       "promptEn": "Modern encryption is very difficult to break.",
       "correctAnswer": "True",
       "explanationAr": "صح — التشفير الحديث قوي جداً وصعب كسره (ص 49).",
+      "explanationEn": "True. Modern encryption algorithms are very strong and extremely difficult to break, even though experts sometimes study code-breaking via cryptanalysis (p. 49).",
       "pageRef": 49
     },
     {
@@ -1796,6 +1857,7 @@
       "promptEn": "A message digest function is also known as a one-way hash function.",
       "correctAnswer": "True",
       "explanationAr": "صح — لأنها أحادية الاتجاه وشبه مستحيل ترجّعها للرسالة الأصلية (ص 54).",
+      "explanationEn": "True. A message digest function is called a one-way hash function because it is nearly impossible to reverse the output back into the original message (p. 54).",
       "pageRef": 54
     },
     {
@@ -1807,6 +1869,7 @@
       "promptEn": "DES is now considered a strong encryption method suitable for modern technology.",
       "correctAnswer": "False",
       "explanationAr": "غلط — DES حالياً بيُعتبر ضعيف بسبب التكنولوجيا الحديثة عشان مفتاحه 56-bit بس، والمؤسسات بتتحول لـ AES (ص 53).",
+      "explanationEn": "False. DES uses only a 56-bit key and is now considered weak against modern technology, so organizations are moving to stronger standards like AES (p. 53).",
       "pageRef": 53
     },
     {
@@ -1821,6 +1884,7 @@
         "plaintext, ciphertext"
       ],
       "explanationAr": "النص المقروء اسمه plaintext والنص المشفر السري اسمه ciphertext (ص 49–50).",
+      "explanationEn": "In cryptography, readable original data is called plaintext, and encryption transforms it into an unreadable secret code called ciphertext (pp. 49–50).",
       "pageRef": 49
     },
     {
@@ -1835,6 +1899,7 @@
         "public, private"
       ],
       "explanationAr": "الـ public key متشارك مع الكل للتشفير، والـ private key سري لفك التشفير (ص 51).",
+      "explanationEn": "Asymmetric encryption uses a key pair: the public key is shared with everyone to encrypt messages, while the private key is kept secret to decrypt them (p. 51).",
       "pageRef": 51
     },
     {
@@ -1849,6 +1914,7 @@
         "256"
       ],
       "explanationAr": "AES بيستخدم مفاتيح بطول 128 أو 192 أو 256 بت (ص 53).",
+      "explanationEn": "AES supports 128-, 192-, or 256-bit keys with a 128-bit block size, making it far stronger than DES's 56-bit key (p. 53).",
       "pageRef": 53
     },
     {
@@ -1878,6 +1944,7 @@
       ],
       "correctAnswer": "RSA → Uses two large prime numbers for encryption; Transposition Cipher → A method that changes the order of letters; Diffie-Hellman → Creates a shared secret key over an open network; DES → An older encryption method using a 56-bit key",
       "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (RSA ← Uses two large prime numbers for encryption) | (Transposition Cipher ← A method that changes the order of letters) | (Diffie-Hellman ← Creates a shared secret key over an open network) | (DES ← An older encryption method using a 56-bit key) (ص 57).",
+      "explanationEn": "Textbook pairings: RSA uses two large prime numbers; Transposition Cipher reorders letters; Diffie-Hellman creates a shared secret key over an open network; DES is an older 56-bit cipher (p. 57).",
       "pageRef": 57
     },
     {
@@ -1887,8 +1954,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "What are the three main classifications of attacks?",
-      "correctAnswer": "passive attacks, active attacks and insider attacks.",
+      "correctAnswer": "Passive attacks, active attacks, and insider attacks.",
+      "acceptedAnswers": [
+        "passive attacks, active attacks and insider attacks."
+      ],
       "explanationAr": "تُصنف الهجمات الأمنية إلى 3 أنواع رئيسية: الهجمات السلبية (Passive)، الهجمات النشطة (Active)، والهجمات الداخلية (Insider).",
+      "explanationEn": "Security attacks are classified into three main categories based on attacker interaction and origin: passive, active, and insider attacks (pp. 15, 19–20).",
       "pageRef": 15
     },
     {
@@ -1898,8 +1969,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Define passive attacks.",
-      "correctAnswer": "Passive attacks do not change the data or interact with the system. They involve secretly watching and recording network traffic and data on a target network.",
+      "correctAnswer": "Attacks that secretly watch and record network traffic without changing data or interacting with the system.",
+      "acceptedAnswers": [
+        "Passive attacks do not change the data or interact with the system. They involve secretly watching and recording network traffic and data on a target network."
+      ],
       "explanationAr": "الهجمات السلبية (Passive Attacks) لا تغيّر البيانات ولا تتفاعل مع النظام، بل تكتفي بالتنصت ومراقبة وتسجيل الترافيك سراً.",
+      "explanationEn": "Passive attacks (such as eavesdropping) silently monitor and record network traffic and data without modifying data or interacting with the target system (p. 19).",
       "pageRef": 19
     },
     {
@@ -1909,8 +1984,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Define active attacks.",
-      "correctAnswer": "Active attacks change the data as it moves or interfere with communication between systems. The goal is to break into secure systems.",
+      "correctAnswer": "Attacks that alter data in transit or interfere with system communications to break into secure systems.",
+      "acceptedAnswers": [
+        "Active attacks change the data as it moves or interfere with communication between systems. The goal is to break into secure systems."
+      ],
       "explanationAr": "الهجمات النشطة (Active Attacks) تقوم بتعديل البيانات أثناء انتقالها أو تعطيل الاتصال بين الأنظمة بهدف اختراقها.",
+      "explanationEn": "Unlike passive attacks, active attacks modify data during transmission or disrupt communications between systems in order to breach secure systems (p. 20).",
       "pageRef": 20
     },
     {
@@ -1922,6 +2001,7 @@
       "promptEn": "What is malware?",
       "correctAnswer": "Malware is any harmful code that can steal data, bypass security or damage a system.",
       "explanationAr": "الـ Malware (Malicious Software) هو أي كود ضار يقدر يسرق بيانات أو يتخطى الحماية أو يدمّر النظام (ص 21).",
+      "explanationEn": "Malware (malicious software) refers to any harmful code designed to steal data, bypass security controls, or damage a system (p. 21).",
       "pageRef": 21
     },
     {
@@ -1931,8 +2011,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "What is cryptography?",
-      "correctAnswer": "Cryptography is the art of writing secret messages. It is a way to hide information by changing readable text (plaintext) into a secret code (ciphertext).",
+      "correctAnswer": "The art of writing secret messages by converting readable text (plaintext) into a secret code (ciphertext).",
+      "acceptedAnswers": [
+        "Cryptography is the art of writing secret messages. It is a way to hide information by changing readable text (plaintext) into a secret code (ciphertext)."
+      ],
       "explanationAr": "علم التشفير (Cryptography) هو فن إخفاء المعلومات بتحويل النص المقروء (Plaintext) إلى شيفرة سرية غير مفهومة (Ciphertext).",
+      "explanationEn": "Derived from Greek 'kryptos' (hidden) and 'graphia' (writing), cryptography hides information by transforming plaintext into ciphertext (p. 49).",
       "pageRef": 49
     },
     {
@@ -1942,8 +2026,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "What is encryption?",
-      "correctAnswer": "Encryption is the process of changing readable information called plaintext into unreadable code called ciphertext using special methods called algorithms.",
+      "correctAnswer": "The process of converting readable plaintext into unreadable ciphertext using special algorithms.",
+      "acceptedAnswers": [
+        "Encryption is the process of changing readable information called plaintext into unreadable code called ciphertext using special methods called algorithms."
+      ],
       "explanationAr": "التشفير (Encryption) هو عملية تحويل النص العادي المقروء (Plaintext) إلى نص مشفر غير مقروء (Ciphertext) باستخدام خوارزميات خاصة.",
+      "explanationEn": "Encryption is the first step of cryptography, turning readable plaintext into unreadable ciphertext with mathematical algorithms so unauthorized parties cannot read it (pp. 50–51).",
       "pageRef": 51
     },
     {
@@ -1953,8 +2041,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "What is RSA?",
-      "correctAnswer": "RSA is a system for securing information on the internet. It uses two large prime numbers to create a special code that is very hard to break.",
+      "correctAnswer": "An asymmetric internet encryption system that uses two large prime numbers to create a code very hard to break.",
+      "acceptedAnswers": [
+        "RSA is a system for securing information on the internet. It uses two large prime numbers to create a special code that is very hard to break."
+      ],
       "explanationAr": "خوارزمية RSA نظام تشفير غير متماثل لتأمين البيانات على الإنترنت، يعتمد على عددين أوليين كبيرين لتوليد مفتاح يصعب كسره.",
+      "explanationEn": "RSA (Rivest, Shamir, Adleman) is an asymmetric encryption system relying on two large prime numbers to secure internet communications (p. 54).",
       "pageRef": 54
     },
     {
@@ -1964,8 +2056,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "What is a message digest?",
-      "correctAnswer": "A message digest is a special type of code that turns any amount of information, like a file or a message, into a shorter fixed size string of numbers.",
+      "correctAnswer": "A one-way hash code that converts any file or message into a shorter, fixed-size string of numbers.",
+      "acceptedAnswers": [
+        "A message digest is a special type of code that turns any amount of information, like a file or a message, into a shorter fixed size string of numbers."
+      ],
       "explanationAr": "ملخص الرسالة (Message Digest) هو قيمة ثابتة الطول (Hash) ناتجة عن تحويل أي ملف أو رسالة مهما كان حجمها للتحقق من سلامتها.",
+      "explanationEn": "A message digest (one-way hash) condenses any input into a fixed-size output (typically 128–256 bits) that cannot be reversed and verifies data integrity (p. 54).",
       "pageRef": 54
     },
     {
@@ -1975,8 +2071,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Give reasons why insider attacks are dangerous.",
-      "correctAnswer": "Because someone with special access inside the organization breaks the rules or tries to harm the organization's information or systems.",
+      "correctAnswer": "An insider with special authorized access misuses it to break rules or harm organizational information or systems.",
+      "acceptedAnswers": [
+        "Because someone with special access inside the organization breaks the rules or tries to harm the organization's information or systems."
+      ],
       "explanationAr": "خطورة الهجمات الداخلية (Insider Attacks) إن منفذها شخص لديه صلاحيات وصول مشروعة داخل المؤسسة ويستغلها لخرق القواعد أو الإضرار بالأنظمة والبيانات.",
+      "explanationEn": "Insider attacks are dangerous because the attacker already holds legitimate special access inside the organization and exploits it to harm data or systems (p. 20).",
       "pageRef": 20
     },
     {
@@ -1986,8 +2086,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Describe insider attacks.",
-      "correctAnswer": "Insider attacks happen when someone with special access inside the organization breaks the rules or tries to harm the organization's information or systems.",
+      "correctAnswer": "Attacks where someone inside an organization misuses special access to break rules or harm its information or systems.",
+      "acceptedAnswers": [
+        "Insider attacks happen when someone with special access inside the organization breaks the rules or tries to harm the organization's information or systems."
+      ],
       "explanationAr": "الهجوم الداخلي يحدث عندما يقوم موظف أو شخص يملك صلاحيات داخل المؤسسة بإساءة استخدامها لمخالفة القواعد أو إلحاق الضرر ببيانات الشركة.",
+      "explanationEn": "Insider attacks involve authorized employees or insiders abusing their privileged access—such as stealing devices, eavesdropping, or planting malware (pp. 20–21).",
       "pageRef": 20
     },
     {
@@ -1997,8 +2101,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Explain why it is important to know the different types of malware.",
-      "correctAnswer": "It is important to know what the different types of malware are and how they spread so we can stop them.",
+      "correctAnswer": "Understanding malware types and how they spread helps us detect and stop them.",
+      "acceptedAnswers": [
+        "It is important to know what the different types of malware are and how they spread so we can stop them."
+      ],
       "explanationAr": "معرفة أنواع البرمجيات الخبيثة وكيفية انتشارها تساعدنا على اكتشافها والتصدي لها ومنع إصابة الأنظمة.",
+      "explanationEn": "Knowing the different malware types and their spreading mechanisms enables defenders to identify, prevent, and stop infections effectively (p. 21).",
       "pageRef": 21
     },
     {
@@ -2010,6 +2118,7 @@
       "promptEn": "Give reasons why cybercriminals use malware.",
       "correctAnswer": "Cybercriminals use malware to steal data, bypass security or damage a system.",
       "explanationAr": "مجرمو الإنترنت يستخدمون البرمجيات الخبيثة لـ 3 أهداف رئيسية: سرقة البيانات، تجاوز أنظمة الحماية، أو إتلاف النظام.",
+      "explanationEn": "Cybercriminals deploy malware for three main goals: stealing sensitive data, bypassing security controls, or damaging target systems (p. 21).",
       "pageRef": 21
     },
     {
@@ -2021,6 +2130,7 @@
       "promptEn": "Describe malware.",
       "correctAnswer": "Malware is malicious software or harmful code that can steal data, bypass security or damage a system.",
       "explanationAr": "البرمجيات الخبيثة (Malware) هي برامج أو أكواد ضارة مصممة لسرقة البيانات أو تجاوز الأمان أو تدمير الأنظمة.",
+      "explanationEn": "Malware (malicious software) is harmful code crafted to steal information, bypass security defenses, or damage computer systems (p. 21).",
       "pageRef": 21
     },
     {
@@ -2032,6 +2142,7 @@
       "promptEn": "Explain how cryptography protects information.",
       "correctAnswer": "By changing plaintext into ciphertext using a key or a special method called encryption.",
       "explanationAr": "يحمي التشفير المعلومات عن طريق تحويل النص المقروء (Plaintext) إلى نص مشفر (Ciphertext) باستخدام مفتاح وخوارزمية تشفير فلا يفهمه إلا المصرح له.",
+      "explanationEn": "Cryptography protects information by converting readable plaintext into unreadable ciphertext with a key and encryption algorithm, so only authorized keyholders can read it (p. 49).",
       "pageRef": 49
     },
     {
@@ -2041,8 +2152,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Describe how cryptography can be attacked.",
-      "correctAnswer": "Although modern encryption is very strong, experts can sometimes break the code using special techniques called cryptanalysis.",
+      "correctAnswer": "Although modern encryption is strong, experts can sometimes break codes using cryptanalysis.",
+      "acceptedAnswers": [
+        "Although modern encryption is very strong, experts can sometimes break the code using special techniques called cryptanalysis."
+      ],
       "explanationAr": "رغم قوة التشفير الحديث، قد يتمكن الخبراء أو المهاجمون أحياناً من كسره باستخدام تقنيات تحليل الشيفرات (Cryptanalysis).",
+      "explanationEn": "Even though modern encryption is very difficult to break, experts or attackers may attempt to break codes using specialized techniques called cryptanalysis (p. 49).",
       "pageRef": 49
     },
     {
@@ -2052,8 +2167,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Discuss the types of cryptography.",
-      "correctAnswer": "Symmetric encryption and Asymmetric encryption",
+      "correctAnswer": "Symmetric encryption (one shared key) and Asymmetric encryption (public and private keys).",
+      "acceptedAnswers": [
+        "Symmetric encryption and Asymmetric encryption"
+      ],
       "explanationAr": "ينقسم التشفير إلى نوعين رئيسيين: التشفير المتماثل (Symmetric Encryption) والتشفير غير المتماثل (Asymmetric Encryption).",
+      "explanationEn": "Cryptography has two main types: symmetric encryption (using one shared secret key) and asymmetric encryption (using a public key to encrypt and a private key to decrypt) (pp. 47, 50–51).",
       "pageRef": 47
     },
     {
@@ -2065,6 +2184,7 @@
       "promptEn": "Give reasons why asymmetric encryption is more secure.",
       "correctAnswer": "Because no one else can read the message without the private key.",
       "explanationAr": "التشفير غير المتماثل أكثر أماناً لأن الرسالة تُشفّر بالمفتاح العام ولا يمكن لأي شخص فك تشفيرها وقراءتها إلا من يملك المفتاح الخاص (Private Key).",
+      "explanationEn": "Asymmetric encryption is more secure because messages encrypted with the public key can only be decrypted and read by the holder of the secret private key (p. 51).",
       "pageRef": 51
     },
     {
@@ -2074,8 +2194,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Explain what a cipher is.",
-      "correctAnswer": "A cipher is a method used to change (encrypt) data so that only people with the right key can read it.",
+      "correctAnswer": "A method (algorithm) used to encrypt data so only people with the right key can read it.",
+      "acceptedAnswers": [
+        "A cipher is a method used to change (encrypt) data so that only people with the right key can read it."
+      ],
       "explanationAr": "الشيفرة (Cipher) هي الطريقة أو الخوارزمية المستخدمة لتحويل البيانات إلى صورة مشفرة لا يقرأها إلا من يملك المفتاح الصحيح.",
+      "explanationEn": "A cipher is the algorithm or method that converts readable plaintext into unreadable ciphertext, ensuring only authorized holders of the correct key can read it (p. 51).",
       "pageRef": 51
     },
     {
@@ -2085,8 +2209,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Give reasons why AES is stronger than DES.",
-      "correctAnswer": "Because AES uses a block size of 128 bits and keys of 128, 192 or 256 bits, making it much harder to break than DES.",
+      "correctAnswer": "AES uses a 128-bit block size and 128-, 192-, or 256-bit keys, making it much harder to break than DES's 56-bit key.",
+      "acceptedAnswers": [
+        "Because AES uses a block size of 128 bits and keys of 128, 192 or 256 bits, making it much harder to break than DES."
+      ],
       "explanationAr": "خوارزمية AES أقوى بكثير من DES لأنها تستخدم كتلة بحجم 128 بت ومفاتيح بطول 128 أو 192 أو 256 بت (مقابل 56 بت فقط في DES)، مما يجعل كسرها أصعب بكثير.",
+      "explanationEn": "AES is far more secure than DES because it uses 128-bit blocks and 128-, 192-, or 256-bit keys, compared to DES's outdated 56-bit key and 64-bit blocks (p. 53).",
       "pageRef": 53
     },
     {
@@ -2096,8 +2224,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Compare between malware and cybercriminals.",
-      "correctAnswer": "Malware is harmful code used to steal data, bypass security or damage a system, while cybercriminals use different types of malware to do bad things online.",
+      "correctAnswer": "Malware is the harmful code that steals data, bypasses security, or damages systems; cybercriminals are the people who use it for illegal acts.",
+      "acceptedAnswers": [
+        "Malware is harmful code used to steal data, bypass security or damage a system, while cybercriminals use different types of malware to do bad things online."
+      ],
       "explanationAr": "الـ Malware هي الأداة/الكود الضار نفسه الذي يسرق البيانات أو يخرّب النظام، بينما الـ Cybercriminals هم الأشخاص الذين يستخدمون هذه البرامج لارتكاب جرائم إلكترونية.",
+      "explanationEn": "Malware is the malicious software tool itself, whereas cybercriminals are the malicious actors who deploy malware to steal data, bypass security, or cause harm (p. 21).",
       "pageRef": 21
     },
     {
@@ -2107,8 +2239,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Compare plaintext and ciphertext.",
-      "correctAnswer": "Plaintext is readable text before encryption, while ciphertext is the secret code created after changing plaintext using encryption.",
+      "correctAnswer": "Plaintext is the original readable text before encryption; ciphertext is the unreadable secret code after encryption.",
+      "acceptedAnswers": [
+        "Plaintext is readable text before encryption, while ciphertext is the secret code created after changing plaintext using encryption."
+      ],
       "explanationAr": "النص العادي (Plaintext) هو النص المقروء قبل التشفير، أما النص المشفر (Ciphertext) فهو الشيفرة السرية الناتجة بعد التشفير.",
+      "explanationEn": "Plaintext is the readable original message before encryption, while ciphertext is the unreadable secret code produced by applying an encryption algorithm and key (p. 49).",
       "pageRef": 49
     },
     {
@@ -2118,8 +2254,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Compare between symmetric encryption and asymmetric encryption.",
-      "correctAnswer": "Symmetric encryption uses the same key to encrypt and decrypt the message, while asymmetric encryption uses a public key to encrypt the message and a private key to decrypt it.",
+      "correctAnswer": "Symmetric uses one shared key to encrypt and decrypt; asymmetric uses a public key to encrypt and a secret private key to decrypt.",
+      "acceptedAnswers": [
+        "Symmetric encryption uses the same key to encrypt and decrypt the message, while asymmetric encryption uses a public key to encrypt the message and a private key to decrypt it."
+      ],
       "explanationAr": "التشفير المتماثل يستخدم نفس المفتاح للتشفير وفك التشفير، بينما غير المتماثل يستخدم المفتاح العام (Public Key) للتشفير والمفتاح الخاص (Private Key) لفك التشفير.",
+      "explanationEn": "Symmetric (secret-key) encryption relies on a single shared key for both operations, whereas asymmetric (public-key) encryption separates encryption (public key) from decryption (private key) (pp. 50–51, 57).",
       "pageRef": 57
     },
     {
@@ -2129,8 +2269,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Compare between classical ciphers and modern ciphers.",
-      "correctAnswer": "Classical ciphers change letters or the order of letters in messages, while modern ciphers use keys to encrypt and decrypt messages and are used to protect data on the internet and devices.",
+      "correctAnswer": "Classical ciphers substitute or reorder letters; modern ciphers use cryptographic keys to encrypt and decrypt data on the internet and devices.",
+      "acceptedAnswers": [
+        "Classical ciphers change letters or the order of letters in messages, while modern ciphers use keys to encrypt and decrypt messages and are used to protect data on the internet and devices."
+      ],
       "explanationAr": "الشيفرات الكلاسيكية تغيّر الحروف أو ترتيبها، أما الشيفرات الحديثة فتستخدم مفاتيح وخوارزميات رياضية لحماية البيانات على الإنترنت والأجهزة.",
+      "explanationEn": "Classical ciphers rely on substituting or reordering letters (substitution/transposition), whereas modern ciphers use private or public keys to protect digital internet and device data (pp. 51–52, 57).",
       "pageRef": 57
     },
     {
@@ -2142,6 +2286,7 @@
       "promptEn": "Personal data can only exist online",
       "correctAnswer": "False",
       "explanationAr": "غلط — البيانات الشخصية موجودة Offline (في الحياة الحقيقية) و Online (ص 10).",
+      "explanationEn": "False. Personal data is any information that identifies you and exists both offline (in real life, such as name, age, and address) and online (p. 10).",
       "pageRef": 10
     },
     {
@@ -2153,6 +2298,7 @@
       "promptEn": "Ethical Hacking is about exploiting security weaknesses for personal gain.",
       "correctAnswer": "False",
       "explanationAr": "غلط — Ethical Hacking هدفه اكتشاف الثغرات وإصلاحها بإذن المالك قبل ما الهاكرز السيئين يستغلوها (ص 10 و 24).",
+      "explanationEn": "False. Ethical hacking involves White Hat experts working with the owner's permission to find and fix security weaknesses before malicious hackers exploit them (pp. 10, 24).",
       "pageRef": 10
     },
     {
@@ -2164,6 +2310,7 @@
       "promptEn": "Ethical hackers are also known as White Hat hackers.",
       "correctAnswer": "True",
       "explanationAr": "صح — الكتاب ص 24 بيقول Ethical hacking is when computer experts, known as White Hats, help organizations find and fix weaknesses.",
+      "explanationEn": "True. Ethical hackers are known as White Hat hackers (or Security Analysts) who legally help organizations discover and fix security weaknesses (p. 24).",
       "pageRef": 24
     },
     {
@@ -2175,6 +2322,7 @@
       "promptEn": "Trojan Horse pretends to be a legitimate software but lets in harmful malware.",
       "correctAnswer": "True",
       "explanationAr": "صح — ده تعريف Trojan Horse في الكتاب ص 22.",
+      "explanationEn": "True. A Trojan Horse disguises itself as legitimate software to trick users while secretly allowing harmful malware into the system (p. 22).",
       "pageRef": 22
     },
     {
@@ -2186,6 +2334,7 @@
       "promptEn": "Attackers may aim to damage the reputation of their target as one of their objectives.",
       "correctAnswer": "True",
       "explanationAr": "صح — تشويه سمعة الهدف (Damaging the Reputation of the Target) هو الدافع رقم 7 في ص 19.",
+      "explanationEn": "True. Damaging the reputation of the target is listed as one of the nine primary motives behind cybersecurity attacks (p. 19).",
       "pageRef": 19
     },
     {
@@ -2203,6 +2352,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 9، Information Security معروفة كمان باختصار \"InfoSec\".",
+      "explanationEn": "InfoSec is the standard abbreviation for Information Security, which protects information in any form—digital, paper, or in transit (p. 9).",
       "pageRef": 9
     },
     {
@@ -2220,6 +2370,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الأمن السيبراني (Cybersecurity) جزء من InfoSec بس بيركز فقط على حماية الأنظمة الرقمية والشبكات والبيانات من التهديدات السيبرانية (ص 9).",
+      "explanationEn": "Cybersecurity is a subset of Information Security that focuses specifically on protecting digital systems, networks, and data from cyber threats like hacking, malware, and phishing (p. 9).",
       "pageRef": 9
     },
     {
@@ -2237,6 +2388,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "Application Security هي التأكد إن السوفتوير والبرامج آمنة ومش سهل يتعمل عليها هجوم (ص 9).",
+      "explanationEn": "Application Security focuses on making sure software and applications are safe and cannot be easily attacked or exploited (p. 9).",
       "pageRef": 9
     },
     {
@@ -2254,6 +2406,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الملكية الفكرية بتشمل براءات الاختراع (Patents) والعلامات التجارية (Trademarks) وخطط المنتجات الجديدة اللي بتدي الشركة ميزة تنافسية (ص 11).",
+      "explanationEn": "Intellectual property is a type of traditional organizational data covering patents, trademarks, and new product plans that give a company a competitive edge (p. 11).",
       "pageRef": 11
     },
     {
@@ -2271,6 +2424,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الـ Ransomware بيقفل البيانات ويطلب فدية لفتحها، وبينتشر عبر Phishing أو ثغرات البرامج (ص 21).",
+      "explanationEn": "Ransomware locks or encrypts a victim's data and demands a ransom payment to unlock it, often spreading via phishing or software flaws (p. 21).",
       "pageRef": 21
     },
     {
@@ -2280,8 +2434,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Define information security.",
-      "correctAnswer": "Information security is about protecting information and the systems that use, store or send it. It stops unauthorized people from accessing, changing or destroying important information.",
+      "correctAnswer": "Protecting information and the systems that use, store, or send it from unauthorized access, alteration, or destruction.",
+      "acceptedAnswers": [
+        "Information security is about protecting information and the systems that use, store or send it. It stops unauthorized people from accessing, changing or destroying important information."
+      ],
       "explanationAr": "أمن المعلومات (InfoSec) هو حماية المعلومات والأنظمة التي تستخدمها أو تخزنها أو تنقلها لمنع الوصول أو التعديل أو التدمير غير المصرح به.",
+      "explanationEn": "Information Security (InfoSec) safeguards information and the systems handling it so unauthorized people cannot access, modify, or destroy valuable data (p. 8).",
       "pageRef": 8
     },
     {
@@ -2291,8 +2449,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Define cybersecurity.",
-      "correctAnswer": "Cybersecurity is a part of Information Security that focuses on protecting digital systems, networks and data from cyber threats such as hacking, malware and phishing.",
+      "correctAnswer": "A subset of InfoSec protecting digital systems, networks, and data from cyber threats like hacking, malware, and phishing.",
+      "acceptedAnswers": [
+        "Cybersecurity is a part of Information Security that focuses on protecting digital systems, networks and data from cyber threats such as hacking, malware and phishing."
+      ],
       "explanationAr": "الأمن السيبراني جزء من أمن المعلومات يركز تحديداً على حماية الأنظمة الرقمية والشبكات والبيانات من التهديدات السيبرانية كالاختراق والـ Malware والـ Phishing.",
+      "explanationEn": "Cybersecurity is the digital-focused branch of Information Security dedicated to defending systems, networks, and data against hacking, malware, and phishing (p. 9).",
       "pageRef": 9
     },
     {
@@ -2304,6 +2466,7 @@
       "promptEn": "What is network security?",
       "correctAnswer": "Network security is protecting data as it moves through network devices.",
       "explanationAr": "أمن الشبكات (Network Security) هو حماية البيانات أثناء انتقالها عبر أجهزة الشبكة.",
+      "explanationEn": "Network Security is one of the five core cybersecurity practices and protects data while it travels across network devices (p. 9).",
       "pageRef": 9
     },
     {
@@ -2313,8 +2476,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "List the different cybersecurity practices.",
-      "correctAnswer": "network security, application security, endpoint security, incident response and ethical hacking.",
+      "correctAnswer": "Network security, application security, endpoint security, incident response, and ethical hacking.",
+      "acceptedAnswers": [
+        "network security, application security, endpoint security, incident response and ethical hacking."
+      ],
       "explanationAr": "ممارسات الأمن السيبراني الخمس في الكتاب: أمن الشبكات، أمن التطبيقات، أمن الأجهزة الطرفية (Endpoint)، الاستجابة للحوادث (Incident Response)، والاختراق الأخلاقي.",
+      "explanationEn": "The five core cybersecurity practices cover networks, applications, endpoints (servers/PCs/IoT/smartphones), incident response plans, and ethical hacking (p. 9).",
       "pageRef": 9
     },
     {
@@ -2326,6 +2493,7 @@
       "promptEn": "What is the main job of cybersecurity regarding data?",
       "correctAnswer": "To keep data safe from being accessed, stolen, changed or destroyed without permission.",
       "explanationAr": "الوظيفة الأساسية للأمن السيبراني هي حماية البيانات من الوصول غير المصرح بيه أو السرقة أو التعديل أو التدمير (ص 10).",
+      "explanationEn": "Cybersecurity's primary data mission is to protect valuable personal, financial, and system data from unauthorized access, theft, modification, or destruction (p. 10).",
       "pageRef": 10
     },
     {
@@ -2335,8 +2503,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "What is personal data?",
-      "correctAnswer": "Personal data is any information that can identify you. It can exist both offline and online.",
+      "correctAnswer": "Any information that can identify you, existing both offline and online.",
+      "acceptedAnswers": [
+        "Personal data is any information that can identify you. It can exist both offline and online."
+      ],
       "explanationAr": "البيانات الشخصية هي أي معلومة تحدد هويتك (الاسم، السن، العنوان...) وتوجد في الواقع (Offline) وعلى الإنترنت (Online) معاً.",
+      "explanationEn": "Personal data includes any identifying details (such as name, age, address, or username) and exists in both offline real-life records and online profiles (p. 10).",
       "pageRef": 10
     },
     {
@@ -2346,8 +2518,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "List the types of organizational data.",
-      "correctAnswer": "traditional data and Internet of Things (IoT) and Big Data",
+      "correctAnswer": "Traditional data, and Internet of Things (IoT) and Big Data.",
+      "acceptedAnswers": [
+        "traditional data and Internet of Things (IoT) and Big Data"
+      ],
       "explanationAr": "تنقسم بيانات المؤسسات إلى نوعين رئيسيين: البيانات التقليدية (معاملات، ملكية فكرية، مالية) وبيانات إنترنت الأشياء والبيانات الضخمة (IoT & Big Data).",
+      "explanationEn": "Organizational data falls into two main categories: Traditional Data (transactional, intellectual property, financial) and IoT & Big Data from connected sensors/devices (pp. 11–13).",
       "pageRef": 13
     },
     {
@@ -2359,6 +2535,7 @@
       "promptEn": "List the tracks field of cybersecurity.",
       "correctAnswer": "Offensive, Defensive and Analysis",
       "explanationAr": "مسارات مجال الأمن السيبراني الثلاثة: الهجومي (Offensive)، الدفاعي (Defensive)، والتحليلي (Analysis).",
+      "explanationEn": "Cybersecurity careers span three tracks: Offensive (penetration testing), Defensive (network/system/database security), and Analysis (forensics, incident response, malware analysis) (p. 10).",
       "pageRef": 10
     },
     {
@@ -2370,6 +2547,7 @@
       "promptEn": "Define security attacks.",
       "correctAnswer": "Security attacks are a big problem that can affect people, companies and even entire countries.",
       "explanationAr": "الهجمات الأمنية تهديد كبير يمكن أن يؤثر على الأفراد والشركات وحتى الدول بالكامل.",
+      "explanationEn": "Security attacks pose a major cybersecurity threat capable of harming individuals, businesses, and even entire nations (p. 17).",
       "pageRef": 17
     },
     {
@@ -2379,8 +2557,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "What is a hacker?",
-      "correctAnswer": "A hacker is someone who illegally breaks into a system or network to damage it, steal important data or cause harm.",
+      "correctAnswer": "Someone who illegally breaks into a system or network to damage it, steal data, or cause harm.",
+      "acceptedAnswers": [
+        "A hacker is someone who illegally breaks into a system or network to damage it, steal important data or cause harm."
+      ],
       "explanationAr": "المخترق (Hacker) هو شخص يقتحم نظاماً أو شبكة بشكل غير قانوني لإتلافها أو سرقة بيانات مهمة أو إحداث ضرر.",
+      "explanationEn": "In the malicious sense, a hacker illegally breaks into systems or networks to steal sensitive data, damage assets, or cause harm (though ethical hackers work legally) (p. 22).",
       "pageRef": 22
     },
     {
@@ -2390,8 +2572,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "What is ethical hacking?",
-      "correctAnswer": "Ethical hacking is when computer experts known as White Hats use their skills to help organizations find and fix security weaknesses in their networks.",
+      "correctAnswer": "When White Hat experts legally use their skills to help organizations find and fix security weaknesses.",
+      "acceptedAnswers": [
+        "Ethical hacking is when computer experts known as White Hats use their skills to help organizations find and fix security weaknesses in their networks."
+      ],
       "explanationAr": "الاختراق الأخلاقي هو استخدام خبراء يُعرفون بـ White Hats لمهاراتهم بإذن المؤسسة لاكتشاف الثغرات الأمنية وإصلاحها قبل استغلالها.",
+      "explanationEn": "Ethical hacking is performed by White Hat experts with the owner's approval to discover and fix vulnerabilities before malicious attackers exploit them (p. 24).",
       "pageRef": 24
     },
     {
@@ -2403,6 +2589,7 @@
       "promptEn": "Give reasons why system administrators and security professionals need to understand hackers.",
       "correctAnswer": "To protect their systems, because hackers often want to use these systems for illegal activities.",
       "explanationAr": "يجب على مسؤولي الأنظمة وخبراء الأمان فهم طريقة تفكير وأساليب المخترقين ليتمكنوا من حماية أنظمتهم ومنع استغلالها في أنشطة غير قانونية.",
+      "explanationEn": "Understanding how and why hackers attack enables administrators and security professionals to defend systems against exploitation for illegal activities (p. 8).",
       "pageRef": 8
     },
     {
@@ -2414,6 +2601,7 @@
       "promptEn": "Explain application security.",
       "correctAnswer": "Application security means making sure software is safe and cannot be easily attacked.",
       "explanationAr": "أمن التطبيقات (Application Security) يهدف للتأكد من أن البرامج والتطبيقات آمنة ولا يسهل اختراقها أو استغلال ثغراتها.",
+      "explanationEn": "Application security ensures software and apps are built and maintained safely so attackers cannot easily exploit vulnerabilities in them (p. 9).",
       "pageRef": 9
     },
     {
@@ -2425,6 +2613,7 @@
       "promptEn": "Give reasons why incident response is important.",
       "correctAnswer": "Because it provides plans to handle and recover from security incidents.",
       "explanationAr": "الاستجابة للحوادث (Incident Response) مهمة لأنها توفر خططاً جاهزة للتعامل السريع مع الحوادث الأمنية والتعافي منها وتقليل الخسائر.",
+      "explanationEn": "Incident response is vital because prepared plans allow organizations to respond rapidly to security incidents, contain damage, and recover operations (p. 9).",
       "pageRef": 9
     },
     {
@@ -2436,6 +2625,7 @@
       "promptEn": "Give reasons why organizational data is important.",
       "correctAnswer": "Because it is used for the company's work, decisions and success.",
       "explanationAr": "البيانات التنظيمية مهمة جداً لأن الشركة تعتمد عليها في تشغيل أعمالها واتخاذ قراراتها وتحقيق نجاحها واستمرارها.",
+      "explanationEn": "Organizational data (transactional, financial, IP, and IoT/Big Data) is essential because companies rely on it to operate, make decisions, and succeed (p. 11).",
       "pageRef": 11
     },
     {
@@ -2445,8 +2635,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Discuss the motives behind information security attacks.",
-      "correctAnswer": "disrupting business continuity, stealing information, manipulating data, creating fear and chaos and causing financial loss.",
+      "correctAnswer": "Disrupting business continuity, stealing information, manipulating data, creating fear and chaos, and causing financial loss.",
+      "acceptedAnswers": [
+        "disrupting business continuity, stealing information, manipulating data, creating fear and chaos and causing financial loss."
+      ],
       "explanationAr": "دوافع الهجمات تشمل: تعطيل استمرارية العمل، سرقة المعلومات، التلاعب بالبيانات، نشر الخوف والفوضى، وإحداث خسائر مالية.",
+      "explanationEn": "Attackers target valuable systems for diverse motives—including disrupting business operations, stealing or altering data, causing chaos, and inflicting financial loss (pp. 18–19).",
       "pageRef": 18
     },
     {
@@ -2458,6 +2652,7 @@
       "promptEn": "Give reasons why attackers use different tools, attack methods and techniques.",
       "correctAnswer": "To find and use weaknesses in a computer system or security policy.",
       "explanationAr": "يستخدم المهاجمون أدوات وأساليب متنوعة لاكتشاف الثغرات الموجودة في الأنظمة أو السياسات الأمنية واستغلالها لتحقيق أهدافهم.",
+      "explanationEn": "Once attackers define a goal, they choose tools, attack methods, and techniques specifically to discover and exploit weaknesses in systems or security policies (p. 18).",
       "pageRef": 18
     },
     {
@@ -2467,8 +2662,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Describe how attackers choose and achieve their goals.",
-      "correctAnswer": "The attacker's goals depend on what they are thinking, why they want to attack and what tools or skills they have. After knowing their goal they use different tools, attack methods and techniques to exploit weaknesses in a computer system or security policy.",
+      "correctAnswer": "Goals depend on mindset, motive, tools, and skills; once chosen, attackers use tools and techniques to exploit system or policy weaknesses.",
+      "acceptedAnswers": [
+        "The attacker's goals depend on what they are thinking, why they want to attack and what tools or skills they have. After knowing their goal they use different tools, attack methods and techniques to exploit weaknesses in a computer system or security policy."
+      ],
       "explanationAr": "يحدد المهاجم هدفه بناءً على دوافعه وأدواته ومهاراته، ثم يختار الأدوات والتقنيات المناسبة لاستغلال نقاط الضعف في النظام أو السياسات الأمنية.",
+      "explanationEn": "An attacker chooses goals based on mindset, motives, tools, and skills, then applies targeted methods and techniques to exploit system or policy vulnerabilities (p. 18).",
       "pageRef": 18
     },
     {
@@ -2478,8 +2677,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Explain why hackers are able to break into systems.",
-      "correctAnswer": "Hackers are smart, have strong computer skills, can understand and change computer software and hardware and know how to find weaknesses in systems.",
+      "correctAnswer": "They have strong computer skills, understand and modify software and hardware, and know how to find system weaknesses.",
+      "acceptedAnswers": [
+        "Hackers are smart, have strong computer skills, can understand and change computer software and hardware and know how to find weaknesses in systems."
+      ],
       "explanationAr": "يستطيع المخترقون اختراق الأنظمة لأنهم أذكياء ويملكون مهارات حاسوبية قوية وفهماً عميقاً لتعديل البرامج والعتاد واكتشاف الثغرات.",
+      "explanationEn": "Hackers can breach systems because they combine intelligence, strong technical skills in modifying software and hardware, and the ability to locate vulnerabilities (p. 22).",
       "pageRef": 22
     },
     {
@@ -2489,8 +2692,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Discuss the characteristics of hackers.",
-      "correctAnswer": "Hackers are smart, have strong computer skills, understand and change computer software and hardware, know how to find weaknesses in systems and enjoy learning about different programming languages and computer systems.",
+      "correctAnswer": "Smart with strong computer skills, able to modify software/hardware, skilled at finding weaknesses, and eager to learn programming and systems.",
+      "acceptedAnswers": [
+        "Hackers are smart, have strong computer skills, understand and change computer software and hardware, know how to find weaknesses in systems and enjoy learning about different programming languages and computer systems."
+      ],
       "explanationAr": "من صفات المخترقين: الذكاء، المهارات التقنية العالية في البرمجيات والهاردوير، القدرة على إيجاد الثغرات، وشغفهم بتعلم لغات البرمجة وأنظمة الحاسوب.",
+      "explanationEn": "Hackers are characterized by strong technical skills in software and hardware, skill in finding weaknesses, and curiosity about programming languages and computer systems (p. 22).",
       "pageRef": 22
     },
     {
@@ -2500,8 +2707,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Give reasons why some hackers attack computer systems.",
-      "correctAnswer": "To damage them, steal important data, cause harm, learn more or steal business data, credit card numbers or email passwords.",
+      "correctAnswer": "To damage systems, cause harm, learn more, or steal sensitive data (business records, credit cards, email passwords).",
+      "acceptedAnswers": [
+        "To damage them, steal important data, cause harm, learn more or steal business data, credit card numbers or email passwords."
+      ],
       "explanationAr": "يهاجم بعض المخترقين الأنظمة لتدميرها أو سرقة بيانات حساسة (مثل بيانات الشركات أو بطاقات الائتمان أو كلمات مرور الإيميل) أو بدافع الفضول والتعلم.",
+      "explanationEn": "Hackers target systems to cause damage, learn how systems work, or steal valuable assets like business data, credit card numbers, and email passwords (p. 22).",
       "pageRef": 22
     },
     {
@@ -2513,6 +2724,7 @@
       "promptEn": "Discuss why companies hire ethical hackers and sometimes work with Gray Hats.",
       "correctAnswer": "By using both they can better protect their systems from all kinds of threats.",
       "explanationAr": "تستعين الشركات بالـ White Hats وأحياناً بالـ Gray Hats للاستفادة من خبرة الطرفين في اكتشاف الثغرات وحماية أنظمتها من كافة التهديدات.",
+      "explanationEn": "Companies—especially those with web or mobile apps—hire ethical hackers and sometimes collaborate with Gray Hats to test security thoroughly against diverse threats (p. 24).",
       "pageRef": 24
     },
     {
@@ -2522,8 +2734,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Describe the skills required for an ethical hacker.",
-      "correctAnswer": "An ethical hacker needs strong knowledge of Windows, Unix and Linux, a deep understanding of networking concepts, expertise in security areas, problem solving, communication skills, commitment to security policies and awareness of local laws and standards.",
+      "correctAnswer": "Technical: Windows/Unix/Linux, networking, security expertise. Non-technical: problem solving, communication, following security policies, and knowing local laws/standards.",
+      "acceptedAnswers": [
+        "An ethical hacker needs strong knowledge of Windows, Unix and Linux, a deep understanding of networking concepts, expertise in security areas, problem solving, communication skills, commitment to security policies and awareness of local laws and standards."
+      ],
       "explanationAr": "المخترق الأخلاقي يحتاج مهارات تقنية (أنظمة Windows/Unix/Linux، الشبكات، الأمان) ومهارات شخصية (حل المشكلات، التواصل، الالتزام بالسياسات والقوانين).",
+      "explanationEn": "Ethical hackers must combine technical expertise (Windows/Unix/Linux, networking, security) with non-technical skills (problem solving, communication, policy compliance, and legal awareness) (p. 24).",
       "pageRef": 24
     },
     {
@@ -2533,8 +2749,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Compare the goals of Information Security and Cybersecurity.",
-      "correctAnswer": "Information Security aims to keep information confidential, accurate and available when needed, while Cybersecurity aims to stop attacks that could harm data, mess up systems or cause financial and reputation problems.",
+      "correctAnswer": "InfoSec aims to keep information confidential, accurate, and available (CIA); Cybersecurity aims to stop digital attacks harming data, systems, finances, or reputation.",
+      "acceptedAnswers": [
+        "Information Security aims to keep information confidential, accurate and available when needed, while Cybersecurity aims to stop attacks that could harm data, mess up systems or cause financial and reputation problems."
+      ],
       "explanationAr": "أمن المعلومات يهدف للحفاظ على سرية ودقة وتوافر المعلومات (CIA)، أما الأمن السيبراني فيهدف لمنع الهجمات الرقمية التي تضر بالبيانات أو السمعة أو تسبب خسائر مالية.",
+      "explanationEn": "Information Security targets the CIA triad (Confidentiality, Integrity, Availability), whereas Cybersecurity specifically prevents cyberattacks that harm data, disrupt systems, or damage finances and reputation (p. 9).",
       "pageRef": 9
     },
     {
@@ -2544,8 +2764,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Compare between offline identity and online identity.",
-      "correctAnswer": "Offline identity is who you are in real life and how you act at home, school or work, while online identity is how you show yourself online, including your username, nickname and behavior on websites and online communities.",
+      "correctAnswer": "Offline identity is who you are and how you act in real life (home, school, work); online identity is your username, nickname, and behavior online.",
+      "acceptedAnswers": [
+        "Offline identity is who you are in real life and how you act at home, school or work, while online identity is how you show yourself online, including your username, nickname and behavior on websites and online communities."
+      ],
       "explanationAr": "الهوية الواقعية (Offline) هي شخصيتك وتصرفاتك في الحياة الحقيقية، أما الهوية الرقمية (Online) فهي صورتك واسمك المستعار وسلوكك على المواقع والإنترنت.",
+      "explanationEn": "Offline identity reflects your real-world identity at home, school, or work, while online identity is how you present yourself digitally through usernames, nicknames, and online behavior (p. 10).",
       "pageRef": 10
     },
     {
@@ -2555,8 +2779,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Discuss the difference between Information Security and Cybersecurity.",
-      "correctAnswer": "Information Security protects information wherever it is stored, including computers, paper or while being sent over the internet, while Cybersecurity is a part of Information Security that focuses only on protecting digital systems, networks and data from cyber threats.",
+      "correctAnswer": "InfoSec protects information everywhere (computers, paper, or online); Cybersecurity is a subset focused only on protecting digital systems, networks, and data.",
+      "acceptedAnswers": [
+        "Information Security protects information wherever it is stored, including computers, paper or while being sent over the internet, while Cybersecurity is a part of Information Security that focuses only on protecting digital systems, networks and data from cyber threats."
+      ],
       "explanationAr": "أمن المعلومات أعم وأشمل (يحمي المعلومات سواء ورقية أو رقمية أو أثناء النقل)، بينما الأمن السيبراني جزء منه يركز فقط على حماية الأنظمة والبيانات الرقمية.",
+      "explanationEn": "Information Security is broader—covering digital, paper, and in-transit data—while Cybersecurity is a subset restricted to safeguarding digital systems, networks, and data from cyber threats (p. 9).",
       "pageRef": 9
     },
     {
@@ -2568,6 +2796,7 @@
       "promptEn": "Explain the difference between ethical hackers and black hat hackers.",
       "correctAnswer": "Ethical hackers always work with the owner's approval, while black hat hackers break into systems without permission.",
       "explanationAr": "المخترق الأخلاقي (White Hat) يعمل دائماً بموافقة وإذن صاحب النظام لحمايته، بينما الـ Black Hat يخترق الأنظمة بدون إذن لإلحاق الضرر أو السرقة.",
+      "explanationEn": "The fundamental distinction is authorization: ethical hackers (White Hats) always operate with the owner's permission to improve security, whereas Black Hats break in illegally without permission (pp. 23–24).",
       "pageRef": 24
     },
     {
@@ -2577,8 +2806,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Compare technical skills and non technical skills of an ethical hacker.",
-      "correctAnswer": "Technical skills include strong knowledge of Windows, Unix and Linux, networking concepts, security areas and computer expertise, while non technical skills include the ability to learn and adapt, strong work ethic, problem solving, communication, commitment to security policies and awareness of local laws and standards.",
+      "correctAnswer": "Technical: Windows/Unix/Linux, networking, security, computer expertise. Non-technical: adaptability, work ethic, problem solving, communication, security policies, local laws/standards.",
+      "acceptedAnswers": [
+        "Technical skills include strong knowledge of Windows, Unix and Linux, networking concepts, security areas and computer expertise, while non technical skills include the ability to learn and adapt, strong work ethic, problem solving, communication, commitment to security policies and awareness of local laws and standards."
+      ],
       "explanationAr": "المهارات التقنية تشمل إتقان أنظمة التشغيل والشبكات والأمن السيبراني، بينما غير التقنية تشمل سرعة التعلم والتكيف وأخلاقيات العمل وحل المشكلات والتواصل ومعرفة القوانين.",
+      "explanationEn": "Technical skills cover OS (Windows/Unix/Linux), networking, security, and computer expertise, whereas non-technical skills cover adaptability, work ethic, problem solving, communication, policies, and local laws (p. 24).",
       "pageRef": 24
     }
   ]

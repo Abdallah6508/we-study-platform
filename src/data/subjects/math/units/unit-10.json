@@ -791,6 +791,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "(n + 1)! / n! = n + 1 = 5 ⇐ n = 4 (بنك الأسئلة وحدة 10 سؤال 1).",
+      "explanationEn": "Using the factorial property (n + 1)! = (n + 1) · n!, simplifying gives (n + 1)! / n! = n + 1 = 5 => n = 4.",
       "pageRef": 28
     },
     {
@@ -809,6 +810,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "6! = 6 × 5 × 4 × 3 × 2 × 1 = 720 ⇐ n = 6 (بنك الأسئلة سؤال 3).",
+      "explanationEn": "Since 6! = 6 × 5 × 4 × 3 × 2 × 1 = 720, solving n! = 720 directly gives n = 6.",
       "pageRef": 28
     },
     {
@@ -827,6 +829,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "(n - 1)(n - 2) = 30 = 6 × 5 ⇐ n - 1 = 6 ⇐ n = 7 (بنك الأسئلة سؤال 4).",
+      "explanationEn": "Canceling (n - 3)! gives (n - 1)(n - 2) = 30 = 6 × 5 => n - 1 = 6 => n = 7.",
       "pageRef": 28
     },
     {
@@ -845,6 +848,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "الترتيب مهم ⇐ 12P2 = 12 × 11 = 132 (تمرين 10-1 رقم 1 ص 29).",
+      "explanationEn": "Because order matters (president vs. vice president), we use permutations: 12P2 = 12 × 11 = 132 ways (Exercise 10-1, No. 1, p. 29).",
       "pageRef": 29
     },
     {
@@ -863,6 +867,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "5 × 4 × 3 = 60 = 5P3 ⇐ r = 3 (تمرين 10-1 رقم 2 ص 30).",
+      "explanationEn": "Expressing 60 as consecutive descending factors starting from 5 gives 5 × 4 × 3 = 60 = 5P3 => r = 3 (Exercise 10-1, No. 2, p. 30).",
       "pageRef": 30
     },
     {
@@ -881,6 +886,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "(n - 3)P2 = 10P2 ⇐ n - 3 = 10 ⇐ n = 13 (مثال ص 28 وبنك الأسئلة).",
+      "explanationEn": "Since 90 = 10 × 9 = 10P2, matching (n - 3)P2 = 10P2 gives n - 3 = 10 => n = 13 (p. 28).",
       "pageRef": 28
     },
     {
@@ -899,6 +905,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الترتيب الدائري لـ n عناصر = (n - 1)! = (5 - 1)! = 4! = 24 (تمرين 10-1 رقم 6 ص 30).",
+      "explanationEn": "The number of circular permutations of n distinct objects is (n - 1)!, so for 5 children it is (5 - 1)! = 4! = 24 (Exercise 10-1, No. 6, p. 30).",
       "pageRef": 30
     },
     {
@@ -917,6 +924,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "(n+1)C2 = (n+1)n / 2 = 66 ⇐ (n+1)n = 132 = 12 × 11 ⇐ n = 11 (بنك الأسئلة سؤال 5).",
+      "explanationEn": "By symmetry, (n + 1)C(n - 1) = (n + 1)C2 = (n + 1)n / 2 = 66 => (n + 1)n = 132 = 12 × 11 => n = 11.",
       "pageRef": 31
     },
     {
@@ -935,6 +943,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "بما إن nC(n-r) = nCr، إذن nPr / nCr = r! = 120 = 5! ⇐ r = 5 (بنك الأسئلة سؤال 10).",
+      "explanationEn": "Since nC(n - r) = nCr, dividing gives nPr / nCr = r! = 120 = 5! => r = 5.",
       "pageRef": 31
     },
     {
@@ -953,6 +962,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "r + (r - 1) = 9 ⇐ 2r = 10 ⇐ r = 5 (بنك الأسئلة سؤال 12).",
+      "explanationEn": "Since r ≠ r - 1, the complementary combination rule gives r + (r - 1) = 9 => 2r = 10 => r = 5.",
       "pageRef": 31
     },
     {
@@ -971,6 +981,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الحالة 1: r + 9 = 3r + 1 ⇐ 2r = 8 ⇐ r = 4. الحالة 2: (r + 9) + (3r + 1) = 18 ⇐ 4r = 8 ⇐ r = 2. إذن r = 2, 4 (بنك الأسئلة سؤال 7).",
+      "explanationEn": "Either r + 9 = 3r + 1 => 2r = 8 => r = 4, or (r + 9) + (3r + 1) = 18 => 4r = 8 => r = 2; thus r = 2 or 4.",
       "pageRef": 31
     },
     {
@@ -989,6 +1000,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "عدد الحدود = (2n - 1) + 1 = 2n = 12 ⇐ n = 6 (بنك الأسئلة سؤال 57).",
+      "explanationEn": "A binomial expansion of power m has m + 1 terms, so (2n - 1) + 1 = 2n = 12 => n = 6.",
       "pageRef": 33
     },
     {
@@ -1007,6 +1019,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في مفكوك (1 + x)^10، معامل x^r هو 10Cr، إذن معامل x³ هو 10C3 (بنك الأسئلة سؤال 60).",
+      "explanationEn": "In the expansion of (1 + x)^10, the general term is T(r+1) = 10Cr · x^r, so the coefficient of x³ (r = 3) is 10C3.",
       "pageRef": 33
     },
     {
@@ -1025,6 +1038,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "رتبة الحد الأوسط = 4n + 1 = 9 ⇐ 4n = 8 ⇐ n = 2 (بنك الأسئلة سؤال 48).",
+      "explanationEn": "Because 8n is even, the single middle term has order (8n / 2) + 1 = 4n + 1. Setting 4n + 1 = 9 gives 4n = 8 => n = 2.",
       "pageRef": 35
     },
     {
@@ -1043,6 +1057,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "24 - 4r = 12 ⇐ 4r = 12 ⇐ r = 3 ⇐ رتبة الحد هي T_(3+1) = T4 (بنك الأسئلة سؤال 51).",
+      "explanationEn": "Setting the exponent of x equal to 12 gives 24 - 4r = 12 => 4r = 12 => r = 3, so the term is T(3+1) = T4.",
       "pageRef": 35
     },
     {
@@ -1061,6 +1076,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "T_(r+1) = nCr · x^(n-r) · x^(-r) = nCr · x^(n - 2r). للحد T5 نضع r = 4 وأس x = 0 ⇐ n - 8 = 0 ⇐ n = 8 (بنك الأسئلة سؤال 61).",
+      "explanationEn": "The general term is T(r+1) = nCr · x^(n-r) · x^(-r) = nCr · x^(n - 2r). For T5 (r = 4) to be free of x, n - 8 = 0 => n = 8.",
       "pageRef": 35
     },
     {
@@ -1079,6 +1095,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "T6 = 9C5 · (bx)⁵ = 9C5 · b⁵ · x⁵ ⇐ المعامل هو 9C5 · b⁵ (بنك الأسئلة سؤال 58).",
+      "explanationEn": "Using T(r+1) = 9Cr · (bx)^r with r = 5 gives T6 = 9C5 · (bx)⁵ = 9C5 · b⁵ · x⁵, so the coefficient is 9C5 · b⁵.",
       "pageRef": 34
     },
     {
@@ -1097,6 +1114,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "7C4 · a⁴ = 35 a⁴ = 560 ⇐ a⁴ = 16 ⇐ a = ±2 (بنك الأسئلة سؤال 59).",
+      "explanationEn": "The coefficient of T5 (r = 4) is 7C4 · a⁴ = 35a⁴ = 560 => a⁴ = 16 => a = ±2.",
       "pageRef": 34
     },
     {
@@ -1115,6 +1133,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "لأنها متماثلة: -9x = 18 ⇐ x = -2 (بنك الأسئلة سؤال 88).",
+      "explanationEn": "For a symmetric matrix, off-diagonal mirror entries are equal, so -9x = 18 => x = -2.",
       "pageRef": 42
     },
     {
@@ -1133,6 +1152,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "ضرب مصفوفة في عدد حقيقي لا يغيّر رتبتها ⇐ تظل 3×2 (بنك الأسئلة سؤال 90).",
+      "explanationEn": "Multiplying a matrix by a real scalar does not change its dimensions, so 2A remains of order 3×2.",
       "pageRef": 42
     },
     {
@@ -1151,6 +1171,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "A_(3×1) · B_(1×3) = C_(3×3) (بنك الأسئلة سؤال 91).",
+      "explanationEn": "Multiplying a 3×1 matrix A by a 1×3 matrix B is valid (inner dimensions match at 1) and produces a matrix A · B of order 3×3.",
       "pageRef": 44
     },
     {
@@ -1169,6 +1190,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "A_(2×3) · B_(3×1) = (AB)_(2×1) ⇐ رتبة B هي 3×1 (بنك الأسئلة سؤال 92).",
+      "explanationEn": "For A_(2×3) · B_(m×n) = (AB)_(2×1), the inner dimensions require m = 3 and the resulting columns require n = 1, so B has order 3×1.",
       "pageRef": 44
     },
     {
@@ -1187,6 +1209,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مدوّر مصفوفة 3×1 يكون من الرتبة 1×3 (بنك الأسئلة سؤال 101).",
+      "explanationEn": "Transposing a matrix swaps its rows and columns, so the transpose B^t of a 3×1 matrix has order 1×3.",
       "pageRef": 42
     },
     {
@@ -1205,6 +1228,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "k = (4)(-2) + (1)(1) = -8 + 1 = -7 (بنك الأسئلة سؤال 103).",
+      "explanationEn": "The entry k is in row 2, column 2 of the product: k = (4)(-2) + (1)(1) = -8 + 1 = -7.",
       "pageRef": 44
     },
     {
@@ -1223,6 +1247,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "محدد المصفوفة (2  6 / 1  3) = 2×3 - 6×1 = 0 ⇐ مصفوفة منفردة (Singular) وليس لها معكوس ضربي (ص 46 وبنك الأسئلة 97).",
+      "explanationEn": "The matrix (2  6 / 1  3) has determinant (2 × 3) - (6 × 1) = 0, so it is singular and has no multiplicative inverse (p. 46).",
       "pageRef": 46
     },
     {
@@ -1241,6 +1266,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "(x / y) = A⁻¹ · (1 / 2) = (2×1 + 5×2 / 1×1 + 3×2) = (12 / 7) ⇐ y = 7 (بنك الأسئلة سؤال 96).",
+      "explanationEn": "Multiplying on the left by A⁻¹ gives (x / y) = (2  5 / 1  3)(1 / 2) = (2×1 + 5×2 / 1×1 + 3×2) = (12 / 7) => y = 7.",
       "pageRef": 48
     },
     {
@@ -1253,6 +1279,7 @@
       "promptArHint": "الكلمة فيها 4 حروف مختلفة.",
       "correctAnswer": "True",
       "explanationAr": "صح! عدد طرق ترتيب 4 حروف مختلفة في صف = 4! = 24 (تمرين 10-1 ص 30 وبنك الأسئلة).",
+      "explanationEn": "True: arranging 4 distinct letters (H, E, L, P) in a row can be done in 4! = 24 ways (Exercise 10-1, p. 30).",
       "pageRef": 30
     },
     {
@@ -1265,6 +1292,7 @@
       "promptArHint": "اختيار رقمين مختلفين بالترتيب من 4 أرقام = 4P2.",
       "correctAnswer": "True",
       "explanationAr": "صح! 4P2 = 4 × 3 = 12 (تمرين 10-1 ص 30 وبنك الأسئلة).",
+      "explanationEn": "True: forming a 2-digit number with distinct digits from 4 digits uses permutations: 4P2 = 4 × 3 = 12 (Exercise 10-1, p. 30).",
       "pageRef": 30
     },
     {
@@ -1277,6 +1305,7 @@
       "promptArHint": "افتكر قانون عدد الحدود (n + 1).",
       "correctAnswer": "False",
       "explanationAr": "غلط! عدد حدود (x + a)^n هو n + 1، إذن لـ n = 4 عدد الحدود = 4 + 1 = 5 حدود (بنك الأسئلة Group I).",
+      "explanationEn": "False: the binomial expansion of (x + a)ⁿ always has n + 1 terms, so for n = 4 there are 4 + 1 = 5 terms, not 4.",
       "pageRef": 33
     },
     {
@@ -1289,6 +1318,7 @@
       "promptArHint": "احسب المعاملات: 4C0·1, 4C1·2, 4C2·4, 4C3·8, 4C4·16.",
       "correctAnswer": "True",
       "explanationAr": "صح! 1·x⁴ + 4(2)x³ + 6(4)x² + 4(8)x + 16 = x⁴ + 8x³ + 24x² + 32x + 16 (بنك الأسئلة Group I).",
+      "explanationEn": "True: expanding (x + 2)⁴ gives 1·x⁴ + 4(2)x³ + 6(4)x² + 4(8)x + 16 = x⁴ + 8x³ + 24x² + 32x + 16.",
       "pageRef": 33
     },
     {
@@ -1305,6 +1335,7 @@
         "1,320"
       ],
       "explanationAr": "12P3 = 12 × 11 × 10 = 1320 طريقة (بنك الأسئلة سؤال 37).",
+      "explanationEn": "Because the 1st, 2nd, and 3rd ranks are ordered positions, the number of ways is 12P3 = 12 × 11 × 10 = 1320.",
       "pageRef": 28
     },
     {
@@ -1322,6 +1353,7 @@
         "n=7"
       ],
       "explanationAr": "5 + (n - 2) = n مستحيلة، إذن 5 = n - 2 ⇐ n = 7 (بنك الأسئلة سؤال 17).",
+      "explanationEn": "Using nCr = nCk: 5 + (n - 2) = n is impossible, so 5 = n - 2 => n = 7.",
       "pageRef": 31
     },
     {
@@ -1337,6 +1369,7 @@
         "1"
       ],
       "explanationAr": "sin θ · sin θ - (-cos θ)(cos θ) = sin²θ + cos²θ = 1 (بنك الأسئلة سؤال 84f).",
+      "explanationEn": "Expanding the 2×2 determinant gives (sin θ)(sin θ) - (-cos θ)(cos θ) = sin²θ + cos²θ = 1.",
       "pageRef": 37
     },
     {
@@ -1352,6 +1385,7 @@
         "11"
       ],
       "explanationAr": "20 - 2x = 0 ⇐ x = 10، و 3 - 6y = 0 ⇐ y = 1/2. إذن x + 2y = 10 + 2(1/2) = 11 (بنك الأسئلة سؤال 110).",
+      "explanationEn": "In a diagonal matrix all off-diagonal entries are 0: 20 - 2x = 0 => x = 10 and 3 - 6y = 0 => y = 1/2, so x + 2y = 10 + 2(1/2) = 11.",
       "pageRef": 41
     },
     {
@@ -1382,6 +1416,7 @@
       ],
       "correctAnswer": "1->0, 2->(7  3 / 2  16), 3->x = 5 or x = -2, 4->Does not exist",
       "explanationAr": "(1) 2×6 - 4×3 = 0؛ (2) نجمع العناصر المتناظرة = (7  3 / 2  16)؛ (3) x² - 3x - 10 = 0 ⇐ x = 5, -2 (مثال ص 38)؛ (4) المحدد = 5 - 5 = 0 ⇐ لا يوجد معكوس (Group J بنك الأسئلة).",
+      "explanationEn": "Computing each item: (1) 2×6 - 4×3 = 0; (2) entrywise sum = (7  3 / 2  16); (3) x² - 3x - 10 = 0 => x = 5 or -2 (p. 38); (4) det = 5 - 5 = 0 so no inverse exists.",
       "pageRef": 38
     },
     {
@@ -1394,6 +1429,7 @@
       "promptArHint": "اكتب الحد العام T_(r+1) وساوي أس x بالصفر.",
       "correctAnswer": "The term free of x is T7 = 84.",
       "explanationAr": "T_(r+1) = 9Cr · (x²)^(9-r) · (x⁻¹)^r = 9Cr · x^(18 - 3r). بوضع 18 - 3r = 0 ⇐ r = 6. إذن الحد الخالي من x هو T7 = 9C6 = 9C3 = (9×8×7)/6 = 84 (تمرين 10-3 رقم 8 ص 37 وبنك الأسئلة 81).",
+      "explanationEn": "T(r+1) = 9Cr · (x²)^(9-r) · (x⁻¹)^r = 9Cr · x^(18 - 3r). Setting 18 - 3r = 0 gives r = 6, so the term free of x is T7 = 9C6 = 9C3 = 84 (Exercise 10-3, No. 8, p. 37).",
       "pageRef": 37
     },
     {
@@ -1406,6 +1442,7 @@
       "promptArHint": "اكتب A·X = C، هات |A| ثم A⁻¹ واضرب A⁻¹ · C.",
       "correctAnswer": "x = 2, y = 1  (S.S = {(2, 1)}).",
       "explanationAr": "A = (1  -1 / 2  1)، |A| = 1 - (-2) = 3 ≠ 0. إذن A⁻¹ = (1/3)(1  1 / -2  1). وبضرب X = A⁻¹ · (1 / 5) = (1/3)(6 / 3) = (2 / 1) ⇐ x = 2, y = 1 (مثال ص 48 وبنك الأسئلة Group K).",
+      "explanationEn": "With A = (1  -1 / 2  1), |A| = 1 - (-2) = 3 ≠ 0 and A⁻¹ = (1/3)(1  1 / -2  1). Thus X = A⁻¹(1 / 5) = (1/3)(6 / 3) = (2 / 1) => x = 2, y = 1 (p. 48).",
       "pageRef": 48
     },
     {
@@ -1418,6 +1455,7 @@
       "promptArHint": "عدد طرق ترتيب n عنصر في دائرة = (n - 1)!.",
       "correctAnswer": "False",
       "explanationAr": "غلط! عدد طرق ترتيب 5 أطفال في دائرة = (5 - 1)! = 4! = 24 وليس 27 (بنك الأسئلة Group H س 3، ص 29-30).",
+      "explanationEn": "False: arranging 5 children in a circle uses (n - 1)! = (5 - 1)! = 4! = 24 ways, not 27 (pp. 29–30).",
       "pageRef": 30
     },
     {
@@ -1430,6 +1468,7 @@
       "promptArHint": "راجع الملاحظات الهامة على المضروب في ص 28.",
       "correctAnswer": "True",
       "explanationAr": "صح! من ملاحظات المضروب (ص 28): 0! = 1 و 1! = 1.",
+      "explanationEn": "True: by the standard factorial conventions noted in the textbook (p. 28), both 0! = 1 and 1! = 1.",
       "pageRef": 28
     },
     {
@@ -1445,6 +1484,7 @@
         "3"
       ],
       "explanationAr": "مثال محلول (ص 28، بنك الأسئلة Group G س 3): 990 = 11 × 10 × 9 = 11P3، إذن n = 3.",
+      "explanationEn": "Factoring 990 into descending consecutive integers starting at 11 gives 990 = 11 × 10 × 9 = 11P3 => n = 3 (worked example, p. 28).",
       "pageRef": 28
     },
     {
@@ -1461,6 +1501,7 @@
         "2,520"
       ],
       "explanationAr": "بنك الأسئلة (س 36، ص 28): لأن الترتيب مهم، عدد الطرق = 7P5 = 7 × 6 × 5 × 4 × 3 = 2520 طريقة.",
+      "explanationEn": "Since order matters for parking 5 cars one by one into 7 spaces, the number of ways is 7P5 = 7 × 6 × 5 × 4 × 3 = 2520 (p. 28).",
       "pageRef": 28
     },
     {
@@ -1495,6 +1536,7 @@
       ],
       "correctAnswer": "1->24, 2->120, 3->2730, 4->6, 5->132",
       "explanationAr": "4!=24، 5!=120، 15P3=15×14×13=2730، ترتيب 4 عناصر في دائرة = 3!=6، 12P2=12×11=132 (ص 28-29).",
+      "explanationEn": "Evaluating each expression (pp. 28–29): 4! = 24, 5! = 120, 15P3 = 15×14×13 = 2730, circular permutations of 4 objects = 3! = 6, and 12P2 = 12×11 = 132.",
       "pageRef": 28
     },
     {
@@ -1507,6 +1549,7 @@
       "promptArHint": "استخدم مبدأ العد (قاعدة الضرب) لحدثين متتاليين (ص 27-30).",
       "correctAnswer": "By the counting principle (product rule): number of ways = m × n = 3 × 5 = 15 different ways.",
       "explanationAr": "تمرين (10-1) ثانياً س 4 (ص 30): باختيار الحجم (3 طرق) واختيار النكهة (5 طرق)، حسب قاعدة الضرب: 3 × 5 = 15 طريقة.",
+      "explanationEn": "By the counting principle (product rule), choosing 1 of 3 sizes and 1 of 5 flavors gives 3 × 5 = 15 ways (Exercise 10-1, No. 4, p. 30).",
       "pageRef": 30
     },
     {
@@ -1519,6 +1562,7 @@
       "promptArHint": "في (a) اكتب 120 على صورة 5!، وفي (b) فك (n + 2)! = (n + 2)(n + 1)n!.",
       "correctAnswer": "(a) (n - 2)! = 120 = 5! => n - 2 = 5 => n = 7. (b) (n + 2)(n + 1)n! = 90 · n! => (n + 2)(n + 1) = 90 = 10 × 9 => n + 1 = 9 => n = 8.",
       "explanationAr": "أمثلة محلولة (ص 28-29، بنك الأسئلة Group G س 4 و 6): في (a) 120 = 5! إذن n = 7؛ في (b) نختصر n! فيتبقى (n+2)(n+1) = 10 × 9 إذن n = 8.",
+      "explanationEn": "In (a), 120 = 5! => n - 2 = 5 => n = 7. In (b), canceling n! gives (n + 2)(n + 1) = 90 = 10 × 9 => n + 1 = 9 => n = 8 (pp. 28–29).",
       "pageRef": 29
     },
     {
@@ -1537,6 +1581,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تمرين (10-2) س 3 (ص 32): لأن الترتيب غير مهم نستخدم التوافيق: 10C8 = 10C2 = (10 × 9) / 2 = 45 طريقة.",
+      "explanationEn": "Because the order of choosing questions does not matter, we use combinations: 10C8 = 10C2 = (10 × 9) / 2 = 45 ways (Exercise 10-2, No. 3, p. 32).",
       "pageRef": 32
     },
     {
@@ -1555,6 +1600,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تمرين (10-2) س 4 (ص 32): كل مباراة تُختار باختيار لاعبين من 7 بدون ترتيب: 7C2 = (7 × 6) / 2 = 21 مباراة.",
+      "explanationEn": "Each match pairs 2 players out of 7 without regard to order, giving 7C2 = (7 × 6) / 2 = 21 total matches (Exercise 10-2, No. 4, p. 32).",
       "pageRef": 32
     },
     {
@@ -1567,6 +1613,7 @@
       "promptArHint": "راجع الفرق بين التباديل والتوافيق في ص 31.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 31: لما الترتيب لا يهم نستخدم التوافيق (Combination)، ولما الترتيب يهم نستخدم التباديل (Permutation).",
+      "explanationEn": "True: combinations (nCr) are used when order does not matter, whereas permutations (nPr) are used when order matters (p. 31).",
       "pageRef": 31
     },
     {
@@ -1579,6 +1626,7 @@
       "promptArHint": "أوجد x من 7C3 = 35 ثم احسب (x + 3)C2.",
       "correctAnswer": "True",
       "explanationAr": "صح! بما أن 7C3 = 35 فإن x - 3 = 7 ⇐ x = 10، ومنها (x + 3)C2 = 13C2 = (13 × 12) / 2 = 78 (بنك الأسئلة Group H س 6، ص 31).",
+      "explanationEn": "True: since 7C3 = 35, x - 3 = 7 => x = 10, which gives (x + 3)C2 = 13C2 = (13 × 12) / 2 = 78 (p. 31).",
       "pageRef": 31
     },
     {
@@ -1591,6 +1639,7 @@
       "promptArHint": "بما أن 10C3 = 120 أوجد x ثم احسب 8C3.",
       "correctAnswer": "False",
       "explanationAr": "غلط! 10C3 = 120 ⇐ x + 1 = 10 ⇐ x = 9، إذن (x - 1)C3 = 8C3 = (8 × 7 × 6) / 6 = 56 وليس 38 (بنك الأسئلة Group H س 4، ص 31).",
+      "explanationEn": "False: 10C3 = 120 => x + 1 = 10 => x = 9, so (x - 1)C3 = 8C3 = (8 × 7 × 6) / 6 = 56, not 38 (p. 31).",
       "pageRef": 31
     },
     {
@@ -1606,6 +1655,7 @@
         "10"
       ],
       "explanationAr": "تمرين (10-2) س 2a (ص 32): n(n - 1)/2 = 45 ⇐ n(n - 1) = 90 = 10 × 9، إذن n = 10.",
+      "explanationEn": "Expanding nC2 = n(n - 1)/2 = 45 gives n(n - 1) = 90 = 10 × 9 => n = 10 (Exercise 10-2, No. 2a, p. 32).",
       "pageRef": 32
     },
     {
@@ -1621,6 +1671,7 @@
         "6"
       ],
       "explanationAr": "بنك الأسئلة (س 11 و 19، ص 31): nC(n - 3) = nC3 = 20، وبما أن 6C3 = (6 × 5 × 4) / 6 = 20 فإن n = 6.",
+      "explanationEn": "By symmetry, nC(n - 3) = nC3 = 20. Since 6C3 = (6 × 5 × 4) / 6 = 20, we obtain n = 6 (p. 31).",
       "pageRef": 31
     },
     {
@@ -1655,6 +1706,7 @@
       ],
       "correctAnswer": "1->1, 2->n, 3->nC(n - r), 4->120, 5->126",
       "explanationAr": "من الملاحظات الهامة والأمثلة (ص 31-32): nC0=1، nC1=n، nCr=nC(n-r)، 10C3=120، 9C4=(9×8×7×6)/24=126.",
+      "explanationEn": "Using basic combination properties (pp. 31–32): nC0 = 1, nC1 = n, nCr = nC(n - r), 10C3 = 120, and 9C4 = (9×8×7×6)/24 = 126.",
       "pageRef": 31
     },
     {
@@ -1667,6 +1719,7 @@
       "promptArHint": "اختيار الرجال 7C2 واختيار المرأة 5C1 ثم اضربهما بقاعدة الضرب.",
       "correctAnswer": "Number of ways = 7C2 × 5C1 = (7 × 6 / 2) × 5 = 21 × 5 = 105 ways.",
       "explanationAr": "تمرين (10-2) س 7 (ص 32): نختار رجلين من 7 بـ 7C2 = 21 طريقة، وامرأة من 5 بـ 5C1 = 5 طرق. إذن العدد الكلي = 21 × 5 = 105 طريقة.",
+      "explanationEn": "Choosing 2 men from 7 gives 7C2 = 21 ways and 1 woman from 5 gives 5C1 = 5 ways; by the product rule, total ways = 21 × 5 = 105 (Exercise 10-2, No. 7, p. 32).",
       "pageRef": 32
     },
     {
@@ -1679,6 +1732,7 @@
       "promptArHint": "احسب 10C3 × 8C2.",
       "correctAnswer": "Number of ways = 10C3 × 8C2 = [(10 × 9 × 8) / 6] × [(8 × 7) / 2] = 120 × 28 = 3,360 ways.",
       "explanationAr": "تمرين (10-2) س 8 (ص 32): نختار 3 طلاب من 10 بـ 10C3 = 120 طريقة، وطالبتين من 8 بـ 8C2 = 28 طريقة. إذن العدد الكلي = 120 × 28 = 3,360 طريقة.",
+      "explanationEn": "Choosing 3 male students gives 10C3 = 120 ways and 2 female students gives 8C2 = 28 ways; multiplying gives 120 × 28 = 3,360 ways (Exercise 10-2, No. 8, p. 32).",
       "pageRef": 32
     },
     {
@@ -1691,6 +1745,7 @@
       "promptArHint": "n = 10 زوجي، فالحد الأوسط هو T6 (حيث r = 5)، احسبه وتحقق.",
       "correctAnswer": "True",
       "explanationAr": "صح! لأن n = 10 زوجي فالحد الأوسط هو T6 = 10C5 · (2x²)⁵ · (1/(2x))⁵ = 10C5 · 32x¹⁰ · (1/(32x⁵)) = 10C5 · x⁵ (بنك الأسئلة Group I س 2، ص 35).",
+      "explanationEn": "True: for even n = 10, the middle term is T6 = 10C5 · (2x²)⁵ · (1/(2x))⁵ = 10C5 · 32x¹⁰ · (1/(32x⁵)) = 10C5 · x⁵ (p. 35).",
       "pageRef": 35
     },
     {
@@ -1703,6 +1758,7 @@
       "promptArHint": "أُس x في الحد العام هو 18 - 3r، ساويه بالصفر لإيجاد r ثم T(r+1).",
       "correctAnswer": "False",
       "explanationAr": "غلط! T(r+1) = 9Cr · (x²)^(9-r) · x^(-r) = 9Cr · x^(18-3r). بوضع 18 - 3r = 0 نجد r = 6، إذن الحد الخالي من x هو T7 وليس T9 (بنك الأسئلة Group I س 3، ص 37).",
+      "explanationEn": "False: T(r+1) = 9Cr · x^(18 - 3r) is free of x when 18 - 3r = 0 => r = 6, so the term free of x is T7, not T9 (p. 37).",
       "pageRef": 37
     },
     {
@@ -1720,6 +1776,7 @@
         "2⁶"
       ],
       "explanationAr": "مثال محلول (ص 33): بوضع x = 1 في مفكوك (1 + x)⁶ ينتج (1 + 1)⁶ = 2⁶ = 64.",
+      "explanationEn": "Substituting x = 1 into the binomial expansion of (1 + x)⁶ yields 6C0 + 6C1 + ... + 6C6 = (1 + 1)⁶ = 2⁶ = 64 (worked example, p. 33).",
       "pageRef": 33
     },
     {
@@ -1737,6 +1794,7 @@
         "Zero"
       ],
       "explanationAr": "مثال محلول (ص 34): بوضع x = 1 في مفكوك (1 - x)⁸ ينتج (1 - 1)⁸ = 0⁸ = 0.",
+      "explanationEn": "Substituting x = 1 into the binomial expansion of (1 - x)⁸ yields the alternating sum (1 - 1)⁸ = 0⁸ = 0 (worked example, p. 34).",
       "pageRef": 34
     },
     {
@@ -1755,6 +1813,7 @@
         "(n / 2) + 1"
       ],
       "explanationAr": "حسب ص 35: إذا كان n زوجياً يوجد حد أوسط واحد رتبته (n / 2) + 1.",
+      "explanationEn": "When the exponent n in (x + a)ⁿ is even, there is a single middle term whose order is (n/2) + 1 (p. 35).",
       "pageRef": 35
     },
     {
@@ -1789,6 +1848,7 @@
       ],
       "correctAnswer": "1->n + 1, 2->nCr · x^(n-r) · a^r, 3->(n/2) + 1, 4->(n+1)/2 and (n+3)/2, 5->n",
       "explanationAr": "ملخص قواعد وملاحظات نظرية ذات الحدين من دليل الطالب (ص 33-35).",
+      "explanationEn": "These pairs summarize the core binomial theorem formulas (pp. 33–35): n + 1 terms, T(r+1) = nCr·x^(n-r)·a^r, middle term order(s) for even/odd n, and exponent sum n.",
       "pageRef": 34
     },
     {
@@ -1799,9 +1859,13 @@
       "type": "short",
       "promptEn": "In the expansion of (2x² + 1/x)¹⁰, find the order and value of the term containing x⁸.",
       "promptArHint": "اكتب الحد العام T(r+1) واجمع أسس x وساوي الأس بـ 8 لإيجاد r.",
-      "correctAnswer": "T(r+1) = 10Cr · (2x²)^(10-r) · (1/x)^r = 10Cr · 2^(10-r) · x^(20-3r). Setting 20 - 3r = 8 gives 3r = 12 => r = 4. Thus the term is T5 = 10C4 · 2⁶ · x⁸ = 210 × 64 x⁸ = 13,440 x⁸.",
+      "correctAnswer": "T(r+1) = 10Cr · 2^(10-r) · x^(20-3r). Setting 20 - 3r = 8 => r = 4, so the term is T5 = 10C4 · 2⁶ · x⁸ = 13,440 x⁸.",
       "explanationAr": "مثال محلول (ص 35): T(r+1) = 10Cr · 2^(10-r) · x^(20-3r). بوضع 20 - 3r = 8 نجد r = 4، إذن الحد هو T5 = 10C4 · 2⁶ · x⁸ = 210 × 64 x⁸ = 13,440 x⁸.",
-      "pageRef": 35
+      "explanationEn": "T(r+1) = 10Cr · 2^(10-r) · x^(20-3r). Setting 20 - 3r = 8 gives r = 4, so the term is T5 = 10C4 · 2⁶ · x⁸ = 210 × 64 x⁸ = 13,440 x⁸ (worked example, p. 35).",
+      "pageRef": 35,
+      "acceptedAnswers": [
+        "T(r+1) = 10Cr · (2x²)^(10-r) · (1/x)^r = 10Cr · 2^(10-r) · x^(20-3r). Setting 20 - 3r = 8 gives 3r = 12 => r = 4. Thus the term is T5 = 10C4 · 2⁶ · x⁸ = 210 × 64 x⁸ = 13,440 x⁸."
+      ]
     },
     {
       "id": "math_u10_q62",
@@ -1819,6 +1883,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "مثال محلول (ص 37): | 2  5 / 3  9 | = (2 × 9) - (5 × 3) = 18 - 15 = 3.",
+      "explanationEn": "Evaluating the 2×2 determinant gives (2 × 9) - (5 × 3) = 18 - 15 = 3 (worked example, p. 37).",
       "pageRef": 37
     },
     {
@@ -1837,6 +1902,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مثال محلول (ص 38): 2x - 7 = 3 ⇐ 2x = 10 ⇐ x = 5.",
+      "explanationEn": "Expanding the determinant gives 2x - 7 = 3 => 2x = 10 => x = 5 (worked example, p. 38).",
       "pageRef": 38
     },
     {
@@ -1855,6 +1921,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "مثال محلول (ص 38): x² - 15 = 1 ⇐ x² = 16 ⇐ x = 4 أو x = -4.",
+      "explanationEn": "Expanding the determinant gives x² - 15 = 1 => x² = 16 => x = 4 or x = -4 (worked example, p. 38).",
       "pageRef": 38
     },
     {
@@ -1873,6 +1940,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تمرين (10-4) س 3c (ص 40): لأنه محدد مثلثي، قيمته = حاصل ضرب عناصر القطر الرئيسي = 2 × 5 × 1 = 10.",
+      "explanationEn": "Because the determinant is upper triangular, its value equals the product of its main-diagonal entries: 2 × 5 × 1 = 10 (Exercise 10-4, No. 3c, p. 40).",
       "pageRef": 40
     },
     {
@@ -1891,6 +1959,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "حسب ص 39: إذا كان Δ = 0 وكان Δx ≠ 0 أو Δy ≠ 0 فإن النظام ليس له حل (S.S = ∅).",
+      "explanationEn": "By Cramer's rule (p. 39), when Δ = 0 while Δx ≠ 0 (or Δy ≠ 0), the system is inconsistent and has no solution (S.S = ∅).",
       "pageRef": 39
     },
     {
@@ -1903,6 +1972,7 @@
       "promptArHint": "راجع تعريف محدد الرتبة الثانية في ص 37.",
       "correctAnswer": "True",
       "explanationAr": "صح! محدد الرتبة الثانية يساوي حاصل ضرب القطر الرئيسي مطروحاً منه حاصل ضرب القطر الآخر: ad - bc (ص 37).",
+      "explanationEn": "True: a second-order determinant equals the main-diagonal product minus the secondary-diagonal product, a·d - b·c (p. 37).",
       "pageRef": 37
     },
     {
@@ -1915,6 +1985,7 @@
       "promptArHint": "احسب (2 × 6) - (4 × 3).",
       "correctAnswer": "True",
       "explanationAr": "صح! (2 × 6) - (4 × 3) = 12 - 12 = 0 (مثال محلول ص 37 وبنك الأسئلة Group J س 1).",
+      "explanationEn": "True: expanding |2  4 / 3  6| gives (2 × 6) - (4 × 3) = 12 - 12 = 0 (worked example, p. 37).",
       "pageRef": 37
     },
     {
@@ -1927,6 +1998,7 @@
       "promptArHint": "راجع قاعدة الإشارات في ص 38: هل الأس هو i + j ولا i · j؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! حسب الملاحظة الهامة (ص 38)، إشارة المرافق للعنصر a_ij هي (-1)^(i + j) وليست (-1)^(i·j).",
+      "explanationEn": "False: the cofactor sign of element a_ij is (-1)^(i + j) using the sum of row and column indices, not their product (-1)^(i·j) (p. 38).",
       "pageRef": 38
     },
     {
@@ -1943,6 +2015,7 @@
         "+9"
       ],
       "explanationAr": "مثال محلول (ص 37): | 2  -3 / 3  0 | = (2 × 0) - (-3 × 3) = 0 + 9 = 9.",
+      "explanationEn": "Expanding |2  -3 / 3  0| gives (2 × 0) - (-3 × 3) = 0 + 9 = 9 (worked example, p. 37).",
       "pageRef": 37
     },
     {
@@ -1958,6 +2031,7 @@
         "-61"
       ],
       "explanationAr": "مثال محلول (ص 38): 3|0 5 / 1 -2| - 4|2 5 / -3 -2| + (-1)|2 0 / -3 1| = 3(-5) - 4(11) - 1(2) = -15 - 44 - 2 = -61.",
+      "explanationEn": "Expanding along row 1 (p. 38): 3|0  5 / 1  -2| - 4|2  5 / -3  -2| - 1|2  0 / -3  1| = 3(-5) - 4(11) - 1(2) = -15 - 44 - 2 = -61.",
       "pageRef": 38
     },
     {
@@ -1970,6 +2044,7 @@
       "promptArHint": "احسب Δ و Δx و Δy ثم x = Δx / Δ و y = Δy / Δ.",
       "correctAnswer": "Δ = |2  1 / 1  -1| = -3; Δx = |-1  1 / 7  -1| = -6; Δy = |2  -1 / 1  7| = 15. Hence x = Δx/Δ = -6/-3 = 2 and y = Δy/Δ = 15/-3 = -5. Solution set = {(2, -5)}.",
       "explanationAr": "مثال محلول (ص 39 وبنك الأسئلة Group K س 4): Δ = -3، Δx = -6، Δy = 15، ومنها x = 2 و y = -5، إذن م.ح = {(2, -5)}.",
+      "explanationEn": "Using Cramer's rule (p. 39): Δ = -3, Δx = -6, Δy = 15 => x = Δx/Δ = 2 and y = Δy/Δ = -5, so S.S = {(2, -5)}.",
       "pageRef": 39
     },
     {
@@ -1982,6 +2057,7 @@
       "promptArHint": "احسب Δ = |1 1 / 1 -1| و Δx و Δy.",
       "correctAnswer": "Δ = |1  1 / 1  -1| = -2; Δx = |7  1 / 1  -1| = -8; Δy = |1  7 / 1  1| = -6. Hence x = -8/-2 = 4 and y = -6/-2 = 3. Solution set = {(4, 3)}.",
       "explanationAr": "تمرين (10-4) س 4 (ص 40 وبنك الأسئلة Group K س 6): Δ = -2، Δx = -8، Δy = -6، ومنها x = 4 و y = 3، إذن م.ح = {(4, 3)}.",
+      "explanationEn": "Using Cramer's rule (Exercise 10-4, No. 4, p. 40): Δ = -2, Δx = -8, Δy = -6 => x = 4 and y = 3, giving S.S = {(4, 3)}.",
       "pageRef": 40
     },
     {
@@ -1994,6 +2070,7 @@
       "promptArHint": "راجع تعريف المصفوفة المتماثلة في ص 42.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 42: المصفوفة المربعة A تكون متماثلة (symmetric) إذا وفقط إذا كان A = A^t.",
+      "explanationEn": "True: by definition (p. 42), a square matrix A is symmetric if and only if it equals its own transpose, A = A^t.",
       "pageRef": 42
     },
     {
@@ -2006,6 +2083,7 @@
       "promptArHint": "راجع تعريف المصفوفة شبه المتماثلة في ص 43.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 43: المصفوفة المربعة A تكون شبه متماثلة (skew-symmetric) إذا وفقط إذا كان A = -A^t.",
+      "explanationEn": "True: by definition (p. 43), a square matrix A is skew-symmetric if and only if A = -A^t.",
       "pageRef": 43
     },
     {
@@ -2018,6 +2096,7 @@
       "promptArHint": "ما هو شرط جمع أو طرح مصفوفتين (ص 43)؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! حسب ص 43: لجمع أو طرح مصفوفتين لازم يكون لهما نفس الرتبة (same order) تماماً.",
+      "explanationEn": "False: matrix addition and subtraction are defined only when both matrices have the exact same order (p. 43).",
       "pageRef": 43
     },
     {
@@ -2033,6 +2112,7 @@
         "6"
       ],
       "explanationAr": "بنك الأسئلة (س 100، ص 41): مصفوفة من الرتبة 2 × 3 تحتوي على 2 × 3 = 6 عناصر.",
+      "explanationEn": "A matrix of order m × n contains m · n elements, so a 2 × 3 matrix has 2 × 3 = 6 elements (p. 41).",
       "pageRef": 41
     },
     {
@@ -2048,6 +2128,7 @@
         "13"
       ],
       "explanationAr": "مثال محلول (ص 42): 2x + 5 = 25 ⇐ x = 10، و 3y + 12 = y + 18 ⇐ 2y = 6 ⇐ y = 3. إذن x + y = 10 + 3 = 13.",
+      "explanationEn": "Equating corresponding entries (p. 42): 2x + 5 = 25 => x = 10, and 3y + 12 = y + 18 => 2y = 6 => y = 3, so x + y = 13.",
       "pageRef": 42
     },
     {
@@ -2082,6 +2163,7 @@
       ],
       "correctAnswer": "1->Number of rows equals number of columns, 2->Contains one row and any number of columns, 3->Contains one column and any number of rows, 4->Square matrix satisfying A = A^t, 5->Square matrix satisfying A = -A^t",
       "explanationAr": "تعريفات المصفوفات الخاصة من دليل الطالب (ص 41-43).",
+      "explanationEn": "These match the textbook definitions of special matrices (pp. 41–43): square (rows = columns), row (1 row), column (1 column), symmetric (A = A^t), and skew-symmetric (A = -A^t).",
       "pageRef": 41
     },
     {
@@ -2094,6 +2176,7 @@
       "promptArHint": "اجمع العناصر المتناظرة في (a)، واضرب B في 3 ثم اطرحها من A في (b).",
       "correctAnswer": "(a) A + B = (2-2  3+1 / 5+2  -1+3) = (0  4 / 7  2). (b) 3B = (-6  3 / 6  9), so A - 3B = (2-(-6)  3-3 / 5-6  -1-9) = (8  0 / -1  -10).",
       "explanationAr": "تمرين (10-5) س 1a و 1e (ص 45): A + B = (0  4 / 7  2)، و 3B = (-6  3 / 6  9) إذن A - 3B = (8  0 / -1  -10).",
+      "explanationEn": "Adding entrywise gives A + B = (0  4 / 7  2); multiplying B by 3 gives 3B = (-6  3 / 6  9), so A - 3B = (8  0 / -1  -10) (Exercise 10-5, p. 45).",
       "pageRef": 45
     },
     {
@@ -2106,6 +2189,7 @@
       "promptArHint": "اضرب الصف في العمود بضرب العناصر المتناظرة وجمع النواتج (ص 43).",
       "correctAnswer": "A · B = (3  4  2) · (6 / 10 / 5) = (3×6 + 4×10 + 2×5) = (18 + 40 + 10) = (68). Total cost = 68 L.E.",
       "explanationAr": "مثال محلول على ضرب المصفوفات (ص 43): (3×6 + 4×10 + 2×5) = 18 + 40 + 10 = 68 جنيهاً.",
+      "explanationEn": "Multiplying the 1×3 quantity matrix by the 3×1 price matrix gives A · B = (3×6 + 4×10 + 2×5) = (18 + 40 + 10) = (68), so total cost is 68 L.E. (p. 43).",
       "pageRef": 43
     },
     {
@@ -2124,6 +2208,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "قانون المعكوس الضربي لمصفوفة 2×2 (ص 46): A⁻¹ = (1/|A|) · (d  -b / -c  a).",
+      "explanationEn": "For a non-singular 2×2 matrix A = (a  b / c  d), swap the main diagonal and negate the other diagonal, then divide by |A|: A⁻¹ = (1/|A|)(d  -b / -c  a) (p. 46).",
       "pageRef": 46
     },
     {
@@ -2142,6 +2227,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "مثال محلول (c) ص 46: |A| = (2×3) - (5×1) = 1، إذن A⁻¹ = (1/1)(3  -5 / -1  2) = (3  -5 / -1  2).",
+      "explanationEn": "Computing |A| = (2 × 3) - (5 × 1) = 1 gives A⁻¹ = (1/1)(3  -5 / -1  2) = (3  -5 / -1  2) (worked example c, p. 46).",
       "pageRef": 46
     },
     {
@@ -2160,6 +2246,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تمرين (10-6) س 6 (ص 47): تكون منفردة عند |A| = 0 ⇐ 2x - 20 = 0 ⇐ x = 10.",
+      "explanationEn": "A matrix is singular when its determinant equals 0: 2x - 20 = 0 => x = 10 (Exercise 10-6, No. 6, p. 47).",
       "pageRef": 47
     },
     {
@@ -2178,6 +2265,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "تمرين (10-6) س 4c (ص 47): 2A = (6  -8 / 2  4)، إذن |2A| = (6×4) - (-8×2) = 24 + 16 = 40.",
+      "explanationEn": "First form 2A = (6  -8 / 2  4), then evaluate |2A| = (6 × 4) - (-8 × 2) = 24 + 16 = 40 (Exercise 10-6, No. 4c, p. 47).",
       "pageRef": 47
     },
     {
@@ -2190,6 +2278,7 @@
       "promptArHint": "راجع مقدمة المعكوس الضربي في ص 46.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 46: إذا كان A × B = I (مصفوفة الوحدة) فإن B هي المعكوس الضربي لـ A أي B = A⁻¹.",
+      "explanationEn": "True: by definition of the multiplicative inverse (p. 46), if A × B = I for square matrices A and B, then B = A⁻¹.",
       "pageRef": 46
     },
     {
@@ -2202,6 +2291,7 @@
       "promptArHint": "هل يمكن القسمة على |A| لو كان يساوي صفر؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! المعكوس الضربي يكون موجوداً إذا وفقط إذا كان |A| ≠ 0؛ أما لو |A| = 0 فالمصفوفة منفردة (singular) وليس لها معكوس (ص 46).",
+      "explanationEn": "False: a 2×2 matrix A has an inverse if and only if |A| ≠ 0; when |A| = 0, A is singular and has no inverse (p. 46).",
       "pageRef": 46
     },
     {
@@ -2214,6 +2304,7 @@
       "promptArHint": "احسب محدد المصفوفة (3×4) - (2×6).",
       "correctAnswer": "True",
       "explanationAr": "صح! مثال محلول (b) ص 46: |A| = 3×4 - 2×6 = 12 - 12 = 0، إذن A⁻¹ غير موجودة.",
+      "explanationEn": "True: |A| = (3 × 4) - (2 × 6) = 12 - 12 = 0, so A is singular and A⁻¹ does not exist (worked example b, p. 46).",
       "pageRef": 46
     },
     {
@@ -2229,6 +2320,7 @@
         "5"
       ],
       "explanationAr": "مثال محلول (a) ص 46: |A| = (2 × 4) - (3 × 1) = 8 - 3 = 5.",
+      "explanationEn": "Evaluating the 2×2 determinant gives |A| = (2 × 4) - (3 × 1) = 8 - 3 = 5 (worked example a, p. 46).",
       "pageRef": 46
     },
     {
@@ -2248,6 +2340,7 @@
         "-6, 6"
       ],
       "explanationAr": "تمرين (10-6) س 6 (ص 47): |A| = x² - 36 = 0 ⇐ x² = 36 ⇐ x = 6 أو x = -6.",
+      "explanationEn": "Setting the determinant equal to zero gives |A| = x² - 36 = 0 => x² = 36 => x = 6 or x = -6 (Exercise 10-6, No. 6, p. 47).",
       "pageRef": 47
     },
     {
@@ -2266,6 +2359,7 @@
         "Unit"
       ],
       "explanationAr": "حسب ص 46: A × A⁻¹ = I وتُسمى مصفوفة الوحدة (unit / identity matrix).",
+      "explanationEn": "Multiplying any non-singular square matrix A by its inverse A⁻¹ produces the identity (unit) matrix I (p. 46).",
       "pageRef": 46
     },
     {
@@ -2296,6 +2390,7 @@
       ],
       "correctAnswer": "1->A⁻¹ = (2  -1 / -5  3), 2->A⁻¹ = (3  -5 / -1  2), 3->No inverse (singular, |A| = 0), 4->A⁻¹ = (1  0 / 0  1)",
       "explanationAr": "من الأمثلة المحلولة وتمرين (10-6) (ص 46-47): المصفوفتان الأولى والثانية محدد كل منهما = 1، الثالثة محددها = 0 فليس لها معكوس، والرابعة مصفوفة الوحدة معكوسها نفسها.",
+      "explanationEn": "From pp. 46–47: the first two matrices each have |A| = 1 giving direct adjugate inverses, the third has |A| = 0 (singular), and the identity matrix is its own inverse.",
       "pageRef": 46
     },
     {
@@ -2308,6 +2403,7 @@
       "promptArHint": "احسب |A| أولاً ثم طبق القانون A⁻¹ = (1/|A|)(d -b / -c a).",
       "correctAnswer": "|A| = (2 × 4) - (3 × 1) = 8 - 3 = 5 ≠ 0. Therefore A⁻¹ = (1/5) · (4  -3 / -1  2) = (4/5  -3/5 / -1/5  2/5).",
       "explanationAr": "مثال محلول (a) ص 46: |A| = 5 ≠ 0، إذن A⁻¹ = (1/5)(4  -3 / -1  2) = (4/5  -3/5 / -1/5  2/5).",
+      "explanationEn": "Since |A| = 8 - 3 = 5 ≠ 0, applying the 2×2 inverse formula gives A⁻¹ = (1/5)(4  -3 / -1  2) = (4/5  -3/5 / -1/5  2/5) (worked example a, p. 46).",
       "pageRef": 46
     },
     {
@@ -2320,6 +2416,7 @@
       "promptArHint": "شرط وجود المعكوس هو |A| ≠ 0.",
       "correctAnswer": "The inverse exists if and only if |A| ≠ 0. |A| = x² - 36 ≠ 0 => x² ≠ 36 => x ≠ 6 and x ≠ -6. Thus x ∈ R - {-6, 6}.",
       "explanationAr": "بنك الأسئلة (س 113e، ص 47): شرط وجود المعكوس هو |A| ≠ 0، أي x² - 36 ≠ 0 ⇐ x ≠ ±6، إذن x ∈ R - {-6, 6}.",
+      "explanationEn": "An inverse exists if and only if |A| ≠ 0: x² - 36 ≠ 0 => x ≠ ±6, so x ∈ R - {-6, 6} (p. 47).",
       "pageRef": 47
     },
     {
@@ -2338,6 +2435,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بنك الأسئلة (س 94، ص 48): |A| = 4 - (-1) = 5، إذن (x / y) = (1/5)(2  1 / -1  2)(3 / 4) = (1/5)(10 / 5) = (2 / 1).",
+      "explanationEn": "Since |A| = 4 - (-1) = 5, A⁻¹ = (1/5)(2  1 / -1  2), so (x / y) = (1/5)(2  1 / -1  2)(3 / 4) = (1/5)(10 / 5) = (2 / 1) (p. 48).",
       "pageRef": 48
     },
     {
@@ -2356,6 +2454,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "بنك الأسئلة (س 95، ص 48): |A| = 0 - (-3) = 3، و A⁻¹ = (1/3)(0  1 / -3  2)، إذن X = (1/3)(3 / 9) = (1 / 3).",
+      "explanationEn": "Since |A| = 0 - (-3) = 3, A⁻¹ = (1/3)(0  1 / -3  2), so X = (1/3)(0  1 / -3  2)(-1 / 3) = (1/3)(3 / 9) = (1 / 3) (p. 48).",
       "pageRef": 48
     },
     {
@@ -2374,6 +2473,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "حسب ص 48: يكون لنظام المعادلتين حل وحيد إذا وفقط إذا كان |A| ≠ 0، وعندها X = A⁻¹ · C.",
+      "explanationEn": "The system A · X = C has a unique solution X = A⁻¹ · C if and only if A⁻¹ exists, i.e., |A| ≠ 0 (p. 48).",
       "pageRef": 48
     },
     {
@@ -2392,6 +2492,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "مثال محلول (ص 49، بنك الأسئلة Group K س 3): |A| = (1×-4) - (-2×2) = -4 + 4 = 0 فالمعكوس غير موجود، وبضرب الأولى في 2 نجد 2x - 4y = 2 ≠ 5، إذن S.S = ∅.",
+      "explanationEn": "Here |A| = (1)(-4) - (-2)(2) = 0, so A⁻¹ does not exist; doubling the first equation gives 2x - 4y = 2 ≠ 5, proving S.S = ∅ (p. 49).",
       "pageRef": 49
     },
     {
@@ -2404,6 +2505,7 @@
       "promptArHint": "راجع قاعدة حل نظام المعادلات بالمعكوس الضربي في ص 48.",
       "correctAnswer": "True",
       "explanationAr": "صح! نضرب طرفي المعادلة A · X = C من اليسار في A⁻¹ فنحصل على X = A⁻¹ · C (ص 48).",
+      "explanationEn": "True: left-multiplying both sides of A · X = C by A⁻¹ (when |A| ≠ 0) isolates X = A⁻¹ · C (p. 48).",
       "pageRef": 48
     },
     {
@@ -2416,6 +2518,7 @@
       "promptArHint": "كوّن مصفوفة المعاملات A = (1 -3 / 2 1) واحسب محددها.",
       "correctAnswer": "True",
       "explanationAr": "صح! مثال محلول (ص 48-49): A = (1  -3 / 2  1)، إذن |A| = (1×1) - (-3×2) = 1 + 6 = 7.",
+      "explanationEn": "True: the coefficient matrix is A = (1  -3 / 2  1), so |A| = (1 × 1) - (-3 × 2) = 1 + 6 = 7 (worked example, pp. 48–49).",
       "pageRef": 49
     },
     {
@@ -2428,6 +2531,7 @@
       "promptArHint": "انتبه لرتبة المصفوفتين: C رتبتها 2×1 و A⁻¹ رتبتها 2×2!",
       "correctAnswer": "False",
       "explanationAr": "غلط! ضرب المصفوفات غير إبدالي، بل إن حاصل الضرب C · A⁻¹ غير معرّف أصلاً لأن رتبة C هي 2×1 ورتبة A⁻¹ هي 2×2 (1 ≠ 2). لازم نضرب من اليسار: X = A⁻¹ · C (ص 44 و 48).",
+      "explanationEn": "False: matrix multiplication is non-commutative, and C_(2×1) · A⁻¹_(2×2) is not even defined (1 ≠ 2); you must left-multiply as X = A⁻¹ · C (pp. 44, 48).",
       "pageRef": 48
     },
     {
@@ -2446,6 +2550,7 @@
         "x=2, y=1"
       ],
       "explanationAr": "تمرين (10-7) س a (ص 49): |A| = 2، A⁻¹ = (1/2)(1  1 / -1  1)، إذن X = (1/2)(4 / 2) = (2 / 1)، أي (2, 1).",
+      "explanationEn": "With |A| = 2 and A⁻¹ = (1/2)(1  1 / -1  1), we get X = (1/2)(1  1 / -1  1)(1 / 3) = (1/2)(4 / 2) = (2 / 1), so (x, y) = (2, 1) (Exercise 10-7, p. 49).",
       "pageRef": 49
     },
     {
@@ -2464,6 +2569,7 @@
         "x=2, y=-3"
       ],
       "explanationAr": "تمرين (10-7) س b (ص 49): |A| = 5، A⁻¹ = (1/5)(1  1 / -3  2)، إذن X = (1/5)(10 / -15) = (2 / -3)، أي (2, -3).",
+      "explanationEn": "With |A| = 5 and A⁻¹ = (1/5)(1  1 / -3  2), we get X = (1/5)(1  1 / -3  2)(7 / 3) = (1/5)(10 / -15) = (2 / -3), so (x, y) = (2, -3) (Exercise 10-7, p. 49).",
       "pageRef": 49
     },
     {
@@ -2479,6 +2585,7 @@
         "-1"
       ],
       "explanationAr": "اختبار الوحدة 10 س 7 (ص 52): للحل الوحيد يلزم |A| ≠ 0 ⇐ k - (-1) ≠ 0 ⇐ k + 1 ≠ 0 ⇐ k ≠ -1.",
+      "explanationEn": "A unique solution requires |A| ≠ 0: |1  -1 / 1  k| = k - (-1) = k + 1 ≠ 0 => k ≠ -1 (Unit 10 Test, No. 7, p. 52).",
       "pageRef": 52
     },
     {
@@ -2509,6 +2616,7 @@
       ],
       "correctAnswer": "1->{(2, 1)}, 2->{(5, 1)}, 3->{(11, -3)}, 4->∅ (no solution)",
       "explanationAr": "من الأمثلة المحلولة وتمرين (10-7) (ص 48-49): الأول (2, 1)، الثاني (5, 1)، الثالث (11, -3)، والرابع محدد المعاملات = 0 ومتوازيان فمجموعة الحل ∅.",
+      "explanationEn": "Solving each system via A⁻¹ · C (pp. 48–49) gives {(2, 1)}, {(5, 1)}, and {(11, -3)} for the first three, while the fourth has |A| = 0 and inconsistent constants giving ∅.",
       "pageRef": 49
     },
     {
@@ -2519,9 +2627,13 @@
       "type": "short",
       "promptEn": "Solve the linear system using the inverse matrix method: x - 3y = 2 and 2x + y = 11.",
       "promptArHint": "اكتب النظام بالصورة A · X = C ثم هات |A| و A⁻¹ واضرب A⁻¹ · C.",
-      "correctAnswer": "A = (1  -3 / 2  1), X = (x / y), C = (2 / 11). |A| = 1 - (-6) = 7 ≠ 0. A⁻¹ = (1/7)(1  3 / -2  1). X = A⁻¹ · C = (1/7)(1×2 + 3×11 / -2×2 + 1×11) = (1/7)(35 / 7) = (5 / 1). Thus x = 5 and y = 1.",
+      "correctAnswer": "|A| = 1 - (-6) = 7 => A⁻¹ = (1/7)(1  3 / -2  1). X = A⁻¹ · (2 / 11) = (1/7)(35 / 7) = (5 / 1), so x = 5 and y = 1.",
       "explanationAr": "مثال محلول (ص 48-49 وبنك الأسئلة Group K س 2): |A| = 7، A⁻¹ = (1/7)(1 3 / -2 1)، وبالضرب في (2 / 11) ينتج (5 / 1) أي x = 5 و y = 1.",
-      "pageRef": 48
+      "explanationEn": "Since |A| = 1 - (-6) = 7, A⁻¹ = (1/7)(1  3 / -2  1), so X = (1/7)(1  3 / -2  1)(2 / 11) = (1/7)(35 / 7) = (5 / 1), giving x = 5 and y = 1 (pp. 48–49).",
+      "pageRef": 48,
+      "acceptedAnswers": [
+        "A = (1  -3 / 2  1), X = (x / y), C = (2 / 11). |A| = 1 - (-6) = 7 ≠ 0. A⁻¹ = (1/7)(1  3 / -2  1). X = A⁻¹ · C = (1/7)(1×2 + 3×11 / -2×2 + 1×11) = (1/7)(35 / 7) = (5 / 1). Thus x = 5 and y = 1."
+      ]
     },
     {
       "id": "math_u10_q107",
@@ -2539,6 +2651,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "اختبار الوحدة 10 س 9 (ص 52): ليس للنظام حل وحيد عند |A| = 0 ⇐ -k² + 36 = 0 ⇐ k² = 36 ⇐ k = 6 أو k = -6.",
+      "explanationEn": "No unique solution occurs when |A| = 0: |k  -2 / 18  -k| = -k² + 36 = 0 => k² = 36 => k = 6 or -6 (Unit 10 Test, No. 9, p. 52).",
       "pageRef": 52
     },
     {
@@ -2557,6 +2670,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "اختبار الوحدة 10 س 2a (ص 51): A + B = (3+1  2+0 / 0-2  -1+4) = (4  2 / -2  3).",
+      "explanationEn": "Adding corresponding entries gives A + B = (3 + 1  2 + 0 / 0 - 2  -1 + 4) = (4  2 / -2  3) (Unit 10 Test, No. 2a, p. 51).",
       "pageRef": 51
     },
     {
@@ -2575,6 +2689,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "اختبار الوحدة 10 س 2e (ص 51): الصف الأول: (3×1 + 2×-2, 3×0 + 2×4) = (-1, 8)؛ الصف التاني: (0×1 + -1×-2, 0×0 + -1×4) = (2, -4).",
+      "explanationEn": "Multiplying rows of A by columns of B: row 1 is (3×1 + 2×-2, 3×0 + 2×4) = (-1, 8) and row 2 is (0×1 + -1×-2, 0×0 + -1×4) = (2, -4) (p. 51).",
       "pageRef": 51
     },
     {
@@ -2593,6 +2708,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بنك الأسئلة (س 89، ص 42): لأنها متماثلة فإن 4x = 12 ⇐ x = 3.",
+      "explanationEn": "Since a symmetric matrix has equal mirror entries across the main diagonal, 4x = 12 => x = 3 (p. 42).",
       "pageRef": 42
     },
     {
@@ -2611,6 +2727,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "بنك الأسئلة (س 99، ص 41): a₁₂ = 5 و a₃₂ = 7، إذن a₁₂ + a₃₂ = 5 + 7 = 12.",
+      "explanationEn": "Reading row-column positions in A gives a₁₂ = 5 (row 1, col 2) and a₃₂ = 7 (row 3, col 2), so a₁₂ + a₃₂ = 5 + 7 = 12 (p. 41).",
       "pageRef": 41
     },
     {
@@ -2623,6 +2740,7 @@
       "promptArHint": "قارن عدد أعمدة A بعدد صفوف B.",
       "correctAnswer": "True",
       "explanationAr": "صح! اختبار الوحدة 10 س 5c (ص 52): عدد أعمدة A (3) = عدد صفوف B (3)، إذن A · B معرّفة ورتبتها 1×2 (وقيمتها (11  12)).",
+      "explanationEn": "True: columns of A (3) equals rows of B (3), so A · B is defined with order 1×2 (and evaluates to (11  12)) (Unit 10 Test, No. 5c, p. 52).",
       "pageRef": 52
     },
     {
@@ -2635,6 +2753,7 @@
       "promptArHint": "هل عدد أعمدة B (2) يساوي عدد صفوف A (1)؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! اختبار الوحدة 10 س 5d (ص 52): عدد أعمدة B هو 2 بينما عدد صفوف A هو 1 (2 ≠ 1)، إذن B · A غير معرّفة.",
+      "explanationEn": "False: B has 2 columns while A has 1 row (2 ≠ 1), so the product B · A is not defined (Unit 10 Test, No. 5d, p. 52).",
       "pageRef": 52
     },
     {
@@ -2647,6 +2766,7 @@
       "promptArHint": "هل ترتيب جلوس الطلاب في الصف الأمامي مهم؟",
       "correctAnswer": "True",
       "explanationAr": "صح! اختبار الوحدة 10 س 3a (ص 51): ترتيب الجلوس في صف مهم، إذن نستخدم التباديل 20P6.",
+      "explanationEn": "True: seating 6 students in a front row is an ordered arrangement from 20 students, which equals 20P6 (Unit 10 Test, No. 3a, p. 51).",
       "pageRef": 51
     },
     {
@@ -2662,6 +2782,7 @@
         "-2"
       ],
       "explanationAr": "اختبار الوحدة 10 س 18a (ص 53): 2x - (-5) = 1 ⇐ 2x + 5 = 1 ⇐ 2x = -4 ⇐ x = -2.",
+      "explanationEn": "Expanding the determinant gives 2x - (-5) = 1 => 2x + 5 = 1 => 2x = -4 => x = -2 (Unit 10 Test, No. 18a, p. 53).",
       "pageRef": 53
     },
     {
@@ -2677,6 +2798,7 @@
         "2"
       ],
       "explanationAr": "اختبار الوحدة 10 س 1a (ص 50): a = -a ⇐ a = 0؛ b - 2 = 3 ⇐ b = 5؛ c = 2 - c ⇐ c = 1؛ d = -4. المجموع = 0 + 5 + 1 - 4 = 2.",
+      "explanationEn": "Equating entries (p. 50): a = -a => a = 0; b - 2 = 3 => b = 5; c = 2 - c => c = 1; d = -4. Thus a + b + c + d = 0 + 5 + 1 - 4 = 2.",
       "pageRef": 50
     },
     {
@@ -2692,6 +2814,7 @@
         "4"
       ],
       "explanationAr": "بنك الأسئلة (س 102، ص 41): المصفوفة الصفرية من الرتبة 2 × 2 تحتوي على 2 × 2 = 4 عناصر (جميعها أصفار).",
+      "explanationEn": "A 2 × 2 zero matrix has 2 × 2 = 4 elements (all equal to 0) (p. 41).",
       "pageRef": 41
     },
     {
@@ -2726,6 +2849,7 @@
       ],
       "correctAnswer": "1->nPr = n! / (n - r)!, 2->(n - 1)!, 3->nCr = n! / [r!(n - r)!], 4->T(r+1) = nCr · x^(n-r) · a^r, 5->X = A⁻¹ · C (when |A| ≠ 0)",
       "explanationAr": "مراجعة شاملة لقوانين الوحدة العاشرة (ص 28-48): التباديل، التباديل الدائرية، التوافيق، الحد العام لذات الحدين، وحل نظام المعادلات بالمصفوفات.",
+      "explanationEn": "This reviews the core Unit 10 formulas (pp. 28–48): linear permutations nPr, circular permutations (n - 1)!, combinations nCr, binomial general term, and matrix-inverse solution X = A⁻¹ · C.",
       "pageRef": 50
     },
     {
@@ -2738,6 +2862,7 @@
       "promptArHint": "للحل الوحيد يجب أن يكون محدد مصفوفة المعاملات لا يساوي صفراً.",
       "correctAnswer": "For a unique solution, |A| ≠ 0: |k  3 / 1  k+2| = k(k + 2) - 3 = k² + 2k - 3 = (k + 3)(k - 1) ≠ 0. Therefore k ≠ -3 and k ≠ 1, i.e., k ∈ R - {-3, 1}.",
       "explanationAr": "اختبار الوحدة 10 س 8 (ص 52): |A| = k(k + 2) - 3 = k² + 2k - 3 = (k + 3)(k - 1) ≠ 0، إذن k ≠ -3 و k ≠ 1 أي k ∈ R - {-3, 1}.",
+      "explanationEn": "A unique solution requires |A| = k(k + 2) - 3 = k² + 2k - 3 = (k + 3)(k - 1) ≠ 0 => k ≠ -3 and k ≠ 1, so k ∈ R - {-3, 1} (Unit 10 Test, No. 8, p. 52).",
       "pageRef": 52
     },
     {
@@ -2750,6 +2875,7 @@
       "promptArHint": "احسب A² = A · A، وللمعكوس الضربي احسب |A| = -3 أولاً.",
       "correctAnswer": "(a) A² = (3  2 / 0  -1)(3  2 / 0  -1) = (9  4 / 0  1). (b) |A| = (3)(-1) - (2)(0) = -3, so A⁻¹ = (-1/3)(-1  -2 / 0  3) = (1/3  2/3 / 0  -1).",
       "explanationAr": "اختبار الوحدة 10 س 2g و 2j (ص 51): A² = (9  4 / 0  1)، و |A| = -3 إذن A⁻¹ = (-1/3)(-1  -2 / 0  3) = (1/3  2/3 / 0  -1).",
+      "explanationEn": "Multiplying A by itself gives A² = (9  4 / 0  1); since |A| = -3, A⁻¹ = (-1/3)(-1  -2 / 0  3) = (1/3  2/3 / 0  -1) (Unit 10 Test, No. 2g, 2j, p. 51).",
       "pageRef": 51
     }
   ]

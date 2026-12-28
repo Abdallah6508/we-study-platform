@@ -530,6 +530,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q1) وص 213: hospitality معناها كرم الضيافة وحسن استقبال الضيوف.",
+      "explanationEn": "'Hospitality' means the friendly, welcoming treatment of guests, such as offering them food and shelter (p. 213).",
       "pageRef": 213,
       "sourceFlag": "qb-u10"
     },
@@ -549,6 +550,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q2) وص 213: gesture = a movement or action that expresses a feeling.",
+      "explanationEn": "A 'gesture' is a movement or action expressing a feeling—like a warm smile signaling friendliness and openness (p. 213).",
       "pageRef": 213,
       "sourceFlag": "qb-u10"
     },
@@ -568,6 +570,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q4) وص 214: thoughtful معناها لطيف ومراعٍ لمشاعر واحتياجات الآخرين.",
+      "explanationEn": "'Thoughtful' describes a kind, caring person who considers others' needs and interests—for example, picking a perfectly matched gift (p. 214).",
       "pageRef": 214,
       "sourceFlag": "qb-u10"
     },
@@ -587,6 +590,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q6) وص 214: unhesitatingly = without stopping to think, right away to help.",
+      "explanationEn": "'Unhesitatingly' means acting right away without stopping to think, as when rushing immediately to help a fallen child (p. 214).",
       "pageRef": 214,
       "sourceFlag": "qb-u10"
     },
@@ -606,6 +610,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q7) وص 218: individualistic culture تعطي الأولوية للفرد والاستقلالية.",
+      "explanationEn": "An 'individualistic' culture prioritizes personal goals and independence over the wider group, unlike a collectivist one (p. 218).",
       "pageRef": 218,
       "sourceFlag": "qb-u10"
     },
@@ -625,6 +630,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q9) وص 218: patronizing معناها متعالٍ أو متفضل بفوقية.",
+      "explanationEn": "'Patronizing' describes speaking or acting with superiority, making the other person feel less intelligent or capable (p. 218).",
       "pageRef": 218,
       "sourceFlag": "qb-u10"
     },
@@ -644,6 +650,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q10) وص 218: spontaneous معناها عفوي / تلقائي غير مخطط له.",
+      "explanationEn": "'Spontaneous' means happening naturally on the spot without prior planning, matching an unplanned Saturday-morning trip (p. 218).",
       "pageRef": 218,
       "sourceFlag": "qb-u10"
     },
@@ -663,6 +670,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q23) وص 217: جملة وصل غير محددة (بين فاصلتين) لعاقل → نستخدم `who` وممنوع `that`.",
+      "explanationEn": "Inside a non-defining relative clause (between commas) referring to a person ('My brother'), use 'who'—never 'that' (p. 217).",
       "pageRef": 217,
       "sourceFlag": "qb-u10"
     },
@@ -682,6 +690,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q25) وص 216: نستخدم `where` للإشارة إلى مكان يحدث فيه الفعل (`in which`).",
+      "explanationEn": "Use the relative adverb 'where' (= in which) to refer to a place ('a small village') where an action or state occurs (p. 216).",
       "pageRef": 216,
       "sourceFlag": "qb-u10"
     },
@@ -701,6 +710,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q28) وص 217: شبه جزيرة سيناء هنا فاعل للفعل `connects` وليست ظرف مكان، وفيه فواصل فنستخدم `which` (وليس where أو that).",
+      "explanationEn": "Because 'The Sinai Peninsula' is the subject of 'connects' (not a location adverb) inside commas, use 'which'—never 'where' or 'that' (p. 217).",
       "pageRef": 217,
       "sourceFlag": "qb-u10"
     },
@@ -720,6 +730,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q29) وص 216: نستخدم `whose` للملكية متبوعة بالاسم المملوك (`whose backpack`).",
+      "explanationEn": "Use 'whose' before a noun ('backpack') to show possession—meaning 'the traveler's backpack' (p. 216).",
       "pageRef": 216,
       "sourceFlag": "qb-u10"
     },
@@ -739,6 +750,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q26) وص 217: غير عاقل + جملة غير محددة بين فاصلتين → `which` (ممنوع `that`).",
+      "explanationEn": "For a non-human noun ('The compliment') inside a non-defining clause between commas, use 'which' and never 'that' (p. 217).",
       "pageRef": 217,
       "sourceFlag": "qb-u10"
     },
@@ -758,6 +770,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 10 (Q39) وص 216: `whom` ضمير وصل رسمي يشير للشخص العاقل عندما يكون مفعولاً (`I have known him`).",
+      "explanationEn": "'Whom' is the formal relative pronoun used for a person functioning as the object of the verb ('I have known him') (p. 216).",
       "pageRef": 216,
       "sourceFlag": "qb-u10"
     },
@@ -777,6 +790,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من ص 218–219: في المغرب تقديم الشاي بالنعناع (`offering mint tea`) لفتة ضيافة أساسية، ورفضه يُعد قلة ذوق.",
+      "explanationEn": "In 'Welcoming Strangers,' offering mint tea is a signature Moroccan hospitality gesture, and refusing it is considered rude (pp. 218–219).",
       "pageRef": 219,
       "sourceFlag": "guide-full"
     },
@@ -796,6 +810,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين ص 213: في اليابان من الشائع الانحناء وتقديم هدية صغيرة زي الحلويات عند زيارة بيت شخص ما.",
+      "explanationEn": "Lesson 1 notes that in Japan people bow when greeting and commonly bring small gifts such as sweets when visiting a home (pp. 212–213).",
       "pageRef": 213,
       "sourceFlag": "guide-full"
     },
@@ -813,6 +828,7 @@
         "that"
       ],
       "explanationAr": "من تمرين ص 217: للإشارة إلى الوقت/اللحظة نستخدم ضمير الوصل `when`.",
+      "explanationEn": "To refer to a time expression ('The moment'), use the relative adverb 'when' (or informal 'that') (p. 217).",
       "pageRef": 217,
       "sourceFlag": "guide-full"
     },
@@ -829,6 +845,7 @@
         "compliment"
       ],
       "explanationAr": "من ص 213 وبنك أسئلة الوحدة 10 (Q3): `compliment` تعني مجاملة إيجابية.",
+      "explanationEn": "A 'compliment' is a positive remark praising someone, such as congratulating them on doing a great job (p. 213).",
       "pageRef": 213,
       "sourceFlag": "qb-u10"
     },
@@ -841,6 +858,7 @@
       "promptArHint": "حسب نص ص 212، هل الضيوف في الهند بياكلوا بعد المضيف ولا أحياناً قبل المضيف؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — من تمرين ص 213 ونص ص 212: الضيوف في الهند يُعاملون كالعائلة ويُقدم لهم الطعام بكرم، وأحياناً حتى قبل أن يأكل المضيف (`even before the host eats`).",
+      "explanationEn": "False: In India, guests are treated like family and served generously, sometimes even BEFORE the host eats (pp. 212–213).",
       "pageRef": 213,
       "sourceFlag": "guide-full"
     },
@@ -853,6 +871,7 @@
       "promptArHint": "هل يجوز استخدام `that` في جمل الوصل غير المحددة اللي بين فاصلتين؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — ملحوظة الكتاب ص 217: 'We cannot use \"that\" instead of \"who\" and \"which\" in non-defining relative clauses.'",
+      "explanationEn": "False: The grammar note on p. 217 explicitly forbids using 'that' instead of 'who' or 'which' in non-defining clauses with commas.",
       "pageRef": 217,
       "sourceFlag": "guide-full"
     },
@@ -883,6 +902,7 @@
       ],
       "correctAnswer": "Grateful -> never forget kindness; Surprised -> didn't expect that; Moved -> so touched; generosity -> giving more than expected",
       "explanationAr": "مأخوذة نصاً من تدريبات ص 213 وص 221 في كتاب الطالب.",
+      "explanationEn": "Each feeling or term matches pp. 213 & 221: Grateful (never forget kindness), Surprised (didn't expect that), Moved (so touched), and generosity (giving more than expected).",
       "pageRef": 221,
       "sourceFlag": "guide-full"
     },
@@ -895,6 +915,7 @@
       "promptArHint": "اكتشف الكلمة الزائدة في كل جملة وصل وصححها (من تمرين ص 217).",
       "correctAnswer": "(1) The restaurant where we ate was excellent. (remove 'there') (2) The woman whose house we stayed in was like a mother to us. (remove 'her')",
       "explanationAr": "من تمرين ص 217: مع `where` لا نكرر `there`، ومع `whose` للملكية لا نكرر ضمير الملكية `her`.",
+      "explanationEn": "Never repeat a redundant pronoun or adverb inside a relative clause: drop 'there' after 'where' and drop 'her' after possessive 'whose' (p. 217).",
       "pageRef": 217,
       "sourceFlag": "guide-full"
     },
@@ -913,6 +934,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك الأسئلة qb-u10 (سؤال 5) وجدول ص 213: generosity = the quality of giving more than expected (الكرم والسخاء).",
+      "explanationEn": "'Generosity' means giving more than expected, shown here by a host sharing limited resources with travelers (p. 213).",
       "pageRef": 213,
       "sourceFlag": "qb-u10"
     },
@@ -925,6 +947,7 @@
       "promptArHint": "هل تقديم الشاي أو القهوة للضيوف علامة شائعة للترحيب والاحترام في ثقافات الشرق الأوسط؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — من تمرين 3c ص 213 ونص ص 212: 'Offering tea or coffee is a way of showing welcome and respect.'",
+      "explanationEn": "True: Lesson 1 highlights offering tea or coffee to guests as a traditional Middle Eastern sign of welcome and respect (pp. 212–213).",
       "pageRef": 213,
       "sourceFlag": "guide-full"
     },
@@ -937,6 +960,7 @@
       "promptArHint": "هل الناس في الدول الغربية نادراً ما يقولوا 'شكراً' أو يتطوعوا في الأعمال الخيرية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — من تمرين 3c ص 213 ونص ص 212: في الدول الغربية اللطف اللفظي (saying 'thank you', complimenting) والتطوع (volunteering) قيم عالية جداً.",
+      "explanationEn": "False: Lesson 1 explains that Western countries strongly value verbal kindness ('thank you,' compliments) as well as charity and volunteering (pp. 212–213).",
       "pageRef": 213,
       "sourceFlag": "guide-full"
     },
@@ -952,6 +976,7 @@
         "politeness"
       ],
       "explanationAr": "من بنك الأسئلة qb-u10 (سؤال 12) وجدول ص 213: politeness = respectful and well-mannered behavior.",
+      "explanationEn": "'Politeness' means respectful, well-mannered behavior, including courteous expressions like 'please' and 'thank you' (p. 213).",
       "pageRef": 213,
       "sourceFlag": "qb-u10"
     },
@@ -968,6 +993,7 @@
         "backpacking"
       ],
       "explanationAr": "من بنك الأسئلة qb-u10 (سؤال 11) وجدول ص 214: backpacking = traveling with your clothes and things in a large backpack, usually on a budget.",
+      "explanationEn": "'Backpacking' is budget-friendly travel in which travelers carry their belongings in one large backpack (p. 214).",
       "pageRef": 214,
       "sourceFlag": "qb-u10"
     },
@@ -1002,6 +1028,7 @@
       ],
       "correctAnswer": "politeness -> respectful behavior; hospitality -> welcoming guests; gesture -> movement expressing feeling; compliment -> positive remark; generosity -> giving more than expected",
       "explanationAr": "ده نفس تمرين التوصيل 3a في ص 213 بكتاب الطالب.",
+      "explanationEn": "All five Lesson 1 words match their exact p. 213 definitions: politeness, hospitality, gesture, compliment, and generosity.",
       "pageRef": 213,
       "sourceFlag": "guide-full"
     },
@@ -1012,8 +1039,12 @@
       "type": "short",
       "promptEn": "Give two cultural examples from 'Expressions of Kindness Around the World' (p. 212) showing how kindness takes different forms across countries.",
       "promptArHint": "هات مثالين ثقافيين من نص ص 212 بيوضحوا إزاي اللطف بيظهر بأشكال مختلفة في الدول المختلفة.",
-      "correctAnswer": "In Japan, people bow when greeting and bring small gifts like sweets when visiting someone's home. In India, guests are treated like family and served generously, sometimes before the host eats. (Also: Middle Eastern cultures offer tea or coffee; Western countries emphasize verbal compliments and volunteering.)",
+      "correctAnswer": "(1) Japan: bowing and bringing small gifts like sweets to hosts. (2) India: treating guests like family and serving them generously, even before the host eats.",
+      "acceptedAnswers": [
+        "In Japan, people bow when greeting and bring small gifts like sweets when visiting someone's home. In India, guests are treated like family and served generously, sometimes before the host eats. (Also: Middle Eastern cultures offer tea or coffee; Western countries emphasize verbal compliments and volunteering.)"
+      ],
       "explanationAr": "من نص ص 212 وتمرين 3d ص 213: تنوع أشكال اللطف بين اليابان والهند والشرق الأوسط والغرب مع وحدة المعنى (الرعاية والاحترام).",
+      "explanationEn": "Lesson 1 contrasts cultural forms of kindness—bowing and small gifts in Japan, generous guest-first hospitality in India, tea/coffee in the Middle East, and verbal praise in the West (pp. 212–213).",
       "pageRef": 212,
       "sourceFlag": "guide-full"
     },
@@ -1024,8 +1055,12 @@
       "type": "short",
       "promptEn": "Summarize the hospitality received by Maria in Greece, James in Colombia, and Kanokwan in Egypt (Unit 10 Lesson 2, p. 214–215).",
       "promptArHint": "لخّص مواقف كرم الضيافة اللي قابلت ماريا في اليونان وجيمس في كولومبيا وكانوكوان في مصر (ص 214–215).",
-      "correctAnswer": "Maria was welcomed into an elderly Greek couple's home when her car broke down; James was invited by a Colombian family to stay at their home when he had nowhere to stay; and Kanokwan was given a tour and made tea by a hospitable shop owner in Egypt.",
+      "correctAnswer": "Maria: hosted by an elderly couple after car trouble; James: invited to stay by a Colombian family; Kanokwan: given a tour and tea by an Egyptian shop owner.",
+      "acceptedAnswers": [
+        "Maria was welcomed into an elderly Greek couple's home when her car broke down; James was invited by a Colombian family to stay at their home when he had nowhere to stay; and Kanokwan was given a tour and made tea by a hospitable shop owner in Egypt."
+      ],
       "explanationAr": "من تدريبات Lesson 2 ص 214–215 في كتاب الطالب.",
+      "explanationEn": "All three travelers in Lesson 2 met warm local hospitality—Maria in Greece, James in Colombia, and Kanokwan in Egypt (pp. 214–215).",
       "pageRef": 215,
       "sourceFlag": "guide-full"
     },
@@ -1038,6 +1073,7 @@
       "promptArHint": "هل جملة الوصل المحدِّدة (Defining relative clause) بتدي معلومة أساسية بدون فواصل (commas)؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — صندوق Language in Context ص 217: Defining relative clauses give essential information. No commas.",
+      "explanationEn": "True: Defining relative clauses supply essential identifying information about a noun and are written without commas (p. 217).",
       "pageRef": 217,
       "sourceFlag": "guide-full"
     },
@@ -1050,6 +1086,7 @@
       "promptArHint": "هل نقدر نختصر جملة الوصل المبنية للمجهول باستخدام التصريف التالت (past participle)؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في صندوق Language in Context ص 216: The car stolen last night has been found.",
+      "explanationEn": "True: A passive relative clause can be reduced by dropping the pronoun and 'be,' keeping only the past participle ('The car stolen last night') (p. 216).",
       "pageRef": 216,
       "sourceFlag": "guide-full"
     },
@@ -1065,6 +1102,7 @@
         "which"
       ],
       "explanationAr": "من تمرين 2 ص 217: بعد الفاصلة (non-defining) ومع وصف المدينة بـ is نستخدم which (ممنوع that).",
+      "explanationEn": "Inside commas (non-defining clause) with 'Istanbul' as the subject of 'is,' use 'which'—never 'that' or 'where' (p. 217).",
       "pageRef": 217,
       "sourceFlag": "guide-full"
     },
@@ -1080,6 +1118,7 @@
         "whose"
       ],
       "explanationAr": "من تمرين 2 ص 217: للملكية قبل الاسم (daughter) نستخدم whose.",
+      "explanationEn": "Use possessive 'whose' directly before the noun 'daughter' to show that the daughter belongs to the woman (p. 217).",
       "pageRef": 217,
       "sourceFlag": "guide-full"
     },
@@ -1110,6 +1149,7 @@
       ],
       "correctAnswer": "Object omission -> The book I bought; Passive reduction -> The car stolen last night; Active reduction -> The man talking to my father; Non-defining -> My brother, who studies hard,...",
       "explanationAr": "الأمثلة الأربعة مأخوذة نصاً من صناديق Language in Context ص 216–217.",
+      "explanationEn": "All four relative-clause rules match their exact p. 216–217 examples: object omission ('The book I bought'), passive p.p. ('stolen'), active -ing ('talking'), and non-defining with commas.",
       "pageRef": 216,
       "sourceFlag": "guide-full"
     },
@@ -1120,8 +1160,13 @@
       "type": "short",
       "promptEn": "Join each pair of sentences using a defining or non-defining relative clause (from p. 217 Ex. 4): (1) I have a friend. He lives in Alexandria. (2) Cairo is a big city. It has the famous Nile River.",
       "promptArHint": "اربط كل جملتين باستخدام جملة وصل محددة أو غير محددة (من تمرين 4 ص 217).",
-      "correctAnswer": "(1) I have a friend who (or that) lives in Alexandria. (2) Cairo, which is a big city, has the famous Nile River. (OR: Cairo is a big city which/that has the famous Nile River.)",
+      "correctAnswer": "(1) I have a friend who lives in Alexandria. (2) Cairo, which is a big city, has the famous Nile River.",
+      "acceptedAnswers": [
+        "(1) I have a friend who (or that) lives in Alexandria. (2) Cairo, which is a big city, has the famous Nile River. (OR: Cairo is a big city which/that has the famous Nile River.)",
+        "(1) I have a friend that lives in Alexandria. (2) Cairo is a big city which has the famous Nile River."
+      ],
       "explanationAr": "من تمرين 4 ص 217: في (1) عاقل (who/that) بدون فواصل، وفي (2) غير عاقل بـ which (ولو استُخدمت كجملة اعتراضية بين فاصلتين ممنوع that).",
+      "explanationEn": "(1) uses defining 'who/that' without commas for a person, while (2) uses non-defining 'which' with commas (never 'that') for a city (p. 217).",
       "pageRef": 217,
       "sourceFlag": "guide-full"
     },
@@ -1140,6 +1185,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك الأسئلة qb-u10 (سؤال 8) ونص ص 218: collectivist societies (المجتمعات الجماعية).",
+      "explanationEn": "'Collectivist' societies emphasize family loyalty, group harmony, and community support rather than individual independence (p. 218).",
       "pageRef": 218,
       "sourceFlag": "qb-u10"
     },
@@ -1158,6 +1204,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من تمرين 3a ص 219 ونص ص 218: الضيافة مخططة لمناسبات محددة في المجتمعات الفردية، بينما هي أسلوب حياة عفوي في المجتمعات الجماعية.",
+      "explanationEn": "Lesson 4 contrasts planned, event-based hospitality in individualistic societies with spontaneous, everyday hospitality in collectivist societies (pp. 218–219).",
       "pageRef": 219,
       "sourceFlag": "guide-full"
     },
@@ -1170,6 +1217,7 @@
       "promptArHint": "في دول فردية زي أمريكا، هل دفع حساب الأكل لحد في مطعم ممكن يتشاف أحياناً إنه تعالي (patronizing)؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في الفقرة التانية ص 218: 'guests might be expected to pay for their own meals at a restaurant, as paying for someone can be seen as patronizing.'",
+      "explanationEn": "True: Lesson 4 notes that in individualistic countries like the US, paying for another person's restaurant meal can sometimes feel patronizing (p. 218).",
       "pageRef": 218,
       "sourceFlag": "guide-full"
     },
@@ -1182,6 +1230,7 @@
       "promptArHint": "هل إنهاء الأكل اللي في طبقك في ثقافات كتير بيدل على إنك استمتعت بالوجبة؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في ص 218: 'Similarly, in many cultures, finishing all the food on your plate shows that you enjoyed the meal.'",
+      "explanationEn": "True: The passage explicitly states that in many cultures, finishing all the food on your plate shows you enjoyed the meal (p. 218).",
       "pageRef": 218,
       "sourceFlag": "guide-full"
     },
@@ -1194,6 +1243,7 @@
       "promptArHint": "هل المفكرة اليومية (Diary Entry) مينفعش تحتوي على مشاعر الكاتب الشخصية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — صندوق Tip ص 220: 'A diary is a personal record of daily life, thoughts and feelings.' المشاعر جزء أساسي منها.",
+      "explanationEn": "False: The Writing Tip defines a diary as a personal record of daily life, thoughts, and feelings—emotions are central to it (p. 220).",
       "pageRef": 220,
       "sourceFlag": "guide-full"
     },
@@ -1209,6 +1259,7 @@
         "grateful"
       ],
       "explanationAr": "من تمرين 4 ص 221: صفة grateful معناها ممتن وشاكر للمعروف.",
+      "explanationEn": "In the p. 221 model diary entry, 'grateful' expresses feeling thankful and appreciative for someone's kindness and help (p. 221).",
       "pageRef": 221,
       "sourceFlag": "guide-full"
     },
@@ -1225,6 +1276,7 @@
         "dear"
       ],
       "explanationAr": "من صندوق Tip ص 220 وتمرين 4 ص 221: Greeting -> 'Dear Diary,'.",
+      "explanationEn": "After writing the day and full date at the top, a diary entry traditionally opens with the greeting 'Dear Diary,' (pp. 220–221).",
       "pageRef": 220,
       "sourceFlag": "guide-full"
     },
@@ -1240,6 +1292,7 @@
         "mint"
       ],
       "explanationAr": "من ص 218 وتمرين 3a ص 219: mint tea (الشاي بالنعناع المغربي).",
+      "explanationEn": "In Morocco, offering 'mint' tea is a classic hospitality gesture, and turning down a host's offer is regarded as rude (pp. 218–219).",
       "pageRef": 218,
       "sourceFlag": "guide-full"
     },
@@ -1250,8 +1303,12 @@
       "type": "short",
       "promptEn": "According to 'Welcoming Strangers' (p. 218–219), what factors cause cultural differences in hospitality, and why is understanding these differences important?",
       "promptArHint": "إيه العوامل اللي بتسبب اختلافات ثقافية في الضيافة، وليه مهم نفهم الاختلافات دي حسب ص 218–219؟",
-      "correctAnswer": "Differences in hospitality are linked to a country's history, social customs, and climate. Understanding these cultural differences is important because it helps travelers and people meeting others from different countries show respect and connect more meaningfully.",
+      "correctAnswer": "They stem from a country's history, social customs, and climate. Understanding them helps people show respect and connect more meaningfully across cultures.",
+      "acceptedAnswers": [
+        "Differences in hospitality are linked to a country's history, social customs, and climate. Understanding these cultural differences is important because it helps travelers and people meeting others from different countries show respect and connect more meaningfully."
+      ],
       "explanationAr": "من الفقرة الأولى والأخيرة ص 218 وتمرين 3b ص 219: التاريخ والعادات الاجتماعية والمناخ، وفهمها يساعدنا نظهر الاحترام ونتواصل بعمق.",
+      "explanationEn": "Lesson 4 traces hospitality customs to history, social customs, and climate, noting that cultural awareness fosters respect and deeper connection (pp. 218–219).",
       "pageRef": 218,
       "sourceFlag": "guide-full"
     },
@@ -1262,8 +1319,12 @@
       "type": "short",
       "promptEn": "List the five main parts of a diary entry according to Unit 10 Lesson 5 (p. 220) and give an example of a positive closing line.",
       "promptArHint": "اذكر الأجزاء الخمسة للمفكرة اليومية (Diary Entry) وهات مثال لخاتمة إيجابية من ص 220.",
-      "correctAnswer": "The five parts are: (1) Date & Day at the top, (2) Greeting ('Dear Diary,'), (3) Introduction (short opening sentence), (4) Body (events in chronological order and feelings), and (5) Conclusion (closing thought, wish, or reflection, e.g., 'I hope tomorrow will be even better').",
+      "correctAnswer": "(1) Date & Day, (2) Greeting ('Dear Diary,'), (3) Introduction, (4) Body (events & feelings), (5) Conclusion. Example: 'I hope tomorrow will be even better.'",
+      "acceptedAnswers": [
+        "The five parts are: (1) Date & Day at the top, (2) Greeting ('Dear Diary,'), (3) Introduction (short opening sentence), (4) Body (events in chronological order and feelings), and (5) Conclusion (closing thought, wish, or reflection, e.g., 'I hope tomorrow will be even better')."
+      ],
       "explanationAr": "من خطوات تنظيم المذكرة اليومية وصندوق Tip ص 220.",
+      "explanationEn": "A textbook diary entry follows those five parts in order and closes with a positive wish or reflection (p. 220).",
       "pageRef": 220,
       "sourceFlag": "guide-full"
     }

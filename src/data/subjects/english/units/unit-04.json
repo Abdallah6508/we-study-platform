@@ -469,6 +469,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين ص 57 و Review 2 ص 96: fragile معناها هش وسهل الكسر أو التلف (مرادفها delicate / frail).",
+      "explanationEn": "From Lesson 1 (p. 57) and Review 2 (p. 96), 'fragile' means delicate or easily broken/damaged, describing how vulnerable marine ecosystems are.",
       "pageRef": 57,
       "sourceFlag": "guide-full"
     },
@@ -487,6 +488,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من ص 57 و Review 2 ص 97: erosion هي عملية التآكل الساحلي بفعل الأمواج وارتفاع البحر.",
+      "explanationEn": "'Erosion' is the gradual wearing away of land and beaches by waves and rising seas (p. 57, p. 97), matching 'destroying the beaches year by year'.",
       "pageRef": 57,
       "sourceFlag": "guide-full"
     },
@@ -505,6 +507,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من ص 58 و Review 2 ص 97: disrupt معناها يعطّل أو يقطع سير شيء ويسبب فوضى.",
+      "explanationEn": "From Lesson 2 (p. 58) and Review 2 (p. 97), 'disrupt' means to interrupt or break up an activity and cause disorder.",
       "pageRef": 58,
       "sourceFlag": "guide-full"
     },
@@ -523,6 +526,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من ص 58 و Review 2 ص 97: non-invasive معناها غير جراحي (not entering the body / without cuts).",
+      "explanationEn": "As defined on p. 58 and Review 2 (p. 97), 'non-invasive' describes a procedure that does not enter the body with cuts or surgical tools, such as an ultrasound.",
       "pageRef": 58,
       "sourceFlag": "guide-full"
     },
@@ -541,6 +545,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من ص 56 و Review 2 ص 103: 'a stitch in time saves nine' idiom معناه التدخل المبكر يمنع تفاقم المشكلة.",
+      "explanationEn": "From Lesson 1 (p. 56) and Review 2 (p. 103), 'a stitch in time saves nine' is an idiom meaning early action prevents a small problem from growing much worse.",
       "pageRef": 56,
       "sourceFlag": "guide-full"
     },
@@ -559,6 +564,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من ص 61 و Review 2 ص 98: في الصفة المركبة مع رقم قبل الاسم، نستخدم شرطة واسم مفرد بدون s ← `ten-hour`.",
+      "explanationEn": "In a 'Number + Noun' compound adjective before a noun, join the words with a hyphen and keep the noun singular: 'a ten-hour journey' (p. 61, p. 98).",
       "pageRef": 61,
       "sourceFlag": "guide-full"
     },
@@ -577,6 +583,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من ص 61 و Review 2 ص 98: الاسم `year` داخل الصفة المركبة قبل الاسم لازم يكون مفرد: `seventy-year-old`.",
+      "explanationEn": "Inside a hyphenated compound adjective before a noun, 'year' must stay singular without '-s': 'seventy-year-old' (p. 61, p. 98).",
       "pageRef": 61,
       "sourceFlag": "guide-full"
     },
@@ -595,6 +602,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من ص 61 و Review 2 ص 98: الصفة المركبة الصحيحة هي `slow-moving` (Adjective + V-ing).",
+      "explanationEn": "Using the 'Adjective + Present Participle (-ing)' compound pattern (p. 61, p. 98), a turtle that moves slowly is a 'slow-moving' turtle (not 'slowly-moving').",
       "pageRef": 61,
       "sourceFlag": "guide-full"
     },
@@ -613,6 +621,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من ص 60 و Review 2 ص 98: نستخدم الـ hyphen (-) لربط كلمات الصفة المركبة قبل الاسم الموصوف.",
+      "explanationEn": "According to the Language in Context box (p. 60) and Review 2 (p. 98), compound adjectives are usually joined by a hyphen (-) when placed before the noun they modify.",
       "pageRef": 60,
       "sourceFlag": "guide-full"
     },
@@ -631,6 +640,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من Review 2 ص 99: `eight` تبدأ بصوت متحرك فتاخد `an`، والصفة المركبة قبل `boy` هي `eight-year-old` (مفرد ومربوطة بـ hyphens).",
+      "explanationEn": "'Eight' begins with a vowel sound so it takes 'an', and the compound adjective before 'boy' uses hyphens with singular 'year': 'an eight-year-old boy' (p. 99).",
       "pageRef": 99,
       "sourceFlag": "guide-full"
     },
@@ -649,6 +659,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من Review 2 ص 98: الفيلم هو اللي بيسبب الملل، فنستخدم الصفة المنتهية بـ -ing ← `boring`.",
+      "explanationEn": "Participle adjectives in '-ing' describe what causes a feeling, whereas '-ed' describes how someone feels; because the movie caused boredom, use 'boring' (p. 98).",
       "pageRef": 98,
       "sourceFlag": "guide-full"
     },
@@ -667,6 +678,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين ص 65: عبارة 'the ocean is crying' تعبير مجازي/تشبيهي وليس حرفياً، إذن `figuratively`.",
+      "explanationEn": "From Exercise 4 (p. 65), saying 'the ocean is crying' uses metaphorical language rather than literal fact, so we are speaking 'figuratively'.",
       "pageRef": 65,
       "sourceFlag": "guide-full"
     },
@@ -685,6 +697,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين ص 65: الفعل detect معناه يكتشف أو يرصد (زي أسماك القرش detect a drop of blood).",
+      "explanationEn": "From the Lesson 4 vocabulary exercise (p. 65), 'detect' means to discover, sense, or notice something hidden, such as underwater movement or blood.",
       "pageRef": 65,
       "sourceFlag": "guide-full"
     },
@@ -703,6 +716,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من Lesson 5 (ص 66) و Review 2 (ص 103): الـ Resolution (النهاية) هي الجزء اللي بتتحل فيه المشكلة الرئيسية وبتتضح العبرة.",
+      "explanationEn": "As taught in Lesson 5 (p. 66) and Review 2 (p. 103), the resolution (ending) of a short story is the part where the main problem is solved and the theme emerges.",
       "pageRef": 66,
       "sourceFlag": "guide-full"
     },
@@ -721,6 +735,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من ص 66 و Review 2 ص 104: البداية (Beginning) بتقدم الشخصيات والمكان والزمان (setting) والموقف أو المشكلة المبدئية.",
+      "explanationEn": "In the 3-part short story structure (p. 66, p. 104), the beginning introduces the main characters, the setting (time and place), and the initial situation.",
       "pageRef": 66,
       "sourceFlag": "guide-full"
     },
@@ -737,6 +752,7 @@
         "time consuming"
       ],
       "explanationAr": "من تمرين ص 62: `time-consuming` صفة مركبة (Noun + V-ing) معناها يستغرق وقتاً وجهداً طويلاً.",
+      "explanationEn": "From the p. 62 compound-adjective box, 'time-consuming' (Noun + V-ing) describes a task that requires a great deal of time and effort.",
       "pageRef": 62,
       "sourceFlag": "guide-full"
     },
@@ -752,6 +768,7 @@
         "thrive"
       ],
       "explanationAr": "من تمرين ص 57: الفعل thrive معناه ينمو ويزدهر في بيئة مناسبة.",
+      "explanationEn": "From Lesson 1 (p. 57), the verb 'thrive' means to grow strongly and live healthily in suitable conditions.",
       "pageRef": 57,
       "sourceFlag": "guide-full"
     },
@@ -764,6 +781,7 @@
       "promptArHint": "هل العلماء بيستخدموا طائرات درون غير متطفلة لدراسة الحيتان بدون إزعاجها؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكور نصاً في Lesson 2 (ص 58–59): 'Dedicated scientists are working tirelessly to protect whales using non-invasive drones.'",
+      "explanationEn": "True—Lesson 2 (pp. 58–59) explicitly states that dedicated scientists use non-invasive drones to study whales without disturbing or harming them.",
       "pageRef": 58,
       "sourceFlag": "guide-full"
     },
@@ -776,6 +794,7 @@
       "promptArHint": "هل معظم أسماك القرش خطيرة على البشر ومش مهددة بالانقراض حسب نص ص 63؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — النص في ص 63 بيقول العكس تماماً: 'Despite their reputation, most sharks are not dangerous to humans. In fact, many species are endangered because of overfishing and pollution.'",
+      "explanationEn": "False—'Into the Depth of the Ocean' (p. 63) states that most sharks are NOT dangerous to humans and many species are endangered due to overfishing and pollution.",
       "pageRef": 63,
       "sourceFlag": "guide-full"
     },
@@ -806,6 +825,7 @@
       ],
       "correctAnswer": "entangled -> twisted together; hazardous -> dangerous or risky; haunting -> stays in your mind; dedicated -> giving a lot of time and effort",
       "explanationAr": "التعريفات دي مأخوذة مباشرة من تمرين التوصيل في ص 58 بكتاب الطالب.",
+      "explanationEn": "These four pairings match the exact vocabulary words and textbook definitions in the Lesson 2 matching exercise on p. 58.",
       "pageRef": 58,
       "sourceFlag": "guide-full"
     },
@@ -818,6 +838,7 @@
       "promptArHint": "أعد كتابة الجملتين باستخدام صفتين مركبتين قبل الاسم (مع الـ hyphen والمفرد).",
       "correctAnswer": "(1) It was a two-hour movie. (2) He is a world-famous / world-known man.",
       "explanationAr": "من تمرين ص 61: `a two-hour movie` (مفرد مع hyphen) و `world-famous` (Noun + Adjective).",
+      "explanationEn": "Following the p. 61 patterns, 'Number + singular Noun' gives 'a two-hour movie' and 'Noun + Adjective' gives 'a world-famous / world-known man' (hyphenated before the noun).",
       "pageRef": 61,
       "sourceFlag": "guide-full"
     },
@@ -830,6 +851,7 @@
       "promptArHint": "هل الشعاب المرجانية بتنمو بسرعة في شهور قليلة وصعب تدميرها؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — النص في ص 56 بيقول: 'Coral reefs grow slowly over thousands of years, but they are surprisingly fragile.' بتنمو ببطء عبر آلاف السنين وهشّة جداً.",
+      "explanationEn": "False—the Lesson 1 passage (p. 56) states that coral reefs grow slowly over thousands of years and are surprisingly fragile, not fast-growing or indestructible.",
       "pageRef": 56,
       "sourceFlag": "guide-full"
     },
@@ -842,6 +864,7 @@
       "promptArHint": "هل الحيتان ملهاش أي تأثير على النظام البيئي للمحيط وآمنة تماماً من الأخطار؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — من تمرين ص 58–59: الحيتان بتلعب دوراً حيوياً (vital role) في النظام البيئي للمحيط، وبتواجه أخطاراً من صنع الإنسان زي ضوضاء السفن وشباك الصيد.",
+      "explanationEn": "False—Lesson 2 (pp. 58–59) explains that whales play a vital role in ocean ecosystems and face human threats like ship noise, fishing nets, and pollution.",
       "pageRef": 58,
       "sourceFlag": "guide-full"
     },
@@ -857,6 +880,7 @@
         "vivid"
       ],
       "explanationAr": "من تمرين 4 ص 57: صفة vivid معناها زاهٍ أو مشرق الألوان.",
+      "explanationEn": "From Exercise 4 (p. 57), 'vivid' means bright, intense, and lively in color, describing the colorful fish of coral reefs.",
       "pageRef": 57,
       "sourceFlag": "guide-full"
     },
@@ -872,6 +896,7 @@
         "bleached"
       ],
       "explanationAr": "من تمرين 4 ص 57: الفعل bleached معناه يفقد اللون / يبهت لونه (زي ابيضاض الشعاب المرجانية coral bleaching).",
+      "explanationEn": "From Exercise 4 (p. 57), 'bleached' means turned pale or lost color—the same process that happens during coral bleaching (p. 56).",
       "pageRef": 57,
       "sourceFlag": "guide-full"
     },
@@ -882,8 +907,12 @@
       "type": "short",
       "promptEn": "Why are coral reefs important to both marine life and humans, and what main threats do they face?",
       "promptArHint": "ليه الشعاب المرجانية مهمة للحياة البحرية والبشر، وإيه التهديدات التلاتة اللي بتواجهها في نص ص 56؟",
-      "correctAnswer": "Coral reefs provide essential shelter, food, and protection for thousands of marine species, and they protect coastal areas from storms and erosion. Their three main threats are pollution, climate change, and destructive fishing practices.",
+      "correctAnswer": "They provide shelter, food, and protection for marine life and shield coasts from storms and erosion. Threats: pollution, climate change, destructive fishing.",
+      "acceptedAnswers": [
+        "Coral reefs provide essential shelter, food, and protection for thousands of marine species, and they protect coastal areas from storms and erosion. Their three main threats are pollution, climate change, and destructive fishing practices."
+      ],
       "explanationAr": "من تمرين 3 ص 57 ونص ص 56: بتوفر مأوى وغذاء وحماية لآلاف الكائنات البحرية وبتحمي السواحل من العواصف والتآكل، والتهديدات التلاتة هي التلوث وتغير المناخ والصيد المدمر.",
+      "explanationEn": "Lesson 1 (pp. 56–57) highlights that coral reefs shelter and feed thousands of marine species and shield coasts from storms and erosion, while facing pollution, climate change, and destructive fishing.",
       "pageRef": 57,
       "sourceFlag": "guide-full"
     },
@@ -894,8 +923,12 @@
       "type": "short",
       "promptEn": "What does the idiom 'a stitch in time saves nine' mean in the context of protecting coral reefs?",
       "promptArHint": "إيه معنى التعبير 'a stitch in time saves nine' في سياق حماية الشعاب المرجانية؟",
-      "correctAnswer": "It means fixing a small problem early prevents it from becoming a much bigger problem later—acting now to protect coral reefs can prevent long-term damage before they become a thing of the past.",
+      "correctAnswer": "Fixing a small problem early prevents a bigger one later—protecting coral reefs now prevents long-term damage before they disappear.",
+      "acceptedAnswers": [
+        "It means fixing a small problem early prevents it from becoming a much bigger problem later—acting now to protect coral reefs can prevent long-term damage before they become a thing of the past."
+      ],
       "explanationAr": "من صندوق Idioms Tip ص 56 وتمرين 3 ص 57: حل المشكلة الصغيرة بدري يمنع تفاقمها لضرر أكبر بعدين، يعني لازم نتحرك دلوقتي لحماية الشعاب قبل ما تختفي.",
+      "explanationEn": "The Idioms Tip (p. 56) explains 'a stitch in time saves nine' as fixing a small issue early to prevent worse damage—meaning we must protect coral reefs now before they vanish.",
       "pageRef": 56,
       "sourceFlag": "guide-full"
     },
@@ -908,6 +941,7 @@
       "promptArHint": "لما الصفة المركبة تيجي بعد الاسم أو بعد فعل ربط (is well known)، هل بنشيل الشرطة (-)؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — صندوق Language in Context ص 60 بيوضح: قبل الاسم بنحط شرطة (a well-known footballer)، وبعد الاسم/فعل الربط مش بنحط شرطة (is well known).",
+      "explanationEn": "True—the Language in Context rule (p. 60) states that hyphens are used before a noun ('a well-known footballer') but usually omitted after a linking verb ('is well known').",
       "pageRef": 60,
       "sourceFlag": "guide-full"
     },
@@ -920,6 +954,7 @@
       "promptArHint": "هل بنحط حرف s للجمع في الصفات المركبة اللي فيها أرقام زي a three-hours meeting؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — القاعدة في ص 60 بتقول: Number + Noun (singular form) → 'a three-hour meeting' (وليس three-hours).",
+      "explanationEn": "False—in 'Number + Noun' compound adjectives before a noun, the noun stays singular without '-s': 'a three-hour meeting', not 'three-hours' (p. 60).",
       "pageRef": 60,
       "sourceFlag": "guide-full"
     },
@@ -932,6 +967,7 @@
       "promptArHint": "هل الصفة المركبة بتتكون من كلمتين أو أكتر بيشتغلوا مع بعض كوحدة وصفية واحدة قبل الاسم؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — ده التعريف النصي في صندوق Compound Adjectives ص 60.",
+      "explanationEn": "True—this matches the exact definition in the Compound Adjectives box (p. 60): two or more words functioning together as one descriptive unit before a noun.",
       "pageRef": 60,
       "sourceFlag": "guide-full"
     },
@@ -948,6 +984,7 @@
         "well behaved"
       ],
       "explanationAr": "من تمرين 4d ص 62: الصفة المركبة well-behaved معناها حسن السلوك/مؤدب.",
+      "explanationEn": "From Exercise 4d (p. 62), 'well-behaved' is a compound adjective meaning polite and following rules properly.",
       "pageRef": 62,
       "sourceFlag": "guide-full"
     },
@@ -964,6 +1001,7 @@
         "densely populated"
       ],
       "explanationAr": "من تمرين 4d ص 62: الصفة المركبة densely-populated معناها مكتظ بالسكان.",
+      "explanationEn": "From Exercise 4d (p. 62), 'densely-populated' describes a city or area with a very high number of people living close together.",
       "pageRef": 62,
       "sourceFlag": "guide-full"
     },
@@ -998,6 +1036,7 @@
       ],
       "correctAnswer": "Number+Noun -> a three-hour meeting; Adj+PP -> a well-dressed woman; Adv+PP -> a highly-respected professional; Noun+V-ing -> a time-saving device; Noun+Adj -> a world-famous landmark",
       "explanationAr": "الأمثلة دي مأخوذة نصاً من جدول Common Forms للصفات المركبة في ص 60.",
+      "explanationEn": "All five matches are drawn directly from the Common Forms table of compound adjectives in Lesson 3 (p. 60).",
       "pageRef": 60,
       "sourceFlag": "guide-full"
     },
@@ -1010,6 +1049,7 @@
       "promptArHint": "أعد كتابة الجمل التلاتة باستخدام صفات مركبة (من تدريبات ص 61).",
       "correctAnswer": "(1) She is a very open-minded person. (2) She is a blue-eyed girl/woman. (3) He is a self-confident man.",
       "explanationAr": "من تدريبات 4a و 4c ص 61: open-minded و blue-eyed و self-confident، ولا ننسى الشرطة (-) قبل الاسم.",
+      "explanationEn": "From Exercises 4a and 4c (p. 61), each phrase condenses into a hyphenated compound adjective before the noun: 'open-minded', 'blue-eyed', and 'self-confident'.",
       "pageRef": 61,
       "sourceFlag": "guide-full"
     },
@@ -1028,6 +1068,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من ص 63: 'These colorful underwater ecosystems are built by tiny animals called coral polyps.'",
+      "explanationEn": "In 'Into the Depth of the Ocean' (p. 63), the passage notes directly that coral reefs are built by tiny animals called 'coral polyps'.",
       "pageRef": 63,
       "sourceFlag": "guide-full"
     },
@@ -1046,6 +1087,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "تعبير turn a blind eye (ص 64) معناه يتغاضى أو يتجاهل عمداً الضرر الذي يحدث.",
+      "explanationEn": "The idiom 'turn a blind eye' (p. 64) means to intentionally ignore wrongdoing or damage that is happening.",
       "pageRef": 64,
       "sourceFlag": "guide-full"
     },
@@ -1058,6 +1100,7 @@
       "promptArHint": "هل بعض حيوانات أعماق المحيط بتستخدم أعضاء منتجة للضوء لجذب الفرائس في الظلام التام؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في الفقرة الأولى ص 63: 'using glow-producing organs to attract prey.'",
+      "explanationEn": "True—the opening paragraph of Lesson 4 (p. 63) states that some deep-sea creatures live in total darkness and use glow-producing organs to attract prey.",
       "pageRef": 63,
       "sourceFlag": "guide-full"
     },
@@ -1070,6 +1113,7 @@
       "promptArHint": "هل القصة القصيرة عادة بتستخدم أزمنة المستقبل بدل الماضي البسيط والمستمر؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — في Lesson 5 ص 66 (Useful Tools): 'Tense: Usually use past simple and past continuous.'",
+      "explanationEn": "False—Lesson 5 (p. 66, Useful Tools) advises using Past Simple and Past Continuous tenses in short stories rather than future tenses.",
       "pageRef": 66,
       "sourceFlag": "guide-full"
     },
@@ -1085,6 +1129,7 @@
         "hatched"
       ],
       "explanationAr": "من تمرين c ص 64: 'Baby sea turtles are hatched on sandy beaches.' (تفقس).",
+      "explanationEn": "From Exercise c (p. 64), 'hatched' describes baby sea turtles emerging from eggs on sandy beaches before heading to the sea.",
       "pageRef": 64,
       "sourceFlag": "guide-full"
     },
@@ -1100,6 +1145,7 @@
         "conservation"
       ],
       "explanationAr": "من تمرين c ص 65: كلمة conservation معناها الحفاظ على البيئة أو حمايتها.",
+      "explanationEn": "From Exercise c (p. 65), 'conservation' means the protection and careful management of natural environments like coral reefs.",
       "pageRef": 65,
       "sourceFlag": "guide-full"
     },
@@ -1115,6 +1161,7 @@
         "reputation"
       ],
       "explanationAr": "من تمرين c ص 65: كلمة reputation معناها السمعة.",
+      "explanationEn": "From Exercise c (p. 65), 'reputation' refers to the opinion people hold about someone's abilities or character.",
       "pageRef": 65,
       "sourceFlag": "guide-full"
     },
@@ -1145,6 +1192,7 @@
       ],
       "correctAnswer": "Beginning -> characters/setting/initial situation; Middle -> action/conflict/tension; Ending -> resolution/theme; in deep water -> in serious trouble",
       "explanationAr": "بنية القصة القصيرة الثلاثية مأخوذة نصاً من ص 66 وتعبير in deep water من ص 64.",
+      "explanationEn": "These matches pair the three short-story stages defined on p. 66 with the Lesson 4 idiom 'in deep water' (p. 64, meaning in serious trouble).",
       "pageRef": 66,
       "sourceFlag": "guide-full"
     },
@@ -1155,8 +1203,12 @@
       "type": "short",
       "promptEn": "According to 'Into the Depth of the Ocean', why are coral reefs called 'the rainforests of the sea', and what challenge do baby sea turtles face after hatching?",
       "promptArHint": "ليه الشعاب المرجانية بتتسمى 'غابات البحر المطيرة'، وإيه التحدي اللي بيواجه السلاحف الصغيرة بعد الفقس؟",
-      "correctAnswer": "Coral reefs are called 'the rainforests of the sea' because they are rich ecosystems that support thousands of marine species. After hatching, baby sea turtles face a hard-to-survive journey from the beach to the sea, and many do not make it.",
+      "correctAnswer": "They are rich ecosystems supporting thousands of marine species. After hatching, baby sea turtles face a dangerous journey from the beach to the sea.",
+      "acceptedAnswers": [
+        "Coral reefs are called 'the rainforests of the sea' because they are rich ecosystems that support thousands of marine species. After hatching, baby sea turtles face a hard-to-survive journey from the beach to the sea, and many do not make it."
+      ],
       "explanationAr": "من تمرين a ص 64 ونص ص 63: الشعاب بتدعم آلاف الأنواع البحرية زي الغابات المطيرة، وصغار السلاحف بتواجه رحلة صعبة للنجاة في طريقها للبحر بعد الفقس.",
+      "explanationEn": "In Lesson 4 (pp. 63–64), coral reefs are called 'rainforests of the sea' for supporting thousands of marine species, while newly hatched sea turtles face a dangerous journey to the ocean.",
       "pageRef": 64,
       "sourceFlag": "guide-full"
     },
@@ -1167,8 +1219,12 @@
       "type": "short",
       "promptEn": "In the model short story 'The Song of the Sea Woman', what happens during the encounter in the middle, and what lesson does Elias learn at the end?",
       "promptArHint": "في قصة 'أغنية سيدة البحر' ص 67، إيه اللي حصل لـ Elias في المنتصف وإيه الدرس اللي اتعلمه في النهاية؟",
-      "correctAnswer": "During a sudden storm at sea, Elias follows a haunting singing voice and sees a glowing sea woman on a rock who whispers 'Go home. The sea is angry tonight,' so he sails back safely as the storm fades. At the end, he becomes a wise sailor who is always respectful of the ocean.",
+      "correctAnswer": "In a storm, a glowing sea woman warns Elias to go home, so he sails back safely. He learns to be a wise sailor who always respects the ocean.",
+      "acceptedAnswers": [
+        "During a sudden storm at sea, Elias follows a haunting singing voice and sees a glowing sea woman on a rock who whispers 'Go home. The sea is angry tonight,' so he sails back safely as the storm fades. At the end, he becomes a wise sailor who is always respectful of the ocean."
+      ],
       "explanationAr": "من نموذج القصة القصيرة ص 67: وسط العاصفة سمع صوت سيدة البحر وحذرته يرجع للبيت، فرجع بأمان وبقى بحار حكيم بيحترم البحر وقوته وأسراره.",
+      "explanationEn": "In the model story 'The Song of the Sea Woman' (p. 67), a glowing sea woman warns Elias during a storm to return home safely, teaching him to become a wise sailor who respects the ocean.",
       "pageRef": 67,
       "sourceFlag": "guide-full"
     }

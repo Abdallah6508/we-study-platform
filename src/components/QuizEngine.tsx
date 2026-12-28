@@ -60,6 +60,97 @@ function isArabicDominant(str: string): boolean {
   return ar > en;
 }
 
+function BilingualExplanationBox({
+  explanationEn,
+  explanationAr,
+  compact = false,
+}: {
+  explanationEn?: string;
+  explanationAr: string;
+  compact?: boolean;
+}) {
+  const hasEn = Boolean(explanationEn && explanationEn.trim());
+
+  if (compact) {
+    return (
+      <div className="mt-2 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-accent-soft)]/50 px-3 py-2.5 text-xs leading-6 text-[var(--text-secondary)]">
+        <p className="mb-1.5 font-bold text-[var(--text-primary)]">
+          {hasEn
+            ? "💡 ليه الإجابة كده؟ (الشرح من الكتاب — EN & عربي):"
+            : "💡 ليه الإجابة كده؟ (الشرح من الكتاب):"}
+        </p>
+        {hasEn ? (
+          <div className="space-y-2">
+            <div dir="ltr" className="flex items-start gap-2 text-left">
+              <span className="mt-0.5 shrink-0 rounded bg-[var(--accent)]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--accent)]">
+                EN
+              </span>
+              <p className="flex-1 text-[var(--text-primary)]">
+                <BidiText text={explanationEn!.trim()} dir="ltr" />
+              </p>
+            </div>
+            <div
+              dir="rtl"
+              className="flex items-start gap-2 border-t border-[var(--border-soft)]/70 pt-2 text-right"
+            >
+              <span className="mt-0.5 shrink-0 rounded border border-[var(--border-soft)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--text-secondary)]">
+                عربي
+              </span>
+              <p className="flex-1 text-[var(--text-secondary)]">
+                <BidiText text={explanationAr} dir="rtl" />
+              </p>
+            </div>
+          </div>
+        ) : (
+          <BidiText text={explanationAr} />
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-xl border border-[var(--accent)]/25 bg-[var(--bg-accent-soft)]/60 p-3.5 text-sm leading-7 text-[var(--text-primary)]">
+      <div className="flex items-start gap-2">
+        <Sparkles className="mt-1.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+        <div className="min-w-0 flex-1">
+          <p className="mb-1.5 text-xs font-bold text-[var(--accent)]">
+            {hasEn
+              ? "💡 ليه الإجابة كده؟ (الشرح من الكتاب — EN & عربي):"
+              : "💡 ليه الإجابة كده؟ (الشرح من الكتاب):"}
+          </p>
+          {hasEn ? (
+            <div className="space-y-2.5">
+              <div dir="ltr" className="flex items-start gap-2 text-left">
+                <span className="mt-1 shrink-0 rounded bg-[var(--accent)]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--accent)]">
+                  EN
+                </span>
+                <p className="flex-1 text-[13.5px] leading-6 text-[var(--text-primary)]">
+                  <BidiText text={explanationEn!.trim()} dir="ltr" />
+                </p>
+              </div>
+              <div
+                dir="rtl"
+                className="flex items-start gap-2 border-t border-[var(--accent)]/15 pt-2.5 text-right"
+              >
+                <span className="mt-1 shrink-0 rounded border border-[var(--border-soft)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--text-secondary)]">
+                  عربي
+                </span>
+                <p className="flex-1 text-[13.5px] leading-7 text-[var(--text-primary)]">
+                  <BidiText text={explanationAr} dir="rtl" />
+                </p>
+              </div>
+            </div>
+          ) : (
+            <p className="text-[13.5px] leading-7 text-[var(--text-primary)]">
+              <BidiText text={explanationAr} />
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function normalizeAnswer(str: string): string {
   return str
     .toLowerCase()
@@ -749,10 +840,17 @@ export function QuizEngine({
                     q.type === "mcq" && q.options
                       ? formatMcqCorrectDisplay(q)
                       : q.correctAnswer;
-                  const ansDir = detectParagraphDir(ansDisplay, rRtl ? "rtl" : "ltr");
+                  const ansDir =
+                    q.type === "short" && !rRtl
+                      ? "ltr"
+                      : detectParagraphDir(ansDisplay, rRtl ? "rtl" : "ltr");
                   return (
                     <p className="mt-2 text-xs text-[var(--success)]">
-                      <strong>الإجابة الصحيحة:</strong>{" "}
+                      <strong>
+                        {q.type === "short" && !rRtl
+                          ? "الإجابة الصحيحة المختصرة (English Only):"
+                          : "الإجابة الصحيحة:"}
+                      </strong>{" "}
                       <bdi
                         dir={ansDir}
                         className={`${ansDir === "rtl" ? "bidi-rtl" : "bidi-ltr"} font-semibold`}
@@ -762,12 +860,11 @@ export function QuizEngine({
                     </p>
                   );
                 })()}
-                <div className="mt-2 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-accent-soft)]/50 px-3 py-2 text-xs leading-6 text-[var(--text-secondary)]">
-                  <strong className="text-[var(--text-primary)]">
-                    💡 ليه الإجابة كده؟ (الشرح من الكتاب):{" "}
-                  </strong>
-                  <BidiText text={q.explanationAr} />
-                </div>
+                <BilingualExplanationBox
+                  explanationEn={q.explanationEn}
+                  explanationAr={q.explanationAr}
+                  compact
+                />
                 <div className="mt-2 flex flex-wrap items-center justify-end gap-3">
                   <button
                     type="button"
@@ -1116,7 +1213,12 @@ export function QuizEngine({
 
         {/* TYPE: SHORT ANSWER */}
         {currentQ.type === "short" && (
-          <div className="space-y-3">
+          <div className="space-y-2">
+            {!qRtl && (
+              <p className="text-xs font-medium text-[var(--text-muted)]">
+                <BidiText text="اكتب إجابة مختصرة وصحيحة بالإنجليزي بس (English Only) — التصحيح تلقائي حسب الكتاب." />
+              </p>
+            )}
             <textarea
               dir={qRtl ? "rtl" : "ltr"}
               rows={3}
@@ -1128,7 +1230,7 @@ export function QuizEngine({
               placeholder={
                 qRtl
                   ? "اكتب إجابتك بوضوح هنا وسيتم تصحيحها ذكياً مقارنة بالكتاب..."
-                  : "Write your answer in English — it will be graded automatically against the textbook..."
+                  : "Write a concise, accurate answer in English only..."
               }
               className={`w-full rounded-xl border border-[var(--border-soft)] bg-[var(--bg-page)] p-3.5 ${
                 qRtl ? "text-right" : "text-left"
@@ -1234,14 +1336,23 @@ export function QuizEngine({
                       )}
 
                     <div className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-surface)] p-3">
-                      <p className="mb-1 text-xs font-bold text-[var(--accent)]">
-                        الإجابة النموذجية من الكتاب / بنك الأسئلة:
-                      </p>
+                      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-xs font-bold text-[var(--accent)]">
+                          {qRtl
+                            ? "الإجابة النموذجية من الكتاب / بنك الأسئلة:"
+                            : "الإجابة الصحيحة المختصرة (English Only):"}
+                        </p>
+                        {!qRtl && (
+                          <span className="rounded bg-[var(--success-soft)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--success)]">
+                            EN • Concise
+                          </span>
+                        )}
+                      </div>
                       <p
                         dir={qRtl ? "rtl" : "ltr"}
                         className={`${
                           qRtl ? "text-right" : "text-left"
-                        } text-sm font-medium text-[var(--text-primary)]`}
+                        } text-sm font-medium leading-relaxed text-[var(--text-primary)]`}
                       >
                         <BidiText
                           text={currentQ.correctAnswer}
@@ -1300,19 +1411,10 @@ export function QuizEngine({
               );
             })()}
 
-            <div className="rounded-xl border border-[var(--accent)]/25 bg-[var(--bg-accent-soft)]/60 p-3.5 text-sm leading-7 text-[var(--text-primary)]">
-              <div className="flex items-start gap-2">
-                <Sparkles className="mt-1.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-                <div>
-                  <p className="mb-0.5 text-xs font-bold text-[var(--accent)]">
-                    💡 ليه الإجابة كده؟ (الشرح من الكتاب):
-                  </p>
-                  <p className="text-[13.5px] leading-7 text-[var(--text-primary)]">
-                    <BidiText text={currentQ.explanationAr} />
-                  </p>
-                </div>
-              </div>
-            </div>
+            <BilingualExplanationBox
+              explanationEn={currentQ.explanationEn}
+              explanationAr={currentQ.explanationAr}
+            />
 
             {currentQ.sourceFlag && (
               <div className="flex items-start gap-2 rounded-lg bg-[var(--warn-soft)] px-3 py-2 text-xs text-[var(--warn)]">

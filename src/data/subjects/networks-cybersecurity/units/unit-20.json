@@ -1211,6 +1211,7 @@
       "promptEn": "In IPsec, Tunnel Mode can be likened to an added layer of security compared to Transport Mode.",
       "correctAnswer": "True",
       "explanationAr": "صح! لأن Tunnel Mode بيشفّر الـ Original IP Header مع الـ Payload ويغلفهم بـ IP Header جديد (ص 37-38).",
+      "explanationEn": "True because IPsec Tunnel Mode encrypts both the payload and the original IP header and wraps them in a new IP header, adding an extra layer of security over Transport Mode (pp. 37-38).",
       "pageRef": 37
     },
     {
@@ -1222,6 +1223,7 @@
       "promptEn": "In IPsec Transport Mode, a new IP header is added to the packet being encrypted.",
       "correctAnswer": "False",
       "explanationAr": "غلط! الـ Transport Mode بيحتفظ بالـ Original IP Header ومبيضيفش Header جديد؛ إضافة New IP Header بتحصل في Tunnel Mode بس (ص 37).",
+      "explanationEn": "False: IPsec Transport Mode keeps the original IP header intact and encrypts only the payload; adding a new IP header happens only in Tunnel Mode (p. 37).",
       "pageRef": 37
     },
     {
@@ -1233,6 +1235,7 @@
       "promptEn": "Tunnel Mode in IPsec utilizes the original IP header for packet transportation",
       "correctAnswer": "False",
       "explanationAr": "غلط! Tunnel Mode بيخفي ويشفّر الـ Original IP Header وبيضيف New IP Header جديد لنقل الـ Packet بين الـ Gateways (ص 37).",
+      "explanationEn": "False: Tunnel Mode encrypts and hides the original IP header and adds a new IP header to transport the packet between VPN gateways (p. 37).",
       "pageRef": 37
     },
     {
@@ -1244,6 +1247,7 @@
       "promptEn": "In Tunnel Mode, IP addresses of the originating and destination hosts are used in the new IP header.",
       "correctAnswer": "False",
       "explanationAr": "غلط! الـ New IP Header في Tunnel Mode بيحتوي على عناوين الـ Gateways/Routers اللي بتدير النفق، مش عناوين الراسل والمستقبل الأصليين (ص 37).",
+      "explanationEn": "False: in Tunnel Mode, the new outer IP header uses the IP addresses of the VPN gateways or routers managing the tunnel, not the original source and destination hosts (p. 37).",
       "pageRef": 37
     },
     {
@@ -1255,6 +1259,7 @@
       "promptEn": "The primary difference between Transport Mode and Tunnel Mode in IPsec is the usage of encryption.",
       "correctAnswer": "False",
       "explanationAr": "غلط! الاتنين بيستخدموا التشفير؛ الفرق الأساسي هو إن Transport Mode يشفّر الـ Payload فقط، أما Tunnel Mode فيشفّر الـ Payload والـ Original IP Header ويضيف Header جديد (ص 37-38).",
+      "explanationEn": "False: both Transport Mode and Tunnel Mode use encryption; the real difference is that Transport Mode encrypts only the payload, while Tunnel Mode also encrypts the original IP header and adds a new one (pp. 37-38).",
       "pageRef": 38
     },
     {
@@ -1266,6 +1271,7 @@
       "promptEn": "Tunnelling in a VPN ensures that data packets are visible to anyone on the public network.",
       "correctAnswer": "False",
       "explanationAr": "غلط! العكس تماماً؛ الـ Tunnelling بيحمي ويخفي كل الترافيك ويخليه سري أثناء عبوره على الإنترنت (ص 33).",
+      "explanationEn": "False: VPN tunnelling hides and encrypts traffic inside a private tunnel so it stays confidential and unreadable on public networks like the Internet (p. 33).",
       "pageRef": 33
     },
     {
@@ -1283,6 +1289,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في Tunnel Mode بيتشفّر الـ Payload ومعاه الـ Original IP Header ويتحط IP Header جديد، فبيُعتبر طبقة أمان إضافية مقارنة بالـ Transport Mode (ص 37-38).",
+      "explanationEn": "Tunnel Mode encapsulates the packet by encrypting both the payload and the original IP header and adding a new IP header, providing an additional security layer compared to Transport Mode (pp. 37-38).",
       "pageRef": 37
     },
     {
@@ -1301,6 +1308,7 @@
       ],
       "correctAnswer": "A, D",
       "explanationAr": "الـ Remote Access VPN يربط الأجهزة الفردية (مثل موظف يعمل من المنزل) بشبكة الشركة بأمان عبر الإنترنت (D)، وغالباً يحتاج برنامج عميل VPN على جهاز المستخدم (A)؛ بينما ربط شبكتين كاملتين يخص Site-to-Site VPN.",
+      "explanationEn": "A remote access VPN securely connects individual hosts (such as remote employees) to a company network over the Internet (D) and often requires VPN client software on hosts (A), unlike a site-to-site VPN (p. 33).",
       "pageRef": 33
     },
     {
@@ -1318,6 +1326,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "بنستخدم Access Control List (Access list / ACL) في الخطوة التالتة لتحديد الـ Interesting Traffic اللي لازم يتشفّر ويعدي في نفق الـ IPsec (ص 51).",
+      "explanationEn": "In step 3 of IPsec configuration, an access control list (ACL) is used to identify the interesting traffic that must be encrypted and sent through the IPsec tunnel (p. 51).",
       "pageRef": 51
     },
     {
@@ -1335,6 +1344,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بروتوكول IPsec هو المسؤول عن تشفير ونقل بيانات المستخدمين عبر نفق الـ Site-to-Site VPN، بينما IKEv1/IKEv2 لتبادل المفاتيح وإنشاء الـ SA (ص 35-40).",
+      "explanationEn": "IPsec encrypts and transports user data across a site-to-site VPN tunnel, whereas IKEv1/IKEv2 negotiate keys and establish security associations (pp. 35-40).",
       "pageRef": 35
     },
     {
@@ -1352,6 +1362,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الـ VPN بيحمي البيانات عن طريق تشفيرها داخل نفق آمن (Encrypting data in the tunnel) فمحدش يقدر يقرأها (ص 33 و 35).",
+      "explanationEn": "A VPN protects data from ISPs and hackers by encrypting packets inside a secure tunnel so third parties cannot read the transmitted traffic (pp. 33, 35).",
       "pageRef": 33
     },
     {
@@ -1369,6 +1380,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في الـ Commercial VPN، الـ ISP يعرف بس إنك متصل بسيرفر الـ VPN، لكن الـ VPN Server هو اللي بيمر من خلاله نشاطك الأونلاين (ص 35).",
+      "explanationEn": "With a commercial VPN, your ISP only sees the connection to the VPN server, while your online traffic passes through the VPN server itself (p. 35).",
       "pageRef": 35
     },
     {
@@ -1383,6 +1395,7 @@
         "ipsec"
       ],
       "explanationAr": "بروتوكول `IPsec` هو المسؤول عن نقل بيانات المستخدمين بشكل مشفر وآمن داخل نفق Site-to-Site VPN.",
+      "explanationEn": "IPsec is the protocol responsible for securely encrypting and transporting user data through a site-to-site VPN tunnel (p. 39).",
       "pageRef": 39
     },
     {
@@ -1399,6 +1412,7 @@
         "AH"
       ],
       "explanationAr": "بروتوكول `Authentication Header (AH)` يتحقق من مصدر الحزم وسلامتها من التلاعب، لكنه لا يوفر تشفيراً للبيانات.",
+      "explanationEn": "Authentication Header (AH) verifies packet origin and data integrity against tampering, though it does not encrypt the payload (p. 42).",
       "pageRef": 42
     },
     {
@@ -1413,6 +1427,7 @@
         "packet headers and trailers, decryption"
       ],
       "explanationAr": "مراحل اتصال IPsec بالترتيب: تبادل المفاتيح (Key Exchange)، إضافة ترويسات وذيول الحزم (`packet headers and trailers`)، المصادقة، التشفير، النقل، ثم فك التشفير (`decryption`).",
+      "explanationEn": "An IPsec connection follows six sequential steps: key exchange, adding packet headers and trailers, authentication, encryption, transmission, and decryption (p. 38).",
       "pageRef": 38
     },
     {
@@ -1424,6 +1439,7 @@
       "promptEn": "What is the main purpose of a VPN when using a public network?",
       "correctAnswer": "To protect data by encrypting communication and creating a secure tunnel.",
       "explanationAr": "الهدف الرئيسي من الـ VPN على الشبكات العامة هو حماية البيانات عبر تشفير الاتصال وإنشاء نفق آمن (Secure Tunnel) يمنع التنصت.",
+      "explanationEn": "Over public networks like the Internet, a VPN safeguards sensitive traffic by encrypting packets and routing them through a secure tunnel to block eavesdropping (p. 35).",
       "pageRef": 35
     },
     {
@@ -1435,6 +1451,7 @@
       "promptEn": "What is the purpose of key exchange in an IPsec connection?",
       "correctAnswer": "To securely establish the keys needed for encryption and decryption.",
       "explanationAr": "عملية تبادل المفاتيح (Key Exchange) تهدف للاتفاق الآمن بين الطرفين على المفاتيح السرية اللازمة للتشفير وفك التشفير قبل بدء نقل البيانات.",
+      "explanationEn": "Key exchange is the first step of IPsec, allowing both communicating peers to securely agree on shared secret keys before encrypting and decrypting data (p. 38).",
       "pageRef": 38
     },
     {
@@ -1444,8 +1461,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Explain the importance of site-to-site VPNs for multinational companies and how they facilitate secure communication between different locations.",
-      "correctAnswer": "Essential for secure inter-office communication across distances.",
+      "correctAnswer": "Connects remote branches securely via encrypted VPN gateway tunnels over the Internet for safe resource sharing.",
+      "acceptedAnswers": [
+        "Essential for secure inter-office communication across distances."
+      ],
       "explanationAr": "الـ Site-to-Site VPN ضرورية جداً للتواصل الآمن ومشاركة الموارد بين فروع الشركات البعيدة عبر الإنترنت (زي مثال شركة EgyptAir في الكتاب) بدل مد كابلات خاصة (ص 33-34).",
+      "explanationEn": "Site-to-site VPNs link distant company branches (such as EgyptAir offices) through VPN gateways over the Internet, avoiding dedicated private cables while keeping data confidential (pp. 33-34).",
       "pageRef": 34
     },
     {
@@ -1455,8 +1476,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "How does a commercial VPN ensure online privacy and security for individual users?",
-      "correctAnswer": "Encrypts user data, hiding their online activities",
+      "correctAnswer": "Uses an encrypted VPN tunnel to hide user data and online activities from ISPs and hackers.",
+      "acceptedAnswers": [
+        "Encrypts user data, hiding their online activities"
+      ],
       "explanationAr": "بيعمل نفق مشفّر بين جهاز المستخدم وسيرفر الـ VPN فيشفّر البيانات ويخفي نشاط المستخدم الأونلاين عن الـ ISP والهاكرز (ص 35).",
+      "explanationEn": "A commercial VPN establishes an encrypted tunnel between the user's device and a VPN server, masking browsing traffic from the ISP and potential attackers (p. 35).",
       "pageRef": 35
     },
     {
@@ -1466,8 +1491,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Why are encryption and authentication important in VPN communication, and how do they improve VPN security?",
-      "correctAnswer": "Encryption protects data from unauthorized access, while authentication verifies trusted users or devices and helps prevent unauthorized communication.",
+      "correctAnswer": "Encryption keeps data unreadable to outsiders; authentication verifies trusted devices and blocks unauthorized access.",
+      "acceptedAnswers": [
+        "Encryption protects data from unauthorized access, while authentication verifies trusted users or devices and helps prevent unauthorized communication."
+      ],
       "explanationAr": "التشفير يمنع أي طرف غير مصرح له من قراءة البيانات، بينما المصادقة تتحقق من هوية المستخدمين والأجهزة الموثوقة لمنع الدخول غير المصرح به.",
+      "explanationEn": "Encryption ensures confidentiality so intercepted packets cannot be read, while authentication confirms peer identity so only trusted users or devices communicate (p. 40).",
       "pageRef": 40
     },
     {
@@ -1477,8 +1506,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "What is a Man-in-the-Middle (MITM) attack, and how can VPN authentication help prevent it?",
-      "correctAnswer": "It is an attack where someone tries to intercept communication; authentication helps verify the identity of the communicating parties",
+      "correctAnswer": "An attacker intercepts traffic between two peers; VPN authentication prevents it by verifying identities.",
+      "acceptedAnswers": [
+        "It is an attack where someone tries to intercept communication; authentication helps verify the identity of the communicating parties"
+      ],
       "explanationAr": "هجوم Man-in-the-Middle هو اعتراض شخص للاتصال بين طرفين للتجسس أو التعديل؛ وتمنعه المصادقة في الـ VPN عبر التحقق الصارم من هوية كل طرف.",
+      "explanationEn": "In a Man-in-the-Middle attack, an intruder secretly intercepts or alters traffic between peers; strict VPN authentication stops impersonation by verifying both endpoints (p. 40).",
       "pageRef": 40
     },
     {
@@ -1488,8 +1521,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Compare and contrast the functionalities and use cases of site-to-site VPNs and client- to-site VPNs",
-      "correctAnswer": "Site-to-site for office networks, client-to-site for individual remote access.",
+      "correctAnswer": "Site-to-site links office networks via gateways; client-to-site links individual remote users to a company network.",
+      "acceptedAnswers": [
+        "Site-to-site for office networks, client-to-site for individual remote access."
+      ],
       "explanationAr": "الـ Site-to-Site بيربط شبكات فروع ومكاتب الشركة ببعضها عبر Gateways، أما الـ Client-to-Site فبيربط جهاز فردي لموظف عن بُعد بشبكة الشركة الخاصة (ص 33-34).",
+      "explanationEn": "Site-to-site VPNs link whole branch networks through gateways, whereas client-to-site (remote access) VPNs connect individual remote hosts to a corporate network (pp. 33-34).",
       "pageRef": 33
     },
     {
@@ -1499,8 +1536,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "What is the difference between AH and ESP?",
-      "correctAnswer": "AH provides authentication and integrity, while ESP provides encryption and can also provide authentication and integrity.",
+      "correctAnswer": "AH provides authentication and integrity only; ESP provides encryption plus authentication and integrity.",
+      "acceptedAnswers": [
+        "AH provides authentication and integrity, while ESP provides encryption and can also provide authentication and integrity."
+      ],
       "explanationAr": "بروتوكول AH يوفر المصادقة وسلامة البيانات فقط بدون تشفير، أما ESP فيوفر التشفير (السرية) ويمكنه أيضاً توفير المصادقة وسلامة البيانات.",
+      "explanationEn": "Both protocols belong to IPsec, but AH only verifies packet origin and integrity, whereas ESP adds payload confidentiality through encryption alongside optional authentication and integrity (p. 40).",
       "pageRef": 40
     },
     {
@@ -1512,6 +1553,7 @@
       "promptEn": "IPsec is a suite of protocols and services that offer security for IP networks.",
       "correctAnswer": "True",
       "explanationAr": "صح! IPsec هو مجموعة أدوات وبروتوكولات (مثل AH و ESP و SA) بتوفّر الأمان لشبكات الـ IP (ص 36 و 40).",
+      "explanationEn": "True: IPsec is a suite of protocols and services (including AH, ESP, and security associations) designed to secure IP network communications (pp. 36, 40).",
       "pageRef": 36
     },
     {
@@ -1523,6 +1565,7 @@
       "promptEn": "IPsec, SSL, GRE, PPTP, and L2TP are common VPN protocols.",
       "correctAnswer": "True",
       "explanationAr": "صح! دي بالظبط البروتوكولات الخمسة الشائعة للـ VPN اللي الكتاب شرحها في الدرس التالت (ص 35-36).",
+      "explanationEn": "True: IPsec, SSL, GRE, PPTP, and L2TP are the five common VPN protocols covered in Lesson 3 (pp. 35-36).",
       "pageRef": 35
     },
     {
@@ -1534,6 +1577,7 @@
       "promptEn": "The configuration and networking deployment of IPsec VPN are less complex compared to other VPN technologies.",
       "correctAnswer": "False",
       "explanationAr": "غلط! إعداد IPsec VPN بيتطلب خطوات متعددة ودقيقة (رخصة securityk9، IKE Phase 1، Phase 2 Transform-set، ACL، Crypto Map، وتطبيقها على الطرفين) فمش أقل تعقيداً.",
+      "explanationEn": "False: IPsec VPN deployment is relatively complex, requiring multiple coordinated steps on both routers (securityk9 license, IKE Phase 1, Phase 2 transform set, ACL, and crypto map) (p. 45).",
       "pageRef": 45
     },
     {
@@ -1545,6 +1589,7 @@
       "promptEn": "Compared to other VPN technologies, IPsec VPN is less secure because it doesn't encrypt data for transmission in IPsec tunnels.",
       "correctAnswer": "False",
       "explanationAr": "غلط! IPsec من أقوى تقنيات الـ VPN أماناً وبيشفّر البيانات ويصادقها داخل الأنفاق باستخدام ESP و AH (ص 35-40).",
+      "explanationEn": "False: IPsec is one of the strongest VPN technologies and actively encrypts and authenticates tunnelled traffic using protocols like ESP and AH (pp. 35-40).",
       "pageRef": 35
     },
     {
@@ -1556,6 +1601,7 @@
       "promptEn": "IPsec VPN protects communication between hosts, network security gateways, and routers by encrypting and authenticating data packets.",
       "correctAnswer": "True",
       "explanationAr": "صح! IPsec بيحمي الاتصال بتشفير ومصادقة حزم البيانات سواء بين أجهزة مباشرة (Transport Mode) أو بين راوترات و Gateways (Tunnel Mode) (ص 35-37).",
+      "explanationEn": "True: IPsec encrypts and authenticates IP packets for host-to-host links (Transport Mode) as well as gateway-to-gateway or router links (Tunnel Mode) (pp. 35-37).",
       "pageRef": 35
     },
     {
@@ -1567,6 +1613,7 @@
       "promptEn": "GRE tunnels can encapsulate multicast packets to allow OSPF routing over IPsec.",
       "correctAnswer": "True",
       "explanationAr": "صح! لأن IPsec بيدعم Unicast بس، بنستخدم GRE عشان يغلف الـ Multicast Packets بتاعة OSPF وبعدين نأمّن نفق الـ GRE بالـ IPsec (ص 56-59).",
+      "explanationEn": "True: because IPsec supports unicast traffic only, GRE encapsulates multicast packets (such as OSPF updates) so they can then be secured over IPsec (pp. 56-59).",
       "pageRef": 56
     },
     {
@@ -1584,6 +1631,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "IPsec (Internet Protocol Security) بيشتغل في طبقة الشبكة Network Layer (IP Layer) لحماية حزم الـ IP (ص 36).",
+      "explanationEn": "IPsec (Internet Protocol Security) operates at the Network layer (IP layer) to encrypt and authenticate IP packets directly (p. 36).",
       "pageRef": 36
     },
     {
@@ -1601,6 +1649,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الغرض الأساسي للـ VPN هو تشفير البيانات وضمان تواصل خاص وآمن عبر شبكة عامة زي الإنترنت (ص 33).",
+      "explanationEn": "A VPN's core purpose is to encrypt data and maintain private, secure communication across public networks like the Internet (p. 33).",
       "pageRef": 33
     },
     {
@@ -1618,6 +1667,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "بروتوكول IPsec في Tunnel Mode بيشفّر الـ Payload وكمان الـ Original IP Header ويضيف Header جديد (ص 37-38).",
+      "explanationEn": "IPsec in Tunnel Mode encrypts both the packet payload and the original IP header, then adds a new outer IP header for routing (pp. 37-38).",
       "pageRef": 37
     },
     {
@@ -1635,6 +1685,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الخطوة الأولى (IKE Phase 1) هي إعداد الـ ISAKMP Policy (التشفير والـ Hash والمصادقة و Diffie-Hellman) والـ Pre-shared Key (ص 48).",
+      "explanationEn": "Step 1 (IKE Phase 1) configures the ISAKMP policy (encryption, hash, authentication, Diffie-Hellman group) and pre-shared key so peers can negotiate securely (p. 48).",
       "pageRef": 48
     },
     {
@@ -1652,6 +1703,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الأمر show crypto ipsec sa بيعرض تفاصيل وحالة الـ IPsec Security Associations (ص 55 و 76).",
+      "explanationEn": "The Cisco command `show crypto ipsec sa` displays the status and details of active IPsec security associations (pp. 55, 76).",
       "pageRef": 55
     },
     {
@@ -1669,6 +1721,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الـ Transform-set بيتعمل في الخطوة التانية (IKE Phase 2)، مش في IKE Phase 1 (اللي فيها Encryption و Hash و Authentication Pre-share و Diffie-Hellman Group) (ص 48-50).",
+      "explanationEn": "Selecting the transform set belongs to IKE Phase 2, not IKE Phase 1 (which defines encryption, hash, pre-shared key authentication, and Diffie-Hellman group) (pp. 48-50).",
       "pageRef": 50
     },
     {
@@ -1683,6 +1736,7 @@
         "hashing"
       ],
       "explanationAr": "خوارزمية SHA هي خوارزمية تجزئة (`hashing`) تُستخدم لضمان سلامة البيانات (Integrity) والتأكد من عدم تعديلها أثناء النقل.",
+      "explanationEn": "SHA (Secure Hash Algorithm) is a hashing algorithm used in IPsec to ensure data integrity by detecting any unauthorized modification in transit (p. 48).",
       "pageRef": 48
     },
     {
@@ -1697,6 +1751,7 @@
         "ospf"
       ],
       "explanationAr": "تقنية GRE over IPsec تسمح لبروتوكولات التوجيه التي تعتمد على الـ Multicast مثل `OSPF` بالعمل بشكل آمن عبر نفق IPsec.",
+      "explanationEn": "GRE over IPsec encapsulates multicast routing traffic so dynamic protocols like OSPF can exchange updates securely across an IPsec tunnel (p. 44).",
       "pageRef": 44
     },
     {
@@ -1711,6 +1766,7 @@
         "crypto"
       ],
       "explanationAr": "خريطة التشفير (`Crypto Map`) هي التي تجمع كل عناصر الـ VPN معاً: سياسة ISAKMP، مجموعة التحويل (Transform Set)، وقائمة الترافيك المهم (Interesting Traffic).",
+      "explanationEn": "A Crypto Map binds the peer/ISAKMP parameters, the Phase 2 transform set, and the interesting-traffic ACL together before applying them to an interface (p. 40).",
       "pageRef": 40
     },
     {
@@ -1725,6 +1781,7 @@
         "unauthorized"
       ],
       "explanationAr": "الهدف الأساسي من التشفير هو منع المستخدمين غير المصرح لهم (`unauthorized`) من قراءة البيانات حتى لو اعترضوا الحزم.",
+      "explanationEn": "Encryption transforms plaintext into ciphertext specifically to prevent unauthorized users from reading intercepted packets (p. 35).",
       "pageRef": 35
     },
     {
@@ -1739,6 +1796,7 @@
         "gateways"
       ],
       "explanationAr": "في Site-to-Site VPN تقوم بوابات الـ VPN (`gateways`) في كل فرع بالربط الآمن والمشفر بين مواقع الشركة المختلفة.",
+      "explanationEn": "In a Site-to-Site VPN, dedicated VPN gateways at each branch establish and manage the encrypted tunnel connecting company sites (p. 33).",
       "pageRef": 33
     },
     {
@@ -1750,6 +1808,7 @@
       "promptEn": "What is the role of encryption in a VPN?",
       "correctAnswer": "Encryption makes data private and unreadable to unauthorized users.",
       "explanationAr": "التشفير بيحوّل البيانات لصيغة آمنة وغير مفهومة عشان تفضل خاصة ومحدش غير المصرح ليهم يقدر يقرأها أثناء انتقالها على الإنترنت (ص 33 و 39).",
+      "explanationEn": "Encryption scrambles data into an unreadable format so private communications remain confidential while crossing public networks like the Internet (pp. 33, 39).",
       "pageRef": 33
     },
     {
@@ -1759,8 +1818,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "What is the security purpose of a Crypto Map?",
-      "correctAnswer": "It combines the VPN security settings and applies them to the traffic that needs protection.",
+      "correctAnswer": "Combines VPN security settings and applies them to protected traffic.",
+      "acceptedAnswers": [
+        "It combines the VPN security settings and applies them to the traffic that needs protection."
+      ],
       "explanationAr": "وظيفة Crypto Map الأمنية هي تجميع إعدادات حماية الـ VPN وتطبيقها على الترافيك المحدد الذي يحتاج إلى تشفير عبر المنفذ الخارجي.",
+      "explanationEn": "The Crypto Map ties together the IPsec policy parameters and interesting-traffic ACL and applies that protection to traffic leaving the router interface (p. 51).",
       "pageRef": 51
     },
     {
@@ -1770,8 +1833,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Explain why UDP is often preferred over TCP in IPsec VPNs.",
-      "correctAnswer": "UDP is faster and can pass through firewalls more easily compared to TCP, which prioritizes stable connections.",
+      "correctAnswer": "UDP is faster and traverses firewalls more easily than TCP, which prioritizes stable connections.",
+      "acceptedAnswers": [
+        "UDP is faster and can pass through firewalls more easily compared to TCP, which prioritizes stable connections."
+      ],
       "explanationAr": "رغم إن TCP بيعمل اتصال مستقر، إلا إن IPsec بيفضّل UDP لأنه أسرع وبيقدر يعدّي من خلال الـ Firewalls بسهولة أكبر (ص 39).",
+      "explanationEn": "Although TCP emphasizes connection reliability, IPsec prefers UDP because it adds less overhead for faster delivery and passes through firewalls more readily (p. 39).",
       "pageRef": 39
     },
     {
@@ -1781,8 +1848,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Why is an ISAKMP policy important for establishing a secure VPN connection?",
-      "correctAnswer": "It allows the devices to agree on encryption, hashing, authentication, and Diffie-Hellman parameters for secure key exchange.",
+      "correctAnswer": "Negotiates encryption, hashing, authentication, and Diffie-Hellman parameters for secure key exchange.",
+      "acceptedAnswers": [
+        "It allows the devices to agree on encryption, hashing, authentication, and Diffie-Hellman parameters for secure key exchange."
+      ],
       "explanationAr": "سياسة ISAKMP (المرحلة الأولى من IKE) ضرورية لأنها تجعل الجهازين يتفقان على خوارزميات التشفير والتجزئة والمصادقة ومجموعة Diffie-Hellman لتبادل المفاتيح بأمان.",
+      "explanationEn": "In IKE Phase 1, the ISAKMP policy lets both VPN peers agree on encryption, hash, authentication method, and Diffie-Hellman group to exchange keys safely (p. 48).",
       "pageRef": 48
     },
     {
@@ -1794,6 +1865,7 @@
       "promptEn": "How does GRE over IPsec protect multicast traffic?",
       "correctAnswer": "GRE encapsulates the multicast traffic, and IPsec then encrypts and authenticates it.",
       "explanationAr": "بروتوكول IPsec وحده لا يدعم الـ Multicast، لذلك يقوم GRE أولاً بتغليف ترافيك الـ Multicast داخل حزم Unicast، ثم يقوم IPsec بتشفيرها ومصادقتها.",
+      "explanationEn": "Since IPsec handles unicast traffic only, GRE first wraps multicast packets inside unicast IP packets, and IPsec then encrypts and authenticates the GRE traffic (p. 35).",
       "pageRef": 35
     },
     {
@@ -1805,6 +1877,7 @@
       "promptEn": "Why is GRE over IPsec useful when using OSPF between different sites?",
       "correctAnswer": "GRE can carry OSPF multicast traffic, while IPsec provides security for that traffic.",
       "explanationAr": "بروتوكول OSPF يعتمد على رسائل Multicast لتبادل التحديثات، لذا يحمل GRE هذه الرسائل بينما يتولى IPsec تشفيرها وتأمينها بين الفروع.",
+      "explanationEn": "OSPF relies on multicast packets that plain IPsec cannot forward; pairing GRE with IPsec lets GRE transport OSPF multicast updates while IPsec secures them (p. 56).",
       "pageRef": 56
     },
     {
@@ -1816,6 +1889,7 @@
       "promptEn": "Why is a hashing algorithm used in VPN configuration?",
       "correctAnswer": "To provide integrity and help detect whether information has been modified.",
       "explanationAr": "تُستخدم خوارزميات الـ Hashing (مثل SHA) في إعدادات VPN للتحقق من سلامة البيانات (Integrity) واكتشاف أي تعديل يطرأ عليها.",
+      "explanationEn": "Hashing algorithms like SHA generate a digest for transmitted packets so the receiver can verify data integrity and spot any tampering (p. 40).",
       "pageRef": 40
     },
     {
@@ -1825,8 +1899,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "What is the difference between GRE and IPsec in terms of security.",
-      "correctAnswer": "GRE provides encapsulation but no encryption or authentication, while IPsec provides encryption and authentication.",
+      "correctAnswer": "GRE encapsulates packets without encryption or authentication; IPsec provides both.",
+      "acceptedAnswers": [
+        "GRE provides encapsulation but no encryption or authentication, while IPsec provides encryption and authentication."
+      ],
       "explanationAr": "بروتوكول GRE يوفر تغليفاً (Encapsulation) للنقل فقط بدون أي تشفير أو مصادقة، بينما يوفر IPsec التشفير والمصادقة الكاملة للبيانات.",
+      "explanationEn": "GRE only encapsulates packets for tunnelling without any built-in security, whereas IPsec provides full confidentiality and origin verification via encryption and authentication (p. 35).",
       "pageRef": 35
     },
     {
@@ -1838,6 +1916,7 @@
       "promptEn": "NAT allows multiple devices to communicate with the internet using a single public IP address.",
       "correctAnswer": "True",
       "explanationAr": "صح! الـ NAT (خاصة PAT) بيخلي كل أجهزة الشبكة الخاصة تدخل الإنترنت باستخدام Public IP address واحد (ص 7).",
+      "explanationEn": "True: NAT (especially PAT) lets multiple internal devices with private IPs share a single public IP address to reach the Internet (p. 7).",
       "pageRef": 7
     },
     {
@@ -1849,6 +1928,7 @@
       "promptEn": "NAT Overload (PAT) translates both IP addresses and port numbers for differentiating multiple TCP or UDP flows from different hosts into a single host.",
       "correctAnswer": "True",
       "explanationAr": "صح! الـ PAT بيترجم الـ IP address وكمان رقم الـ TCP/UDP Port عشان يفرّق بين اتصالات الأجهزة المختلفة على نفس الـ Public IP (ص 26-27).",
+      "explanationEn": "True: NAT Overload (PAT) translates both IP addresses and TCP/UDP port numbers so multiple internal hosts can share one public IP simultaneously (pp. 26-27).",
       "pageRef": 26
     },
     {
@@ -1860,6 +1940,7 @@
       "promptEn": "NAT primarily conserves private IPv4 addresses.",
       "correctAnswer": "False",
       "explanationAr": "غلط! الوظيفة الأساسية للـ NAT هي الحفاظ على عناوين الـ Public IPv4 (مش الـ Private!) (ص 7).",
+      "explanationEn": "False: NAT's primary purpose is to conserve public IPv4 addresses—not private ones—by allowing private networks to reuse private ranges internally (p. 7).",
       "pageRef": 7
     },
     {
@@ -1871,6 +1952,7 @@
       "promptEn": "Dynamic NAT uses ACLs to identify which inside local IP addresses should be translated and defines a pool of public IP addresses to allocate.",
       "correctAnswer": "True",
       "explanationAr": "صح! Dynamic NAT بيعتمد على ACL لتحديد العناوين الداخلية و NAT Pool لتوزيع العناوين العامة (ص 21-22).",
+      "explanationEn": "True: Dynamic NAT uses an ACL to match inside local IP addresses eligible for translation and allocates public IPs automatically from a configured NAT pool (pp. 21-22).",
       "pageRef": 21
     },
     {
@@ -1882,6 +1964,7 @@
       "promptEn": "Inside local address refers to the address of the destination device from the inside network.",
       "correctAnswer": "False",
       "explanationAr": "غلط! Inside Local Address هو عنوان الجهاز المصدر (الخاص) جوه الشبكة الداخلية، مش الوجهة (Destination) (ص 10).",
+      "explanationEn": "False: an inside local address is the private IP address of the source host as seen from inside the network, not the destination device's address (p. 10).",
       "pageRef": 10
     },
     {
@@ -1893,6 +1976,7 @@
       "promptEn": "PAT allows over 65,000 concurrent flows with a single inside global IP address.",
       "correctAnswer": "True",
       "explanationAr": "صح! لأن في أكتر من 65,000 بورت متاح، فالـ PAT يقدر يشغّل أكتر من 65,000 اتصال متزامن بعنوان Public IP واحد (ص 27).",
+      "explanationEn": "True: by leveraging over 65,000 available TCP/UDP port numbers, PAT can sustain over 65,000 concurrent sessions using one inside global IP address (p. 27).",
       "pageRef": 27
     },
     {
@@ -1904,6 +1988,7 @@
       "promptEn": "Dynamic NAT uses ACLs to identify which inside local IP addresses need translation.",
       "correctAnswer": "True",
       "explanationAr": "صح — في Dynamic NAT نستخدم Access Control List (ACL) لتحديد عناوين الـ Inside Local الخاصة المسموح بترجمتها.",
+      "explanationEn": "True: Dynamic NAT relies on an access control list (ACL) to specify which private inside local addresses are permitted for translation (p. 8).",
       "pageRef": 8
     },
     {
@@ -1915,6 +2000,7 @@
       "promptEn": "Static NAT creates a one-to-many mapping between private and public IP addresses.",
       "correctAnswer": "False",
       "explanationAr": "غلط! Static NAT بيعمل ربط دائم One-to-One (عنوان Private واحد لـ Public واحد)، مش One-to-Many (ص 9-10).",
+      "explanationEn": "False: Static NAT creates a permanent one-to-one mapping between a single private IP and a single public IP, not a one-to-many mapping (pp. 9-10).",
       "pageRef": 10
     },
     {
@@ -1926,6 +2012,7 @@
       "promptEn": "Troubleshooting NAT issues may involve verifying the correct designation of inside and outside interfaces.",
       "correctAnswer": "True",
       "explanationAr": "صح! الـ NAT مبيشتغلش أوتوماتيك على الواجهات، فلازم تتأكد إن ip nat inside و ip nat outside متظبطين صح على الواجهات (ص 11 و 14).",
+      "explanationEn": "True: NAT does not activate automatically on router interfaces, so verifying `ip nat inside` and `ip nat outside` designations is a key troubleshooting step (pp. 11, 14).",
       "pageRef": 11
     },
     {
@@ -1937,6 +2024,7 @@
       "promptEn": "Static NAT configuration requires the use of access control lists (ACLs).",
       "correctAnswer": "False",
       "explanationAr": "غلط! Static NAT بيستخدم ربط يدوي مباشر (ip nat inside source static) ومبيحتاجش ACLs؛ اللي بيحتاج ACLs هو Dynamic NAT و PAT (ص 11 و 21).",
+      "explanationEn": "False: Static NAT maps addresses manually with `ip nat inside source static` and needs no ACL; ACLs are required for Dynamic NAT and PAT (pp. 11, 21).",
       "pageRef": 11
     },
     {
@@ -1948,6 +2036,7 @@
       "promptEn": "Dynamic NAT configuration does not require identifying interfaces as inside or outside.",
       "correctAnswer": "False",
       "explanationAr": "غلط! زي Static NAT و PAT، لازم في Dynamic NAT تحدد الواجهات بـ ip nat inside و ip nat outside (ص 21-22).",
+      "explanationEn": "False: just like Static NAT and PAT, Dynamic NAT requires configuring `ip nat inside` and `ip nat outside` on the corresponding router interfaces (pp. 21-22).",
       "pageRef": 21
     },
     {
@@ -1959,6 +2048,7 @@
       "promptEn": "PAT requires an overload keyword to support multiple inside local IP addresses with a few public IP addresses.",
       "correctAnswer": "True",
       "explanationAr": "صح! كلمة overload في آخر أمر ip nat inside source list هي اللي بتفعل الـ PAT وتسمح بمشاركة العناوين العامة عن طريق البورتات (ص 28).",
+      "explanationEn": "True: appending the `overload` keyword to `ip nat inside source list` enables PAT so many inside local hosts can share one or a few public IPs via ports (p. 28).",
       "pageRef": 28
     },
     {
@@ -1970,6 +2060,7 @@
       "promptEn": "Inside local addresses are typically globally routable IPv4 addresses.",
       "correctAnswer": "False",
       "explanationAr": "غلط! الـ Inside Local Addresses هي عناوين خاصة (Private IPv4 زي 192.168.1.3) غير قابلة للتوجيه على الإنترنت (ص 10 و 14).",
+      "explanationEn": "False: inside local addresses are private IPv4 addresses (such as 192.168.1.3) used within an internal network and are not globally routable on the Internet (pp. 10, 14).",
       "pageRef": 10
     },
     {
@@ -1981,6 +2072,7 @@
       "promptEn": "Static NAT requires each inside local IP address to have a one-to- one mapping with the public IP address.",
       "correctAnswer": "True",
       "explanationAr": "صح! Static NAT بيربط كل Inside Local IP بعنوان Public IP واحد بشكل دائم وثابت (ص 9-10).",
+      "explanationEn": "True: Static NAT assigns each translated inside local IP a fixed, permanent one-to-one mapping to a public IP address (pp. 9-10).",
       "pageRef": 10
     },
     {
@@ -1992,6 +2084,7 @@
       "promptEn": "Outside local address is the address of the destination as seen from the outside network.",
       "correctAnswer": "False",
       "explanationAr": "غلط! عنوان الوجهة كما يُرى من الشبكة الخارجية (الإنترنت) اسمه Outside Global Address، أما Outside Local Address فهو عنوان الوجهة كما يُرى من الشبكة الداخلية (ص 16).",
+      "explanationEn": "False: the destination address as seen from the outside network is the outside global address; the outside local address is how the destination appears from inside (p. 16).",
       "pageRef": 16
     },
     {
@@ -2003,6 +2096,7 @@
       "promptEn": "Dynamic NAT requires a one-to-one mapping between inside local and inside global addresses.",
       "correctAnswer": "False",
       "explanationAr": "صح حسب كتاب الطالب (ص 20 و 28)! الـ Dynamic NAT بيعمل ربط One-to-One بين Inside Local IP و Inside Global IP زي Static NAT بالظبط، لكن الفرق إنه مؤقت وأوتوماتيك من الـ Pool مش دائم.",
+      "explanationEn": "Per the textbook (pp. 20, 28), Dynamic NAT does create a one-to-one mapping between inside local and inside global IPs, but unlike Static NAT it is temporary and dynamically allocated from a pool.",
       "pageRef": 20
     },
     {
@@ -2020,6 +2114,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الأمر show ip nat statistics بيعرض إحصائيات الـ NAT بما فيها عدد الترجمات النشطة وعداد الـ Hits اللي بيزيد مع كل Packet تترجم (ص 16).",
+      "explanationEn": "The `show ip nat statistics` command displays NAT counters, including active translations and the hits counter that increments with every translated packet (p. 16).",
       "pageRef": 16
     },
     {
@@ -2037,6 +2132,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "الـ Static NAT بيترجم عنوان داخلي واحد لعنوان عام واحد بشكل دائم (One-to-One) (ص 8-10).",
+      "explanationEn": "Static NAT permanently maps one private inside address to one public outside address in a fixed one-to-one relationship (pp. 8-10).",
       "pageRef": 8
     },
     {
@@ -2057,6 +2153,7 @@
       ],
       "correctAnswer": "A, E",
       "explanationAr": "من أبرز فوائد الـ NAT: يعزز الأمان بإخفاء الشبكة الخاصة وعدم الإعلان عنها خارجياً (A)، ويلغي الحاجة لإعادة عنونة الأجهزة الداخلية عند تغيير مزود الخدمة (E).",
+      "explanationEn": "NAT strengthens security by hiding internal private networks from external routing tables (A) and avoids re-addressing internal hosts when external addressing changes (E) (p. 28).",
       "pageRef": 28
     },
     {
@@ -2074,6 +2171,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الـ PAT (NAT Overloading) بيدّي كل جلسة (Session) رقم بورت TCP/UDP فريد عشان عدة أجهزة تتشارك نفس الـ Public IP (ص 26-27).",
+      "explanationEn": "NAT overloading (PAT) achieves one-to-many translation by assigning a unique TCP or UDP source port number to each session sharing a public IP (pp. 26-27).",
       "pageRef": 26
     },
     {
@@ -2091,6 +2189,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "الشبكات الداخلية الخاصة بتستخدم Private IP addresses، والـ NAT بيترجمها لـ Public IP بس لما تحتاج تطلع على الإنترنت (ص 7).",
+      "explanationEn": "Internal private networks use private IP addresses, which a NAT router translates into public IP addresses only when hosts communicate with the Internet (p. 7).",
       "pageRef": 7
     },
     {
@@ -2108,6 +2207,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بروتوكول NAT هو اللي بيخلي كل أجهزة الشبكة الخاصة تتواصل مع الإنترنت باستخدام Public IP واحد (ص 7).",
+      "explanationEn": "NAT (Network Address Translation) enables multiple devices on a private LAN to access the Internet through a single public IP address (p. 7).",
       "pageRef": 7
     },
     {
@@ -2125,6 +2225,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "أنواع عناوين الـ NAT الأربعة هم: Inside local و Inside global و Outside local و Outside global؛ مفيش حاجة اسمها Local global address (ص 10 و 16).",
+      "explanationEn": "Cisco defines four NAT address types—inside local, inside global, outside local, and outside global—so 'Local global address' is not a valid NAT term (pp. 10, 16).",
       "pageRef": 10
     },
     {
@@ -2142,6 +2243,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الـ Inside Local Address هو الـ Private IP بتاع الجهاز المصدر زي ما بيتشاف من جوه الشبكة الداخلية (ص 10).",
+      "explanationEn": "The inside local address is the private IP address assigned to the internal source host as viewed from inside the local network (p. 10).",
       "pageRef": 10
     },
     {
@@ -2159,6 +2261,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الفايدة الرئيسية والأشهر للـ PAT هي إنه بيحافظ على عناوين الـ Public IP (Conserves public IP addresses) بتمكين أجهزة كتير تتشارك في عنوان واحد (ص 28-29).",
+      "explanationEn": "PAT's primary advantage is conserving public IPv4 addresses by allowing many internal hosts to share a single public IP via unique port numbers (pp. 28-29).",
       "pageRef": 28
     },
     {
@@ -2176,6 +2279,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "في Dynamic NAT بنستخدم Access Control List (ACL) لتحديد العناوين الداخلية المسموح بترجمتها (ص 21-23).",
+      "explanationEn": "Dynamic NAT uses an Access Control List (ACL) to identify which inside local IP addresses are permitted to be translated (pp. 21-23).",
       "pageRef": 21
     },
     {
@@ -2193,6 +2297,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الـ Overloaded NAT (PAT) بيسمح لأجهزة داخلية كتيرة جداً تتشارك في Public IP واحد أو عدد قليل من الـ Public IPs باستخدام البورتات (ص 26-28).",
+      "explanationEn": "Overloaded NAT (PAT) uses port numbers to multiplex many inside local addresses onto one or a small number of public IP addresses (pp. 26-28).",
       "pageRef": 26
     },
     {
@@ -2210,6 +2315,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "في كل أنواع الـ NAT التلاتة لازم أول خطوة تحدد الواجهات الداخلية (ip nat inside) والخارجية (ip nat outside) (ص 11 و 21 و 28).",
+      "explanationEn": "Every NAT type—Static NAT, Dynamic NAT, and PAT—requires designating the router's inside (`ip nat inside`) and outside (`ip nat outside`) interfaces (pp. 11, 21, 28).",
       "pageRef": 28
     },
     {
@@ -2227,6 +2333,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "تقنية NAT (Network Address Translation) هي اللي بتمثّل عدد كبير من العناوين الخاصة بعدد أصغر من العناوين العامة (ص 7).",
+      "explanationEn": "Network Address Translation (NAT) allows a large pool of private IP addresses to be represented externally by a much smaller set of public IP addresses (p. 7).",
       "pageRef": 7
     },
     {
@@ -2246,6 +2353,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "العنوان العام (Public IP) الذي يمثّل الجهاز الداخلي على الإنترنت ويظهر من جهاز الـ NAT يُسمى `Inside Global` (C).",
+      "explanationEn": "The public IP address assigned by the NAT router to represent an internal device on the Internet is called the inside global address (p. 10).",
       "pageRef": 10
     },
     {
@@ -2263,6 +2371,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "أول خطوة دايماً في إعداد الـ NAT هي تحديد الواجهات الداخلية (ip nat inside) والخارجية (ip nat outside) (ص 11 و 14 و 22).",
+      "explanationEn": "The first step in configuring NAT on a Cisco router is defining which interfaces are inside (`ip nat inside`) and which are outside (`ip nat outside`) (pp. 11, 14, 22).",
       "pageRef": 14
     },
     {
@@ -2280,6 +2389,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "احسب عدد العناوين الشامل: من .69 لحد .74 (69, 70, 71, 72, 73, 74) = 6 عناوين بالظبط! أما من .66 إلى .72 فـ 7 عناوين، ومن .69 إلى .76 فـ 8 عناوين (ص 22 و 24).",
+      "explanationEn": "Counting inclusively from .69 through .74 (69, 70, 71, 72, 73, 74) yields exactly 6 addresses, whereas .66-.72 gives 7 and .69-.76 gives 8 (pp. 22, 24).",
       "pageRef": 22
     },
     {
@@ -2297,6 +2407,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "لإتمام إعداد Static NAT على R1 يجب تحديد المنفذ الخارجي المتصل بالإنترنت (S0/0/0) بالأمر `ip nat outside` (C) لكي تبدأ عملية الترجمة بين inside و outside.",
+      "explanationEn": "To complete Static NAT on R1, the external Internet-facing interface (S0/0/0) must be configured with `ip nat outside` so translation between inside and outside occurs (p. 11).",
       "pageRef": 11
     },
     {
@@ -2314,6 +2425,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "المخرجات تُظهر ترجمة عدة عناوين خاصة إلى نفس العنوان العام باستخدام أرقام منافذ مختلفة (Port Numbers)، وهذا يعني استخدام `PAT using an external interface` (B).",
+      "explanationEn": "The output translates multiple private addresses to the same public IP with distinct port numbers, indicating PAT using an external interface (p. 8).",
       "pageRef": 8
     },
     {
@@ -2331,6 +2443,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "في الأمر الظاهر في الرسم تم تعريف Pool يحتوي على عنوان IP عام واحد فقط بدون كلمة `overload`، لذلك يمكن لجهاز واحد فقط (`1`) إجراء ترجمة NAT في نفس اللحظة (A).",
+      "explanationEn": "Because the configured NAT pool contains only one public IP address and omits the `overload` keyword, only 1 internal host can hold a NAT translation at a time (p. 6).",
       "pageRef": 6
     },
     {
@@ -2348,6 +2461,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "سبب الخطأ في إعداد PAT على R2 أن مجموعة العناوين `NAT-POOL2` تم ربطها برقم ACL خاطئ لا يطابق قائمة العناوين الداخلية المراد ترجمتها (B).",
+      "explanationEn": "The PAT configuration on R2 fails because `NAT-POOL2` is linked to the wrong ACL number instead of the ACL defining the inside addresses to translate (p. 21).",
       "pageRef": 21
     },
     {
@@ -2366,6 +2480,7 @@
       ],
       "correctAnswer": "E",
       "explanationAr": "بعد مرور الحزمة من RT2 المتصل بالإنترنت، يتم ترجمة عنوان المصدر الخاص إلى عنوان الـ Inside Global العام الخاص بـ RT2 وهو `209.165.200.245` (E).",
+      "explanationEn": "Once the packet leaves RT2 toward the web server on the Internet, NAT replaces the private source IP with RT2's public inside global address, `209.165.200.245` (p. 18).",
       "pageRef": 18
     },
     {
@@ -2380,6 +2495,7 @@
         "ip nat inside"
       ],
       "explanationAr": "الأمر `ip nat inside` يُكتب على المنفذ المتصل بالشبكة الداخلية الخاصة لتعريفه للراوتر.",
+      "explanationEn": "Configuring `ip nat inside` on the LAN-facing router interface identifies it as connected to the internal private network (p. 17).",
       "pageRef": 17
     },
     {
@@ -2394,6 +2510,7 @@
         "ip nat outside"
       ],
       "explanationAr": "الأمر `ip nat outside` يُكتب على المنفذ المتصل بالشبكة الخارجية (الإنترنت).",
+      "explanationEn": "Configuring `ip nat outside` on the WAN-facing router interface identifies it as connected to the external network (the Internet) (p. 17).",
       "pageRef": 17
     },
     {
@@ -2408,6 +2525,7 @@
         "ip nat inside source static inside-local inside-global"
       ],
       "explanationAr": "لإنشاء ترجمة ثابتة (Static NAT) نستخدم الأمر `ip nat inside source static inside-local inside-global`.",
+      "explanationEn": "Static NAT maps one private address permanently to one public address using `ip nat inside source static inside-local inside-global` (p. 11).",
       "pageRef": 11
     },
     {
@@ -2422,6 +2540,7 @@
         "show ip nat translations"
       ],
       "explanationAr": "الأمر `show ip nat translations` يعرض جدول الترجمات الحالية بين العناوين الخاصة والعامة على الراوتر.",
+      "explanationEn": "Running `show ip nat translations` displays the router's active table of mappings between private and public IP addresses (p. 15).",
       "pageRef": 15
     },
     {
@@ -2436,6 +2555,7 @@
         "show ip nat statistics"
       ],
       "explanationAr": "الأمر `show ip nat statistics` يعرض إحصائيات الـ NAT مثل عدد الترجمات النشطة والمنافذ المعرّفة كـ inside و outside.",
+      "explanationEn": "Running `show ip nat statistics` displays NAT operational metrics, including active translation counts, hits, and inside/outside interface assignments (p. 17).",
       "pageRef": 17
     },
     {
@@ -2445,8 +2565,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "How does NAT allow devices with private IP addresses to communicate with the Internet?",
-      "correctAnswer": "NAT translates their private IP addresses into valid public IP addresses",
+      "correctAnswer": "NAT translates private IP addresses into valid public IP addresses.",
+      "acceptedAnswers": [
+        "NAT translates their private IP addresses into valid public IP addresses"
+      ],
       "explanationAr": "يقوم NAT بترجمة عناوين الـ IP الخاصة (Private IPs) غير القابلة للتوجيه على الإنترنت إلى عناوين IP عامة صالحة (Public IPs).",
+      "explanationEn": "Because private IPv4 addresses are not routable on the Internet, NAT substitutes them with valid public IP addresses at the edge router (p. 8).",
       "pageRef": 8
     },
     {
@@ -2456,8 +2580,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "How does Static NAT establish communication between an internal device and an external network?",
-      "correctAnswer": "It creates a permanent one-to-one mapping between the internal private IP address and a public IP address.",
+      "correctAnswer": "Creates a permanent one-to-one mapping between an internal private IP and a public IP address.",
+      "acceptedAnswers": [
+        "It creates a permanent one-to-one mapping between the internal private IP address and a public IP address."
+      ],
       "explanationAr": "يقوم Static NAT بإنشاء ربط دائم واحد-لواحد (One-to-One Mapping) بين عنوان IP خاص داخلي وعنوان IP عام ثابت لتمكين الوصول إليه من الخارج.",
+      "explanationEn": "Static NAT permanently pairs one internal private IP with one public IP so external networks can consistently reach that specific internal host (p. 28).",
       "pageRef": 28
     },
     {
@@ -2467,8 +2595,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "How can you verify that NAT is correctly translating addresses on a router?",
-      "correctAnswer": "Use show ip nat translations to view the NAT translation table and show ip nat statistics to view NAT statistics.",
+      "correctAnswer": "Use show ip nat translations (translation table) and show ip nat statistics (counters and hits).",
+      "acceptedAnswers": [
+        "Use show ip nat translations to view the NAT translation table and show ip nat statistics to view NAT statistics."
+      ],
       "explanationAr": "للتحقق من عمل NAT على الراوتر نستخدم `show ip nat translations` لعرض جدول الترجمات، و`show ip nat statistics` لعرض الإحصائيات والعدادات.",
+      "explanationEn": "On a Cisco router, `show ip nat translations` verifies active address mappings while `show ip nat statistics` confirms translation counts and hits (p. 15).",
       "pageRef": 15
     },
     {
@@ -2478,8 +2610,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "What is the difference between an inside local address and an inside global address?",
-      "correctAnswer": "The inside local address is the private address used inside the network, while the inside global address is the public address representing the device on the Internet.",
+      "correctAnswer": "Inside local is the host's private LAN IP; inside global is its translated public IP on the Internet.",
+      "acceptedAnswers": [
+        "The inside local address is the private address used inside the network, while the inside global address is the public address representing the device on the Internet."
+      ],
       "explanationAr": "عنوان `Inside Local` هو العنوان الخاص المستخدم داخل الشبكة المحلية، بينما `Inside Global` هو العنوان العام الذي يمثّل نفس الجهاز على الإنترنت.",
+      "explanationEn": "Both terms refer to the internal host: inside local is its internal private IP, while inside global is the translated public IP visible outside the network (p. 10).",
       "pageRef": 10
     },
     {
@@ -2497,6 +2633,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "بيانات الدخول الافتراضية لأجهزة MikroTik هي اسم المستخدم admin وبدون كلمة مرور (No Password)، وعشان كده بنغيرها فوراً بـ /user set admin password=... (ص 67).",
+      "explanationEn": "MikroTik RouterOS ships with default username `admin` and no password, which administrators should immediately secure using `/user set admin password=...` (p. 67).",
       "pageRef": 67
     },
     {
@@ -2514,6 +2651,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تطبيق Winbox بيتصل افتراضياً بأجهزة RouterOS على TCP port 8291 بشكل آمن (ص 69).",
+      "explanationEn": "MikroTik's Winbox GUI utility connects securely to RouterOS devices over TCP port 8291 by default (p. 69).",
       "pageRef": 69
     },
     {
@@ -2531,6 +2669,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "نظام MikroTik RouterOS مبني على نواة Linux (v3.3.5 kernel as of 2017) (ص 64).",
+      "explanationEn": "MikroTik RouterOS is built on top of the Linux kernel (Linux v3.3.5 kernel as noted in the textbook) (p. 64).",
       "pageRef": 64
     },
     {
@@ -2548,6 +2687,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الأمر /system identity set name=WEschool بيغيّر اسم الراوتر (Hostname) في نظام RouterOS (ص 67).",
+      "explanationEn": "In RouterOS, `/system identity set name=WEschool` sets the router's hostname (system identity) (p. 67).",
       "pageRef": 67
     },
     {
@@ -2565,6 +2705,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الأمر /system package print بيعرض كل الحزم المثبتة (Installed packages) مع رقم الإصدار والحالة الحالية (ص 66).",
+      "explanationEn": "In RouterOS, `/system package print` lists every installed software package along with its version number and current status (p. 66).",
       "pageRef": 66
     },
     {
@@ -2582,6 +2723,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "الصيغة الصحيحة لإضافة Static IP في RouterOS هي /ip address add address=10.10.1.100/24 interface=ether1 (أو باستخدام netmask=255.255.255.0) (ص 68).",
+      "explanationEn": "RouterOS assigns a static IP to an interface using `/ip address add address=10.10.1.100/24 interface=ether1` (or with `netmask=255.255.255.0`) (p. 68).",
       "pageRef": 68
     }
   ]

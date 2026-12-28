@@ -492,6 +492,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q2) وص 181 و 183: fertile soil هي التربة الخصبة.",
+      "explanationEn": "'Fertile soil' is rich earth that enables crops to thrive, which allowed ancient Egyptians in the Nile Delta to grow surplus food (pp. 181, 183).",
       "pageRef": 183,
       "sourceFlag": "qb-u8"
     },
@@ -511,6 +512,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q4) وص 183: legal code معناها مجموعة القوانين المكتوبة / الشريعة.",
+      "explanationEn": "A 'legal code' is an organized set of written laws—Hammurabi's Code was among the earliest and most complete in history (p. 183).",
       "pageRef": 183,
       "sourceFlag": "qb-u8"
     },
@@ -530,6 +532,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q5) وص 183: scribe هو الكاتب القديم.",
+      "explanationEn": "A 'scribe' was a respected ancient professional trained to read, write, and keep official records on clay tablets (p. 183).",
       "pageRef": 183,
       "sourceFlag": "qb-u8"
     },
@@ -549,6 +552,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q14) وص 182: peninsula معناها شبه جزيرة (زي Sinai Peninsula).",
+      "explanationEn": "A 'peninsula' is land almost surrounded by water on three sides while still connected to the mainland, such as Italy or the Sinai Peninsula (p. 182).",
       "pageRef": 182,
       "sourceFlag": "qb-u8"
     },
@@ -568,6 +572,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q15) وص 182: maritime معناها بحري / متعلق بالملاحة والسفن.",
+      "explanationEn": "'Maritime' means related to the sea, shipping, or navigation, fitting an island nation reliant on sea trade (p. 182).",
       "pageRef": 182,
       "sourceFlag": "qb-u8"
     },
@@ -587,6 +592,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q16) وص 182: confluence معناها التقاء نهرين أو مجريين مائيين.",
+      "explanationEn": "A 'confluence' is the point where two rivers or streams come together, such as the Blue and White Nile meeting in Khartoum (p. 182).",
       "pageRef": 182,
       "sourceFlag": "qb-u8"
     },
@@ -606,6 +612,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q11) وص 187–188: terracotta هو الطين المحروق المستخدم في تماثيل جيش التيراكوتا.",
+      "explanationEn": "'Terracotta' is a baked clay used for sculptures, famously seen in China's life-sized Terracotta Army guarding the first emperor's tomb (pp. 187–188).",
       "pageRef": 188,
       "sourceFlag": "qb-u8"
     },
@@ -625,6 +632,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من تمرين ص 188: الاختراعات الصينية الأربع في النص هي الورق والطباعة والبارود والبوصلة، أما Steam engine (المحرك البخاري) فليس منها.",
+      "explanationEn": "Lesson 4 credits Ancient China with paper, printing, gunpowder, and the compass—the 'steam engine' did not originate there (pp. 187–188).",
       "pageRef": 188,
       "sourceFlag": "guide-full"
     },
@@ -644,6 +652,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q21): الصورة مفعول والحدث في 2019 (ماضي بسيط مبني للمجهول) ← `was captured`.",
+      "explanationEn": "The image received the action ('by a global network of telescopes') in 2019, requiring Past Simple Passive: 'was captured' (p. 185).",
       "pageRef": 185,
       "sourceFlag": "qb-u8"
     },
@@ -663,6 +672,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q23): المستقبل في المبني للمجهول = `will be + p.p.` ← `will be installed`.",
+      "explanationEn": "The irrigation system receives the action in the future ('next month'), so use Future Simple Passive ('will be + p.p.'): 'will be installed' (p. 185).",
       "pageRef": 185,
       "sourceFlag": "qb-u8"
     },
@@ -682,6 +692,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q30): القمر الصناعي يُختبَر (Passive) في الماضي المستمر ← `was being tested`.",
+      "explanationEn": "The satellite was receiving the ongoing action when the error appeared, requiring Past Continuous Passive ('was being + p.p.'): 'was being tested' (p. 186).",
       "pageRef": 186,
       "sourceFlag": "qb-u8"
     },
@@ -701,6 +712,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q29): الفعل `consist of` لا يأتي في المبني للمجهول أبداً، والفاعل `foundation` مفرد ← `consists`.",
+      "explanationEn": "The verb 'consist of' is intransitive and NEVER used in passive voice; with singular 'foundation,' use active Present Simple: 'consists' (p. 186).",
       "pageRef": 186,
       "sourceFlag": "qb-u8"
     },
@@ -720,6 +732,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q37): جمع (`mysteries`) + مبني للمجهول في المضارع التام ← `haven't been solved`.",
+      "explanationEn": "With plural 'mysteries,' 'yet,' and passive agent 'by modern science,' use negative Present Perfect Passive: 'haven't been solved' (p. 186).",
       "pageRef": 186,
       "sourceFlag": "qb-u8"
     },
@@ -739,6 +752,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 8 (Q32): الجملة مبنية للمعلوم (Active) وحقيقة جغرافية في المضارع البسيط ← `connects`.",
+      "explanationEn": "Here 'The Sinai Peninsula' is the active subject performing the verb in a geographical fact, so use active Present Simple: 'connects' (p. 181).",
       "pageRef": 181,
       "sourceFlag": "qb-u8"
     },
@@ -758,6 +772,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من تمرين ص 186: `packages` جمع ومبني للمجهول في المضارع المستمر ← `are being delivered`.",
+      "explanationEn": "'Right now' with plural receiver 'packages' and 'by the delivery service' requires Present Continuous Passive: 'are being delivered' (p. 186).",
       "pageRef": 186,
       "sourceFlag": "guide-full"
     },
@@ -777,6 +792,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من Lesson 5 (ص 189): التشبيه (Simile) بيستخدم `like` أو `as`، أما لو قلنا 'The moon was a glowing pearl' بدون like تبقى Metaphor.",
+      "explanationEn": "A 'simile' compares two things using 'like' or 'as' ('was like a glowing pearl'), whereas a metaphor omits 'like' or 'as' (p. 189).",
       "pageRef": 189,
       "sourceFlag": "guide-full"
     },
@@ -793,6 +809,7 @@
         "irrigation"
       ],
       "explanationAr": "من تمرين ص 183 وبنك أسئلة الوحدة 8: `irrigation systems` معناها أنظمة الري.",
+      "explanationEn": "'Irrigation' systems are networks of canals and channels ancient farmers built to carry river water to their fields (p. 183).",
       "pageRef": 183,
       "sourceFlag": "guide-full"
     },
@@ -809,6 +826,7 @@
         "was constructed"
       ],
       "explanationAr": "من تمرين ص 186: قناة السويس مفرد ومفعول وفي القرن الـ 19 (ماضي بسيط مجهول) ← `was constructed`.",
+      "explanationEn": "The Suez Canal is singular and received the action in the past ('19th century'), requiring Past Simple Passive: 'was constructed' (p. 186).",
       "pageRef": 186,
       "sourceFlag": "guide-full"
     },
@@ -821,6 +839,7 @@
       "promptArHint": "هل اكتملت قناة السويس عام 1869 وربطت أوروبا بآسيا مباشرة؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكور نصاً في Lesson 1 (ص 181–182): 'The Suez Canal, completed in 1869, revolutionized global trade by creating a direct water route between Europe and Asia.'",
+      "explanationEn": "True: Lesson 1 states that the Suez Canal was completed in 1869, revolutionizing trade with a direct water route between Europe and Asia (pp. 181–182).",
       "pageRef": 181,
       "sourceFlag": "guide-full"
     },
@@ -851,6 +870,7 @@
       ],
       "correctAnswer": "dynasty -> ruler's family line; Silk Road -> trade route; porcelain -> fine ceramic material; terracotta -> baked clay for sculptures",
       "explanationAr": "التعريفات دي مأخوذة نصاً من تمرين التوصيل في ص 188 بكتاب الطالب.",
+      "explanationEn": "The four Ancient China terms match p. 188: dynasty (ruler's family line), Silk Road (East–West trade route), porcelain (fine ceramic), and terracotta (baked clay for sculptures).",
       "pageRef": 188,
       "sourceFlag": "guide-full"
     },
@@ -863,6 +883,7 @@
       "promptArHint": "حوّل الجملتين للمبني للمجهول مع مراعاة زمن كل جملة (الأولى ماضي بسيط والتانية مضارع بسيط).",
       "correctAnswer": "(1) The Suez Canal was designed by Ferdinand de Lesseps. (2) Millions of tons of cargo are carried through the canal by ships.",
       "explanationAr": "من تمرين ص 185: الأولى ماضي بسيط مجهول (`was designed`)، والتانية مضارع بسيط مجهول مع فاعل جمع (`millions of tons ... are carried`).",
+      "explanationEn": "Passive voice moves the object to subject position with 'be + p.p.': Past Simple 'was designed' for (1) and plural Present Simple 'are carried' for (2) (p. 185).",
       "pageRef": 185,
       "sourceFlag": "guide-full"
     },
@@ -875,6 +896,7 @@
       "promptArHint": "هل شبه جزيرة سيناء هي الجسر البري الوحيد لمصر اللي بيربطها بقارة آسيا؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في ص 181: 'The Sinai Peninsula is Egypt's only land bridge to Asia and beyond.'",
+      "explanationEn": "True: Lesson 1 states directly that the Sinai Peninsula is Egypt's only land bridge connecting Africa to Asia and beyond (p. 181).",
       "pageRef": 181,
       "sourceFlag": "guide-full"
     },
@@ -887,6 +909,7 @@
       "promptArHint": "في بابل القديمة، هل الزقورات (ziggurats) اتبنت أساساً لتخزين الحبوب؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — من تمرين 2c ص 184 و 2b ص 183: الـ ziggurats كانت معابد شاهقة بُنيت لإظهار القوة (to show power).",
+      "explanationEn": "False: In ancient Babylon, ziggurats were towering temples built mainly to show power, not to store grain during floods (pp. 183–184).",
       "pageRef": 184,
       "sourceFlag": "guide-full"
     },
@@ -903,6 +926,7 @@
         "ziggurat"
       ],
       "explanationAr": "من تمرين 2b ص 183: كلمة ziggurats (مفردها ziggurat) هي المعابد البابلية الشاهقة.",
+      "explanationEn": "'Ziggurats' were the towering ancient Mesopotamian temples that rose high into the Babylonian sky (p. 183).",
       "pageRef": 183,
       "sourceFlag": "guide-full"
     },
@@ -918,6 +942,7 @@
         "foundation"
       ],
       "explanationAr": "من تمرين 2b ص 183: كلمة foundation معناها أساس أو قاعدة البناء.",
+      "explanationEn": "A 'foundation' is the strong supporting base—such as heavy stone—upon which a building is constructed (p. 183).",
       "pageRef": 183,
       "sourceFlag": "guide-full"
     },
@@ -952,6 +977,7 @@
       ],
       "correctAnswer": "geographical -> physical features of earth; strategically -> important for planning/position; peninsula -> land almost surrounded by water; maritime -> sea/shipping/navigation; confluence -> coming together of two rivers",
       "explanationAr": "ده نفس تمرين التوصيل 3a ص 182 ومراجعة rev-u7-8-9 ص 14.",
+      "explanationEn": "All five geographical terms match p. 182: geographical (earth's features), strategically (position advantage), peninsula (land nearly surrounded by water), maritime (sea), and confluence (two rivers meeting).",
       "pageRef": 182,
       "sourceFlag": "guide-full"
     },
@@ -962,8 +988,12 @@
       "type": "short",
       "promptEn": "How did the Suez Canal revolutionize global trade, and why is the Nile Delta one of the world's most productive agricultural regions?",
       "promptArHint": "إزاي قناة السويس أحدثت ثورة في التجارة العالمية، وليه دلتا النيل من أخصب المناطق الزراعية في العالم (ص 181–182)؟",
-      "correctAnswer": "Completed in 1869, the Suez Canal created a direct water route between Europe and Asia, eliminating the need for the lengthy journey around Africa. The confluence of the Nile River (flowing north over 4,000 miles) with the Mediterranean Sea created the fertile Nile Delta.",
+      "correctAnswer": "The Suez Canal (1869) created a direct Europe-Asia water route, avoiding the trip around Africa. The Nile meeting the Mediterranean formed the fertile Delta.",
+      "acceptedAnswers": [
+        "Completed in 1869, the Suez Canal created a direct water route between Europe and Asia, eliminating the need for the lengthy journey around Africa. The confluence of the Nile River (flowing north over 4,000 miles) with the Mediterranean Sea created the fertile Nile Delta."
+      ],
       "explanationAr": "من تمرين 3c ص 182 ونص ص 181: القناة ربطت أوروبا بآسيا مباشرة ولغت الرحلة الطويلة حول أفريقيا، والتقاء النيل بالبحر المتوسط كوّن دلتا النيل الخصبة.",
+      "explanationEn": "Completed in 1869, the Suez Canal linked Europe and Asia directly, while the confluence of the 4,000-mile Nile with the Mediterranean created the fertile Nile Delta (pp. 181–182).",
       "pageRef": 182,
       "sourceFlag": "guide-full"
     },
@@ -974,8 +1004,12 @@
       "type": "short",
       "promptEn": "Why was the Code of Hammurabi important in ancient Mesopotamia, and what did scribes do?",
       "promptArHint": "ليه شريعة حمورابي كانت مهمة في بلاد الرافدين، وإيه كانت وظيفة الكُتّاب (scribes) حسب ص 183–184؟",
-      "correctAnswer": "The Code of Hammurabi was one of the earliest written legal codes, making laws written and equal for everyone. Scribes were respected professionals who kept official records on clay tablets and wrote laws and stories.",
+      "correctAnswer": "It was an early written legal code making laws equal for all. Scribes kept official records and wrote laws and stories on clay tablets.",
+      "acceptedAnswers": [
+        "The Code of Hammurabi was one of the earliest written legal codes, making laws written and equal for everyone. Scribes were respected professionals who kept official records on clay tablets and wrote laws and stories."
+      ],
       "explanationAr": "من تمرين 2b و 2c ص 183–184: شريعة حمورابي جعلت القوانين مكتوبة وعادلة للجميع، والكُتّاب سجلوا الوثائق الرسمية والقصص على ألواح الطين.",
+      "explanationEn": "Hammurabi's Code established early written laws equal for everyone, and respected scribes recorded laws, official documents, and stories on clay tablets (pp. 183–184).",
       "pageRef": 184,
       "sourceFlag": "guide-full"
     },
@@ -988,6 +1022,7 @@
       "promptArHint": "هل في المبني للمجهول (Passive Voice) بيكون الفاعل النحوي هو اللي وقع عليه الفعل والتكوين be + p.p.؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — صندوق Language in Context ص 185: Passive Voice = Subject receives the action, Structure: Subject + be + past participle (+ by + agent).",
+      "explanationEn": "True: In passive voice, the grammatical subject receives the action and the verb follows 'be + past participle (+ by + agent)' (p. 185).",
       "pageRef": 185,
       "sourceFlag": "guide-full"
     },
@@ -1000,6 +1035,7 @@
       "promptArHint": "هل جملة 'Many tourists are visited the Nile River every year' صحيحة نحوياً؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — من تمرين 5 ص 186: السياح هم اللي بيزوروا النيل (Active)، فالتصحيح: 'Many tourists visit the Nile River every year.'",
+      "explanationEn": "False: Tourists perform the action of visiting, so the sentence must be active: 'Many tourists visit the Nile River every year' (p. 186).",
       "pageRef": 186,
       "sourceFlag": "guide-full"
     },
@@ -1012,6 +1048,7 @@
       "promptArHint": "هل بنستخدم المبني للمجهول لما الفاعل يكون مجهول أو غير مهم أو بديهي أو في الكتابة العلمية والرسمية؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — دي الحالات الأربع المذكورة في صندوق Grammar Summary (When to Use Passive Voice) ص 186.",
+      "explanationEn": "True: The Grammar Summary lists those exact four uses of passive voice—unknown, unimportant, or obvious agent, and formal or scientific writing (p. 186).",
       "pageRef": 186,
       "sourceFlag": "guide-full"
     },
@@ -1027,6 +1064,7 @@
         "is situated"
       ],
       "explanationAr": "من تمرين 4 ص 186: Egypt مفرد وفي حقيقة جغرافية مبنية للمجهول → is situated.",
+      "explanationEn": "Geographical location takes Present Simple Passive with singular subject 'Egypt': 'is situated' (p. 186).",
       "pageRef": 186,
       "sourceFlag": "guide-full"
     },
@@ -1042,6 +1080,7 @@
         "is bordered"
       ],
       "explanationAr": "من تمرين 4 ص 186: وجود 'by Libya' يؤكد إن الجملة مبنية للمجهول في المضارع البسيط: is bordered.",
+      "explanationEn": "The passive agent 'by Libya' and singular subject 'The country' require Present Simple Passive: 'is bordered' (p. 186).",
       "pageRef": 186,
       "sourceFlag": "guide-full"
     },
@@ -1072,6 +1111,7 @@
       ],
       "correctAnswer": "Unknown -> pyramid was constructed; Unimportant -> Cotton is grown; Obvious -> criminal was arrested; Formal/Scientific -> experiment was conducted carefully",
       "explanationAr": "الأمثلة الأربعة مأخوذة نصاً من صندوق When to Use Passive Voice ص 186.",
+      "explanationEn": "Each passive reason pairs with its p. 186 example: unknown ('pyramid was constructed'), unimportant ('Cotton is grown'), obvious ('criminal was arrested'), and scientific ('experiment was conducted').",
       "pageRef": 186,
       "sourceFlag": "guide-full"
     },
@@ -1082,8 +1122,12 @@
       "type": "short",
       "promptEn": "Find and correct the mistake in each sentence (from p. 186): (1) The Pyramids built by ancient Egyptians thousands of years ago. (2) Underground water finds in some desert oases.",
       "promptArHint": "اكتشف الخطأ وصححه في الجملتين من تمرين 5 ص 186 (حولهم للمبني للمجهول الصحيح).",
-      "correctAnswer": "(1) 'built' -> 'were built' (The Pyramids were built by ancient Egyptians...). (2) 'finds' -> 'is found' (Underground water is found in some desert oases).",
+      "correctAnswer": "(1) The Pyramids were built by ancient Egyptians thousands of years ago. (2) Underground water is found in some desert oases.",
+      "acceptedAnswers": [
+        "(1) 'built' -> 'were built' (The Pyramids were built by ancient Egyptians...). (2) 'finds' -> 'is found' (Underground water is found in some desert oases)."
+      ],
       "explanationAr": "من تمرين 5 ص 186: الأهرامات جمع في الماضي المجهول (were built)، والمياه الجوفية لا تُعد في المضارع المجهول (is found).",
+      "explanationEn": "Both sentences need passive voice: plural past 'were built' for the Pyramids and uncountable present 'is found' for underground water (p. 186).",
       "pageRef": 186,
       "sourceFlag": "guide-full"
     },
@@ -1102,6 +1146,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين 4 ص 188 ونص ص 187: 'built to protect its people from northern invasions.'",
+      "explanationEn": "According to 'Ancient China: The Middle Kingdom,' the Great Wall was built mainly to protect China and its people from northern invasions (pp. 187–188).",
       "pageRef": 188,
       "sourceFlag": "guide-full"
     },
@@ -1120,6 +1165,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين 4 ص 188: طريق الحرير ربط الصين بقارات آسيا وأفريقيا وأوروبا (Asia, Africa, and Europe).",
+      "explanationEn": "Lesson 4 explains that merchants along the Silk Road traded silk, tea, and porcelain, linking China across Asia, Africa, and Europe (p. 188).",
       "pageRef": 188,
       "sourceFlag": "guide-full"
     },
@@ -1138,6 +1184,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من صندوق Writing Tip ص 189: الـ Metaphor (الاستعارة) بتقول إن شيء ما هو شيء آخر مباشرة بدون like أو as.",
+      "explanationEn": "A 'metaphor' directly states that one thing IS another without using 'like' or 'as,' as in 'The moon was a glowing pearl' (p. 189).",
       "pageRef": 189,
       "sourceFlag": "guide-full"
     },
@@ -1150,6 +1197,7 @@
       "promptArHint": "هل الورق والطباعة والبارود والبوصلة كلها اختراعات نشأت في الصين القديمة؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في ص 187: 'Paper, printing, gunpowder, and the compass all originated here, changing the course of world history.'",
+      "explanationEn": "True: Lesson 4 states that paper, printing, gunpowder, and the compass all originated in Ancient China and changed world history (p. 187).",
       "pageRef": 187,
       "sourceFlag": "guide-full"
     },
@@ -1162,6 +1210,7 @@
       "promptArHint": "هل الزراعة في الصين القديمة ازدهرت بفضل الأراضي الخصبة على نهري الأصفر واليانجتسي؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في ص 187: 'Agriculture thrived thanks to the fertile lands along the Yellow and Yangtze rivers.'",
+      "explanationEn": "True: The passage notes that Chinese agriculture thrived along the fertile valleys of the Yellow and Yangtze rivers (p. 187).",
       "pageRef": 187,
       "sourceFlag": "guide-full"
     },
@@ -1174,6 +1223,7 @@
       "promptArHint": "هل الـ Simile (التشبيه) بيكون بدون استخدام like أو as؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — العكس! في ص 189: Simile uses 'like' or 'as' (مثل The moon was like a glowing pearl)، بينما Metaphor بدون like أو as.",
+      "explanationEn": "False: That defines a metaphor; a simile compares two things WITH 'like' or 'as' (e.g., 'The moon was like a glowing pearl') (p. 189).",
       "pageRef": 189,
       "sourceFlag": "guide-full"
     },
@@ -1190,6 +1240,7 @@
         "middle"
       ],
       "explanationAr": "من العنوان والسطر الأول ص 187: Ancient China was known as The Middle Kingdom.",
+      "explanationEn": "Ancient China was known for thousands of years as 'The Middle Kingdom,' believing itself to be the center of the world (p. 187).",
       "pageRef": 187,
       "sourceFlag": "guide-full"
     },
@@ -1205,6 +1256,7 @@
         "porcelain"
       ],
       "explanationAr": "من جدول المفردات ص 188: porcelain = fine ceramic material used for art and dishes.",
+      "explanationEn": "'Porcelain' is the fine ceramic material made in Ancient China for art and dishes and traded along the Silk Road (p. 188).",
       "pageRef": 188,
       "sourceFlag": "guide-full"
     },
@@ -1220,6 +1272,7 @@
         "senses"
       ],
       "explanationAr": "من صندوق Writing Tip ص 189: You want to use your five senses: sight, sound, smell, taste, and touch.",
+      "explanationEn": "A descriptive essay engages the five 'senses'—sight, sound, smell, taste, and touch—to paint a vivid picture with words (pp. 189–190).",
       "pageRef": 189,
       "sourceFlag": "guide-full"
     },
@@ -1230,8 +1283,12 @@
       "type": "short",
       "promptEn": "What is the Terracotta Army, and how did the Silk Road help connect civilizations according to Unit 8 Lesson 4?",
       "promptArHint": "إيه هو جيش التيراكوتا، وإزاي طريق الحرير ساعد في ربط الحضارات حسب نص ص 187–188؟",
-      "correctAnswer": "The Terracotta Army consists of thousands of life-sized baked clay soldiers built to guard the tomb of China's first emperor, Qin Shi Huang. The Silk Road connected East and West as merchants carried silk, tea, and porcelain across deserts and mountains, exchanging goods, ideas, and technology with faraway lands.",
+      "correctAnswer": "Life-sized clay soldiers guarding Emperor Qin Shi Huang's tomb. The Silk Road linked East and West to exchange silk, tea, porcelain, ideas, and technology.",
+      "acceptedAnswers": [
+        "The Terracotta Army consists of thousands of life-sized baked clay soldiers built to guard the tomb of China's first emperor, Qin Shi Huang. The Silk Road connected East and West as merchants carried silk, tea, and porcelain across deserts and mountains, exchanging goods, ideas, and technology with faraway lands."
+      ],
       "explanationAr": "من نص ص 187 وتمرين 5 ص 188: جيش التيراكوتا لحراسة مقبرة أول إمبراطور، وطريق الحرير لتبادل البضائع والأفكار والتكنولوجيا بين الشرق والغرب.",
+      "explanationEn": "The Terracotta Army guarded China's first emperor's tomb, while the Silk Road connected East and West through trade in goods, ideas, and technology (pp. 187–188).",
       "pageRef": 187,
       "sourceFlag": "guide-full"
     },
@@ -1242,8 +1299,12 @@
       "type": "short",
       "promptEn": "Explain the difference between a Simile and a Metaphor in descriptive writing, giving one example of each from Unit 8 Lesson 5.",
       "promptArHint": "وضّح الفرق بين الـ Simile و الـ Metaphor مع مثال لكل واحد من ص 189.",
-      "correctAnswer": "A simile compares two things using 'like' or 'as' (e.g., 'The moon was like a glowing pearl' or 'The sea shines with light, like glass reflecting fire'). A metaphor directly states that one thing is another without 'like' or 'as' (e.g., 'The moon was a glowing pearl').",
+      "correctAnswer": "A simile compares using 'like' or 'as' ('The moon was like a glowing pearl'). A metaphor directly calls one thing another ('The moon was a glowing pearl').",
+      "acceptedAnswers": [
+        "A simile compares two things using 'like' or 'as' (e.g., 'The moon was like a glowing pearl' or 'The sea shines with light, like glass reflecting fire'). A metaphor directly states that one thing is another without 'like' or 'as' (e.g., 'The moon was a glowing pearl')."
+      ],
       "explanationAr": "من صندوق Writing Tip ص 189 بكتاب الطالب.",
+      "explanationEn": "Similes rely on 'like' or 'as' to draw a comparison, whereas metaphors state directly that one thing is another without those words (p. 189).",
       "pageRef": 189,
       "sourceFlag": "guide-full"
     }

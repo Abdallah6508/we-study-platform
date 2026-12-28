@@ -636,6 +636,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "كلمة sophisticated (ص 26) معناها متطور ومعقد تقنياً (complex or advanced in design or technology).",
+      "explanationEn": "'Sophisticated' means complex or advanced in design or technology (p. 26), fitting a high-tech museum security system.",
       "pageRef": 26,
       "sourceFlag": "qb-u1-2"
     },
@@ -654,6 +655,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "كلمة infrastructure (ص 26 و 48) هي البنية التحتية: الأنظمة والمنشآت الأساسية اللي بتحتاجها الدولة.",
+      "explanationEn": "'Infrastructure' refers to the basic systems and structures—such as roads, bridges, and power lines—that a country needs to operate (p. 26, p. 48).",
       "pageRef": 26,
       "sourceFlag": "qb-u1-2"
     },
@@ -672,6 +674,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "كلمة dynasty (ص 26) معناها أسرة حاكمة تحكم لعدة أجيال (a ruling family that holds power for several generations).",
+      "explanationEn": "A 'dynasty' is a ruling family that holds power for several generations (p. 26), as in the early dynasties of ancient Egypt (p. 25).",
       "pageRef": 26,
       "sourceFlag": "qb-u1-2"
     },
@@ -690,6 +693,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "drivers (ص 28) هي السوفتوير اللي بيساعد الأجهزة تشتغل مع الكمبيوتر (خلي بالك من الفرق بينها وبين divers يعني غواصين!).",
+      "explanationEn": "'Drivers' are software programs that help hardware devices work properly with a computer (p. 28)—not to be confused with 'divers' (swimmers).",
       "pageRef": 28,
       "sourceFlag": "qb-u1-2"
     },
@@ -708,6 +712,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الفعل troubleshoot (ص 28) معناه يحل المشاكل التقنية خطوة بخطوة (fix problems step by step).",
+      "explanationEn": "The verb 'troubleshoot' means to diagnose and fix technical problems step by step (p. 28).",
       "pageRef": 28,
       "sourceFlag": "qb-u1-2"
     },
@@ -726,6 +731,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في صندوق Idioms Tip (ص 26): 'lay the groundwork' معناها عمل التحضيرات اللازمة لنجاح شيء في المستقبل.",
+      "explanationEn": "In the Idioms Tip box (p. 26), 'lay the groundwork' means making the necessary preparations so something important can succeed later.",
       "pageRef": 26,
       "sourceFlag": "qb-u1-2"
     },
@@ -744,6 +750,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "في ص 26: 'full steam ahead' معناها التقدم بأكبر سرعة وطاقة ممكنة.",
+      "explanationEn": "In the Idioms Tip box (p. 26), 'full steam ahead' means proceeding with as much speed and energy as possible.",
       "pageRef": 26,
       "sourceFlag": "qb-u1-2"
     },
@@ -762,6 +769,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من تمرين ص 30: فعل القول said في الماضي، فبنحوّل الزمن للماضي التام (had built).",
+      "explanationEn": "With the past reporting verb 'said', the verb backshifts to the Past Perfect in reported speech: 'had built' (p. 30).",
       "pageRef": 30,
       "sourceFlag": "guide-full"
     },
@@ -780,6 +788,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من Review 1 (ص 48): 'tomorrow' بتتحول لـ 'the next day' و 'will' بتتحول للماضي 'would'.",
+      "explanationEn": "In reported speech (Review 1, p. 48), 'tomorrow' shifts to 'the next day' and the modal 'will' backshifts to 'would'.",
       "pageRef": 48,
       "sourceFlag": "guide-full"
     },
@@ -798,6 +807,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من تمرين ص 30: في الأمر المنفي نستخدم `told + object + not to + infinitive` ← `not to drive` (وليس to not drive).",
+      "explanationEn": "Negative reported commands follow 'told + object + not to + infinitive', giving 'not to drive'—never 'to not drive' (p. 30).",
       "pageRef": 30,
       "sourceFlag": "guide-full"
     },
@@ -816,6 +826,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين ص 30: بعد `asked + object` في الطلبات بنستخدم `to + infinitive` ← `to write`.",
+      "explanationEn": "Reported requests use 'asked + object + to + infinitive', so 'to write' is the only structurally correct form (p. 30).",
       "pageRef": 30,
       "sourceFlag": "guide-full"
     },
@@ -834,6 +845,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من Review 1 (ص 49): طالما مفيش مفعول (me/us/him) بعد فعل القول يبقى نختار `said` مش `told`.",
+      "explanationEn": "Because there is no object (like 'me' or 'us') after the reporting verb, use 'said' rather than 'told', which always requires an object (p. 29, p. 49).",
       "pageRef": 49,
       "sourceFlag": "guide-full"
     },
@@ -852,6 +864,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من Review 1 (ص 49): التركيب الصحيح للأمر المنفي هو `told + object (me) + not to + inf (be)`.",
+      "explanationEn": "Only 'He told me not to be late' follows the exact negative command pattern: 'told + object (me) + not to + infinitive' (p. 30, p. 49).",
       "pageRef": 49,
       "sourceFlag": "guide-full"
     },
@@ -870,6 +883,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من تمرين ص 33: automated معناها يتم تشغيله بالآلات بقليل من التدخل البشري (عكسها manual / hand-operated).",
+      "explanationEn": "From the Lesson 4 reading exercise (p. 33), 'automated' means operated by machines with little human help.",
       "pageRef": 33,
       "sourceFlag": "guide-full"
     },
@@ -888,6 +902,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين ص 33: 'come to a standstill' معناها يتوقف تماماً (stop completely).",
+      "explanationEn": "From Exercise 3 (p. 33), the idiom 'come to a standstill' means to stop completely.",
       "pageRef": 33,
       "sourceFlag": "guide-full"
     },
@@ -906,6 +921,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "في Lesson 5 (ص 34) و Review 1 (ص 52): المقال الجدلي يعرض الرأي والرأي المعارض ويدعم رأي الكاتب بالأدلة ويفند الرأي الآخر.",
+      "explanationEn": "As taught in Lesson 5 (p. 34) and Review 1 (p. 52), an argumentative essay presents both sides of an issue, supports one claim with evidence, and refutes the opposing view.",
       "pageRef": 34,
       "sourceFlag": "guide-full"
     },
@@ -921,6 +937,7 @@
         "offline"
       ],
       "explanationAr": "من تمرين ص 28: offline معناها غير متصل بالإنترنت أو الشبكة (not connected to the network).",
+      "explanationEn": "From the Lesson 2 IT vocabulary exercise (p. 28), 'offline' means not connected to the internet or network.",
       "pageRef": 28,
       "sourceFlag": "guide-full"
     },
@@ -937,6 +954,7 @@
         "household appliances"
       ],
       "explanationAr": "من تمرين ص 33: كلمة appliances (أو household appliances) معناها الأجهزة الكهربائية المنزلية.",
+      "explanationEn": "From Exercise 4 (p. 33), electrical home machines such as washing machines, microwaves, and fridges are called 'appliances' (or 'household appliances').",
       "pageRef": 33,
       "sourceFlag": "guide-full"
     },
@@ -949,6 +967,7 @@
       "promptArHint": "هل الساعات الذكية ذُكرت ضمن الأجهزة المنزلية للأعمال المنزلية ولا ضمن مراقبة الصحة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — في ص 32–33، الساعات الذكية ذُكرت في فقرة الصحة (monitoring heart rate, steps, and sleep quality) وليس في فقرة الأجهزة المنزلية.",
+      "explanationEn": "False—in 'Our Machine-Driven World' (pp. 32–33), smartwatches appear in the healthcare section for tracking heart rate, steps, and sleep, not among home chore appliances.",
       "pageRef": 32,
       "sourceFlag": "guide-full"
     },
@@ -979,6 +998,7 @@
       ],
       "correctAnswer": "cotton gin -> machine to separate cotton fibers from seeds; initiative -> first step or plan; drivers -> software that helps devices work; urgency -> importance requiring rapid action",
       "explanationAr": "دي التعريفات الرسمية من تمارين ص 26 و ص 28 في كتاب الطالب.",
+      "explanationEn": "These four definitions come verbatim from the Lesson 1 (p. 26) and Lesson 2 (p. 28) vocabulary tables in the Student Book.",
       "pageRef": 26,
       "sourceFlag": "guide-full"
     },
@@ -991,6 +1011,7 @@
       "promptArHint": "حوّل الجملة الأولى (خبرية) والتانية (أمر منفي) إلى Reported Speech.",
       "correctAnswer": "(1) The engineer said (that) they used solar energy. (2) The guide warned/told us not to touch the ancient statue.",
       "explanationAr": "في الجملة الخبرية نحول we -> they و use -> used (ص 29). وفي الأمر المنفي نستخدم told/warned + object + not to + infinitive (ص 30).",
+      "explanationEn": "Statements backshift tense and shift pronouns ('We use' -> 'they used', p. 29); negative commands use 'told/warned + object + not to + infinitive' (p. 30).",
       "pageRef": 30,
       "sourceFlag": "guide-full"
     },
@@ -1003,6 +1024,7 @@
       "promptArHint": "هل المصريون القدماء اعتمدوا على آلات بسيطة زي الروافع والمنحدرات لبناء الأهرامات والمعابد؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في ص 25: 'In ancient times, Egyptians relied heavily on simple machines like levers and ramps to build their monumental pyramids and temples.'",
+      "explanationEn": "True—the passage (p. 25) states verbatim that ancient Egyptians relied heavily on simple machines like levers and ramps to build their monumental pyramids and temples.",
       "pageRef": 25,
       "sourceFlag": "guide-full"
     },
@@ -1015,6 +1037,7 @@
       "promptArHint": "هل الحرف التقليدية في مصر متأثرتش خالص لما الآلات وصلت أيام الثورة الصناعية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — النص في ص 25 بيقول: 'However, not all changes were smooth—some traditional crafts disappeared as machines took over.' بعض الحرف التقليدية اختفت.",
+      "explanationEn": "False—the reading passage (p. 25) notes that not all changes were smooth and that some traditional crafts disappeared as European machines took over.",
       "pageRef": 25,
       "sourceFlag": "guide-full"
     },
@@ -1027,6 +1050,7 @@
       "promptArHint": "هل المتاحف في مصر حالياً بتستخدم المسح ثلاثي الأبعاد (3D scanning) لحفظ الآثار القديمة؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — النص في ص 25 بيقول: 'museums now use 3D scanning to preserve ancient artifacts, blending old and new.'",
+      "explanationEn": "True—the final paragraph (p. 25) explains that Egyptian museums now use 3D scanning to preserve ancient artifacts, blending old heritage with new technology.",
       "pageRef": 25,
       "sourceFlag": "guide-full"
     },
@@ -1042,6 +1066,7 @@
         "urgency"
       ],
       "explanationAr": "من تمرين 6 ص 28: كلمة urgency معناها استعجال أو أهمية تستلزم تحركاً سريعاً (importance requiring rapid action).",
+      "explanationEn": "From Exercise 6 (p. 28), 'urgency' means importance that requires rapid action.",
       "pageRef": 28,
       "sourceFlag": "guide-full"
     },
@@ -1057,6 +1082,7 @@
         "updated"
       ],
       "explanationAr": "من تمرين 6 ص 28: 'The software needs to be updated to the latest version.' يعني يتم تحديثه.",
+      "explanationEn": "From Exercise 6 (p. 28), software must be 'updated' to the latest version to fix issues and work smoothly.",
       "pageRef": 28,
       "sourceFlag": "guide-full"
     },
@@ -1067,8 +1093,12 @@
       "type": "short",
       "promptEn": "What simple machines did ancient Egyptians use, and how did the Industrial Revolution change Egypt?",
       "promptArHint": "إيه الآلات البسيطة اللي استخدمها قدماء المصريين، وإزاي الثورة الصناعية غيّرت مصر؟",
-      "correctAnswer": "Ancient Egyptians used simple machines like levers and ramps to build pyramids and temples. During the Industrial Revolution, Egypt imported cotton gins and steam engines from Europe, revolutionizing agriculture and transportation, though some traditional crafts disappeared.",
+      "correctAnswer": "Ancient Egyptians used levers and ramps. Later, imported cotton gins and steam engines transformed farming and transport, though some crafts disappeared.",
+      "acceptedAnswers": [
+        "Ancient Egyptians used simple machines like levers and ramps to build pyramids and temples. During the Industrial Revolution, Egypt imported cotton gins and steam engines from Europe, revolutionizing agriculture and transportation, though some traditional crafts disappeared."
+      ],
       "explanationAr": "من تمرين 3a ص 26 ونص ص 25: القدماء استخدموا levers و ramps، وفي الثورة الصناعية دخلت محالج القطن (cotton gins) والمحركات البخارية (steam engines) وطورت الزراعة والنقل لكن بعض الحرف التقليدية اختفت.",
+      "explanationEn": "According to pp. 25–26, ancient Egyptians used levers and ramps, while the Industrial Revolution brought imported cotton gins and steam engines that reshaped farming and transport as some crafts vanished.",
       "pageRef": 26,
       "sourceFlag": "guide-full"
     },
@@ -1079,8 +1109,12 @@
       "type": "short",
       "promptEn": "How is Egypt blending old and new technology today according to 'Machines in Egypt: Past and Present'?",
       "promptArHint": "إزاي مصر بتمزج بين القديم والجديد النهاردة حسب نص ص 25؟",
-      "correctAnswer": "While adopting AI, robots, automation, and smart infrastructure, Egyptian museums now use 3D scanning to preserve ancient artifacts, connecting history with modern technology.",
+      "correctAnswer": "Egypt adopts AI, robotics, and smart infrastructure while museums use 3D scanning to preserve ancient artifacts.",
+      "acceptedAnswers": [
+        "While adopting AI, robots, automation, and smart infrastructure, Egyptian museums now use 3D scanning to preserve ancient artifacts, connecting history with modern technology."
+      ],
       "explanationAr": "من ص 25–26: مصر تتبنى الذكاء الاصطناعي والروبوتات والبنية التحتية الذكية وفي نفس الوقت المتاحف بتستخدم المسح ثلاثي الأبعاد (3D scanning) لحفظ الآثار القديمة.",
+      "explanationEn": "On pp. 25–26, Egypt pairs modern AI, robotics, automation, and smart infrastructure with 3D scanning in museums to preserve ancient artifacts.",
       "pageRef": 26,
       "sourceFlag": "guide-full"
     },
@@ -1093,6 +1127,7 @@
       "promptArHint": "لما نحول أمر منفي (Don't...) لكلام غير مباشر، هل بنستخدم not to + المصدر؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — القاعدة في ص 30: Subject + told/warned + object + not to + infinitive (مثال: She warned us not to touch the controls).",
+      "explanationEn": "True—p. 30 specifies the negative reported command structure 'Subject + told/warned + object + not to + infinitive' (e.g., 'She warned us not to touch the controls').",
       "pageRef": 30,
       "sourceFlag": "guide-full"
     },
@@ -1105,6 +1140,7 @@
       "promptArHint": "هل كلمة that إجبارية دايماً بعد أفعال القول زي said و explained؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — صندوق Language in Context ص 29 بيقول بوضوح: 'We often use that after reporting verbs (said, told, explained), but it's optional.' يعني اختيارية.",
+      "explanationEn": "False—the Language in Context box (p. 29) explicitly states that 'that' after reporting verbs like 'said', 'told', and 'explained' is optional, not mandatory.",
       "pageRef": 29,
       "sourceFlag": "guide-full"
     },
@@ -1117,6 +1153,7 @@
       "promptArHint": "في تحويل الجمل الخبرية للغير مباشر، هل المضارع بيتحول لماضي؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — في ص 29: 'present -> past' زي Dr. Ali said that machines helped people work faster.",
+      "explanationEn": "True—in reported statements after a past reporting verb (p. 29), present tense verbs backshift to past tense (e.g., 'help' -> 'helped').",
       "pageRef": 29,
       "sourceFlag": "guide-full"
     },
@@ -1132,6 +1169,7 @@
         "to do"
       ],
       "explanationAr": "من تمرين 3b ص 30: مع الأمر المثبت (told + object) بنستخدم to + infinitive: to do.",
+      "explanationEn": "From Exercise 3b (p. 30), positive reported commands follow 'told + object + to + infinitive', giving 'to do'.",
       "pageRef": 30,
       "sourceFlag": "guide-full"
     },
@@ -1147,6 +1185,7 @@
         "had made"
       ],
       "explanationAr": "من تمرين 2a ص 29: المضارع التام (have made) يتحول في الكلام غير المباشر إلى ماضي تام (had made).",
+      "explanationEn": "From Exercise 2a (p. 29), Present Perfect ('have made') backshifts to Past Perfect ('had made') in reported speech.",
       "pageRef": 29,
       "sourceFlag": "guide-full"
     },
@@ -1162,6 +1201,7 @@
         "had been built"
       ],
       "explanationAr": "من تمرين 2b ص 30: الجملة مبنية للمجهول في الكلام غير المباشر عن ماضٍ بعيد: had been built.",
+      "explanationEn": "From Exercise 2b (p. 30), reporting a passive action from the distant past uses Past Perfect Passive: 'had been built'.",
       "pageRef": 30,
       "sourceFlag": "guide-full"
     },
@@ -1192,6 +1232,7 @@
       ],
       "correctAnswer": "Machines help -> machines helped; Turn off -> told me to turn off; Don't touch -> warned us not to touch; Could you check -> asked me to check",
       "explanationAr": "الأمثلة الأربعة مأخوذة نصاً من صناديق Language in Context ص 29–30 في كتاب الطالب.",
+      "explanationEn": "All four direct-to-reported conversions come directly from the Language in Context boxes on pp. 29–30 (statement, positive command, negative warning, and polite request).",
       "pageRef": 30,
       "sourceFlag": "guide-full"
     },
@@ -1204,6 +1245,7 @@
       "promptArHint": "حوّل الجملتين (خبرية وأمرية) إلى الكلام غير المباشر مع تغيير الضمائر وظروف الزمان.",
       "correctAnswer": "(1) He said that they would visit the museum the next day (or the following day). (2) The doctor told/advised me to take that medicine twice a day.",
       "explanationAr": "من تدريبات ص 29–30: في (1) we → they و will → would و tomorrow → the next day؛ وفي (2) الأمر المثبت يُنقل بـ told/advised + object + to + take و this → that.",
+      "explanationEn": "In (1), 'we' -> 'they', 'will' -> 'would', and 'tomorrow' -> 'the next day' (p. 29); in (2), positive commands use 'told/advised + object + to + inf.' and 'this' -> 'that' (p. 30).",
       "pageRef": 30,
       "sourceFlag": "guide-full"
     },
@@ -1222,6 +1264,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من تمرين 3b ص 33: الغسالة والميكروويف والمكنسة اتذكروا في فقرة البيت، أما Smartwatch فاتذكرت في فقرة الصحة (Our health is also monitored by machines).",
+      "explanationEn": "In Exercise 3b (p. 33), washing machines, microwaves, and vacuum cleaners are listed in the home section, whereas smartwatches are mentioned under health monitoring (p. 32).",
       "pageRef": 33,
       "sourceFlag": "guide-full"
     },
@@ -1240,6 +1283,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين 3b ص 33: سواء موظفي المكاتب (بالكمبيوتر) أو عمال المصانع (بالروبوتات والأنظمة الآلية) الاتنين بيعتمدوا على الآلات (rely on machines).",
+      "explanationEn": "In 'Our Machine-Driven World' (pp. 32–33), both office workers (using computers) and factory laborers (using robots and automated systems) rely on machines.",
       "pageRef": 33,
       "sourceFlag": "guide-full"
     },
@@ -1258,6 +1302,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من بنك الأسئلة qb-u1-2 ونص ص 32: التعبير 'stay in charge of' معناه يظل متحكماً ومسؤولاً عن الشيء.",
+      "explanationEn": "The expression 'stay in charge of' (p. 32) means to remain in control and responsible for something.",
       "pageRef": 32,
       "sourceFlag": "qb-u1-2"
     },
@@ -1270,6 +1315,7 @@
       "promptArHint": "هل مدير المصنع في نص ص 32 قال إن الإنتاج اتضاعف من ساعة ما استخدموا الأنظمة الآلية؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — النص في ص 32 بيقول نصاً: 'Our production has doubled since we started using automated systems.'",
+      "explanationEn": "True—the passage (p. 32) quotes a factory manager saying, 'Our production has doubled since we started using automated systems.'",
       "pageRef": 32,
       "sourceFlag": "guide-full"
     },
@@ -1282,6 +1328,7 @@
       "promptArHint": "هل المقال الجدلي (Argumentative Essay) بيعرض رأيك بس ومبيذكرش الرأي المعارض؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — صندوق Writing Tip ص 34 بيؤكد إنك لازم تذكر الرأي المعارض (mention the opposite claim) وتفنده وتوضح ليه رأيك أقوى.",
+      "explanationEn": "False—the Writing Tip (p. 34) emphasizes mentioning the opposing claim and refuting it to show why your own position is stronger.",
       "pageRef": 34,
       "sourceFlag": "guide-full"
     },
@@ -1297,6 +1344,7 @@
         "automated"
       ],
       "explanationAr": "من تمرين 4 ص 33: كلمة automated معناها يعمل آلياً بواسطة الآلات بدون تدخل بشري يُذكر.",
+      "explanationEn": "From Exercise 4 (p. 33), 'automated' describes a system operated by machines with minimal human labor.",
       "pageRef": 33,
       "sourceFlag": "guide-full"
     },
@@ -1312,6 +1360,7 @@
         "standstill"
       ],
       "explanationAr": "من تمرين 4 ص 33: التعبير come to a complete standstill معناه يتوقف تماماً عن الحركة أو العمل.",
+      "explanationEn": "From Exercise 4 (p. 33), the idiom 'come to a complete standstill' means to stop moving or operating altogether.",
       "pageRef": 33,
       "sourceFlag": "guide-full"
     },
@@ -1342,6 +1391,7 @@
       ],
       "correctAnswer": "Stating your claim -> I believe that...; Giving a reason -> Firstly,...; Opposing an idea -> On the other hand,...; Concluding -> In conclusion,...",
       "explanationAr": "ده نفس تمرين التوصيل رقم 2 في ص 34 بكتاب الطالب.",
+      "explanationEn": "Each match follows Exercise 2 (p. 34), pairing essay functions (claim, reason, opposing idea, conclusion) with their textbook sentence starters.",
       "pageRef": 34,
       "sourceFlag": "guide-full"
     },
@@ -1352,8 +1402,12 @@
       "type": "short",
       "promptEn": "What is the author's main message about humans and machines in 'Our Machine-Driven World'?",
       "promptArHint": "إيه الرسالة الأساسية للكاتب عن علاقة الإنسان بالآلات في نص ص 32؟",
-      "correctAnswer": "While machines bring comfort, speed, and efficiency to home, work, and health, humans must stay in charge of their choices and skills—technology should serve us, not rule us.",
+      "correctAnswer": "Machines bring comfort, speed, and efficiency, but humans must stay in charge—technology should serve us, not rule us.",
+      "acceptedAnswers": [
+        "While machines bring comfort, speed, and efficiency to home, work, and health, humans must stay in charge of their choices and skills—technology should serve us, not rule us."
+      ],
       "explanationAr": "من الفقرة الأخيرة ص 32 وتمرين 3a ص 33: الآلات بتوفر الراحة والسرعة والكفاءة، لكن لازم الإنسان يفضل متحكم فيها عشان التكنولوجيا تخدمنا مش تتحكم فينا.",
+      "explanationEn": "The closing paragraph (p. 32) stresses that although machines bring comfort, speed, and efficiency, humans must stay in charge so technology serves us rather than rules us.",
       "pageRef": 32,
       "sourceFlag": "guide-full"
     },
@@ -1364,8 +1418,12 @@
       "type": "short",
       "promptEn": "List the five parts of an argumentative essay and give two phrases used to refute the opposing side.",
       "promptArHint": "اذكر الأجزاء الخمسة للمقال الجدلي وهات عبارتين بنستخدمهم لتفنيد الرأي المعارض.",
-      "correctAnswer": "The five parts are: (1) Introduction (topic, background, claim/thesis), (2) Body Paragraph 1, (3) Body Paragraph 2, (4) Opposing View (mention and refute), and (5) Conclusion. Refuting phrases: 'However, I disagree because…' and 'This may be true, but…'.",
+      "correctAnswer": "Introduction, Body Paragraph 1, Body Paragraph 2, Opposing View, Conclusion. Refuting: 'However, I disagree because…' and 'This may be true, but…'.",
+      "acceptedAnswers": [
+        "The five parts are: (1) Introduction (topic, background, claim/thesis), (2) Body Paragraph 1, (3) Body Paragraph 2, (4) Opposing View (mention and refute), and (5) Conclusion. Refuting phrases: 'However, I disagree because…' and 'This may be true, but…'."
+      ],
       "explanationAr": "من صندوق Writing Tip وتنظيم المقال في ص 34: الخمس أجزاء بالترتيب مع عبارات التفنيد (Refuting the other side).",
+      "explanationEn": "Lesson 5 (p. 34) outlines five paragraphs—Introduction, Body 1, Body 2, Opposing View, Conclusion—and lists refuting phrases like 'However, I disagree because…' and 'This may be true, but…'.",
       "pageRef": 34,
       "sourceFlag": "guide-full"
     }

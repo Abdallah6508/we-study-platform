@@ -745,6 +745,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تولّد القوة الدافعة المستحثة بسبب حركة ملف وقطعه لخطوط الفيض يتم وفقاً لقانون فاراداي (Faraday's law) (بنك الأسئلة ص 2).",
+      "explanationEn": "Faraday's law of electromagnetic induction states that an induced emf is generated in a conductor whenever the magnetic flux linking it changes (p. 19).",
       "pageRef": 19
     },
     {
@@ -763,6 +764,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من B = Φm / A، وحدة Wb/m² هي التسلا (Tesla) (بنك الأسئلة ص 2).",
+      "explanationEn": "From B = Φm / A, magnetic flux density is measured in Weber per square meter (Wb/m²), which is defined as the Tesla (T) (p. 19).",
       "pageRef": 19
     },
     {
@@ -781,6 +783,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "عندما يتحرك الملف موازياً لمجال منتظم لا يتغيّر الفيض (ΔΦ = 0)، فتكون القوة الدافعة المستحثة = صفر (بنك الأسئلة ص 3).",
+      "explanationEn": "Moving a coil parallel to a uniform magnetic field causes no change in magnetic flux (ΔΦm = 0), so by Faraday's law the induced emf is zero (p. 18).",
       "pageRef": 18
     },
     {
@@ -799,6 +802,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الحالة الوحيدة اللي فيها تغيّر في الفيض المغناطيسي هي تحريك مغناطيس داخل أو خارج الملف (تجريبي، بنك الأسئلة ص 23).",
+      "explanationEn": "An induced current arises only when the magnetic flux through the closed coil changes, which occurs when a magnet moves into or out of the coil (p. 18).",
       "pageRef": 18
     },
     {
@@ -815,6 +819,7 @@
         "electromagnetic induction"
       ],
       "explanationAr": "ده تعريف الحث الكهرومغناطيسي (Electromagnetic induction) (دور ثان 2023 ودور أول 2024، ص 18).",
+      "explanationEn": "Electromagnetic induction is the phenomenon of generating an induced emf and induced current in a conductor by changing the magnetic flux cutting it (p. 18).",
       "pageRef": 18
     },
     {
@@ -827,6 +832,7 @@
       "promptArHint": "ملف من 10 لفات يتغير فيه الفيض من 0.03 Wb إلى صفر في 0.1 s، احسب متوسط emf المستحثة.",
       "correctAnswer": "3 V",
       "explanationAr": "emf = -N (ΔΦ/Δt) = -10 × ((0 - 0.03) / 0.1) = 3 V (امتحان تجريبي، بنك الأسئلة ص 7).",
+      "explanationEn": "Applying Faraday's law emf = −N (ΔΦ / Δt) with N = 10, ΔΦ = 0 − 0.03 = −0.03 Wb, and Δt = 0.1 s gives emf = −10 × (−0.03 / 0.1) = 3 V (p. 19).",
       "pageRef": 19
     },
     {
@@ -839,6 +845,7 @@
       "promptArHint": "حلقة معدنية واحدة يتغير فيها الفيض من +0.05 إلى -0.05 Wb في 0.05 s، احسب emf.",
       "correctAnswer": "2 V",
       "explanationAr": "N = 1 و ΔΦ = -0.05 - 0.05 = -0.1 Wb، إذن emf = -1 × (-0.1 / 0.05) = 2 V (دور أول 2023، بنك الأسئلة ص 8).",
+      "explanationEn": "With N = 1 and ΔΦ = −0.05 − 0.05 = −0.1 Wb in Δt = 0.05 s, Faraday's law gives emf = −N (ΔΦ / Δt) = −1 × (−0.1 / 0.05) = 2 V (p. 19).",
       "pageRef": 19
     },
     {
@@ -851,6 +858,7 @@
       "promptArHint": "ملف مساحته 2 m² تغيّر المجال فيه من 4 إلى 8 T في ثانيتين، احسب مقدار emf.",
       "correctAnswer": "4 V",
       "explanationAr": "|emf| = N A (ΔB/Δt) = 1 × 2 × (8 - 4) / 2 = 4 V (بنك الأسئلة ص 3).",
+      "explanationEn": "Using |emf| = N A (ΔB / Δt) with N = 1, A = 2 m², ΔB = 8 − 4 = 4 Wb/m², and Δt = 2 s gives |emf| = 1 × 2 × (4 / 2) = 4 V (p. 19).",
       "pageRef": 19
     },
     {
@@ -869,6 +877,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "نص قاعدة لنز: اتجاه التيار المستحث يكون بحيث يعاكس التغيّر في الفيض المغناطيسي المسبب له (دور أول 2024، بنك الأسئلة ص 10).",
+      "explanationEn": "Lenz's law states that the direction of an induced current is always such that it opposes the change in magnetic flux that produced it (p. 20).",
       "pageRef": 20
     },
     {
@@ -887,6 +896,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "عند إبعاد المغناطيس يتكوّن قطب مخالف على الوجه القريب للملف، فتنشأ قوة تجاذب (Attraction force) لمقاومة الإبعاد (بنك الأسئلة ص 9).",
+      "explanationEn": "When a magnet is pulled away from a coil, Lenz's law induces an opposite pole at the near face, creating an attraction force that opposes the withdrawal (p. 21).",
       "pageRef": 21
     },
     {
@@ -905,6 +915,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "عند تقريب أو إدخال المغناطيس يتكوّن قطب مشابه على الوجه القريب، فتنشأ قوة تنافر (Repulsion force) لمقاومة الإدخال (بنك الأسئلة ص 10).",
+      "explanationEn": "When a magnet is pushed into a coil, Lenz's law induces a similar pole at the near face, producing a repulsion force that opposes the approach (p. 20).",
       "pageRef": 20
     },
     {
@@ -923,6 +934,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "طبقاً لقاعدة لنز، يتولّد في الحلقة النحاسية تيار مستحث يقاوم حركة سقوط المغناطيس، فتقل عجلته عن عجلة الجاذبية g (بنك الأسئلة ص 9).",
+      "explanationEn": "By Lenz's law, the induced current in the closed copper ring produces an upward magnetic force opposing the falling magnet, making its acceleration less than g (p. 20).",
       "pageRef": 20
     },
     {
@@ -941,6 +953,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "اتجاه التيار المستحث يعتمد على اتجاه الحركة واتجاه المجال المغناطيسي (ص 21 وبنك الأسئلة ص 9).",
+      "explanationEn": "The direction of the induced current in a moving conductor depends on both the direction of the magnetic field and the direction of the conductor's motion (p. 21).",
       "pageRef": 21
     },
     {
@@ -953,6 +966,7 @@
       "promptArHint": "هل تُستخدم قاعدة لنز لتحديد مقدار (Magnitude) القوة الدافعة المستحثة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — قاعدة لنز تُستخدم لتحديد **اتجاه (Direction)** التيار/الـ emf المستحث في ملف، أما المقدار فمن قانون فاراداي (بنك الأسئلة ص 11).",
+      "explanationEn": "False: Lenz's law determines the direction (polarity) of the induced current or emf, whereas Faraday's law determines its magnitude (p. 20).",
       "pageRef": 20
     },
     {
@@ -965,6 +979,7 @@
       "promptArHint": "هل قاعدة لنز تتفق مع قانون بقاء الطاقة؟",
       "correctAnswer": "True",
       "explanationAr": "صح — لأن الشغل المبذول للتغلب على قوة التنافر أو التجاذب يتحوّل إلى طاقة كهربية في الملف (بنك الأسئلة ص 11).",
+      "explanationEn": "True: Lenz's law obeys conservation of energy because mechanical work done against magnetic repulsion or attraction is converted into electrical energy in the coil (p. 20).",
       "pageRef": 20
     },
     {
@@ -983,6 +998,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "المحول الكهربي تطبيق عملي مباشر على الحث المتبادل بين ملفين (Mutual induction) (ص 23 وبنك الأسئلة ص 13).",
+      "explanationEn": "An electric transformer operates on mutual induction between a primary coil and a secondary coil wound on a common iron core (p. 23).",
       "pageRef": 23
     },
     {
@@ -1001,6 +1017,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الهنري (Henry) هو وحدة قياس كلٍ من معامل الحث المتبادل (M) ومعامل الحث الذاتي (L) (ص 23–24 وبنك الأسئلة ص 14).",
+      "explanationEn": "The Henry (H) is the SI measuring unit for both the coefficient of mutual inductance (M) and the coefficient of self-inductance (L) (pp. 23–24).",
       "pageRef": 23
     },
     {
@@ -1019,6 +1036,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "يحدث الحث الذاتي فقط عندما يمر تيار متغيّر الشدة في نفس الملف فيتغيّر الفيض خلاله (بنك الأسئلة ص 14).",
+      "explanationEn": "Self-induction occurs only when a changing current flows through a coil, producing a changing magnetic flux that induces an emf in the same coil (p. 24).",
       "pageRef": 24
     },
     {
@@ -1037,6 +1055,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من القانون emf = -L (ΔI/Δt)، لا تعتمد emf المستحثة على مقاومة سلك الملف (دور أول 2024، بنك الأسئلة ص 14).",
+      "explanationEn": "From emf = −L (ΔI / Δt), self-induced emf depends on inductance L (geometry, turns, core) and rate of current change ΔI/Δt, not on the wire's electrical resistance (p. 24).",
       "pageRef": 24
     },
     {
@@ -1049,6 +1068,7 @@
       "promptArHint": "هل يتوقف معامل الحث الذاتي (L) لملف على شدة التيار المار فيه؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — معامل الحث الذاتي L يتوقف فقط على الشكل الهندسي (الحجم والطول وعدد اللفات) والمسافة بين اللفات ونفاذية الوسط (القلب الحديدي)، ولا يعتمد على شدة التيار (ص 24 وبنك الأسئلة ص 16).",
+      "explanationEn": "False: self-inductance L depends only on coil geometry (shape, size, number of turns, turn spacing) and core permeability, not on the current intensity (p. 24).",
       "pageRef": 24
     },
     {
@@ -1061,6 +1081,7 @@
       "promptArHint": "لو تيار ثابت 5 A بيمر باستمرار في ملف، هل تتولّد emf مستحثة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — التيار الثابت يعني ΔI/Δt = 0 وبالتالي emf = 0 (بنك الأسئلة ص 16).",
+      "explanationEn": "False: a steady constant current produces no change in magnetic flux (ΔI / Δt = 0), so zero emf is induced in the solenoid (p. 22).",
       "pageRef": 22
     },
     {
@@ -1078,6 +1099,7 @@
         "Self induction"
       ],
       "explanationAr": "ده تعريف الحث الذاتي Self-induction (دور أول 2023، ص 24).",
+      "explanationEn": "Self-induction is the generation of an induced emf in a coil caused by a change in electric current within the same coil (p. 24).",
       "pageRef": 24
     },
     {
@@ -1090,6 +1112,7 @@
       "promptArHint": "تغيّر التيار من 5 A إلى 2 A في 0.05 s فتولّدت emf = 15 V، احسب معامل الحث الذاتي L.",
       "correctAnswer": "0.25 H",
       "explanationAr": "ΔI/Δt = (2 - 5) / 0.05 = -60 A/s. من emf = -L (ΔI/Δt) ⇒ 15 = L × 60 ⇒ L = 15 / 60 = 0.25 H (دور أول 2023، بنك الأسئلة ص 18–19).",
+      "explanationEn": "First find ΔI / Δt = (2 − 5) / 0.05 = −60 A/s. From emf = −L (ΔI / Δt), 15 = L × 60, giving L = 15 / 60 = 0.25 H (p. 24).",
       "pageRef": 24
     },
     {
@@ -1102,6 +1125,7 @@
       "promptArHint": "تغيّر تيار الابتدائي من 20 A لصفر في 0.5 s فتولّد 4 V في الثانوي، احسب M.",
       "correctAnswer": "0.1 H",
       "explanationAr": "ΔI₁/Δt = -20 / 0.5 = -40 A/s ⇒ M = 4 / 40 = 0.1 H (بنك الأسئلة ص 17).",
+      "explanationEn": "The primary current rate is ΔI₁ / Δt = (0 − 20) / 0.50 = −40 A/s; from emf₂ = −M (ΔI₁ / Δt), M = 4.0 / 40 = 0.1 H (p. 23).",
       "pageRef": 23
     },
     {
@@ -1120,6 +1144,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في المولد الكهربي للتيار المتردد يتغيّر اتجاه التيار والـ emf كل نصف دورة (1/2 cycle) (دور ثان 2023، ص 27).",
+      "explanationEn": "In an AC generator (dynamo), the induced emf and current in the external circuit reverse direction every half cycle (1/2 cycle) (p. 27).",
       "pageRef": 27
     },
     {
@@ -1138,6 +1163,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من emf_max = ABN(2πf)، تتناسب طردياً مع عدد اللفات N فتتضاعف (دور أول وثان 2023، بنك الأسئلة ص 20).",
+      "explanationEn": "From emf_max = A B N (2πf), the maximum induced emf is directly proportional to the number of turns N, so doubling N doubles emf_max (p. 27).",
       "pageRef": 27
     },
     {
@@ -1156,6 +1182,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من emf = B l v sinθ ⇒ 0.5 = 0.1 × 1 × 10 × sinθ ⇒ sinθ = 0.5 ⇒ θ = 30° (دور أول 2024، ص 25).",
+      "explanationEn": "Substituting into emf = B l v sinθ gives 0.5 = 0.1 × 1 × 10 × sinθ = 1 × sinθ, so sinθ = 0.5 and θ = 30° (p. 25).",
       "pageRef": 25
     },
     {
@@ -1174,6 +1201,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من emf_max = A B N (2π f)، تتناسب emf_max طردياً مع التردد f؛ فعند مضاعفة f تصبح 2 × 100 = 200 V (دور أول 2023، ص 27).",
+      "explanationEn": "Since emf_max = A B N (2πf) is directly proportional to frequency f, doubling the rotational frequency doubles emf_max from 100 V to 200 V (p. 27).",
       "pageRef": 27
     },
     {
@@ -1186,6 +1214,7 @@
       "promptArHint": "هل التيار المستمر تردده صفر وينتج مجالاً مغناطيسياً ثابتاً؟",
       "correctAnswer": "True",
       "explanationAr": "صح — التيار المستمر ثابت الشدة والاتجاه، تردده = صفر، ومجاله المغناطيسي ثابت (ص 26 وبنك الأسئلة ص 30–31).",
+      "explanationEn": "True: direct current (DC) maintains constant magnitude and a single direction, so its frequency is zero and it generates a steady magnetic field (p. 26).",
       "pageRef": 26
     },
     {
@@ -1198,6 +1227,7 @@
       "promptArHint": "هل حركة سلك موازياً لخطوط المجال تولّد أكبر قيمة للـ emf المستحثة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — عندما يتحرك السلك موازياً للمجال (θ = 0°) تكون emf = صفر؛ والقيمة العظمى تحدث عند الحركة عمودياً (Perpendicular) على المجال (ص 25 وبنك الأسئلة ص 23–24).",
+      "explanationEn": "False: a wire moving parallel to a magnetic field (θ = 0°) cuts no flux lines (emf = 0); maximum emf occurs when moving perpendicular to the field (p. 25).",
       "pageRef": 25
     },
     {
@@ -1216,6 +1246,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في المحول الخافض للجهد: عدد لفات الابتدائي أكبر (Np > Ns)، و Vs < Vp، و Is > Ip، ونسبة التحويل K = Ns/Np < 1 (ص 28 وبنك الأسئلة ص 28).",
+      "explanationEn": "In a step-down transformer, primary turns exceed secondary turns (Np > Ns), so the turns ratio K = Ns / Np < 1, Vs < Vp, and Is > Ip (p. 28).",
       "pageRef": 28
     },
     {
@@ -1234,6 +1265,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "المحول الرافع يرفع الجهد ويخفض التيار وفقاً لقانون بقاء الطاقة (Vp Ip = Vs Is) (ص 28 وبنك الأسئلة ص 29).",
+      "explanationEn": "By conservation of energy (Vp Ip = Vs Is), a step-up transformer increases AC voltage (Vs > Vp) while proportionally decreasing current (Is < Ip) (p. 28).",
       "pageRef": 28
     },
     {
@@ -1252,6 +1284,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الكفاءة تساوي 1 (100%) للمحول المثالي فقط، أما المحول العملي فكفاءته دائماً أقل من 1 بسبب فقد الطاقة (ص 29 وبنك الأسئلة ص 29).",
+      "explanationEn": "Only an ideal transformer has η = 1 (100%); every practical transformer has efficiency η < 1 (< 100%) due to thermal, eddy-current, and flux-leakage losses (p. 29).",
       "pageRef": 29
     },
     {
@@ -1264,6 +1297,7 @@
       "promptArHint": "هل المحول الكهربي يعمل مع التيار المتردد AC فقط ولا يعمل مع DC؟",
       "correctAnswer": "True",
       "explanationAr": "صح — المحول يحتاج فيضاً مغناطيسياً متغيراً ليحدث حث متبادل، وده بيوفره التيار المتردد (AC) فقط (ص 28 وبنك الأسئلة ص 30).",
+      "explanationEn": "True: transformers rely on mutual induction from a changing magnetic flux, which alternating current (AC) provides continuously whereas steady DC does not (p. 28).",
       "pageRef": 28
     },
     {
@@ -1281,6 +1315,7 @@
         "Eddy current"
       ],
       "explanationAr": "دي التيارات الدوامية (Eddy currents)، وبنقللها في المحول باستخدام قلب حديدي مقسّم لشرائح معزولة (دور أول 2023 وتجريبي، ص 28).",
+      "explanationEn": "Eddy currents are closed-loop induced currents in a solid conductor caused by changing magnetic flux; they cause heating and are minimized by laminating transformer cores (p. 28).",
       "pageRef": 28
     },
     {
@@ -1293,6 +1328,7 @@
       "promptArHint": "محول مثالي خافض: Vp = 240 V و Vs = 30 V و Np = 480 لفة، احسب Ns.",
       "correctAnswer": "60 turns",
       "explanationAr": "من Vs/Vp = Ns/Np ⇒ Ns = 480 × (30 / 240) = 60 turns (دور ثان 2023، بنك الأسئلة ص 32).",
+      "explanationEn": "For an ideal transformer, Vs / Vp = Ns / Np, so Ns = Np × (Vs / Vp) = 480 × (30 / 240) = 60 turns (p. 28).",
       "pageRef": 28
     },
     {
@@ -1305,6 +1341,7 @@
       "promptArHint": "محول مثالي فيه Ns = 2 Np وتيار الابتدائي 2 A، احسب تيار الثانوي Is.",
       "correctAnswer": "1 A",
       "explanationAr": "من Is / Ip = Np / Ns ⇒ Is / 2 = 1 / 2 ⇒ Is = 1 A (امتحان تجريبي، بنك الأسئلة ص 32).",
+      "explanationEn": "In an ideal transformer, Is / Ip = Np / Ns; since Ns = 2 Np, Is = Ip × (1 / 2) = 2 × 0.5 = 1 A (p. 28).",
       "pageRef": 28
     },
     {
@@ -1335,6 +1372,7 @@
         }
       ],
       "explanationAr": "ملخص أهم أجهزة وتطبيقات الوحدة العاشرة: الدينامو (حث كهرومغناطيسي)، المحول (حث متبادل)، الشرائح المعزولة (تقليل التيارات الدوامية)، ومصباح النيون (الحث الذاتي) (ص 24–28).",
+      "explanationEn": "AC dynamos convert mechanical to electrical energy via induction, transformers use mutual induction, laminated cores cut eddy currents, and a neon lamp flashes from forward self-induced emf on switch-off (pp. 24–28).",
       "pageRef": 28
     },
     {
@@ -1353,6 +1391,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "لا تتولد قوة دافعة مستحثة إلا عند وجود تغير في الفيض المغناطيسي (ΔΦm/Δt ≠ 0)؛ فالمجال الثابت بدون حركة لا يولّد emf (بنك أسئلة الوحدة 10، ص 18).",
+      "explanationEn": "Electromagnetic induction requires a changing magnetic flux (ΔΦm / Δt ≠ 0), so a stationary coil in a constant uniform field produces zero induced emf (p. 18).",
       "pageRef": 18
     },
     {
@@ -1371,6 +1410,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مساحة المربع A = 0.1 × 0.1 = 0.01 m²، ومن قانون فاراداي |emf| = N A (ΔB/Δt) = 500 × 0.01 × 1 = 5 V (بنك أسئلة الوحدة 10، ص 19).",
+      "explanationEn": "The square coil area is A = 0.1 × 0.1 = 0.01 m²; by Faraday's law, |emf| = N A (ΔB / Δt) = 500 × 0.01 × 1 = 5 V (p. 19).",
       "pageRef": 19
     },
     {
@@ -1383,6 +1423,7 @@
       "promptArHint": "هل تتولد القوة الدافعة المستحثة وفقاً لقانون فاراداي نتيجة تغير الفيض المغناطيسي مع الزمن؟",
       "correctAnswer": "True",
       "explanationAr": "صح — ينص قانون فاراداي على أن القوة الدافعة المستحثة تتولد بسبب المعدل الزمني لتغير الفيض المغناطيسي ΔΦm/Δt الذي يقطع الموصل (بنك أسئلة الوحدة 10، ص 19).",
+      "explanationEn": "True: Faraday's law states that a time-varying magnetic flux linking a conductor induces an emf proportional to ΔΦm / Δt (p. 19).",
       "pageRef": 19
     },
     {
@@ -1395,6 +1436,7 @@
       "promptArHint": "هل قانون فاراداي هو المستخدم لتحديد قطبية (اتجاه) القوة الدافعة المستحثة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — قانون فاراداي يحسب مقدار (Magnitude) القوة الدافعة المستحثة، أما قاعدتها القطبية (Direction) فيحددها قانون لنز (Lenz's law) (بنك أسئلة الوحدة 10، ص 19).",
+      "explanationEn": "False: Faraday's law gives the magnitude of the induced emf, while Lenz's law determines its polarity (direction) (p. 19).",
       "pageRef": 19
     },
     {
@@ -1407,6 +1449,7 @@
       "promptArHint": "إذا بقي المغناطيس ساكناً داخل ملف مغلق، هل يستمر مرور تيار مستحث في الملف؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — عند توقف حركة المغناطيس يتوقف تغير الفيض المغناطيسي (ΔΦm = 0) فينعدم التيار المستحث ويعود مؤشر الجلفانومتر للصفر (ص 18).",
+      "explanationEn": "False: holding the magnet stationary stops the flux from changing (ΔΦm = 0), so the induced current drops immediately to zero (p. 18).",
       "pageRef": 18
     },
     {
@@ -1425,6 +1468,7 @@
         "Faraday law"
       ],
       "explanationAr": "ده قانون فاراداي للحث الكهرومغناطيسي (Faraday's Law): emf = −N (ΔΦm / Δt) (ص 19).",
+      "explanationEn": "Faraday's law of electromagnetic induction is expressed mathematically as emf = −N (ΔΦm / Δt) (p. 19).",
       "pageRef": 19
     },
     {
@@ -1444,6 +1488,7 @@
         "Lenz rule"
       ],
       "explanationAr": "الإشارة السالبة في قانون فاراداي تعبّر عن قاعدة لنز (Lenz's law)، أي أن القوة الدافعة المستحثة تعاكس التغير المسبب لها (ص 19).",
+      "explanationEn": "The negative sign in emf = −N (ΔΦm / Δt) expresses Lenz's law, showing that the induced emf opposes the magnetic flux change producing it (p. 19).",
       "pageRef": 19
     },
     {
@@ -1474,6 +1519,7 @@
         }
       ],
       "explanationAr": "ملخص مفاهيم وقوانين الدرس الأول: الحث الكهرومغناطيسي وقانون فاراداي (ص 18–19).",
+      "explanationEn": "Electromagnetic induction obeys Faraday's law emf = −N (ΔΦm / Δt), where the minus sign represents Lenz's law and emf is measured in Volts (Wb/s) (pp. 18–19).",
       "pageRef": 19
     },
     {
@@ -1484,8 +1530,12 @@
       "type": "short",
       "promptEn": "The magnetic flux through a 50-turn coil increases uniformly at a rate of 0.05 Wb/s. Calculate the magnitude of the induced emf between the ends of the coil.",
       "promptArHint": "ملف 50 لفة يزداد الفيض خلاله بمعدل 0.05 Wb/s، احسب مقدار القوة الدافعة المستحثة.",
-      "correctAnswer": "2.5 V (|emf| = N (ΔΦm / Δt) = 50 × 0.05 = 2.5 V).",
+      "correctAnswer": "2.5 V",
+      "acceptedAnswers": [
+        "2.5 V (|emf| = N (ΔΦm / Δt) = 50 × 0.05 = 2.5 V)."
+      ],
       "explanationAr": "من قانون فاراداي |emf| = N (ΔΦ/Δt) = 50 × 0.05 = 2.5 V (بنك أسئلة الوحدة 10، ص 19).",
+      "explanationEn": "Using Faraday's law |emf| = N (ΔΦm / Δt) with N = 50 and ΔΦm / Δt = 0.05 Wb/s gives |emf| = 50 × 0.05 = 2.5 V (p. 19).",
       "pageRef": 19
     },
     {
@@ -1504,6 +1554,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "طبقاً لقانون لنز يتولد في الحلقة المغلقة تيار مستحث يولّد قطباً مشابهاً للقطب المقترب ليقاوم اقترابه فتتنافر الحلقة وتندفع بعيداً عن المغناطيس (بنك أسئلة الوحدة 10، ص 20).",
+      "explanationEn": "By Lenz's law, pushing the magnet into the closed ring induces a current that forms a like magnetic pole facing the magnet, repelling the ring away (p. 20).",
       "pageRef": 20
     },
     {
@@ -1516,6 +1567,7 @@
       "promptArHint": "هل يسري التيار المستحث طبقاً لقانون لنز في اتجاه يعاكس التغير المسبب له؟",
       "correctAnswer": "True",
       "explanationAr": "صح — هذا هو النص الحرفي لقانون لنز (بنك أسئلة الوحدة 10، ص 20).",
+      "explanationEn": "True: this is the exact statement of Lenz's law—the induced current always acts to oppose the flux change producing it (p. 20).",
       "pageRef": 20
     },
     {
@@ -1528,6 +1580,7 @@
       "promptArHint": "عند تقريب القطب الشمالي لمغناطيس من وجه ملف مغلق، هل يتكون قطب جنوبي عند هذا الوجه؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — عند تقريب قطب شمالي يتكون قطب مشابه (شمالي N) عند الوجه القريب ليعاكس الاقتراب بقوة تنافر (ص 20).",
+      "explanationEn": "False: pushing a North pole toward a coil induces a similar North pole at the near face to oppose the approach with a repulsive force (p. 20).",
       "pageRef": 20
     },
     {
@@ -1546,6 +1599,7 @@
         "Lenz law"
       ],
       "explanationAr": "ده نص قانون لنز (Lenz's Law) (امتحان تجريبي، ص 20).",
+      "explanationEn": "Lenz's law states that the direction of an induced current opposes the change in magnetic flux that produces it (p. 20).",
       "pageRef": 20
     },
     {
@@ -1564,6 +1618,7 @@
         "opposite"
       ],
       "explanationAr": "عند الإبعاد يتكون قطب مخالف (Unlike / opposite pole) يجذب المغناطيس ليعاكس ابتعاده طبقاً لقانون لنز (ص 21).",
+      "explanationEn": "Pulling a magnet away induces an unlike (opposite) pole at the near coil face, creating an attraction force that resists the separation (p. 21).",
       "pageRef": 21
     },
     {
@@ -1580,6 +1635,7 @@
         "energy"
       ],
       "explanationAr": "قانون لنز يتفق تماماً مع قانون بقاء الطاقة (Conservation of energy) لأن الشغل الميكانيكي المبذول ضد التنافر أو التجاذب يتحول إلى طاقة كهربية (ص 20).",
+      "explanationEn": "Lenz's law directly reflects the law of conservation of energy because mechanical work done against induced magnetic forces becomes electrical energy (p. 20).",
       "pageRef": 20
     },
     {
@@ -1610,6 +1666,7 @@
         }
       ],
       "explanationAr": "مراجعة مركزة لتطبيقات وحالات قانون لنز في الدرس الثاني (ص 20–21).",
+      "explanationEn": "Pushing an N-pole induces a repelling N-pole, pulling it away induces an attracting S-pole, falling through a copper ring reduces acceleration below g, and Lenz's law finds induced current direction (pp. 20–21).",
       "pageRef": 20
     },
     {
@@ -1620,8 +1677,12 @@
       "type": "short",
       "promptEn": "State the practical use of Lenz's law and list the two factors that determine the direction of the induced current in a coil.",
       "promptArHint": "اذكر استخدام قانون لنز والعاملين المؤثرين في اتجاه التيار المستحث في ملف.",
-      "correctAnswer": "Use: Determining the direction of the induced current (or induced emf) in a coil. Factors: 1) Direction of relative motion between the magnet and the coil, 2) Direction of the magnetic field (pole facing the coil).",
+      "correctAnswer": "Use: Determines induced current/emf direction in a coil. Factors: 1) Direction of relative motion; 2) Magnetic field direction (facing pole).",
+      "acceptedAnswers": [
+        "Use: Determining the direction of the induced current (or induced emf) in a coil. Factors: 1) Direction of relative motion between the magnet and the coil, 2) Direction of the magnetic field (pole facing the coil)."
+      ],
       "explanationAr": "يُستخدم قانون لنز لتحديد اتجاه التيار المستحث في ملف، ويتوقف هذا الاتجاه على اتجاه الحركة النسبية واتجاه المجال المغناطيسي (ملخص الوحدة 10، ص 20–21).",
+      "explanationEn": "Lenz's law determines the direction of induced current or emf in a coil, which depends on the direction of relative motion and the magnetic field direction (pp. 20–21).",
       "pageRef": 20
     },
     {
@@ -1632,8 +1693,12 @@
       "type": "short",
       "promptEn": "Compare between Lenz's rule and Maxwell's Right Cork Screw Rule in terms of the use of each.",
       "promptArHint": "قارن بين قاعدة لنز وقاعدة البريمة اليمنى لماكسويل من حيث الاستخدام.",
-      "correctAnswer": "Lenz's rule is used to determine the direction of the induced current (or induced emf) in a coil, whereas Maxwell's Right Cork Screw Rule is used to determine the direction of the magnetic field produced by an electric current in a circular coil.",
+      "correctAnswer": "Lenz's rule: direction of induced current/emf in a coil. Maxwell's Right Cork Screw Rule: direction of magnetic field in a circular coil.",
+      "acceptedAnswers": [
+        "Lenz's rule is used to determine the direction of the induced current (or induced emf) in a coil, whereas Maxwell's Right Cork Screw Rule is used to determine the direction of the magnetic field produced by an electric current in a circular coil."
+      ],
       "explanationAr": "قاعدة لنز لتحديد اتجاه التيار المستحث في ملف، أما قاعدة البريمة اليمنى لماكسويل فلتحديد اتجاه المجال المغناطيسي الناتج عن مرور تيار في ملف دائري (دور أول 2023، ص 20).",
+      "explanationEn": "Lenz's rule determines the direction of induced current/emf in a coil, whereas Maxwell's Right Cork Screw Rule determines the direction of the magnetic field produced by current in a circular coil (p. 20).",
       "pageRef": 20
     },
     {
@@ -1652,6 +1717,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "تولّد قوة دافعة مستحثة في ملف ثانوي بسبب تغير التيار في ملف ابتدائي مجاور هو الحث المتبادل (Mutual induction) (بنك أسئلة الوحدة 10، ص 22).",
+      "explanationEn": "Mutual induction occurs when a changing current in a primary coil produces a changing magnetic flux that induces an emf in an adjacent secondary coil (p. 22).",
       "pageRef": 22
     },
     {
@@ -1670,6 +1736,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من القانون emf = −L (ΔI/Δt)، تتناسب emf طردياً مع معدل تغير التيار ΔI/Δt، فعند زيادته 4 مرات تزداد emf أيضاً 4 مرات (دور أول 2024، ص 24).",
+      "explanationEn": "From emf = −L (ΔI / Δt), self-induced emf is directly proportional to ΔI / Δt at constant L, so quadrupling ΔI / Δt quadruples the induced emf (p. 24).",
       "pageRef": 24
     },
     {
@@ -1682,6 +1749,7 @@
       "promptArHint": "هل غلق أو فتح الدائرة الابتدائية يولّد قوة دافعة مستحثة في الملف الثانوي المجاور؟",
       "correctAnswer": "True",
       "explanationAr": "صح — لحظة الغلق (تزايد التيار) تتولد emf عكسية، ولحظة الفتح (تناقص التيار) تتولد emf طردية في الملف الثانوي (بنك أسئلة الوحدة 10، ص 22).",
+      "explanationEn": "True: switching the primary circuit on increases flux and induces a backward emf in the secondary, while switching off decreases flux and induces a forward emf (p. 22).",
       "pageRef": 22
     },
     {
@@ -1694,6 +1762,7 @@
       "promptArHint": "هل يتوقف معامل الحث الذاتي L لملف على نوع الوسط داخل الملف والمسافة بين لفاته؟",
       "correctAnswer": "True",
       "explanationAr": "صح — يتوقف معامل الحث الذاتي L على وجود قلب حديدي (نفاذية الوسط)، حجم الملف وعدد لفاته، والمسافة الفاصلة بين اللفات (بنك أسئلة الوحدة 10، ص 24).",
+      "explanationEn": "True: a coil's self-inductance L depends on core permeability (e.g., an iron core), coil volume, number of turns, and turn separation (p. 24).",
       "pageRef": 24
     },
     {
@@ -1712,6 +1781,7 @@
         "mutual induction"
       ],
       "explanationAr": "ده تعريف الحث المتبادل بين ملفين (Mutual induction) (امتحان تجريبي، ص 22).",
+      "explanationEn": "Mutual induction is the electromagnetic interaction between two neighboring coils where current variation in the primary induces an emf in the secondary (p. 22).",
       "pageRef": 22
     },
     {
@@ -1730,6 +1800,7 @@
         "fluorescent lamp"
       ],
       "explanationAr": "مصباح النيون (Neon lamp) المتصل على التوازي مع ملف كبير عدد لفاته يضيء لحظياً عند فتح الدائرة بسبب القوة الدافعة الذاتية الطردية الكبيرة (~180 V) (بنك أسئلة الوحدة 10، ص 24).",
+      "explanationEn": "A neon lamp connected across a high-turn coil flashes momentarily at switch-off due to the large forward self-induced emf (~180 V) (p. 24).",
       "pageRef": 24
     },
     {
@@ -1760,6 +1831,7 @@
         }
       ],
       "explanationAr": "ملخص قوانين الحث المتبادل والذاتي والفرق بين القوة الدافعة العكسية والطردية (ص 22–24).",
+      "explanationEn": "Mutual induction obeys emf₂ = −M(ΔI₁/Δt) and self-induction obeys emf = −L(ΔI/Δt); increasing flux creates backward emf while decreasing flux creates forward emf (pp. 22–24).",
       "pageRef": 23
     },
     {
@@ -1770,8 +1842,12 @@
       "type": "short",
       "promptEn": "An electric current of intensity 5 A flows through a coil of self-inductance 0.001 H. If the current vanishes in 0.5 s, calculate the induced electromotive force generated in the coil.",
       "promptArHint": "تيار شدته 5 A يمر في ملف معامل حثه الذاتي 0.001 H وتلاشى خلال 0.5 s، احسب emf المستحثة.",
-      "correctAnswer": "0.01 V (emf = −L (ΔI / Δt) = −0.001 × (0 − 5) / 0.5 = 0.01 V).",
+      "correctAnswer": "0.01 V",
+      "acceptedAnswers": [
+        "0.01 V (emf = −L (ΔI / Δt) = −0.001 × (0 − 5) / 0.5 = 0.01 V)."
+      ],
       "explanationAr": "نعوض في قانون الحث الذاتي: emf = −L (ΔI/Δt) = −0.001 × (−5 / 0.5) = 0.01 V (دور ثان 2023، ص 24).",
+      "explanationEn": "Applying self-induction emf = −L (ΔI / Δt) with L = 0.001 H, ΔI = 0 − 5 = −5 A, and Δt = 0.5 s gives emf = −0.001 × (−5 / 0.5) = 0.01 V (p. 24).",
       "pageRef": 24
     },
     {
@@ -1790,6 +1866,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "لأن emf_max = A B N (2πf)، تتناسب القيمة العظمى طردياً مع تردد الدوران f، فعند مضاعفة f تتضاعف emf_max (بنك أسئلة الوحدة 10، ص 27).",
+      "explanationEn": "From emf_max = A B N (2πf), the maximum emf of an AC dynamo is directly proportional to rotational frequency f, so doubling f doubles emf_max (p. 27).",
       "pageRef": 27
     },
     {
@@ -1808,6 +1885,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تُستخدم قاعدة فلمنج لليد اليمنى (Fleming's Right-Hand Rule) لتحديد اتجاه التيار المستحث في سلك مستقيم متحرك داخل مجال مغناطيسي (ص 25).",
+      "explanationEn": "Fleming's Right-Hand Rule determines the direction of induced current in a straight conductor moving across a magnetic field (p. 25).",
       "pageRef": 25
     },
     {
@@ -1820,6 +1898,7 @@
       "promptArHint": "هل التيار المتردد AC تنتجه البطاريات ويحافظ على شدة واتجاه ثابتين مع الزمن؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — البطاريات تنتج تياراً مستمراً (DC) ثابت الشدة والاتجاه، أما التيار المتردد (AC) فينتجه الدينامو وتتغير شدته واتجاهه دورياً (بنك أسئلة الوحدة 10، ص 26).",
+      "explanationEn": "False: batteries produce constant direct current (DC), whereas AC generators produce alternating current whose intensity and direction vary periodically (p. 26).",
       "pageRef": 26
     },
     {
@@ -1832,6 +1911,7 @@
       "promptArHint": "هل تنعدم القوة الدافعة اللحظية في ملف الدينامو عندما يكون مستواه عمودياً على المجال؟",
       "correctAnswer": "True",
       "explanationAr": "صح — عندما يكون مستوى الملف عمودياً على المجال تكون الزاوية بين العمودي والمجال θ = 0°، فيكون sin 0° = 0 وتنعدم emf اللحظية (دور ثان 2023، ص 27).",
+      "explanationEn": "True: when the coil plane is perpendicular to the magnetic field, the normal angle is θ = 0°, so emf = ABN(2πf) sin 0° = 0 (p. 27).",
       "pageRef": 27
     },
     {
@@ -1851,6 +1931,7 @@
         "AC dynamo"
       ],
       "explanationAr": "ده المولد الكهربي أو الدينامو (AC generator / Dynamo) (بنك أسئلة الوحدة 10، ص 26).",
+      "explanationEn": "An AC generator (dynamo) uses electromagnetic induction to convert mechanical kinetic energy into electrical energy (p. 26).",
       "pageRef": 26
     },
     {
@@ -1869,6 +1950,7 @@
         "Fleming's right hand rule"
       ],
       "explanationAr": "قاعدة فلمنج لليد اليمنى (Fleming's Right-Hand Rule) (امتحان تجريبي، ص 25).",
+      "explanationEn": "Fleming's Right-Hand Rule relates motion (thumb), magnetic field (first finger), and induced current (second finger) in a moving straight wire (p. 25).",
       "pageRef": 25
     },
     {
@@ -1886,6 +1968,7 @@
         "sin θ"
       ],
       "explanationAr": "قانون القوة الدافعة اللحظية في الدينامو هو emf = A B N (2πf) sinθ حيث θ الزاوية بين العمودي على مستوى الملف والمجال (ص 27).",
+      "explanationEn": "The instantaneous emf of a rotating AC generator coil is emf = A B N (2πf) sinθ, where θ is the angle between the normal to the coil and the field (p. 27).",
       "pageRef": 27
     },
     {
@@ -1916,6 +1999,7 @@
         }
       ],
       "explanationAr": "المكونات الأربعة الأساسية للدينامو ووظيفة كل منها كما وردت في الكتاب وبنك الأسئلة (ص 26).",
+      "explanationEn": "In a dynamo, the concave field magnet creates a radial field, the armature cuts flux to induce emf, slip rings rotate with coil ends, and graphite brushes carry current to the external circuit (p. 26).",
       "pageRef": 26
     },
     {
@@ -1926,8 +2010,12 @@
       "type": "short",
       "promptEn": "A straight wire of length 0.5 m moves at a velocity of 10 m/s in a uniform magnetic field of flux density 0.2 T. If an induced emf of 0.5 V is generated across its terminals, calculate the angle θ between the direction of motion and the magnetic field.",
       "promptArHint": "سلك طوله 0.5 m يتحرك بسرعة 10 m/s في مجال 0.2 T فتولدت emf = 0.5 V، احسب الزاوية θ.",
-      "correctAnswer": "30° (emf = B l v sinθ ⇒ 0.5 = 0.2 × 0.5 × 10 × sinθ ⇒ sinθ = 0.5 ⇒ θ = 30°).",
+      "correctAnswer": "30°",
+      "acceptedAnswers": [
+        "30° (emf = B l v sinθ ⇒ 0.5 = 0.2 × 0.5 × 10 × sinθ ⇒ sinθ = 0.5 ⇒ θ = 30°)."
+      ],
       "explanationAr": "نعوّض في قانون السلك المستقيم المتحرك: 0.5 = 0.2 × 0.5 × 10 × sinθ = 1 × sinθ، إذن sinθ = 0.5 ومنها θ = 30° (بنك أسئلة الوحدة 10، ص 25).",
+      "explanationEn": "Using emf = B l v sinθ gives 0.5 = 0.2 × 0.5 × 10 × sinθ = 1 × sinθ, so sinθ = 0.5 and θ = 30° (p. 25).",
       "pageRef": 25
     },
     {
@@ -1938,8 +2026,12 @@
       "type": "short",
       "promptEn": "Compare between Direct Current (DC) and Alternating Current (AC) in terms of direction, frequency, and the magnetic field produced by each.",
       "promptArHint": "قارن بين التيار المستمر (DC) والتيار المتردد (AC) من حيث الاتجاه والتردد والمجال المغناطيسي الناتج.",
-      "correctAnswer": "DC flows in one constant direction, has zero frequency, and produces a constant (steady) magnetic field. AC reverses its direction every half cycle, has a non-zero frequency, and produces a variable magnetic field.",
+      "correctAnswer": "DC: one direction, 0 Hz frequency, constant magnetic field. AC: reverses every half cycle, non-zero frequency, variable magnetic field.",
+      "acceptedAnswers": [
+        "DC flows in one constant direction, has zero frequency, and produces a constant (steady) magnetic field. AC reverses its direction every half cycle, has a non-zero frequency, and produces a variable magnetic field."
+      ],
       "explanationAr": "التيار المستمر (DC): اتجاه واحد، تردده صفر، يولّد مجالاً مغناطيسياً ثابتاً. التيار المتردد (AC): ينعكس اتجاهه كل نصف دورة، له تردد، ويولّد مجالاً مغناطيسياً متغيراً (دور أول 2023، ص 26).",
+      "explanationEn": "DC flows in one constant direction with zero frequency and produces a steady magnetic field, whereas AC reverses every half cycle with non-zero frequency and produces a variable magnetic field (p. 26).",
       "pageRef": 26
     },
     {
@@ -1958,6 +2050,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "في المحول المثالي تكون القدرة الخارجة Ps مساوية للقدرة الداخلة Pp، وبالتالي الكفاءة η = Ps/Pp = 1 أي 100% (بنك أسئلة الوحدة 10، ص 29).",
+      "explanationEn": "An ideal transformer has zero energy loss, so output power equals input power (Ps = Pp) and its efficiency is η = Ps / Pp = 1 (100%) (p. 29).",
       "pageRef": 29
     },
     {
@@ -1976,6 +2069,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "لأن المحول مثالي (Ideal) فالقدرة الخارجة تساوي القدرة الداخلة (Ps/Pp = 1) وليست أصغر من 1، إذن العبارة D هي غير الصحيحة (دور أول 2023، ص 28–29).",
+      "explanationEn": "For an ideal step-up transformer, Is / Ip < 1, Np / Ns < 1, and Vp / Vs < 1 are all true, but Ps / Pp equals 1 (not < 1), making option D incorrect (pp. 28–29).",
       "pageRef": 29
     },
     {
@@ -1994,6 +2088,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من علاقة المحول المثالي Vs / Vp = Ns / Np ⇒ Vs = 100 × (50 / 500) = 10 V (محول خافض للجهد) (بنك أسئلة الوحدة 10، ص 28).",
+      "explanationEn": "Using the ideal transformer relation Vs / Vp = Ns / Np gives Vs = 100 × (50 / 500) = 10 V, functioning as a step-down transformer (p. 28).",
       "pageRef": 28
     },
     {
@@ -2006,6 +2101,7 @@
       "promptArHint": "هل يُستخدم قلب من شرائح الحديد المطاوع المعزولة في المحول لزيادة التيارات الدوامية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — يُقسّم القلب الحديدي إلى شرائح رقيقة معزولة (Laminated core) لتقليل (Reduce/Minimize) التيارات الدوامية وتقليل الفقد الحراري (دور أول 2024، ص 28).",
+      "explanationEn": "False: a transformer's soft-iron core is laminated into thin insulated sheets to minimize eddy currents and reduce heat loss, not increase them (p. 28).",
       "pageRef": 28
     },
     {
@@ -2018,6 +2114,7 @@
       "promptArHint": "هل يصاحب تولد التيارات الدوامية في قلب معدني مصمت تأثير حراري؟",
       "correctAnswer": "True",
       "explanationAr": "صح — التيارات الدوامية (Eddy currents) تولّد طاقة حرارية تؤدي لفقد في المحولات وتُستغل أيضاً في أفران الحث لصهر المعادن (بنك أسئلة الوحدة 10، ص 28).",
+      "explanationEn": "True: circulating eddy currents induced in a solid metal core generate heat, causing power loss in transformers (and enabling induction furnaces) (p. 28).",
       "pageRef": 28
     },
     {
@@ -2036,6 +2133,7 @@
         "η"
       ],
       "explanationAr": "ده تعريف كفاءة المحول الكهربي (Efficiency of a transformer: η = Ps / Pp × 100%) (امتحانات 2023 و 2024، ص 29).",
+      "explanationEn": "Transformer efficiency is defined as the ratio of secondary output electric power to primary input electric power: η = (Ps / Pp) × 100% (p. 29).",
       "pageRef": 29
     },
     {
@@ -2054,6 +2152,7 @@
         "Thin insulated sheets"
       ],
       "explanationAr": "يُصنع القلب من شرائح رقيقة معزولة (Laminated soft-iron core) لزيادة المقاومة وتقليل التيارات الدوامية (ص 28).",
+      "explanationEn": "Using a laminated soft-iron core of thin insulated sheets increases electrical resistance across the core, minimizing eddy current heating losses (p. 28).",
       "pageRef": 28
     },
     {
@@ -2064,8 +2163,12 @@
       "type": "short",
       "promptEn": "An ideal transformer (100% efficiency) connected to a 220 V AC line delivers an output of 2 A at 11,000 V. Calculate the electric current drawn from the 220 V primary line.",
       "promptArHint": "محول مثالي متصل بخط 220 V يعطي تياراً 2 A عند جهد 11,000 V، احسب تيار الملف الابتدائي.",
-      "correctAnswer": "100 A (Vp Ip = Vs Is ⇒ 220 × Ip = 11,000 × 2 ⇒ Ip = 22,000 / 220 = 100 A).",
+      "correctAnswer": "100 A",
+      "acceptedAnswers": [
+        "100 A (Vp Ip = Vs Is ⇒ 220 × Ip = 11,000 × 2 ⇒ Ip = 22,000 / 220 = 100 A)."
+      ],
       "explanationAr": "في المحول المثالي تكون القدرة الداخلة = القدرة الخارجة: Vp Ip = Vs Is ⇒ Ip = (11000 × 2) / 220 = 100 A (بنك أسئلة الوحدة 10، ص 28).",
+      "explanationEn": "In an ideal transformer, input power equals output power (Vp Ip = Vs Is), so 220 × Ip = 11,000 × 2, giving Ip = 22,000 / 220 = 100 A (p. 28).",
       "pageRef": 28
     }
   ]

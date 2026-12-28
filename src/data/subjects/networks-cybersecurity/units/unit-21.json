@@ -1132,8 +1132,12 @@
       "type": "short",
       "promptEn": "What is the simple definition of virtualization?",
       "promptArHint": "إيه التعريف البسيط للـ Virtualization؟",
-      "correctAnswer": "Virtualization means dividing a physical resource into smaller parts, such as dividing one server into many virtual servers.",
+      "correctAnswer": "Dividing a single physical resource into smaller parts, such as one server into multiple virtual servers.",
+      "acceptedAnswers": [
+        "Virtualization means dividing a physical resource into smaller parts, such as dividing one server into many virtual servers."
+      ],
       "explanationAr": "في الدرس الأول (ص 7)، الـ Virtualization معناها تقسيم مورد واحد لأجزاء أصغر، زي تقسيم سيرفر واحد لعدة سيرفرات افتراضية.",
+      "explanationEn": "Virtualization splits one physical computing resource into multiple smaller virtual instances, maximizing hardware utilization (p. 7).",
       "unit": 21
     },
     {
@@ -1143,8 +1147,12 @@
       "type": "short",
       "promptEn": "Define \"Hardware\" in a computer system.",
       "promptArHint": "عرّف الـ Hardware في نظام الكمبيوتر.",
-      "correctAnswer": "Hardware is the physical components that make up the computer system, such as the CPU, RAM, and motherboard.",
+      "correctAnswer": "Physical components of a computer system, such as the CPU, RAM, motherboard, and storage.",
+      "acceptedAnswers": [
+        "Hardware is the physical components that make up the computer system, such as the CPU, RAM, and motherboard."
+      ],
       "explanationAr": "الـ Hardware هي المكونات المادية الملموسة في الكمبيوتر زي الـ CPU والـ RAM والـ Motherboard والـ Storage (ص 7).",
+      "explanationEn": "Hardware comprises all tangible physical parts of a computer—including external peripherals and internal components like CPU, RAM, motherboard, and storage (p. 7).",
       "unit": 21
     },
     {
@@ -1154,8 +1162,12 @@
       "type": "short",
       "promptEn": "What is the role of software in relation to hardware?",
       "promptArHint": "إيه دور الـ Software بالنسبة للـ Hardware؟",
-      "correctAnswer": "Software acts as the \"brains\" of the hardware, providing instructions on how it should operate.",
+      "correctAnswer": "Acts as the \"brains\" of hardware, giving instructions on how it operates.",
+      "acceptedAnswers": [
+        "Software acts as the \"brains\" of the hardware, providing instructions on how it should operate."
+      ],
       "explanationAr": "السوفتوير بيعتبر \"مخ\" الهاردوير وبيديله التعليمات إزاي يشتغل، والهاردوير ميقدرش يشتغل من غيره (ص 8).",
+      "explanationEn": "Hardware cannot function on its own; software acts as its \"brains\" by supplying the instructions that tell hardware components what to do (p. 8).",
       "unit": 21
     },
     {
@@ -1167,6 +1179,7 @@
       "promptArHint": "إيه الوظيفة الأساسية لنظام التشغيل (OS)؟",
       "correctAnswer": "The OS controls the hardware and is directly connected to it.",
       "explanationAr": "نظام التشغيل هو أول نوع من الـ System Software، بيتحكم في الهاردوير ومتصل بيه مباشرة (ص 8).",
+      "explanationEn": "As the primary layer of system software, the operating system interfaces directly with computer hardware to control and manage it (p. 8).",
       "unit": 21
     },
     {
@@ -1176,8 +1189,12 @@
       "type": "short",
       "promptEn": "What is a Virtual Machine (VM)?",
       "promptArHint": "إيه هي الـ Virtual Machine (VM)؟",
-      "correctAnswer": "A VM is a software computer that, like a physical computer, runs an operating system and applications.",
+      "correctAnswer": "A software computer that runs an operating system and applications like a physical computer.",
+      "acceptedAnswers": [
+        "A VM is a software computer that, like a physical computer, runs an operating system and applications."
+      ],
       "explanationAr": "الـ VM هي كمبيوتر برمجي (Software Computer) بيشغّل Operating System وتطبيقات زي الكمبيوتر الحقيقي بالظبط (ص 8).",
+      "explanationEn": "A Virtual Machine (VM) behaves just like a physical computer—running its own OS and apps—but exists purely in software via a virtualization layer (p. 8).",
       "unit": 21
     },
     {
@@ -1187,8 +1204,12 @@
       "type": "short",
       "promptEn": "What is a hypervisor?",
       "promptArHint": "إيه هو الـ Hypervisor؟",
-      "correctAnswer": "A hypervisor is software installed on top of hardware that creates the virtualization layer and acts as a platform for VMs.",
+      "correctAnswer": "Software installed on hardware that creates the virtualization layer and serves as a platform for VMs.",
+      "acceptedAnswers": [
+        "A hypervisor is software installed on top of hardware that creates the virtualization layer and acts as a platform for VMs."
+      ],
       "explanationAr": "الـ Hypervisor هو السوفتوير اللي بيتثبت فوق الهاردوير عشان ينشئ طبقة الـ Virtualization Layer ويبقى منصة للـ VMs (ص 10).",
+      "explanationEn": "A hypervisor abstracts physical hardware resources such as CPU and RAM into virtual hardware, forming the platform that creates and runs VMs (p. 10).",
       "unit": 21
     },
     {
@@ -1198,8 +1219,12 @@
       "type": "short",
       "promptEn": "How does a Type 2 hypervisor differ from a Type 1 hypervisor?",
       "promptArHint": "إزاي Type 2 Hypervisor بيختلف عن Type 1 Hypervisor؟",
-      "correctAnswer": "A Type 2 hypervisor is installed on top of an existing operating system, whereas a Type 1 hypervisor is installed directly on hardware.",
+      "correctAnswer": "Type 2 (hosted) installs on top of an existing OS; Type 1 (bare metal) installs directly on hardware.",
+      "acceptedAnswers": [
+        "A Type 2 hypervisor is installed on top of an existing operating system, whereas a Type 1 hypervisor is installed directly on hardware."
+      ],
       "explanationAr": "Type 1 (Bare Metal) بيتثبت مباشرة على الهاردوير، أما Type 2 (Hosted) بيتثبت فوق Host OS موجود أصلاً (ص 10).",
+      "explanationEn": "Type 1 (bare metal) hypervisors run straight on physical hardware without an intermediary OS, whereas Type 2 (hosted) hypervisors run atop a host OS (p. 10).",
       "unit": 21
     },
     {
@@ -1211,6 +1236,7 @@
       "promptArHint": "اذكر مثال واحد على Hosted (Type 2) Hypervisor.",
       "correctAnswer": "VMware Workstation or VirtualBox by Oracle (also VMware Fusion).",
       "explanationAr": "من أمثلة Type 2 Hypervisor في الكتاب: VMware Workstation و VMware Fusion و VirtualBox من Oracle (ص 10).",
+      "explanationEn": "The textbook highlights VMware Workstation, VMware Fusion, and Oracle VirtualBox as common examples of Type 2 (hosted) hypervisors (p. 10).",
       "unit": 21
     },
     {
@@ -1222,6 +1248,7 @@
       "promptArHint": "اذكر 3 أمثلة لأنظمة تشغيل مشهورة.",
       "correctAnswer": "Windows, Mac OS X, and Linux.",
       "explanationAr": "الكتاب ذكر تلات أنظمة تشغيل شائعة: Windows و Mac OS X و Linux (ص 8).",
+      "explanationEn": "Windows, Mac OS X, and Linux are the three widely used operating systems cited in the textbook's introduction to system software (p. 8).",
       "unit": 21
     },
     {
@@ -1233,6 +1260,7 @@
       "promptArHint": "ليه الشركات بتستخدم الـ Virtualization في الحوسبة السحابية؟",
       "correctAnswer": "To use hardware more efficiently and lower costs for maintaining and hosting services.",
       "explanationAr": "الشركات بتستخدم الـ Virtualization لاستغلال الهاردوير بكفاءة أعلى وتقليل تكاليف صيانة واستضافة خدمات السحابة (ص 15).",
+      "explanationEn": "Virtualization lets cloud providers run multiple workloads per physical server, improving hardware efficiency while cutting maintenance and hosting expenses (p. 15).",
       "unit": 21
     },
     {
@@ -1244,6 +1272,7 @@
       "promptArHint": "إيه أول خطوة في نقل الـ Physical Data Center للسحابة؟",
       "correctAnswer": "The process begins with virtualizing the servers.",
       "explanationAr": "نقل مركز البيانات الحقيقي للسحابة عملية تدريجية بتبدأ أولاً بعمل Virtualization للسيرفرات (ص 15-16).",
+      "explanationEn": "Transitioning a physical data center to the cloud is a gradual process whose initial step is virtualizing the physical servers (pp. 15-16).",
       "unit": 21
     },
     {
@@ -1253,8 +1282,12 @@
       "type": "short",
       "promptEn": "Why is scalability important in cloud computing?",
       "promptArHint": "ليه الـ Scalability مهمة في الحوسبة السحابية؟",
-      "correctAnswer": "Scalability allows businesses to adjust their computing resources as needed, helping them handle demand changes efficiently.",
+      "correctAnswer": "Lets businesses scale computing resources up or down as needed to handle demand efficiently.",
+      "acceptedAnswers": [
+        "Scalability allows businesses to adjust their computing resources as needed, helping them handle demand changes efficiently."
+      ],
       "explanationAr": "الـ Scalability بتسمح للشركات تزوّد أو تقلل الموارد حسب تغير الطلب بكفاءة وتوفير في التكلفة (ص 16 و 20).",
+      "explanationEn": "Scalability lets organizations expand or shrink resources as demand fluctuates, avoiding wasted capacity and keeping operations cost-effective (pp. 16, 20).",
       "unit": 21
     },
     {
@@ -1266,6 +1299,7 @@
       "promptArHint": "إيه هي نماذج الخدمة التلاتة الأساسية في السحابة؟",
       "correctAnswer": "SaaS (Software as a Service), PaaS (Platform as a Service), and IaaS (Infrastructure as a Service).",
       "explanationAr": "نماذج الخدمة التلاتة في السحابة هم: SaaS و PaaS و IaaS (ص 34 و 38).",
+      "explanationEn": "Cloud computing delivers services across three stacked models: IaaS at the base, PaaS in the middle, and SaaS at the top (pp. 34, 38).",
       "unit": 21
     },
     {
@@ -1277,6 +1311,7 @@
       "promptArHint": "اذكر نوعين من السيرفرات المستخدمة في الـ Data Centers.",
       "correctAnswer": "Tower, rack-mounted, and blade servers.",
       "explanationAr": "أنواع سيرفرات مراكز البيانات التلاتة في الكتاب هي: Tower و Rack-mounted و Blade servers (ص 21).",
+      "explanationEn": "The textbook identifies three physical server form factors used in data centers: tower servers, rack-mounted servers, and blade servers (p. 21).",
       "unit": 21
     },
     {
@@ -1286,8 +1321,12 @@
       "type": "short",
       "promptEn": "Why is 64-bit architecture preferred over 32-bit for virtualization?",
       "promptArHint": "ليه معمارية 64-bit مفضلة عن 32-bit في الـ Virtualization؟",
-      "correctAnswer": "Because 64-bit processors handle more physical memory and offer better performance for running VMs.",
+      "correctAnswer": "64-bit processors address more physical memory and deliver better VM performance.",
+      "acceptedAnswers": [
+        "Because 64-bit processors handle more physical memory and offer better performance for running VMs."
+      ],
       "explanationAr": "الـ Virtualization بتشتغل على معالجات 64-bit مش 32-bit لأنها بتدعم ذاكرة حقيقية أكبر وأداء أفضل لتشغيل الـ VMs (ص 21).",
+      "explanationEn": "Virtualization requires 64-bit (x64) processors rather than 32-bit because they support larger physical memory capacities and stronger VM performance (p. 21).",
       "unit": 21
     },
     {
@@ -1297,8 +1336,12 @@
       "type": "short",
       "promptEn": "Define a \"cluster\" in a virtual environment.",
       "promptArHint": "عرّف الـ Cluster في البيئة الافتراضية.",
-      "correctAnswer": "A group of similarly configured servers acting as a single entity to provide an aggregate set of resources.",
+      "correctAnswer": "Similarly configured servers acting as a single entity to provide pooled resources.",
+      "acceptedAnswers": [
+        "A group of similarly configured servers acting as a single entity to provide an aggregate set of resources."
+      ],
       "explanationAr": "الـ Cluster هو مجموعة سيرفرات متشابهة متوصلة بنفس الشبكة والتخزين وتشتغل ككيان واحد لتوفير موارد مجمعة (ص 22).",
+      "explanationEn": "A cluster links comparable servers sharing the same network and storage so they operate as one combined resource pool with built-in failover (p. 22).",
       "unit": 21
     },
     {
@@ -1308,8 +1351,12 @@
       "type": "short",
       "promptEn": "Describe how SaaS differs from IaaS.",
       "promptArHint": "اوصف إزاي الـ SaaS بيختلف عن الـ IaaS.",
-      "correctAnswer": "SaaS provides ready-to-use applications accessible through a browser, while IaaS offers virtual servers that allow full control over the system setup and management.",
+      "correctAnswer": "SaaS delivers ready-to-use browser apps; IaaS rents virtual servers with full control over OS, storage, and apps.",
+      "acceptedAnswers": [
+        "SaaS provides ready-to-use applications accessible through a browser, while IaaS offers virtual servers that allow full control over the system setup and management."
+      ],
       "explanationAr": "في الـ SaaS بتستخدم تطبيقات جاهزة من المتصفح بدون إعدادات، أما في الـ IaaS بتأجر سيرفرات افتراضية وتتحكم بالكامل في نظام التشغيل والإعدادات (ص 38-39).",
+      "explanationEn": "SaaS gives end users finished web applications with no setup, whereas IaaS leases virtual infrastructure where customers manage the OS, storage, and software (pp. 38-39).",
       "unit": 21
     },
     {
@@ -1321,6 +1368,7 @@
       "promptArHint": "إيه الغرض من الـ Backups في إدارة الخدمات السحابية؟",
       "correctAnswer": "To create copies of data and keep it safe in case of data loss or system failure.",
       "explanationAr": "الـ Backups بتعمل نسخ من البيانات لحفظها واستعادة الملفات المحذوفة والرجوع للنسخ القديمة ودعم الـ Audits والمتطلبات القانونية (ص 36).",
+      "explanationEn": "Backups store extra copies of data to protect against loss or failure, restore deleted or older file versions, and meet audit or legal requirements (p. 36).",
       "unit": 21
     },
     {
@@ -1330,8 +1378,12 @@
       "type": "short",
       "promptEn": "What are two methods for deploying applications in a public cloud?",
       "promptArHint": "إيه الطريقتين لنشر التطبيقات في الـ Public Cloud؟",
-      "correctAnswer": "Applications can either be created in the cloud or migrated from existing infrastructure.",
+      "correctAnswer": "1) Created directly in the cloud; 2) Migrated from existing infrastructure.",
+      "acceptedAnswers": [
+        "Applications can either be created in the cloud or migrated from existing infrastructure."
+      ],
       "explanationAr": "في الـ Public Cloud، التطبيقات إما بتتعمل من البداية في السحابة أو بتتنقل (Migrated) من بنية تحتية موجودة (ص 30).",
+      "explanationEn": "Public cloud applications are deployed either by building them natively in the cloud or by migrating existing workloads from on-premises infrastructure (p. 30).",
       "unit": 21
     },
     {
@@ -1343,6 +1395,7 @@
       "promptArHint": "اذكر تطبيقين كأمثلة على SaaS.",
       "correctAnswer": "Google Drive, Microsoft 365 (also Google Docs, Gmail).",
       "explanationAr": "أمثلة الـ SaaS في الكتاب: Google Drive و Microsoft 365 و Google Docs و Gmail (ص 34 و 38-39).",
+      "explanationEn": "Google Drive, Microsoft 365, Google Docs, and Gmail are textbook examples of SaaS applications accessed directly through a web browser (pp. 34, 38-39).",
       "unit": 21
     },
     {
@@ -1359,6 +1412,7 @@
         "Data Center"
       ],
       "explanationAr": "الـ Data Center هو المكان اللي فيه سيرفرات كتير وظيفتها معالجة وتخزين ونقل البيانات (ص 19).",
+      "explanationEn": "A data center is a dedicated facility housing numerous servers and hardware that process, store, and transmit data (p. 19).",
       "unit": 21
     },
     {
@@ -1374,6 +1428,7 @@
         "hypervisor"
       ],
       "explanationAr": "الـ Hypervisor هو السوفتوير اللي بينشئ الـ Virtualization Layer ويحول موارد الهاردوير لهاردوير افتراضي (ص 10).",
+      "explanationEn": "The hypervisor is the software layer that manages physical hardware and converts it into virtualized resources for running VMs (p. 10).",
       "unit": 21
     },
     {
@@ -1391,6 +1446,7 @@
         "Virtual"
       ],
       "explanationAr": "الـ Virtual Machine هي كمبيوتر برمجي (Software computer) بيحاكي الكمبيوتر الحقيقي (ص 8).",
+      "explanationEn": "A virtual machine is a software-based copy of a physical computer that runs its own OS and applications inside a virtualization layer (p. 8).",
       "unit": 21
     },
     {
@@ -1406,6 +1462,7 @@
         "scalability"
       ],
       "explanationAr": "القدرة على تعديل الهاردوير والسوفتوير حسب الحاجة اسمها Scalability (ص 20).",
+      "explanationEn": "Scalability is the capability to expand or reduce hardware and software resources dynamically to match changing workloads (p. 20).",
       "unit": 21
     },
     {
@@ -1422,6 +1479,7 @@
         "Compute, Storage, and Network"
       ],
       "explanationAr": "أنواع الهاردوير التلاتة الأساسية في أي Data Center هي: Compute و Storage و Network (ص 19).",
+      "explanationEn": "Every data center relies on three core hardware pillars: compute (servers), storage, and network equipment (p. 19).",
       "unit": 21
     },
     {
@@ -1438,6 +1496,7 @@
         "URLs, HTTP"
       ],
       "explanationAr": "السحابة بتعتمد على تقنيات وبروتوكولات الإنترنت القياسية زي Internet و HTTP و URLs (ص 16).",
+      "explanationEn": "Cloud computing communicates using standard Internet technologies and protocols such as Internet formats, HTTP, and URLs (p. 16).",
       "unit": 21
     },
     {
@@ -1454,6 +1513,7 @@
         "private cloud"
       ],
       "explanationAr": "الـ On-premises deployment بيتسمى Private Cloud وبيستخدم أدوات الـ Virtualization وإدارة الموارد (ص 30).",
+      "explanationEn": "Deploying resources on-premises using virtualization and resource management tools is also known as a private cloud (p. 30).",
       "unit": 21
     },
     {
@@ -1487,6 +1547,7 @@
       ],
       "correctAnswer": "Virtualization → Running multiple OSs on one machine; Cluster → Group of connected servers working as one; Blade Server → A type of small and efficient server; Dual Boot → A method to divide hard drive space; Data Redundancy → Storing extra copies of data for backup.",
       "explanationAr": "الـ Virtualization لتشغيل عدة OS على جهاز واحد، الـ Cluster سيرفرات متصلة تعمل ككيان واحد، الـ Blade Server سيرفر صغير وكفء، الـ Dual Boot تقسيم الهارد لـ Partitions، والـ Data Redundancy حفظ نسخ إضافية للنسخ الاحتياطي (ص 19-24).",
+      "explanationEn": "Virtualization runs multiple OSs on one host; Cluster groups servers as one entity; Blade Server is compact/efficient; Dual Boot partitions a drive; Data Redundancy keeps backup copies (pp. 19-24).",
       "unit": 21
     },
     {
@@ -1498,6 +1559,7 @@
       "promptArHint": "هل Type 1 Hypervisors بتتسمى Hosted Hypervisors؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! Type 1 بيتسمى Bare Metal Hypervisor، أما Hosted Hypervisor فده اسم Type 2 (ص 10).",
+      "explanationEn": "False: Type 1 hypervisors are called bare metal hypervisors because they run directly on hardware, whereas hosted hypervisors are Type 2 (p. 10).",
       "unit": 21
     },
     {
@@ -1509,6 +1571,7 @@
       "promptArHint": "هل الجهاز الحقيقي أسهل في النقل والنسخ من الـ Virtual Machine؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! الـ Virtual Machine أسهل بكتير في النقل والنسخ لأنها مجمّعة في ملفات (Encapsulated into files) ومستقلة عن الهاردوير (ص 9).",
+      "explanationEn": "False: a virtual machine is much easier to copy and move than a physical machine because it is encapsulated in files and hardware-independent (p. 9).",
       "unit": 21
     },
     {
@@ -1520,6 +1583,7 @@
       "promptArHint": "هل الـ Virtual Machine تقدر تشتغل من غير Operating System؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! الـ VM زي الكمبيوتر الحقيقي بالظبط بتحتاج Operating System عشان تشتغل وتشغّل التطبيقات (ص 8).",
+      "explanationEn": "False: just like a physical computer, a virtual machine requires an operating system to function and run applications (p. 8).",
       "unit": 21
     },
     {
@@ -1531,6 +1595,7 @@
       "promptArHint": "هل الـ Virtualization بتسمح لكمبيوتر واحد يشغّل عدة أنظمة تشغيل في نفس الوقت؟",
       "correctAnswer": "True",
       "explanationAr": "صح! بفضل الـ Hypervisor كمبيوتر واحد بيقدر يشغّل أكتر من OS في نفس الوقت عكس الـ Dual Boot (ص 19).",
+      "explanationEn": "True: unlike dual boot, virtualization with a hypervisor lets a single physical computer run multiple operating systems concurrently (p. 19).",
       "unit": 21
     },
     {
@@ -1542,6 +1607,7 @@
       "promptArHint": "هل خدمات السحابة بتتقدم عبر الإنترنت باستخدام بروتوكولات قياسية؟",
       "correctAnswer": "True",
       "explanationAr": "صح! من خصائص السحابة استخدام تقنيات وبروتوكولات الإنترنت القياسية زي URLs و HTTP (ص 16).",
+      "explanationEn": "True: a defining feature of cloud computing is delivering services over the Internet using standard web protocols like HTTP and URLs (p. 16).",
       "unit": 21
     },
     {
@@ -1553,6 +1619,7 @@
       "promptArHint": "هل الـ Hybrid Cloud مينفعش تربط الـ On-premises بموارد السحابة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! الوظيفة الأساسية للـ Hybrid Cloud هي الربط بين الـ On-premises Infrastructure وموارد السحابة (ص 30).",
+      "explanationEn": "False: a hybrid cloud is specifically designed to connect and integrate existing on-premises infrastructure with cloud-based resources (p. 30).",
       "unit": 21
     },
     {
@@ -1564,6 +1631,7 @@
       "promptArHint": "هل الحوسبة السحابية بتخلي الشركات تصرف فلوس أكتر على صيانة مراكز البيانات؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! واحدة من الـ 6 مميزات للسحابة هي التوقف عن صرف الفلوس في تشغيل وصيانة الـ Data Centers (ص 28-29).",
+      "explanationEn": "False: one of the six key advantages of cloud computing is letting organizations stop spending money on running and maintaining physical data centers (pp. 28-29).",
       "unit": 21
     },
     {
@@ -1575,6 +1643,7 @@
       "promptArHint": "هل الـ Virtualization بتقلل استهلاك الطاقة وانبعاثات الكربون؟",
       "correctAnswer": "True",
       "explanationAr": "صح! تشغيل عدة أنظمة على جهاز واحد بيقلل عدد الأجهزة واستهلاك الطاقة والانبعاثات (حوالي 4 طن CO2 سنوياً لكل سيرفر VMware) (ص 19).",
+      "explanationEn": "True: consolidating multiple workloads onto fewer physical machines lowers power use and emissions (about 4 tons of CO2 per server annually with VMware) (p. 19).",
       "unit": 21
     },
     {
@@ -1592,6 +1661,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الـ Virtualization معناها تقسيم مورد واحد لأجزاء أصغر زي تقسيم سيرفر واحد لعدة سيرفرات افتراضية (ص 7).",
+      "explanationEn": "Virtualization's fundamental purpose is dividing a single physical resource, such as a server, into multiple smaller virtual resources (p. 7).",
       "unit": 21
     },
     {
@@ -1609,6 +1679,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الـ Application Software بتشتغل فوق نظام التشغيل (System Software) عشان تنفذ مهام المستخدم زي الإيميل والمزيكا (ص 8).",
+      "explanationEn": "Application software runs on top of system software (the OS) to carry out user-facing tasks such as email or playing music (p. 8).",
       "sourceFlag": "تم تنظيف خطأ طباعي في الاختيار D ببنك الأسئلة الأصلي (ص 6) كان مدموج فيه نص زائد عن الراوترات من وحدة أخرى.",
       "unit": 21
     },
@@ -1627,6 +1698,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الـ Operating System هو System Software مش Hardware، أما RAM و Processor و Motherboard فكلهم Hardware (ص 7-8).",
+      "explanationEn": "An Operating System is system software rather than hardware, whereas RAM, processors, and motherboards are physical hardware components (pp. 7-8).",
       "unit": 21
     },
     {
@@ -1644,6 +1716,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "VMware ESXi هو مثال على Type 1 (Bare Metal) Hypervisor، أما Workstation و VirtualBox فدول Type 2 (ص 10).",
+      "explanationEn": "VMware ESXi is a Type 1 (bare metal) hypervisor installed directly on hardware, while VMware Workstation and VirtualBox are Type 2 hosted hypervisors (p. 10).",
       "unit": 21
     },
     {
@@ -1661,6 +1734,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "Type 2 (Hosted Hypervisor) لازم يتثبت فوق Host OS موجود أصلاً (ص 10).",
+      "explanationEn": "A Type 2 (hosted) hypervisor must be installed on top of an existing host operating system, unlike a Type 1 bare metal hypervisor (p. 10).",
       "unit": 21
     },
     {
@@ -1678,6 +1752,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "السحابة هي طريقة لاستخدام خدمات الحوسبة عبر الإنترنت (ص 15).",
+      "explanationEn": "In computing, 'the cloud' refers to accessing and using computing services—such as apps, storage, and servers—over the Internet (p. 15).",
       "unit": 21
     },
     {
@@ -1695,6 +1770,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "السحابة بتلغي الحاجة لتشغيل وصيانة مراكز البيانات المادية مش بتزودها (ص 28-29).",
+      "explanationEn": "Cloud computing reduces or eliminates the burden of running physical data centers rather than increasing it (pp. 28-29).",
       "unit": 21
     },
     {
@@ -1712,6 +1788,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الـ Hybrid Cloud بتدمج وتربط بين الموارد السحابية والبنية التحتية المحلية (On-premises) (ص 30).",
+      "explanationEn": "A hybrid cloud is defined by connecting cloud-based resources with an organization's existing on-premises infrastructure (p. 30).",
       "unit": 21
     },
     {
@@ -1729,6 +1806,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "السحابة بتتيح للشركات والأفراد الوصول للتطبيقات والتخزين والأنظمة في أي وقت ومن أي مكان عبر الإنترنت (ص 15 و 28).",
+      "explanationEn": "A major cloud benefit is anytime, anywhere access to applications, storage, and systems over an Internet connection (pp. 15, 28).",
       "unit": 21
     },
     {
@@ -1746,6 +1824,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من خصائص السحابة (Metered by Use) إن المستخدم بيدفع حسب استهلاكه للخدمة زي نظام Pay-as-you-go (ص 16 و 28).",
+      "explanationEn": "Because cloud services are metered by use, customers pay based on actual consumption through pay-as-you-go or subscription models (pp. 16, 28).",
       "unit": 21
     },
     {
@@ -1762,6 +1841,7 @@
         "bare-metal"
       ],
       "explanationAr": "في ص 10 و 13، الـ Type 1 Hypervisor بيتثبت مباشرة على الهاردوير فبيتسمى Bare Metal Hypervisor (مثل VMware ESXi).",
+      "explanationEn": "Installed directly onto physical hardware without a host OS, a Type 1 hypervisor (like VMware ESXi) is also called a bare metal hypervisor (pp. 10, 13).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1781,6 +1861,7 @@
         "OS"
       ],
       "explanationAr": "في ص 10 (وبنك الأسئلة النهائي 2026)، الـ Type 2 (Hosted) Hypervisor بيتثبت فوق نظام التشغيل الموجود (Host OS) زي Windows 10.",
+      "explanationEn": "Type 2 (hosted) hypervisors run as software layered on top of an existing host operating system such as Windows 10 (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Final QB 2026"
     },
@@ -1816,6 +1897,7 @@
       ],
       "correctAnswer": "Hardware -> physical components; OS -> system software controlling hardware; VM -> software computer encapsulated in files; Type 1 Hypervisor -> bare metal directly on hardware (ESXi); Type 2 Hypervisor -> hosted on existing OS (Workstation/VirtualBox)",
       "explanationAr": "ملخص مكونات الـ Virtualization في الدرس الأول (ص 7–10): Hardware و OS و VM و Type 1 (Bare Metal) و Type 2 (Hosted).",
+      "explanationEn": "Hardware is physical components; OS controls hardware directly; VM is a file-encapsulated software computer; Type 1 is bare metal (ESXi); Type 2 is hosted on an OS (Workstation/VirtualBox) (pp. 7-10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1835,6 +1917,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 15 و 17، المؤسسات بتستخدم الـ Virtualization في السحابة لاستغلال الهاردوير بكفاءة أعلى وتقليل تكلفة الصيانة والاستضافة.",
+      "explanationEn": "Organizations adopt virtualization in the cloud primarily to utilize physical hardware more efficiently while reducing maintenance and hosting costs (pp. 15, 17).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1854,6 +1937,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 16 و 17، خاصية Metered by Use بتخلّي المستخدم يدفع على قد استهلاكه (Pay-as-you-go أو Subscriptions).",
+      "explanationEn": "The 'metered by use' feature controls expenses by charging users according to actual resource consumption via pay-as-you-go or subscription pricing (pp. 16-17).",
       "pageRef": 16,
       "sourceFlag": "Student Guide"
     },
@@ -1873,6 +1957,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "في ص 15، تاريخ الحوسبة السحابية بيرجع لـ John McCarthy من معهد MIT اللي شبّهها بشبكة الكهرباء (محطة كهرباء = Service Provider، شبكة = Internet).",
+      "explanationEn": "John McCarthy of MIT introduced the early vision of cloud computing 50 years ago, comparing shared computing to an electric power grid (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1886,6 +1971,7 @@
       "promptArHint": "هل خدمات السحابة بتلغي الحاجة لوجود أي مراكز بيانات مادية (Physical Data Centers)؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 15 و 17، السحابة نفسها بتتكون من مراكز بيانات (Data Centers)، وشركات السحابة العامة بتمتلك Data Centers كتير لزيادة الكفاءة والإيرادات.",
+      "explanationEn": "False: cloud platforms still run on physical data centers; public cloud providers operate numerous data centers to boost efficiency and revenue (pp. 15, 17).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1899,6 +1985,7 @@
       "promptArHint": "هل خدمات السحابة أقل كفاءة بسبب مشاركة الموارد (Shared Resources)؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 16 و 17، العكس تماماً: خدمات السحابة بتستخدم موارد مشتركة (Shared resources) عشان تكون أكثر كفاءة وأقل تكلفة (More cost-effective and efficient).",
+      "explanationEn": "False: sharing infrastructure and software across users makes cloud services more cost-effective and efficient, not less efficient (pp. 16-17).",
       "pageRef": 16,
       "sourceFlag": "Student Guide"
     },
@@ -1916,6 +2003,7 @@
         "datacenters"
       ],
       "explanationAr": "في ص 15 و 17، السحابات بتتكون من مراكز بيانات (Data centers)، وشركات السحابة العامة بتمتلك منها كتير لرفع الكفاءة والـ ROI.",
+      "explanationEn": "Public cloud providers run multiple data centers so they can maximize operational efficiency, revenue, and return on investment (pp. 15, 17).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1934,6 +2022,7 @@
         "elastic"
       ],
       "explanationAr": "في ص 16 و 17، خاصية Scalable and Elastic معناها تعديل الموارد بالزيادة أو النقصان بسرعة وكفاءة حسب الطلب.",
+      "explanationEn": "Being scalable and elastic enables cloud services to rapidly increase or decrease computing resources to match user demand (pp. 16-17).",
       "pageRef": 16,
       "sourceFlag": "Student Guide"
     },
@@ -1951,6 +2040,7 @@
         "public"
       ],
       "explanationAr": "في ص 15 (وبنك الأسئلة النهائي 2026)، الـ Public Cloud بيديرها أطراف تالتة (Third-parties) وبتوفر موارد للعملاء عبر مراكز البيانات.",
+      "explanationEn": "A public cloud is operated by third-party service providers that deliver shared computing resources from their data centers to customers (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Final QB 2026"
     },
@@ -1986,6 +2076,7 @@
       ],
       "correctAnswer": "Service-Based -> hides complexity/automatic; Scalable and Elastic -> adjusts resources quickly; Shared -> shared infrastructure for efficiency; Metered by Use -> pay-as-you-go/subscriptions; Uses Internet Technologies -> URLs and HTTP",
       "explanationAr": "دي الخصائص الخمسة الأساسية للحوسبة السحابية في ص 16: Service-Based و Scalable and Elastic و Shared و Metered by Use و Uses Internet Technologies.",
+      "explanationEn": "The five cloud features are Service-Based (hides complexity), Scalable and Elastic (adjusts resources fast), Shared (pooled efficiency), Metered by Use (pay-as-you-go), and Uses Internet Technologies (URLs/HTTP) (p. 16).",
       "pageRef": 16,
       "sourceFlag": "Student Guide"
     },
@@ -2005,6 +2096,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 19 و 25، قبل الـ Virtualization كنا بنستخدم Dual Boot عن طريق تقسيم الهارد (Partitions) وتشغيل نظام تشغيل واحد بس في المرة.",
+      "explanationEn": "Before virtualization, running multiple OSs on one PC required dual boot—splitting the hard drive into partitions and booting only one OS at a time (pp. 19, 25).",
       "pageRef": 19,
       "sourceFlag": "Student Guide"
     },
@@ -2024,6 +2116,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 20 و 25، السيرفرات في الـ Data Center بتخصص طاقتها لمعالجة البيانات واستضافة الخدمات والتواصل مع الأجهزة التانية لمعالجة أحمال ضخمة.",
+      "explanationEn": "Unlike user laptops, data center servers dedicate their compute power to heavy workloads, hosting services, and communicating with other machines (pp. 20, 25).",
       "pageRef": 20,
       "sourceFlag": "Student Guide"
     },
@@ -2043,6 +2136,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 21 و 25–26، سيرفرات مراكز البيانات غالباً بتستخدم معمارية x86 (وبالتحديد امتدادها 64-bit المعروف بـ x64 اللازم للـ Virtualization).",
+      "explanationEn": "Data center servers typically use x86 processor architecture—specifically its 64-bit extension (x64) required for virtualization (pp. 21, 25-26).",
       "pageRef": 21,
       "sourceFlag": "Student Guide"
     },
@@ -2062,6 +2156,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 22 و 26، الـ Cluster بيدير موارد كل السيرفرات اللي جواه ككيان واحد (Single entity)، ولو سيرفر وقع، سيرفر تاني بياخد مكانه.",
+      "explanationEn": "Joining a server to a cluster pools its resources into a single logical entity, allowing another server to take over if one fails (pp. 22, 26).",
       "pageRef": 22,
       "sourceFlag": "Student Guide"
     },
@@ -2081,6 +2176,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 23 و 26، في TCP/IP: الـ TCP بيقسّم الرسالة إلى Packets (محتوى الخطاب)، أما الـ IP فهو العنوان.",
+      "explanationEn": "In TCP/IP networking, TCP breaks messages into packets for reliable transmission, while IP provides the addressing for delivery (pp. 23, 26).",
       "pageRef": 23,
       "sourceFlag": "Student Guide"
     },
@@ -2094,6 +2190,7 @@
       "promptArHint": "هل الـ Tower Servers هي اللي بتُستخدم أساساً في مراكز البيانات الضخمة بتصميم الـ Blade الرأسي؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 21 و 25، الـ Tower Servers شبه كيسة الكمبيوتر العادية وشائعة في المعامل والمكاتب؛ أما اللي بتركب رأسياً ومشهورة في الـ Data Centers والـ Virtualization فهي Blade Servers.",
+      "explanationEn": "False: tower servers resemble desktop PCs and suit offices or labs; compact vertical blade servers are the type favored in large data centers and virtualization (pp. 21, 25).",
       "pageRef": 21,
       "sourceFlag": "Student Guide"
     },
@@ -2107,6 +2204,7 @@
       "promptArHint": "هل معمارية x64 بتشير للإصدار 64-bit من معالجات x86 والمطلوب للـ Virtualization؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في ص 21 و 26، x64 هو الامتداد الـ 64-bit لمعالجات x86، والـ Virtualization بتشتغل على 64-bit (مش 32-bit) لأنها بتتعامل مع Memory أكبر وأداء أعلى.",
+      "explanationEn": "True: x64 is the 64-bit extension of x86 processors and is required for virtualization because it handles larger memory and higher performance than 32-bit (pp. 21, 26).",
       "pageRef": 21,
       "sourceFlag": "Student Guide"
     },
@@ -2126,6 +2224,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 28 و 31، الكتاب بيشبّه الحوسبة السحابية بإرسال إيميل لنفسك في الشغل وفتحه في البيت، لأن البيانات متخزنة بعيد ومتاحة من أي مكان فيه إنترنت.",
+      "explanationEn": "Lesson 4 introduces cloud computing with the everyday example of emailing yourself at work and opening it at home because the data lives remotely online (pp. 28, 31).",
       "pageRef": 28,
       "sourceFlag": "Student Guide"
     },
@@ -2145,6 +2244,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 29 و 31، بدل الاستثمار الضخم المسبق في السيرفرات ومراكز البيانات، السحابة بتخلّيك تدفع فقط عند استهلاك الموارد وعلى قد الاستخدام.",
+      "explanationEn": "Trading capital expense for variable expense means avoiding large upfront hardware purchases and paying only when and for how much IT capacity you consume (pp. 29, 31).",
       "pageRef": 29,
       "sourceFlag": "Student Guide"
     },
@@ -2164,6 +2264,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 29 و 31، تجميع استخدام مئات الآلاف من العملاء لدى مزودين زي AWS و Azure و Google بيحقق اقتصاديات حجم ضخمة بتؤدي لأسعار Pay-as-you-go أقل للعملاء.",
+      "explanationEn": "Aggregating demand from hundreds of thousands of customers enables providers like AWS, Azure, and Google to achieve economies of scale and lower pay-as-you-go prices (pp. 29, 31).",
       "pageRef": 29,
       "sourceFlag": "Student Guide"
     },
@@ -2183,6 +2284,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 29–30 و 32، الـ Hybrid Cloud هو النموذج اللي بيدمج ويربط بين موارد السحابة العامة والبنية التحتية المحلية (On-premises).",
+      "explanationEn": "A hybrid cloud bridges existing on-premises infrastructure with cloud-based resources so both environments work together (pp. 29-30, 32).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -2196,6 +2298,7 @@
       "promptArHint": "هل الحوسبة السحابية بتسمح للمؤسسات تعدّل السعة بالزيادة أو النقصان في دقائق بدل التخمين المسبق؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في ص 29 و 31، من المزايا الستة للسحابة 'Stop guessing about capacity' بحيث تقدر تزوّد أو تقلّل السعة في دقائق بدون موارد عاطلة أو عجز.",
+      "explanationEn": "True: 'Stop guessing about capacity' lets organizations scale resources up or down in minutes instead of over- or under-provisioning upfront (pp. 29, 31).",
       "pageRef": 29,
       "sourceFlag": "Student Guide"
     },
@@ -2213,6 +2316,7 @@
         "internet"
       ],
       "explanationAr": "في ص 28 و 31، الفكرة الأساسية للحوسبة السحابية هي تخزين البيانات بعيداً والوصول لها من أي مكان عبر اتصال الإنترنت (Internet connection).",
+      "explanationEn": "Cloud computing stores data on remote servers so users can access it from any location that has an Internet connection (pp. 28, 31).",
       "pageRef": 28,
       "sourceFlag": "Student Guide"
     },
@@ -2230,6 +2334,7 @@
         "Latency"
       ],
       "explanationAr": "في ص 29 و 31، ميزة 'Go Global in Minutes' بتخلّيك تنشر تطبيقك في مناطق متعددة حول العالم لتقليل زمن التأخير (Lower latency) وتحسين تجربة العملاء.",
+      "explanationEn": "Deploying apps across multiple global regions ('Go Global in Minutes') places services closer to users, delivering lower latency and a better experience (pp. 29, 31).",
       "pageRef": 29,
       "sourceFlag": "Student Guide"
     },
@@ -2265,6 +2370,7 @@
       ],
       "correctAnswer": "Public Cloud -> fully in cloud (AWS/Azure/GCP); Hybrid Cloud -> cloud + on-premises; Private Cloud -> own data center for dedicated resources; Go Global in Minutes -> lower latency worldwide; Increase Speed and Agility -> resources in minutes instead of weeks",
       "explanationAr": "توصيل مباشر لنماذج النشر السحابي ومزايا السحابة في الدرس الرابع (ص 29–30).",
+      "explanationEn": "Public Cloud runs fully in the cloud; Hybrid combines cloud and on-premises; Private runs in your own data center; Go Global lowers latency worldwide; Speed and Agility delivers resources in minutes (pp. 29-30).",
       "pageRef": 29,
       "sourceFlag": "Student Guide"
     },
@@ -2276,8 +2382,12 @@
       "tpkCode": "TPK24",
       "promptEn": "Why is the term 'cloud' used in cloud computing?",
       "promptArHint": "ليه بنستخدم مصطلح 'السحابة' (Cloud) في الحوسبة السحابية؟",
-      "correctAnswer": "The term comes from network diagrams, where connections to the Internet are represented using a cloud symbol, so data stored remotely and accessible from anywhere is thought of as being 'up in the cloud.'",
+      "correctAnswer": "Network diagrams represent Internet connections with a cloud symbol, so remotely stored data accessible anywhere is 'in the cloud.'",
+      "acceptedAnswers": [
+        "The term comes from network diagrams, where connections to the Internet are represented using a cloud symbol, so data stored remotely and accessible from anywhere is thought of as being 'up in the cloud.'"
+      ],
       "explanationAr": "في ص 28 و 31، أصل التسمية جاي من مخططات الشبكات (Network Diagrams) اللي بترسم الإنترنت على شكل سحابة، والبيانات المتاحة من أي مكان بتبقى كأنها فوق في السحابة.",
+      "explanationEn": "The name originated from traditional network diagrams that drew the Internet as a cloud icon, leading people to picture remote Internet-hosted data as 'up in the cloud' (pp. 28, 31).",
       "pageRef": 28,
       "sourceFlag": "Student Guide"
     },
@@ -2297,6 +2407,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 38 و 40، Software as a Service (SaaS) بيقدم تطبيقات جاهزة على المتصفح بدون تثبيت زي Microsoft 365 و Google Drive و Gmail.",
+      "explanationEn": "Software as a Service (SaaS) supplies ready-to-use applications like Microsoft 365, Google Drive, and Gmail directly in a web browser without local installation (pp. 38, 40).",
       "pageRef": 38,
       "sourceFlag": "Student Guide"
     },
@@ -2316,6 +2427,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 38–40، IaaS بيديك تحكم كامل في السيرفرات الافتراضية ونظام التشغيل والتخزين والتطبيقات (مثل AWS و Digital Ocean و Microsoft Azure).",
+      "explanationEn": "Infrastructure as a Service (IaaS) lets organizations rent virtual servers with full administrative control over operating systems, storage, and applications (pp. 38-40).",
       "pageRef": 38,
       "sourceFlag": "Student Guide"
     },
@@ -2335,6 +2447,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 34 و 40، Service Strategy بتساعد المزودين اللي مواردهم محدودة (فلوس ووقت وموظفين) إنهم يرتبوا الأولويات ويختاروا الخدمات الأكثر قيمة وتأثيراً الأول.",
+      "explanationEn": "Because cloud providers have finite money, time, and staff, service strategy helps prioritize requests and allocate limited resources to the highest-value services first (pp. 34, 40).",
       "pageRef": 34,
       "sourceFlag": "Student Guide"
     },
@@ -2354,6 +2467,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 37 و 40، المستوى الأول لدعم المستخدمين هو Online guides و FAQs لحل المشاكل الشائعة زي إعادة تعيين كلمة المرور.",
+      "explanationEn": "First-level end-user support provides online guides and FAQs so users can quickly resolve routine issues like password resets on their own (pp. 37, 40).",
       "pageRef": 37,
       "sourceFlag": "Student Guide"
     },
@@ -2373,6 +2487,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 38–39 و 41، الكتاب شبهها بعمل فطيرة تفاح (Apple Pie): في SaaS الفطيرة جاهزة، في PaaS المكونات جاهزة وإنت بتخبز، في IaaS بتعمل كل حاجة من الصفر.",
+      "explanationEn": "The textbook compares SaaS, PaaS, and IaaS to stages of making an apple pie—buying a ready-made pie (SaaS), baking with prepared ingredients (PaaS), or making everything from scratch (IaaS) (pp. 38-39, 41).",
       "pageRef": 38,
       "sourceFlag": "Student Guide"
     },
@@ -2386,6 +2501,7 @@
       "promptArHint": "هل لازم المستخدم يثبت تطبيقات SaaS محلياً على جهازه قبل ما يستخدمها؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 34 و 38 و 40، تطبيقات SaaS (زي Google Docs و Gmail و Microsoft 365) بتتفتح وتشتغل مباشرة من المتصفح بدون أي تحميل أو تثبيت.",
+      "explanationEn": "False: SaaS applications such as Google Docs, Gmail, and Microsoft 365 run directly inside a web browser with no local download or installation required (pp. 34, 38, 40).",
       "pageRef": 38,
       "sourceFlag": "Student Guide"
     },
@@ -2399,6 +2515,7 @@
       "promptArHint": "هل مستخدمي PaaS لازم يديروا الهاردوير وأنظمة التشغيل بنفسهم؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 38–39 و 41، مع PaaS مش بتدير هاردوير ولا أنظمة تشغيل؛ المزود بيتولى السيرفرات وإنت بتركز على بناء وتشغيل تطبيقك فقط.",
+      "explanationEn": "False: in PaaS, the provider manages the underlying hardware and operating systems so developers can focus solely on building and running their applications (pp. 38-39, 41).",
       "pageRef": 39,
       "sourceFlag": "Student Guide"
     },
@@ -2412,6 +2529,7 @@
       "promptArHint": "هل الـ Notification في ضوابط السحابة معناها إبلاغ المستخدمين عند حدوث اختراق بيانات أو مشاكل أمنية؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في ص 38 و 41، من قواعد التحكم (Control) الأساسية في السحابة: Data Privacy و Electronic Discovery و Notification (إبلاغ المستخدمين بالاختراقات والمشاكل الأمنية).",
+      "explanationEn": "True: within cloud control, Notification—alongside Data Privacy and Electronic Discovery—requires informing users about data breaches or security incidents (pp. 38, 41).",
       "pageRef": 38,
       "sourceFlag": "Student Guide"
     },
@@ -2430,6 +2548,7 @@
         "locally"
       ],
       "explanationAr": "في ص 34 و 40، الحوسبة السحابية بتوفر الموارد والأنظمة عبر الإنترنت من غير ما تحتاج تديرها في موقع الشركة (On-site).",
+      "explanationEn": "Cloud computing delivers storage, software, and compute systems over the Internet so businesses do not have to manage that infrastructure on-site (pp. 34, 40).",
       "pageRef": 34,
       "sourceFlag": "Student Guide"
     },
@@ -2447,6 +2566,7 @@
         "vendor architecture"
       ],
       "explanationAr": "في ص 37 و 41، دعم فريق الـ IT بيشمل مستندات تقنية مفصلة ومخططات معمارية (Architecture diagrams) وتدريب على خدمات السحابة.",
+      "explanationEn": "IT support teams rely on technical documentation, cloud training, and vendor architecture diagrams to maintain and troubleshoot cloud deployments effectively (pp. 37, 41).",
       "pageRef": 37,
       "sourceFlag": "Student Guide"
     },
@@ -2464,6 +2584,7 @@
         "operating system"
       ],
       "explanationAr": "في ص 38–39 و 41، IaaS بيديك تحكم كامل في نظام التشغيل (Operating system) والتخزين والتطبيقات على السيرفرات الافتراضية.",
+      "explanationEn": "IaaS leases virtual servers and grants customers full control over the operating system, storage, and installed applications (pp. 38-39, 41).",
       "pageRef": 39,
       "sourceFlag": "Student Guide"
     },
@@ -2499,6 +2620,7 @@
       ],
       "correctAnswer": "SaaS -> ready-to-use browser apps; PaaS -> developer tools without managing hardware/OS; IaaS -> full control over virtual servers/OS/apps; Incident Management -> quick fixes (restart); Problem Management -> fixes root cause",
       "explanationAr": "توصيل مباشر للنماذج التلاتة (SaaS/PaaS/IaaS) والفرق بين Incident و Problem Management من ص 36 و 38–39.",
+      "explanationEn": "SaaS offers browser apps; PaaS provides dev tools without OS management; IaaS rents full virtual servers; Incident Management restores service fast; Problem Management fixes root causes (pp. 36, 38-39).",
       "pageRef": 38,
       "sourceFlag": "Student Guide"
     }

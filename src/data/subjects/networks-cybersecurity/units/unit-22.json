@@ -1093,8 +1093,12 @@
       "type": "short",
       "promptEn": "Explain the concept of cloud computing.",
       "promptArHint": "اشرح مفهوم الحوسبة السحابية (Cloud Computing).",
-      "correctAnswer": "Cloud computing refers to the delivery of computing services such as servers, storage, databases, networking, and software over the internet without maintaining physical infrastructure.",
+      "correctAnswer": "Delivery of servers, storage, databases, networking, and software over the Internet without maintaining physical hardware.",
+      "acceptedAnswers": [
+        "Cloud computing refers to the delivery of computing services such as servers, storage, databases, networking, and software over the internet without maintaining physical infrastructure."
+      ],
       "explanationAr": "الحوسبة السحابية هي تقديم خدمات الحوسبة (سيرفرات، تخزين، قواعد بيانات، شبكات، برامج) عبر الإنترنت بدون صيانة بنية تحتية مادية (ص 6).",
+      "explanationEn": "Cloud computing supplies IT resources—compute, storage, databases, networking, and apps—on demand over the Internet, removing the burden of physical infrastructure maintenance (p. 6).",
       "unit": 22
     },
     {
@@ -1104,8 +1108,12 @@
       "type": "short",
       "promptEn": "Discuss the main benefits of cloud computing for modern businesses.",
       "promptArHint": "ناقش أهم فوائد الحوسبة السحابية للشركات الحديثة.",
-      "correctAnswer": "The main benefits of cloud computing are scalability, flexibility, and cost-effectiveness.",
+      "correctAnswer": "Three main benefits: scalability, flexibility, and cost-effectiveness.",
+      "acceptedAnswers": [
+        "The main benefits of cloud computing are scalability, flexibility, and cost-effectiveness."
+      ],
       "explanationAr": "الفوائد التلاتة الرئيسية اللي ذكرها الكتاب في ص 6 هي: Scalability و Flexibility و Cost-effectiveness.",
+      "explanationEn": "The textbook highlights scalability, flexibility, and cost-effectiveness as the three core advantages cloud computing delivers to modern businesses (p. 6).",
       "unit": 22
     },
     {
@@ -1115,8 +1123,12 @@
       "type": "short",
       "promptEn": "Compare Microsoft Azure with other cloud service providers.",
       "promptArHint": "قارن بين Microsoft Azure ومزودي الخدمات السحابية التانيين.",
-      "correctAnswer": "Microsoft Azure competes with AWS (Amazon) and Google Cloud, offering unique features and deep integrations, particularly for enterprises embedded in Microsoft's ecosystem.",
+      "correctAnswer": "Competes with AWS and Google Cloud, standing out for unique features and deep integration with Microsoft's enterprise ecosystem.",
+      "acceptedAnswers": [
+        "Microsoft Azure competes with AWS (Amazon) and Google Cloud, offering unique features and deep integrations, particularly for enterprises embedded in Microsoft's ecosystem."
+      ],
       "explanationAr": "في الكتاب (ص 6)، Azure بتنافس AWS (Amazon) و Google Cloud وبتتميز بميزات وتكاملات قوية خاصة للشركات اللي بتستخدم منظومة Microsoft.",
+      "explanationEn": "Azure rivals AWS (Amazon) and Google Cloud while distinguishing itself with seamless integration for organizations already built on Microsoft tools and platforms (p. 6).",
       "sourceFlag": "تم تصحيح خطأ في إجابة بنك الأسئلة الأصلي (س 3) حيث كتب اسم AWS بدل Microsoft Azure مقارنة بنص كتاب الطالب ص 6.",
       "unit": 22
     },
@@ -1127,8 +1139,12 @@
       "type": "short",
       "promptEn": "Explain the core architectural components of Microsoft Azure.",
       "promptArHint": "اشرح المكونات المعمارية الأساسية لمنصة Microsoft Azure.",
-      "correctAnswer": "The core architectural components of Azure include Compute Services (Azure Virtual Machines, Azure Functions, Azure Kubernetes Service), Storage Services, Database Services, Networking Services, Identity Services, and Management and Governance.",
+      "correctAnswer": "1) Compute (VMs, Functions, AKS); 2) Storage; 3) Database; 4) Networking; 5) Identity; 6) Management and Governance.",
+      "acceptedAnswers": [
+        "The core architectural components of Azure include Compute Services (Azure Virtual Machines, Azure Functions, Azure Kubernetes Service), Storage Services, Database Services, Networking Services, Identity Services, and Management and Governance."
+      ],
       "explanationAr": "المكونات المعمارية الأساسية في Azure هي: Compute (مثل VMs و Functions و AKS) و Storage و Database و Networking و Identity و Management & Governance (ص 6-10).",
+      "explanationEn": "Azure's architecture spans six foundational pillars covering compute workloads, data storage, databases, virtual networking, identity security, and governance tools (pp. 6-10).",
       "sourceFlag": "تم استكمال باقي المكونات المعمارية الستة من كتاب الطالب (ص 6-10) بجانب خدمات الحوسبة المذكورة في بنك الأسئلة.",
       "unit": 22
     },
@@ -1139,8 +1155,12 @@
       "type": "short",
       "promptEn": "What are the roles of Azure Virtual Machine (VM)?",
       "promptArHint": "إيه أدوار Azure Virtual Machine؟",
-      "correctAnswer": "Azure VMs emulate physical computers, allow multiple virtual machines to run on a single physical host managed by a hypervisor, are scalable on demand, and support both Windows and Linux operating systems.",
+      "correctAnswer": "Emulate physical computers via a hypervisor on shared hosts, scale on demand, and support Windows and Linux.",
+      "acceptedAnswers": [
+        "Azure VMs emulate physical computers, allow multiple virtual machines to run on a single physical host managed by a hypervisor, are scalable on demand, and support both Windows and Linux operating systems."
+      ],
       "explanationAr": "Azure VMs بتحاكي كمبيوتر حقيقي بيديره Hypervisor لتشغيل عدة VMs على Host واحد، قابلة للتوسع عند الطلب وبتدعم Windows و Linux (ص 7).",
+      "explanationEn": "Managed by a hypervisor, Azure VMs let multiple virtual servers share physical hardware, scale dynamically with demand, and run either Windows or Linux (p. 7).",
       "unit": 22
     },
     {
@@ -1150,8 +1170,12 @@
       "type": "short",
       "promptEn": "Why are Azure Functions considered a serverless computing solution?",
       "promptArHint": "ليه Azure Functions بتعتبر حل Serverless؟",
-      "correctAnswer": "Azure Functions allow developers to run event-driven code without managing servers or infrastructure, while the platform automatically handles scaling and resource allocation.",
+      "correctAnswer": "Runs event-driven code without server management while Azure automatically handles scaling and resource allocation.",
+      "acceptedAnswers": [
+        "Azure Functions allow developers to run event-driven code without managing servers or infrastructure, while the platform automatically handles scaling and resource allocation."
+      ],
       "explanationAr": "لأنها بتخلي المطورين يشغّلوا كود معتمد على الأحداث بدون إدارة سيرفرات أو بنية تحتية، والمنصة بتتولى التوسع وتخصيص الموارد (ص 7).",
+      "explanationEn": "Azure Functions is serverless because developers deploy only event-triggered code while the platform abstracts away servers, scaling, and resource provisioning (p. 7).",
       "unit": 22
     },
     {
@@ -1161,8 +1185,12 @@
       "type": "short",
       "promptEn": "Explain the role of Azure Kubernetes Service (AKS) in managing applications.",
       "promptArHint": "اشرح دور Azure Kubernetes Service (AKS) في إدارة التطبيقات.",
-      "correctAnswer": "Azure Kubernetes Service (AKS) is used to manage containerized applications at scale. It provides container orchestration, scalability, and health monitoring.",
+      "correctAnswer": "Manages containerized apps at scale by providing container orchestration, scalability, and health monitoring.",
+      "acceptedAnswers": [
+        "Azure Kubernetes Service (AKS) is used to manage containerized applications at scale. It provides container orchestration, scalability, and health monitoring."
+      ],
       "explanationAr": "AKS بتدير التطبيقات داخل Containers على نطاق واسع وتوفر Container Orchestration و Scalability و Health Monitoring (ص 7).",
+      "explanationEn": "AKS automates deployment, scaling, orchestration, and health monitoring for large fleets of containerized applications running in clusters (p. 7).",
       "unit": 22
     },
     {
@@ -1172,8 +1200,12 @@
       "type": "short",
       "promptEn": "How does Azure support database management using Azure SQL and Cosmos DB?",
       "promptArHint": "إزاي Azure بتدعم إدارة قواعد البيانات بـ Azure SQL و Cosmos DB؟",
-      "correctAnswer": "Azure database services allow organizations to manage different types of data efficiently while ensuring performance and reliability: Azure SQL Database provides a fully managed PaaS solution for relational data, while Azure Cosmos DB provides globally distributed NoSQL scalability.",
+      "correctAnswer": "Azure SQL Database offers a fully managed PaaS relational database; Azure Cosmos DB provides globally distributed NoSQL scalability.",
+      "acceptedAnswers": [
+        "Azure database services allow organizations to manage different types of data efficiently while ensuring performance and reliability: Azure SQL Database provides a fully managed PaaS solution for relational data, while Azure Cosmos DB provides globally distributed NoSQL scalability."
+      ],
       "explanationAr": "Azure SQL Database للبيانات العلائقية المنظمة (PaaS مُدار بالكامل بـ 99.99% uptime)، و Azure Cosmos DB لبيانات الـ NoSQL الموزعة عالمياً (ص 8-9).",
+      "explanationEn": "Azure pairs Azure SQL Database for structured relational workloads (managed PaaS with 99.99% uptime) with Cosmos DB for globally distributed NoSQL data (pp. 8-9).",
       "unit": 22
     },
     {
@@ -1183,8 +1215,12 @@
       "type": "short",
       "promptEn": "Describe the different ways users can access data stored in Azure Blob Storage.",
       "promptArHint": "اوصف الطرق المختلفة للوصول للبيانات المخزنة في Azure Blob Storage.",
-      "correctAnswer": "Data can be accessed through HTTP or HTTPS protocols, REST API, PowerShell, CLI, and Azure Software Development Kits (SDKs).",
+      "correctAnswer": "HTTP/HTTPS, REST API, PowerShell, Azure CLI, and Azure SDKs.",
+      "acceptedAnswers": [
+        "Data can be accessed through HTTP or HTTPS protocols, REST API, PowerShell, CLI, and Azure Software Development Kits (SDKs)."
+      ],
       "explanationAr": "الوصول لـ Azure Blob Storage بيتم عبر HTTP/HTTPS و REST API و PowerShell و CLI و Azure SDKs (ص 8).",
+      "explanationEn": "Azure Blob Storage supports flexible access from anywhere via HTTP/HTTPS, REST APIs, PowerShell, CLI commands, and Azure SDKs (p. 8).",
       "unit": 22
     },
     {
@@ -1196,6 +1232,7 @@
       "promptArHint": "إيه هي مستويات الوصول (Access Tiers) في Azure Blob Storage؟",
       "correctAnswer": "Hot Tier, Cool Tier, and Archive Tier.",
       "explanationAr": "مستويات الوصول التلاتة في Blob Storage هي: Hot (استخدام متكرر) و Cool (غير متكرر) و Archive (نادر/نسخ طويلة المدى) (ص 8).",
+      "explanationEn": "Azure Blob Storage optimizes storage cost and performance through three access tiers: Hot (frequent), Cool (infrequent), and Archive (rare/long-term) (p. 8).",
       "unit": 22
     },
     {
@@ -1205,8 +1242,12 @@
       "type": "short",
       "promptEn": "Explain the Hot Tier in Azure Blob Storage.",
       "promptArHint": "اشرح الـ Hot Tier في Azure Blob Storage.",
-      "correctAnswer": "The Hot tier is designed for data that is accessed frequently. It offers the highest performance at a higher storage cost.",
+      "correctAnswer": "Designed for frequently accessed data, offering the highest performance at a higher storage cost.",
+      "acceptedAnswers": [
+        "The Hot tier is designed for data that is accessed frequently. It offers the highest performance at a higher storage cost."
+      ],
       "explanationAr": "الـ Hot Tier مصمم للبيانات اللي بيتم الوصول لها بشكل متكرر وبيوفر أعلى أداء مقابل تكلفة تخزين أعلى (ص 8).",
+      "explanationEn": "The Hot Tier targets active, frequently read or written data where fast access speed outweighs higher storage pricing (p. 8).",
       "sourceFlag": "تم تصحيح أخطاء إملائية بسيطة في نص إجابة بنك الأسئلة الأصلي (tire -> tier و cos -> cost).",
       "unit": 22
     },
@@ -1217,8 +1258,12 @@
       "type": "short",
       "promptEn": "Explain the Archive Tier in Azure Blob Storage.",
       "promptArHint": "اشرح الـ Archive Tier في Azure Blob Storage.",
-      "correctAnswer": "The Archive tier is designed for data that is rarely accessed, such as long-term backups.",
+      "correctAnswer": "Designed for rarely accessed data, such as long-term backups.",
+      "acceptedAnswers": [
+        "The Archive tier is designed for data that is rarely accessed, such as long-term backups."
+      ],
       "explanationAr": "الـ Archive Tier مخصص للبيانات النادر الوصول إليها زي النسخ الاحتياطية طويلة المدى (Long-term backups) (ص 8).",
+      "explanationEn": "The Archive Tier is built for seldom-accessed data like long-term backups and archival records where low storage cost matters most (p. 8).",
       "unit": 22
     },
     {
@@ -1228,8 +1273,12 @@
       "type": "short",
       "promptEn": "Explain the role of Azure Virtual Network (VNet) in cloud networking.",
       "promptArHint": "اشرح دور Azure Virtual Network (VNet) في شبكات السحابة.",
-      "correctAnswer": "It allows organizations to create a private and isolated network environment in the cloud. It provides full control over IP address ranges, DNS settings, security rules, and routing tables.",
+      "correctAnswer": "Creates a private, isolated cloud network with full control over IP ranges, DNS, security rules, and routing tables.",
+      "acceptedAnswers": [
+        "It allows organizations to create a private and isolated network environment in the cloud. It provides full control over IP address ranges, DNS settings, security rules, and routing tables."
+      ],
       "explanationAr": "VNet بتنشئ شبكة خاصة ومعزولة في Azure وتديك تحكم كامل في عناوين الـ IP وإعدادات الـ DNS وسياسات الأمان والـ Routing (ص 9).",
+      "explanationEn": "Azure Virtual Network (VNet) isolates cloud resources inside a private network where administrators manage IP addressing, DNS, security policies, and routing (p. 9).",
       "unit": 22
     },
     {
@@ -1239,8 +1288,12 @@
       "type": "short",
       "promptEn": "Discuss the importance of Azure Load Balancer in improving application availability and performance.",
       "promptArHint": "ناقش أهمية Azure Load Balancer في تحسين التوافر والأداء.",
-      "correctAnswer": "It distributes network traffic evenly across multiple virtual machines or servers at Layer 4 (TCP, UDP), ensuring better performance and reliability.",
+      "correctAnswer": "Distributes Layer 4 (TCP/UDP) traffic evenly across multiple VMs to improve performance and reliability.",
+      "acceptedAnswers": [
+        "It distributes network traffic evenly across multiple virtual machines or servers at Layer 4 (TCP, UDP), ensuring better performance and reliability."
+      ],
       "explanationAr": "Azure Load Balancer (Layer 4) بيوزع الترافيك بالتساوي على عدة VMs لمنع الضغط الزائد وضمان أداء واعتمادية أعلى (ص 9 و 11).",
+      "explanationEn": "Operating at OSI Layer 4 (TCP/UDP), Azure Load Balancer prevents overload on any single server by balancing incoming traffic across healthy VMs (pp. 9, 11).",
       "unit": 22
     },
     {
@@ -1250,8 +1303,12 @@
       "type": "short",
       "promptEn": "Explain how Azure VPN Gateway supports secure hybrid cloud connectivity.",
       "promptArHint": "اشرح إزاي Azure VPN Gateway بتدعم الاتصال الآمن في الـ Hybrid Cloud.",
-      "correctAnswer": "It supports both site-to-site and point-to-site VPN connections, allowing organizations to securely connect on-premises networks with Azure in hybrid cloud environments.",
+      "correctAnswer": "Connects on-premises networks securely to Azure in hybrid clouds using Site-to-Site and Point-to-Site VPNs.",
+      "acceptedAnswers": [
+        "It supports both site-to-site and point-to-site VPN connections, allowing organizations to securely connect on-premises networks with Azure in hybrid cloud environments."
+      ],
       "explanationAr": "Azure VPN Gateway بتدعم اتصالات Point-to-Site و Site-to-Site VPN لربط الشبكات المحلية بـ Azure بأمان في بيئة الـ Hybrid Cloud (ص 9).",
+      "explanationEn": "Azure VPN Gateway enables encrypted hybrid connectivity between corporate on-premises networks and Azure via both Point-to-Site and Site-to-Site VPN tunnels (p. 9).",
       "unit": 22
     },
     {
@@ -1261,8 +1318,12 @@
       "type": "short",
       "promptEn": "Explain the role of Azure Active Directory (AAD) in cloud identity management.",
       "promptArHint": "اشرح دور Azure Active Directory (AAD) في إدارة الهوية السحابية.",
-      "correctAnswer": "Azure Active Directory (AAD) is a cloud-based directory and identity management service used to manage users, groups, devices, authentication, and application access.",
+      "correctAnswer": "Cloud-based directory and IAM service managing users, groups, devices, authentication, and app access.",
+      "acceptedAnswers": [
+        "Azure Active Directory (AAD) is a cloud-based directory and identity management service used to manage users, groups, devices, authentication, and application access."
+      ],
       "explanationAr": "AAD خدمة دليل وإدارة هوية سحابية بتدير المستخدمين والمصادقة والوصول للتطبيقات وحماية الهوية (ص 10).",
+      "explanationEn": "Azure Active Directory (AAD) centralizes cloud identity management by governing user accounts, groups, devices, authentication, and application permissions (p. 10).",
       "unit": 22
     },
     {
@@ -1272,8 +1333,12 @@
       "type": "short",
       "promptEn": "Discuss how Azure Active Directory improves security and access management in cloud environments.",
       "promptArHint": "ناقش إزاي Azure Active Directory بتحسن الأمان وإدارة الوصول.",
-      "correctAnswer": "Azure Active Directory enhances security by providing strong authentication methods, application access control, multi-tenant support, and identity protection features.",
+      "correctAnswer": "Improves security via strong authentication, app access control, multi-tenant support, and identity protection.",
+      "acceptedAnswers": [
+        "Azure Active Directory enhances security by providing strong authentication methods, application access control, multi-tenant support, and identity protection features."
+      ],
       "explanationAr": "AAD بتقوي الأمان بطرق مصادقة قوية وحماية الهوية وإدارة وصول التطبيقات ودعم بيئات Multi-tenant (ص 10).",
+      "explanationEn": "AAD strengthens cloud security through strong authentication, controlled app access, identity protection features, and multi-tenant directory support (p. 10).",
       "unit": 22
     },
     {
@@ -1283,8 +1348,12 @@
       "type": "short",
       "promptEn": "Explain the purpose of Azure Role-Based Access Control (RBAC).",
       "promptArHint": "اشرح الغرض من Azure Role-Based Access Control (RBAC).",
-      "correctAnswer": "Azure Role-Based Access Control (RBAC) is a system that manages who can access Azure resources and what actions they are allowed to perform, enforcing least privilege access.",
+      "correctAnswer": "Controls who can access Azure resources and what actions they can perform, enforcing least-privilege access.",
+      "acceptedAnswers": [
+        "Azure Role-Based Access Control (RBAC) is a system that manages who can access Azure resources and what actions they are allowed to perform, enforcing least privilege access."
+      ],
       "explanationAr": "RBAC بتتحكم في مين يقدر يوصل لموارد Azure وإيه الأفعال المسموحة له وتطبّق مبدأ Least Privilege (ص 10 و 33).",
+      "explanationEn": "Azure RBAC provides fine-grained authorization by limiting each user or service to only the permissions needed for their role (pp. 10, 33).",
       "unit": 22
     },
     {
@@ -1294,8 +1363,12 @@
       "type": "short",
       "promptEn": "Explain the role of Azure Resource Manager (ARM) in managing Azure resources.",
       "promptArHint": "اشرح دور Azure Resource Manager (ARM) في إدارة موارد Azure.",
-      "correctAnswer": "Azure Resource Manager (ARM) is the deployment and management service that provides a consistent management layer for tasks performed through the Azure Portal, Azure PowerShell, Azure CLI, REST APIs, and client SDKs.",
+      "correctAnswer": "Provides a consistent deployment and management layer across Azure Portal, PowerShell, CLI, REST APIs, and SDKs.",
+      "acceptedAnswers": [
+        "Azure Resource Manager (ARM) is the deployment and management service that provides a consistent management layer for tasks performed through the Azure Portal, Azure PowerShell, Azure CLI, REST APIs, and client SDKs."
+      ],
       "explanationAr": "ARM هي خدمة النشر والإدارة اللي بتوفر طبقة إدارة موحدة سواء استخدمت Azure Portal أو PowerShell أو CLI أو REST API أو SDKs (ص 10).",
+      "explanationEn": "ARM unifies resource deployment and management so every action behaves consistently whether invoked via the Portal, PowerShell, CLI, REST APIs, or SDKs (p. 10).",
       "unit": 22
     },
     {
@@ -1307,6 +1380,7 @@
       "promptArHint": "اشرح مفهوم Azure Regions.",
       "correctAnswer": "Azure Regions are geographical areas that contain one or more Azure data centers.",
       "explanationAr": "الـ Azure Regions هي مناطق جغرافية بتحتوي على مراكز بيانات Azure (أكتر من 60 Region حول العالم) (ص 12).",
+      "explanationEn": "Azure organizes its global infrastructure into over 60 Regions—geographic areas each housing one or more Azure data centers (p. 12).",
       "unit": 22
     },
     {
@@ -1316,8 +1390,12 @@
       "type": "short",
       "promptEn": "Describe the concept of Availability Zones.",
       "promptArHint": "اوصف مفهوم الـ Availability Zones.",
-      "correctAnswer": "Availability Zones are physically separate, independent data centers within an Azure region designed to improve resilience and high availability by distributing resources across multiple zones.",
+      "correctAnswer": "Physically separate data centers within an Azure region that distribute resources for resilience and high availability.",
+      "acceptedAnswers": [
+        "Availability Zones are physically separate, independent data centers within an Azure region designed to improve resilience and high availability by distributing resources across multiple zones."
+      ],
       "explanationAr": "الـ Availability Zones هي مراكز بيانات منفصلة مادياً ومستقلة داخل نفس الـ Region لرفع الـ Resilience والـ High Availability (ص 12).",
+      "explanationEn": "Availability Zones isolate independent data centers inside a single Azure region so applications stay online even if one facility experiences an outage (p. 12).",
       "unit": 22
     },
     {
@@ -1327,8 +1405,12 @@
       "type": "short",
       "promptEn": "Explain how scaling is achieved in Azure Virtual Machines.",
       "promptArHint": "اشرح إزاي بيتم تحقيق الـ Scaling في Azure Virtual Machines.",
-      "correctAnswer": "Scaling and grouping in Azure Virtual Machines are achieved using Virtual Machine Scale Sets (for identical load-balanced VMs scaled by demand or schedule) and Availability Sets (for high availability and resilience).",
+      "correctAnswer": "1) VM Scale Sets: auto-scale identical load-balanced VMs by demand/schedule; 2) Availability Sets: group VMs for resilience.",
+      "acceptedAnswers": [
+        "Scaling and grouping in Azure Virtual Machines are achieved using Virtual Machine Scale Sets (for identical load-balanced VMs scaled by demand or schedule) and Availability Sets (for high availability and resilience)."
+      ],
       "explanationAr": "Azure بتسهّل تجميع وتوسيع الـ VMs تلقائياً باستخدام Virtual Machine Scale Sets و Virtual Machine Availability Sets (ص 17).",
+      "explanationEn": "Azure combines VM Scale Sets for automated demand-based or scheduled scaling with VM Availability Sets for resilience across fault and update domains (p. 17).",
       "unit": 22
     },
     {
@@ -1338,8 +1420,12 @@
       "type": "short",
       "promptEn": "Explain what containers are.",
       "promptArHint": "اشرح إيه هي الـ Containers؟",
-      "correctAnswer": "Containers are a lightweight form of virtualization that allow applications to run in isolated environments on a shared operating system. They are designed for rapid deployment, scaling, and termination.",
+      "correctAnswer": "Lightweight virtualization running apps in isolated environments on a shared OS for rapid deployment, scaling, and termination.",
+      "acceptedAnswers": [
+        "Containers are a lightweight form of virtualization that allow applications to run in isolated environments on a shared operating system. They are designed for rapid deployment, scaling, and termination."
+      ],
       "explanationAr": "الـ Containers هي شكل خفيف من الـ Virtualization بتشغّل التطبيقات في بيئات معزولة بدون إدارة OS كامل لكل حاوية، ومصممة للنشر والتوسع والإنهاء السريع (ص 18).",
+      "explanationEn": "Unlike full VMs, containers share the host OS without managing a separate OS per instance, enabling fast startup, scaling, and recovery (p. 18).",
       "unit": 22
     },
     {
@@ -1351,6 +1437,7 @@
       "promptArHint": "اذكر الأنواع المختلفة لخدمات Azure App Service.",
       "correctAnswer": "Web Apps, API Apps, WebJobs, and Mobile Apps.",
       "explanationAr": "أنواع Azure App Service الأربعة هي: Web Apps و API Apps و WebJobs و Mobile Apps (ص 19).",
+      "explanationEn": "Azure App Service supports four primary hosting types—Web Apps, API Apps, WebJobs, and Mobile Apps—without requiring infrastructure management (p. 19).",
       "sourceFlag": "تم تصحيح خطأ إملائي بسيط في بنك الأسئلة (WebJopbs -> WebJobs).",
       "unit": 22
     },
@@ -1361,8 +1448,12 @@
       "type": "short",
       "promptEn": "Explain the concept of storage redundancy in Azure.",
       "promptArHint": "اشرح مفهوم تكرار التخزين (Storage Redundancy) في Azure.",
-      "correctAnswer": "Storage redundancy in Azure ensures that multiple copies of data are stored to protect against planned and unplanned failures such as hardware failures, outages, and natural disasters.",
+      "correctAnswer": "Stores multiple data copies to protect against hardware failures, power/network outages, and natural disasters.",
+      "acceptedAnswers": [
+        "Storage redundancy in Azure ensures that multiple copies of data are stored to protect against planned and unplanned failures such as hardware failures, outages, and natural disasters."
+      ],
       "explanationAr": "الـ Storage Redundancy بتخزن نسخ متعددة من البيانات لحمايتها من أعطال الهاردوير وانقطاع الكهرباء والشبكة والكوارث الطبيعية (ص 24).",
+      "explanationEn": "Azure Storage redundancy automatically maintains duplicate copies of data to safeguard against both planned maintenance and unplanned disasters (p. 24).",
       "unit": 22
     },
     {
@@ -1372,8 +1463,12 @@
       "type": "short",
       "promptEn": "Describe Locally Redundant Storage (LRS).",
       "promptArHint": "اوصف التخزين المتكرر محلياً (LRS).",
-      "correctAnswer": "Locally Redundant Storage (LRS) replicates data three times within a single data center in the primary region, offering at least 11 nines of durability at the lowest cost.",
+      "correctAnswer": "Replicates data 3 times within one primary-region data center; lowest cost with at least 11 nines durability.",
+      "acceptedAnswers": [
+        "Locally Redundant Storage (LRS) replicates data three times within a single data center in the primary region, offering at least 11 nines of durability at the lowest cost."
+      ],
       "explanationAr": "LRS بتنسخ البيانات 3 مرات داخل Data Center واحد في المنطقة الأساسية بمتانة 11 تسعة وهي الأقل تكلفة (ص 25).",
+      "explanationEn": "LRS keeps three synchronous copies inside a single data center in the primary region, delivering at least 11 nines of durability at the lowest price (p. 25).",
       "unit": 22
     },
     {
@@ -1383,8 +1478,12 @@
       "type": "short",
       "promptEn": "Describe the concept of Recovery Point Objective (RPO) in Azure Storage.",
       "promptArHint": "اوصف مفهوم Recovery Point Objective (RPO) في Azure Storage.",
-      "correctAnswer": "The Recovery Point Objective (RPO) defines the interval between the most recent writes to the primary region and the last write to the secondary region (the maximum acceptable amount of data loss measured in time), typically less than 15 minutes in Azure Storage.",
+      "correctAnswer": "Time interval between the latest primary write and last secondary write (max acceptable data loss), typically <15 minutes.",
+      "acceptedAnswers": [
+        "The Recovery Point Objective (RPO) defines the interval between the most recent writes to the primary region and the last write to the secondary region (the maximum acceptable amount of data loss measured in time), typically less than 15 minutes in Azure Storage."
+      ],
       "explanationAr": "RPO هو الفارق الزمني بين آخر كتابة في المنطقة الأساسية وآخر كتابة وصلت للثانوية (مقياس أقصى فقد بيانات بالزمن) وعادة أقل من 15 دقيقة (ص 27).",
+      "explanationEn": "RPO measures potential data loss in time during asynchronous geo-replication between primary and secondary regions, usually under 15 minutes in Azure Storage (p. 27).",
       "unit": 22
     },
     {
@@ -1394,8 +1493,12 @@
       "type": "short",
       "promptEn": "Explain Microsoft Entra ID.",
       "promptArHint": "اشرح ما هو Microsoft Entra ID.",
-      "correctAnswer": "Microsoft Entra ID (formerly Azure AD) is a cloud-based identity and access management service that manages access to cloud applications and services using features like SSO and MFA.",
+      "correctAnswer": "Cloud-based IAM service (formerly Azure AD) that secures access to cloud apps using features like SSO and MFA.",
+      "acceptedAnswers": [
+        "Microsoft Entra ID (formerly Azure AD) is a cloud-based identity and access management service that manages access to cloud applications and services using features like SSO and MFA."
+      ],
       "explanationAr": "Microsoft Entra ID هي خدمة سحابية لإدارة الهوية والوصول للتطبيقات والخدمات السحابية وتوفر SSO و MFA (ص 32).",
+      "explanationEn": "Microsoft Entra ID manages user identities and controls access to cloud services with key protections like Single Sign-On (SSO) and Multifactor Authentication (MFA) (p. 32).",
       "unit": 22
     },
     {
@@ -1405,8 +1508,12 @@
       "type": "short",
       "promptEn": "Explain the purpose of Azure Governance.",
       "promptArHint": "اشرح الغرض من Azure Governance.",
-      "correctAnswer": "Azure Governance sets rules and guidelines for using Azure securely and efficiently, ensuring that resources follow company rules, security standards, compliance, and cost policies.",
+      "correctAnswer": "Sets rules and guidelines to use Azure securely and efficiently, enforcing company, security, compliance, and cost policies.",
+      "acceptedAnswers": [
+        "Azure Governance sets rules and guidelines for using Azure securely and efficiently, ensuring that resources follow company rules, security standards, compliance, and cost policies."
+      ],
       "explanationAr": "Azure Governance بتحط قواعد وإرشادات لضمان استخدام Azure بأمان وكفاءة والتزام الموارد بقواعد الشركة ومعايير الأمان والتكلفة (ص 39).",
+      "explanationEn": "Azure Governance establishes organizational guardrails so all deployed Azure resources adhere to security, compliance, and cost-control standards (p. 39).",
       "unit": 22
     },
     {
@@ -1416,8 +1523,12 @@
       "type": "short",
       "promptEn": "Explain the role of FQDN tags in Azure Firewall.",
       "promptArHint": "اشرح دور FQDN Tags في Azure Firewall.",
-      "correctAnswer": "FQDN tags represent Microsoft-managed groups of domain names related to well-known Microsoft services (such as Windows Update), simplifying rule creation and ensuring rules stay updated automatically.",
+      "correctAnswer": "Microsoft-managed domain-name groups for known services (e.g., Windows Update) that simplify and auto-update firewall rules.",
+      "acceptedAnswers": [
+        "FQDN tags represent Microsoft-managed groups of domain names related to well-known Microsoft services (such as Windows Update), simplifying rule creation and ensuring rules stay updated automatically."
+      ],
       "explanationAr": "الـ FQDN Tags عبارة عن مجموعات أسماء نطاقات لخدمات Microsoft المعروفة (زي Windows Update) بتديرها Microsoft لتبسيط قواعد الفايروول (ص 41).",
+      "explanationEn": "FQDN tags bundle domain names for recognized Microsoft services like Windows Update so administrators can build firewall rules easily without manual domain maintenance (p. 41).",
       "unit": 22
     },
     {
@@ -1435,6 +1546,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "منصة Azure طورتها شركة Microsoft (ص 6).",
+      "explanationEn": "Azure is Microsoft's cloud computing platform, competing alongside AWS (Amazon) and Google Cloud (p. 6).",
       "unit": 22
     },
     {
@@ -1452,6 +1564,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "Azure Kubernetes Service (AKS) هي الخدمة المخصصة لإدارة وتنسيق التطبيقات داخل Containers على نطاق واسع (ص 7 و 18).",
+      "explanationEn": "Azure Kubernetes Service (AKS) is Azure's orchestration service built specifically to deploy and manage containerized applications at scale (pp. 7, 18).",
       "unit": 22
     },
     {
@@ -1469,6 +1582,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مع Azure VMs مش بتحتاج تشتري أو تصين الهاردوير المادي، لكنك بتفضل مسؤول عن تحديث السوفتوير جوه الـ VM (ص 17).",
+      "explanationEn": "Azure VMs eliminate buying and maintaining physical server hardware, though customers still manage software updates inside the VM (p. 17).",
       "unit": 22
     },
     {
@@ -1486,6 +1600,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "Azure Load Balancer بيوزع الترافيك بالتساوي عبر الـ VMs لرفع اعتمادية التطبيقات وأدائها (ص 9).",
+      "explanationEn": "Azure Load Balancer evenly distributes incoming network traffic across multiple VMs to enhance application reliability and performance (p. 9).",
       "unit": 22
     },
     {
@@ -1503,6 +1618,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "Virtual Machine Scale Sets بتدير مجموعة من VMs متطابقة ومتوازنة الحمل وتعدل عددها تلقائياً حسب الطلب (ص 17 و 20). أما Availability Sets فدورها رفع الـ Resilience باستخدام Update و Fault Domains.",
+      "explanationEn": "Virtual Machine Scale Sets manage groups of identical load-balanced VMs and scale their count automatically by demand or schedule, whereas Availability Sets handle domain resilience (pp. 17, 20).",
       "sourceFlag": "تنبيه مهم: في بنك الأسئلة الأصلي (س 35) كُتب خطأً 'Virtual Machine Availability Sets' مع اختيارات وإجابة 'Virtual Machine Scale Sets' (ص 20 في كتاب الطالب). تم تصحيح نص السؤال ليطابق الكتاب والاختيار الصحيح B.",
       "unit": 22
     },
@@ -1521,6 +1637,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "خيارات Azure Storage Redundancy هي LRS و ZRS و GRS و RA-GRS و GZRS و RA-GZRS؛ مفيش حاجة اسمها FRS (ص 24).",
+      "explanationEn": "Azure's six storage redundancy options are LRS, ZRS, GRS, RA-GRS, GZRS, and RA-GZRS; 'Fully redundant storage (FRS)' does not exist (p. 24).",
       "unit": 22
     },
     {
@@ -1538,6 +1655,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "البيانات في حساب تخزين Azure دايماً بتتنسخ 3 مرات في المنطقة الأساسية سواء بـ LRS أو ZRS (ص 24).",
+      "explanationEn": "Azure Storage always replicates data three times in the primary region, whether configured with LRS or ZRS (p. 24).",
       "unit": 22
     },
     {
@@ -1555,6 +1673,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "Zone-Redundant Storage (ZRS) بينسخ البيانات بشكل متزامن عبر 3 Availability Zones داخل نفس المنطقة الأساسية (ص 25).",
+      "explanationEn": "Zone-Redundant Storage (ZRS) copies data synchronously across three separate Availability Zones within the primary region (p. 25).",
       "unit": 22
     },
     {
@@ -1572,6 +1691,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "Microsoft Entra ID (سابقاً Azure AD) هو حل سحابي لإدارة الهوية والوصول (Identity and Access Management) (ص 32).",
+      "explanationEn": "Microsoft Entra ID (formerly Azure AD) is Microsoft's cloud-based identity and access management (IAM) solution (p. 32).",
       "unit": 22
     },
     {
@@ -1589,6 +1709,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "RBAC بيدير مين يقدر يوصل لموارد Azure وإيه الأفعال اللي يقدر يعملها وفين بتتطبق الصلاحية (ص 10 و 33).",
+      "explanationEn": "Azure RBAC governs who can access specific Azure resources, which actions they may take, and the scope where those permissions apply (pp. 10, 33).",
       "unit": 22
     },
     {
@@ -1600,6 +1721,7 @@
       "promptArHint": "هل Microsoft Azure بتنافس AWS و Google Cloud؟",
       "correctAnswer": "True",
       "explanationAr": "صح! الكتاب ذكر إن Microsoft Azure بتنافس AWS (Amazon) و Google Cloud (ص 6).",
+      "explanationEn": "True: Microsoft Azure is a major cloud provider competing directly with Amazon Web Services (AWS) and Google Cloud (p. 6).",
       "unit": 22
     },
     {
@@ -1611,6 +1733,7 @@
       "promptArHint": "هل Azure Container Instances بتوفر بيئة لتشغيل الحاويات بدون إدارة سيرفرات/VMs؟",
       "correctAnswer": "True",
       "explanationAr": "صح! ACI بتخليك تشغل الـ Containers بسرعة كبنية PaaS من غير ما تدير Virtual Machines أو سيرفرات إضافية (ص 18).",
+      "explanationEn": "True: Azure Container Instances (ACI) is a PaaS offering that runs containers directly in a serverless manner without managing VMs (p. 18).",
       "unit": 22
     },
     {
@@ -1622,6 +1745,7 @@
       "promptArHint": "لما بيحصل Failover، هل المنطقة الثانوية بتبقى هي الـ Primary Region الجديدة وتسمح بالقراءة والكتابة؟",
       "correctAnswer": "True",
       "explanationAr": "صح! بعد اكتمال الـ Failover، المنطقة الثانوية بتصبح هي المنطقة الأساسية وتقدر تقرأ وتكتب منها تاني (ص 27).",
+      "explanationEn": "True: once failover completes, the secondary region is promoted to the new primary region and accepts both read and write operations (p. 27).",
       "unit": 22
     },
     {
@@ -1633,6 +1757,7 @@
       "promptArHint": "هل Azure AD Connect بتساعد في دمج إدارة الهوية المحلية مع Azure AD السحابية؟",
       "correctAnswer": "True",
       "explanationAr": "صح! Azure AD Connect بتزامن بيانات المستخدمين بين On-premises AD و Azure AD لدعم SSO و MFA (ص 34).",
+      "explanationEn": "True: Azure AD Connect synchronizes user accounts between on-premises Active Directory and Azure AD to support SSO and MFA (p. 34).",
       "unit": 22
     },
     {
@@ -1644,6 +1769,7 @@
       "promptArHint": "هل Microsoft Entra ID هو بديل مطابق تماماً لـ Windows Server Active Directory؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! الكتاب أكد إن Microsoft Entra ID مش نسخة سحابية من Windows AD ومش مصمم يستبدل الـ On-premises AD بالكامل (ص 32).",
+      "explanationEn": "False: Microsoft Entra ID is not simply a cloud version of Windows Server AD and is not intended to completely replace on-premises Active Directory (p. 32).",
       "unit": 22
     },
     {
@@ -1677,6 +1803,7 @@
       ],
       "correctAnswer": "Cloud computing → delivers computing resources over the internet; Azure SQL and Cosmos DB → manage different types of data; Azure Regions → geographic locations containing data centers; Availability Zones → improves resilience across multiple data centers within a region; Containers → lightweight virtualization for isolated environments.",
       "explanationAr": "مراجعة سريعة: Cloud Computing تقديم الموارد عبر الإنترنت، SQL & Cosmos DB لإدارة أنواع البيانات المختلفة، Regions مناطق جغرافية بها مراكز بيانات، Availability Zones مراكز منفصلة داخل نفس الـ Region للـ Resilience، و Containers محاكاة افتراضية خفيفة (ص 6-18).",
+      "explanationEn": "Cloud computing delivers IT over the Internet; SQL/Cosmos DB manage data types; Regions hold data centers; Availability Zones boost resilience; Containers isolate apps lightly (pp. 6-18).",
       "unit": 22
     },
     {
@@ -1693,6 +1820,7 @@
         "Hot, Cool, and Archive"
       ],
       "explanationAr": "مستويات الوصول التلاتة لـ Blob Storage هي Hot و Cool و Archive لتحسين التكلفة والأداء (ص 8 و 14).",
+      "explanationEn": "Azure Blob Storage offers Hot, Cool, and Archive access tiers to balance access speed against storage cost (pp. 8, 14).",
       "sourceFlag": "سؤال أكمل من تدريبات كتاب الطالب (ص 14) لأن بنك أسئلة الوحدة 22 لم يتضمن مجموعة أسئلة أكمل.",
       "unit": 22
     },
@@ -1710,6 +1838,7 @@
         "on premises"
       ],
       "explanationAr": "Azure VPN Gateway بتربط بأمان بين Azure والشبكات المحلية (On-premises networks) (ص 9 و 14).",
+      "explanationEn": "Azure VPN Gateway establishes encrypted hybrid connectivity between Azure virtual networks and on-premises networks (pp. 9, 14).",
       "sourceFlag": "سؤال أكمل من تدريبات كتاب الطالب (ص 14).",
       "unit": 22
     },
@@ -1727,6 +1856,7 @@
         "availability sets"
       ],
       "explanationAr": "Virtual Machine Availability Sets بتوزع الـ VMs على Update Domains و Fault Domains لرفع التوافر والمرونة (ص 17 و 22).",
+      "explanationEn": "Virtual Machine Availability Sets spread VMs across fault domains and update domains to preserve high availability during outages or updates (pp. 17, 22).",
       "sourceFlag": "سؤال أكمل من تدريبات كتاب الطالب (ص 22).",
       "unit": 22
     },
@@ -1744,6 +1874,7 @@
         "ACI"
       ],
       "explanationAr": "Azure Container Instances (ACI) هي خدمة PaaS بسيطة وسريعة لتشغيل الحاويات بدون إدارة VMs (ص 18 و 22).",
+      "explanationEn": "Azure Container Instances (ACI) is a fast, simple PaaS service for running containers without provisioning or managing VMs (pp. 18, 22).",
       "sourceFlag": "سؤال أكمل من تدريبات كتاب الطالب (ص 22).",
       "unit": 22
     },
@@ -1762,6 +1893,7 @@
         "Locally Redundant Storage"
       ],
       "explanationAr": "LRS هو أرخص خيار تكرار في Azure Storage وبيدي متانة 11 تسعة داخل Data Center واحد (ص 25 و 30).",
+      "explanationEn": "Locally redundant storage (LRS) is the lowest-cost Azure redundancy tier, keeping three copies in one data center with 11 nines durability (pp. 25, 30).",
       "sourceFlag": "سؤال أكمل من تدريبات كتاب الطالب (ص 30).",
       "unit": 22
     },
@@ -1779,6 +1911,7 @@
         "http, https"
       ],
       "explanationAr": "حساب التخزين بيوفر وصول عالمي للبيانات عبر HTTP أو HTTPS (ص 24 و 30).",
+      "explanationEn": "Every Azure Storage account exposes a unique namespace accessible globally and securely over HTTP or HTTPS (pp. 24, 30).",
       "sourceFlag": "سؤال أكمل من تدريبات كتاب الطالب (ص 30).",
       "unit": 22
     },
@@ -1795,6 +1928,7 @@
         "scope"
       ],
       "explanationAr": "مكونات تعيين الدور (Role Assignment) في RBAC هم: Security Principal و Role و Scope (ص 33 و 37).",
+      "explanationEn": "An Azure RBAC role assignment comprises three elements: Security Principal (who), Role (what actions), and Scope (where it applies) (pp. 33, 37).",
       "sourceFlag": "سؤال أكمل من تدريبات كتاب الطالب (ص 37).",
       "unit": 22
     },
@@ -1813,6 +1947,7 @@
         "Single Sign-On, Multifactor Authentication"
       ],
       "explanationAr": "Microsoft Entra ID بيقدم Single Sign-On (SSO) و Multifactor Authentication (MFA) اللي بيقللوا التهديدات بنسبة 99.9% (ص 32 و 36).",
+      "explanationEn": "Microsoft Entra ID provides Single Sign-On (SSO) and Multifactor Authentication (MFA), helping cut cyber threat risk by 99.9% (pp. 32, 36).",
       "sourceFlag": "سؤال أكمل من تدريبات كتاب الطالب (ص 36).",
       "unit": 22
     },
@@ -1829,6 +1964,7 @@
         "service health"
       ],
       "explanationAr": "مكونات Azure Service Health التلاتة هم: Azure Status و Service Health و Resource Health (ص 40 و 44).",
+      "explanationEn": "Azure Service Health combines three monitoring tools: Azure Status (global), Service Health (subscription-specific), and Resource Health (per-resource) (pp. 40, 44).",
       "sourceFlag": "سؤال أكمل من تدريبات كتاب الطالب (ص 44).",
       "unit": 22
     },
@@ -1847,6 +1983,7 @@
         "Denied"
       ],
       "explanationAr": "أي ترافيك غير مطابق لقواعد Azure Firewall بيتم منعه تلقائياً (Automatically blocked) (ص 41 و 44).",
+      "explanationEn": "Azure Firewall follows a default-deny model where any traffic not matching an explicit rule is automatically blocked (pp. 41, 44).",
       "sourceFlag": "سؤال أكمل من تدريبات كتاب الطالب (ص 44).",
       "unit": 22
     },
@@ -1866,6 +2003,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 8 و 13، Azure Blob Storage مصممة خصيصاً لتخزين كميات كبيرة من البيانات غير المنظمة (نصوص وملفات ثنائية وصور و Backups) مع 3 مستويات: Hot و Cool و Archive.",
+      "explanationEn": "Azure Blob Storage is tailored for massive unstructured data—such as text, binary files, images, and backups—across Hot, Cool, and Archive tiers (pp. 8, 13).",
       "pageRef": 8,
       "sourceFlag": "Student Guide"
     },
@@ -1885,6 +2023,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 8 و 13، Azure SQL Database هي خدمة PaaS مُدارة بالكامل لقواعد البيانات العلائقية (Relational) بنسبة تشغيل 99.99% uptime.",
+      "explanationEn": "Azure SQL Database delivers a fully managed PaaS relational database engine offering 99.99% uptime (pp. 8, 13).",
       "pageRef": 8,
       "sourceFlag": "Student Guide"
     },
@@ -1904,6 +2043,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 9 و 14، Azure VPN Gateway بتوفر اتصال آمن بين Azure والشبكات المحلية (On-premises) وبتدعم Point-to-Site و Site-to-Site VPN.",
+      "explanationEn": "Azure VPN Gateway provides secure hybrid cloud connectivity between Azure and on-premises networks via Point-to-Site and Site-to-Site VPNs (pp. 9, 14).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -1917,6 +2057,7 @@
       "promptArHint": "هل Azure Functions بتتطلب من المستخدمين إدارة السيرفرات المادية أو الافتراضية بنفسهم؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 7 و 14، Azure Functions هي حل Serverless بيشتغل بـ Event-driven code بدون ما تحتاج تدير أي سيرفرات.",
+      "explanationEn": "False: Azure Functions is a serverless, event-driven compute service that runs code automatically without requiring users to manage servers (pp. 7, 14).",
       "pageRef": 7,
       "sourceFlag": "Student Guide"
     },
@@ -1930,6 +2071,7 @@
       "promptArHint": "هل Azure Load Balancer بيشتغل في الطبقة السابعة (Layer 7) من نموذج OSI؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 9 و 14، Azure Load Balancer بيشتغل على Layer 4 (TCP, UDP) لتوزيع الترافيك بالتساوي وتحسين الاعتمادية.",
+      "explanationEn": "False: Azure Load Balancer operates at OSI Layer 4 (TCP and UDP)—not Layer 7—to distribute traffic evenly and boost reliability (pp. 9, 14).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -1947,6 +2089,7 @@
         "apps"
       ],
       "explanationAr": "في ص 7 و 14، Azure Kubernetes Service (AKS) بتدير وتنسّق تطبيقات الحاويات (Containerized applications) داخل Clusters مكونة من Nodes.",
+      "explanationEn": "Azure Kubernetes Service (AKS) orchestrates and manages containerized applications at scale across node clusters (pp. 7, 14).",
       "pageRef": 7,
       "sourceFlag": "Student Guide"
     },
@@ -1965,6 +2108,7 @@
         "hybrid"
       ],
       "explanationAr": "في ص 10 و 14، Azure Monitor بيوفر مراقبة شاملة للـ Telemetry من بيئات Azure وكمان البيئات المحلية (On-premises).",
+      "explanationEn": "Azure Monitor provides end-to-end observability by collecting and analyzing telemetry from both Azure cloud and on-premises environments (pp. 10, 14).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1984,6 +2128,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 17 و 20، الـ Preconfigured Images هي قوالب جاهزة فيها نظام تشغيل وبرامج بتسمح بنشر وتجهيز الـ VMs بسرعة (Rapid Provisioning).",
+      "explanationEn": "Preconfigured images supply ready-made OS and software templates that let administrators provision Azure VMs rapidly instead of building from scratch (pp. 17, 20).",
       "pageRef": 17,
       "sourceFlag": "Student Guide"
     },
@@ -2003,6 +2148,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 17 و 21، Virtual Machine Availability Sets (بدون تكلفة إضافية) بتوزع الـ VMs على Update Domains (للتحديثات المتدرجة) و Fault Domains (لفصل الكهرباء والسويتشات).",
+      "explanationEn": "Virtual Machine Availability Sets (offered at no extra charge) enhance VM resilience by placing VMs across separate update domains and fault domains (pp. 17, 21).",
       "pageRef": 17,
       "sourceFlag": "Student Guide"
     },
@@ -2022,6 +2168,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 18 و 21، Azure Container Instances (ACI) هي خدمة PaaS بسيطة وسريعة لتشغيل الحاويات بدون إدارة VMs.",
+      "explanationEn": "Azure Container Instances (ACI) offers a quick, lightweight PaaS option for running containers directly without managing underlying VMs (pp. 18, 21).",
       "pageRef": 18,
       "sourceFlag": "Student Guide"
     },
@@ -2041,6 +2188,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 19 و 21، WebJobs بتسمح بتشغيل برامج وسكربتات للمهام الخلفية (Background tasks) في نفس بيئة تطبيقات الويب والموبايل.",
+      "explanationEn": "WebJobs is the Azure App Service feature designed to run background programs and scripts alongside web or mobile applications (pp. 19, 21).",
       "pageRef": 19,
       "sourceFlag": "Student Guide"
     },
@@ -2054,6 +2202,7 @@
       "promptArHint": "هل Virtual Machine Scale Sets غير قادرة على تعديل عدد الـ VMs تلقائياً حسب الطلب؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 17 و 22، Virtual Machine Scale Sets بتقدر تزوّد أو تقلّل عدد الـ VMs المتطابقة تلقائياً حسب الطلب (Demand) أو حسب جدول زمني (Schedule).",
+      "explanationEn": "False: Virtual Machine Scale Sets automatically add or remove identical VMs in response to changing demand or predefined schedules (pp. 17, 22).",
       "pageRef": 17,
       "sourceFlag": "Student Guide"
     },
@@ -2067,6 +2216,7 @@
       "promptArHint": "هل Azure App Service بتدعم بيئتي Windows و Linux معاً؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في ص 19 و 22، Azure App Service بتدعم لغات متعددة (.NET, Java, Ruby, Node.js, PHP, Python) وبتشتغل على Windows و Linux.",
+      "explanationEn": "True: Azure App Service runs on both Windows and Linux and supports multiple languages including .NET, Java, Ruby, Node.js, PHP, and Python (pp. 19, 22).",
       "pageRef": 19,
       "sourceFlag": "Student Guide"
     },
@@ -2085,6 +2235,7 @@
         "websites"
       ],
       "explanationAr": "في ص 19 و 22، Azure App Service بتستضيف تطبيقات الويب (Web Apps / Web applications) و REST APIs و WebJobs و Mobile back-ends.",
+      "explanationEn": "Azure App Service is an HTTP-based managed platform for hosting web applications, REST APIs, WebJobs background tasks, and mobile back-ends (pp. 19, 22).",
       "pageRef": 19,
       "sourceFlag": "Student Guide"
     },
@@ -2120,6 +2271,7 @@
       ],
       "correctAnswer": "VM Scale Sets -> auto-scaling identical load-balanced VMs; VM Availability Sets -> update/fault domains for resilience; ACI -> fast PaaS containers without VMs; AKS -> container orchestration; WebJobs -> background tasks/scripts",
       "explanationAr": "توصيل مباشر لأهم خدمات الحوسبة والتطبيقات في الدرس الثاني (ص 17–19).",
+      "explanationEn": "VM Scale Sets auto-scale identical VMs; Availability Sets use update/fault domains; ACI runs PaaS containers without VMs; AKS orchestrates container fleets; WebJobs run background scripts (pp. 17-19).",
       "pageRef": 18,
       "sourceFlag": "Student Guide"
     },
@@ -2139,6 +2291,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 25 و 28، LRS بتنسخ البيانات 3 مرات داخل نفس الـ Data Center، فلو حصل حريق أو فيضان في المركز نفسه ممكن كل النسخ تضيع.",
+      "explanationEn": "Because LRS stores all three copies inside one data center, a facility-wide disaster such as a fire or flood can cause data loss (pp. 25, 28).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -2158,6 +2311,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 24 و 27 و 29، في GRS العادي متقدرش تقرأ من المنطقة الثانوية إلا بعد Failover، لكن Read-access geo-redundant storage (RA-GRS) بتتيح القراءة منها قبل الـ Failover.",
+      "explanationEn": "Unlike standard GRS (which needs a failover first), Read-access geo-redundant storage (RA-GRS) permits reading data from the secondary region even before failover (pp. 24, 27, 29).",
       "pageRef": 24,
       "sourceFlag": "Student Guide"
     },
@@ -2177,6 +2331,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 27 و 29، Azure Storage عادةً ليها RPO أقل من 15 دقيقة (Less than 15 minutes)، مع ملاحظة إن مفيش SLA رسمي على زمن النسخ للمنطقة الثانوية.",
+      "explanationEn": "Azure Storage asynchronous geo-replication typically achieves an RPO of less than 15 minutes, though without a formal replication-time SLA (pp. 27, 29).",
       "pageRef": 27,
       "sourceFlag": "Student Guide"
     },
@@ -2190,6 +2345,7 @@
       "promptArHint": "هل Geo-redundant storage (GRS) بتوفر متانة لا تقل عن 16 تسعة (99.99999999999999%) خلال السنة؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في ص 27 و 29، GRS بتوفر متانة لا تقل عن 16 تسعة (مقابل 11 تسعة لـ LRS و 12 تسعة لـ ZRS).",
+      "explanationEn": "True: GRS delivers at least 16 nines (99.99999999999999%) of annual durability, compared with 11 nines for LRS and 12 nines for ZRS (pp. 27, 29).",
       "pageRef": 27,
       "sourceFlag": "Student Guide"
     },
@@ -2203,6 +2359,7 @@
       "promptArHint": "هل Locally Redundant Storage (LRS) هي أغلى خيار تكرار في Azure؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 25 و 29، LRS هي أقل خيار تكلفة (Lowest-cost redundancy option) وأقل متانة مقارنة بـ ZRS و GRS و GZRS.",
+      "explanationEn": "False: Locally Redundant Storage (LRS) is the lowest-cost redundancy option in Azure—not the most expensive—and provides the lowest durability among tiers (pp. 25, 29).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -2220,6 +2377,7 @@
         "secondary region"
       ],
       "explanationAr": "في ص 26–27 و 30، GRS بتنسخ البيانات بشكل متزامن في الـ Primary Region وبشكل غير متزامن للمنطقة الثانوية المرتبطة (Paired secondary region) اللي تبعد مئات الأميال.",
+      "explanationEn": "GRS replicates data synchronously via LRS in the primary region and asynchronously to a paired secondary region located hundreds of miles away (pp. 26-27, 30).",
       "pageRef": 27,
       "sourceFlag": "Student Guide"
     },
@@ -2255,6 +2413,7 @@
       ],
       "correctAnswer": "LRS -> 3 copies in 1 DC (11 nines); ZRS -> 3 Availability Zones (12 nines); GRS -> LRS in 2 regions (16 nines); GZRS -> ZRS primary + LRS secondary; RPO -> write interval (< 15 min)",
       "explanationAr": "مقارنة شاملة لخيارات التكرار في Azure Storage ومفهوم RPO من ص 25 إلى 27.",
+      "explanationEn": "LRS keeps 3 copies in 1 DC (11 nines); ZRS uses 3 zones (12 nines); GRS uses LRS across 2 regions (16 nines); GZRS combines ZRS primary + LRS secondary; RPO is write lag (<15 min) (pp. 25-27).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2274,6 +2433,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 33 و 35، الـ Security Principal هو اللي بيمثل User أو Group أو Service Principal أو Managed Identity.",
+      "explanationEn": "In Azure RBAC, a Security Principal identifies the requester—a user, group, service principal, or managed identity—receiving access permissions (pp. 33, 35).",
       "pageRef": 33,
       "sourceFlag": "Student Guide"
     },
@@ -2293,6 +2453,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 34 و 36، أداة Azure AD Connect بتزامن بيانات المستخدمين بين On-premises AD و Azure AD وتدعم SSO و MFA و Self-Service Password Reset.",
+      "explanationEn": "Azure AD Connect synchronizes user identities between on-premises Active Directory and Azure AD to enable SSO, MFA, and self-service password reset (pp. 34, 36).",
       "pageRef": 34,
       "sourceFlag": "Student Guide"
     },
@@ -2312,6 +2473,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "في ص 33 و 36، الـ Scope بيحدد النطاق اللي بتتطبق فيه الصلاحية من أول Management Groups لحد Individual Resources.",
+      "explanationEn": "The Scope element in Azure RBAC specifies the boundary where access permissions apply, ranging from management groups down to individual resources (pp. 33, 36).",
       "pageRef": 33,
       "sourceFlag": "Student Guide"
     },
@@ -2325,6 +2487,7 @@
       "promptArHint": "هل خاصية Single Sign-On (SSO) بتلغي الحاجة لوجود أسماء مستخدمين وكلمات مرور؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 34 و 36 (وبنك الأسئلة النهائي 2026)، SSO مابيلغيش اليوزرنيم والباسورد؛ هو بيخلّيك تسجل الدخول بيهم مرة واحدة وتوصل لعدة أنظمة من غير ما تعيد إدخالهم.",
+      "explanationEn": "False: Single Sign-On (SSO) does not eliminate usernames and passwords; it lets users sign in once with them to access multiple systems without re-entering credentials (pp. 34, 36).",
       "pageRef": 34,
       "sourceFlag": "Final QB 2026"
     },
@@ -2343,6 +2506,7 @@
         "Office 365"
       ],
       "explanationAr": "في ص 33 و 37 (وبنك الأسئلة النهائي 2026)، الشركات الصغيرة تقدر تستخدم Microsoft Entra ID بشكل مستقل لإدارة الوصول لتطبيقات SaaS زي Microsoft 365 و Salesforce و Dropbox.",
+      "explanationEn": "Small businesses can use Microsoft Entra ID standalone to control user access to SaaS applications such as Microsoft 365, Salesforce, and Dropbox (pp. 33, 37).",
       "pageRef": 33,
       "sourceFlag": "Final QB 2026"
     },
@@ -2378,6 +2542,7 @@
       ],
       "correctAnswer": "Microsoft Entra ID -> cloud IAM with SSO & MFA; Security Principal -> user/group/service/managed identity; Role -> set of permissions; Scope -> where access applies; Azure AD Connect -> syncs on-prem AD with Azure AD",
       "explanationAr": "توصيل مباشر لمفاهيم الدرس الرابع (ص 32–34): Microsoft Entra ID ومكونات RBAC التلاتة (Security Principal, Role, Scope) وأداة Azure AD Connect.",
+      "explanationEn": "Microsoft Entra ID provides cloud IAM with SSO/MFA; Security Principal is the identity; Role is permissions; Scope defines where access applies; Azure AD Connect syncs on-prem AD (pp. 32-34).",
       "pageRef": 33,
       "sourceFlag": "Student Guide"
     },
@@ -2389,8 +2554,12 @@
       "tpkCode": "TPK26",
       "promptEn": "Why is Single Sign-On (SSO) important for businesses, and what is the role of Azure AD Connect?",
       "promptArHint": "ليه خاصية Single Sign-On (SSO) مهمة للشركات، وإيه دور Azure AD Connect في البيئة الهجينة؟",
-      "correctAnswer": "SSO lets employees log in once and access multiple systems without repeatedly entering credentials, improving convenience and security. Azure AD Connect synchronizes user information between on-premises Active Directory and Azure AD to enable seamless SSO, MFA, and self-service password reset.",
+      "correctAnswer": "SSO lets users sign in once to access multiple systems; Azure AD Connect syncs on-premises AD with Azure AD for SSO, MFA, and self-service password reset.",
+      "acceptedAnswers": [
+        "SSO lets employees log in once and access multiple systems without repeatedly entering credentials, improving convenience and security. Azure AD Connect synchronizes user information between on-premises Active Directory and Azure AD to enable seamless SSO, MFA, and self-service password reset."
+      ],
       "explanationAr": "في ص 34 و 37، SSO بيسهّل دخول الموظفين لعدة أنظمة بتسجيل دخول واحد، و Azure AD Connect بتزامن بيانات المستخدمين بين الـ AD المحلي و Azure AD لدعم SSO و MFA و Self-Service Password Reset.",
+      "explanationEn": "SSO streamlines and secures logins across apps with one sign-in, while Azure AD Connect bridges on-premises AD with Azure AD to support SSO, MFA, and password resets (pp. 34, 37).",
       "pageRef": 34,
       "sourceFlag": "Student Guide"
     },
@@ -2410,6 +2579,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 39 و 42، Azure Policies بتفرض قواعد العمل والتوافق والأمان والتحكم في التكلفة، مع ملاحظة إنها مابتغيرش صلاحيات المستخدمين.",
+      "explanationEn": "Azure Policies enforce organizational rules for compliance, security, and cost control across resources without altering user permissions (pp. 39, 42).",
       "pageRef": 39,
       "sourceFlag": "Student Guide"
     },
@@ -2429,6 +2599,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "في ص 39 و 42، مثال الكتاب للـ Cost Control هو وضع Policy تسمح فقط بإنشاء Small VMs للتحكم في الإنفاق مع إمكانية التوسع لاحقاً.",
+      "explanationEn": "Restricting deployments to small VM sizes is the textbook example of using an Azure Policy to control cloud spending while leaving room to scale later (pp. 39, 42).",
       "pageRef": 39,
       "sourceFlag": "Student Guide"
     },
@@ -2448,6 +2619,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 39 و 42، Application Insights في Azure Monitor مخصصة لمراقبة التطبيقات الحية (Live apps)، بينما Log Analytics لتحليل سجلات النظام.",
+      "explanationEn": "Within Azure Monitor, Application Insights specifically monitors live applications, whereas Log Analytics analyzes system logs (pp. 39, 42).",
       "pageRef": 39,
       "sourceFlag": "Student Guide"
     },
@@ -2467,6 +2639,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 41 و 43، Azure Firewall هو Stateful Firewall بيراجع الجلسات الكاملة وسياق الحزم (أشمل من Stateless اللي بيفحص كل Packet لوحدها).",
+      "explanationEn": "Unlike stateless firewalls that inspect individual packets in isolation, a stateful firewall like Azure Firewall evaluates entire sessions using packet state and context (pp. 41, 43).",
       "pageRef": 41,
       "sourceFlag": "Student Guide"
     },
@@ -2486,6 +2659,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 41 و 43، Azure Firewall فيه 3 أنواع قواعد: NAT rules (لتوجيه الترافيك)، Network rules (بروتوكول وعناوين وبورتات)، و Application rules (أسماء النطاقات لتطبيقات محددة).",
+      "explanationEn": "Azure Firewall offers three rule collections: NAT rules (traffic redirection), Network rules (protocol/IP/port), and Application rules (controlling app traffic by domain names) (pp. 41, 43).",
       "pageRef": 41,
       "sourceFlag": "Student Guide"
     },
@@ -2499,6 +2673,7 @@
       "promptArHint": "هل Azure Policies بتغير صلاحيات المستخدمين تلقائياً عند تطبيقها؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 39 و 43، Azure Policies لا تغيّر صلاحيات المستخدمين، بل تقيّد بس اللي ينفع يتعمل داخل الصلاحيات الموجودة أصلاً.",
+      "explanationEn": "False: Azure Policies never modify user permissions; they only restrict what actions can be performed within existing permissions (pp. 39, 43).",
       "pageRef": 39,
       "sourceFlag": "Student Guide"
     },
@@ -2512,6 +2687,7 @@
       "promptArHint": "هل Azure Monitor بيجمع البيانات الرقمية (Metrics) وسجلات الأحداث التفصيلية (Logs) لتحليل الأداء؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في ص 39 و 43، Azure Monitor بيبدأ جمع البيانات تلقائياً عند إضافة أي مورد ويستخدم Metrics (بيانات رقمية) و Logs (أحداث تفصيلية).",
+      "explanationEn": "True: as soon as resources are created, Azure Monitor automatically collects both numerical metrics and detailed event logs for performance analysis (pp. 39, 43).",
       "pageRef": 39,
       "sourceFlag": "Student Guide"
     },
@@ -2525,6 +2701,7 @@
       "promptArHint": "هل Azure Firewall يقدر يعدّل ويوجّه الترافيك باستخدام Network Address Translation (NAT)؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في ص 41 و 43، Azure Firewall يقدر يعدّل ويعيد توجيه الترافيك عبر NAT باستخدام مجموعة قواعد NAT Rules.",
+      "explanationEn": "True: Azure Firewall can modify and redirect incoming network traffic via Network Address Translation using its NAT rule collections (pp. 41, 43).",
       "pageRef": 41,
       "sourceFlag": "Student Guide"
     },
@@ -2542,6 +2719,7 @@
         "application insights"
       ],
       "explanationAr": "في ص 39 و 44، ميزة Application Insights مخصصة لمراقبة التطبيقات الحية (Live apps) داخل Azure Monitor.",
+      "explanationEn": "Application Insights is the Azure Monitor feature tailored for tracking live application performance and health alongside Log Analytics for logs (pp. 39, 44).",
       "pageRef": 39,
       "sourceFlag": "Student Guide"
     },
@@ -2577,6 +2755,7 @@
       ],
       "correctAnswer": "Azure Policies -> compliance & cost control; Azure Monitor -> metrics & logs; Azure Status -> global outages; Azure Advisor -> optimization recommendations; Azure Firewall -> managed stateful firewall with NAT/Network/App rules",
       "explanationAr": "ملخص كامل لأدوات الدرس الخامس (ص 39–41): Azure Policies و Azure Monitor و Azure Status و Azure Advisor و Azure Firewall.",
+      "explanationEn": "Azure Policies enforce compliance/cost rules; Azure Monitor collects metrics/logs; Azure Status tracks global outages; Azure Advisor gives optimization tips; Azure Firewall filters traffic statefully (pp. 39-41).",
       "pageRef": 40,
       "sourceFlag": "Student Guide"
     }

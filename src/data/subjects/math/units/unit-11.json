@@ -643,6 +643,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "∫ (3x - 2)⁴ dx = (1/3) · (3x - 2)⁵ / 5 + c = (3x - 2)⁵ / 15 + c (بنك الأسئلة ترم 2 سؤال 1).",
+      "explanationEn": "Using the linear-substitution power rule ∫ (ax + b)ⁿ dx = (1/a)(ax + b)^(n+1)/(n + 1) + c gives (1/3) · (3x - 2)⁵ / 5 + c = (3x - 2)⁵ / 15 + c.",
       "pageRef": 4
     },
     {
@@ -661,6 +662,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "∫ 3x² dx - ∫ 5 dx = 3(x³/3) - 5x + c = x³ - 5x + c (بنك الأسئلة سؤال 2).",
+      "explanationEn": "Integrating term by term gives ∫ 3x² dx - ∫ 5 dx = 3(x³/3) - 5x + c = x³ - 5x + c.",
       "pageRef": 4
     },
     {
@@ -679,6 +681,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بتطبيق قاعدة ∫ [f(x)]^n · f'(x) dx: الدالة f(x) = x⁵ + 3x ومشتقتها 5x⁴ + 3، إذن الناتج = (x⁵ + 3x)⁷ / 7 + c (بنك الأسئلة سؤال 3).",
+      "explanationEn": "Applying ∫ [f(x)]ⁿ · f'(x) dx = [f(x)]^(n+1)/(n + 1) + c with f(x) = x⁵ + 3x and f'(x) = 5x⁴ + 3 directly yields (x⁵ + 3x)⁷ / 7 + c (p. 5).",
       "pageRef": 5
     },
     {
@@ -697,6 +700,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من نتائج ص 7: ∫ sin(5t) dt = -(1/5) cos(5t) + c (بنك الأسئلة سؤال 4).",
+      "explanationEn": "Using the linear trigonometric integral rule ∫ sin(at) dt = -(1/a) cos(at) + c (p. 7) with a = 5 gives -cos(5t)/5 + c.",
       "pageRef": 7
     },
     {
@@ -715,6 +719,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "u = x, dv = e^x dx ⇐ du = dx, v = e^x. إذن ∫ x e^x dx = x e^x - ∫ e^x dx = x e^x - e^x + c (مثال 2 ص 11 وبنك الأسئلة 15).",
+      "explanationEn": "Integrating by parts with u = x, dv = e^x dx (du = dx, v = e^x) gives x·e^x - ∫ e^x dx = x·e^x - e^x + c (Example 2, p. 11).",
       "pageRef": 11
     },
     {
@@ -733,6 +738,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "∫ x cos x dx = x sin x - ∫ sin x dx = x sin x - (-cos x) + c = x sin x + cos x + c (بنك الأسئلة سؤال 16).",
+      "explanationEn": "Integrating by parts with u = x, dv = cos x dx (du = dx, v = sin x) gives x sin x - ∫ sin x dx = x sin x - (-cos x) + c = x sin x + cos x + c.",
       "pageRef": 10
     },
     {
@@ -751,6 +757,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "∫ x sin x dx = -x cos x - ∫ (-cos x) dx = -x cos x + sin x + c (مثال ص 10 وبنك الأسئلة 17).",
+      "explanationEn": "Integrating by parts with u = x, dv = sin x dx (du = dx, v = -cos x) gives -x cos x - ∫ (-cos x) dx = -x cos x + sin x + c (p. 10).",
       "pageRef": 10
     },
     {
@@ -769,6 +776,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "u = ln x ⇐ du = (1/x)dx، و dv = dx ⇐ v = x. إذن ∫ ln x dx = x ln x - ∫ x·(1/x)dx = x ln x - x + c (بنك الأسئلة سؤال 18).",
+      "explanationEn": "Integrating by parts with u = ln x (du = (1/x) dx) and dv = dx (v = x) yields x ln x - ∫ x · (1/x) dx = x ln x - x + c (p. 10).",
       "pageRef": 10
     },
     {
@@ -787,6 +795,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بالتعويض u = x² - 7 ⇐ du = 2x dx ⇐ ∫ u⁶ du = u⁷/7 + c = (x² - 7)⁷/7 + c (بنك الأسئلة سؤال 19).",
+      "explanationEn": "Substituting u = x² - 7 gives du = 2x dx, transforming the integral into ∫ u⁶ du = u⁷ / 7 + c = (x² - 7)⁷ / 7 + c (p. 13).",
       "pageRef": 13
     },
     {
@@ -805,6 +814,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بما إن مشتقة ln x هي 1/x، بوضع u = ln x يصبح التكامل ∫ u³ du = u⁴/4 + c = (ln x)⁴ / 4 + c (بنك الأسئلة سؤال 20).",
+      "explanationEn": "Since d/dx(ln x) = 1/x, substituting u = ln x (du = (1/x) dx) gives ∫ u³ du = u⁴ / 4 + c = (ln x)⁴ / 4 + c (p. 13).",
       "pageRef": 13
     },
     {
@@ -823,6 +833,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "∫ e^(3x) dx = (1/3) e^(3x) + c (بنك الأسئلة سؤال 21).",
+      "explanationEn": "Using the exponential rule ∫ e^(ax) dx = (1/a) e^(ax) + c with a = 3 gives e^(3x) / 3 + c (p. 13).",
       "pageRef": 13
     },
     {
@@ -841,6 +852,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بوضع u = 5x + 7 ⇐ du = 5 dx ⇐ ∫ (1/u) du = ln|u| + c = ln|5x + 7| + c (بنك الأسئلة سؤال 22).",
+      "explanationEn": "Substituting u = 5x + 7 gives du = 5 dx, so the integral becomes ∫ (1/u) du = ln|u| + c = ln|5x + 7| + c (p. 13).",
       "pageRef": 13
     },
     {
@@ -859,6 +871,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "بالتعويض u = x⁵ ⇐ du = 5x⁴ dx ⇐ (1/5) ∫ e^u du = (1/5) e^(x⁵) + c (بنك الأسئلة سؤال 24).",
+      "explanationEn": "Substituting u = x⁵ gives du = 5x⁴ dx => x⁴ dx = (1/5) du, so the integral is (1/5) ∫ e^u du = e^(x⁵) / 5 + c (p. 14).",
       "pageRef": 14
     },
     {
@@ -877,6 +890,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "[x³/3]_1^4 = 64/3 - 1/3 = 63/3 = 21 (مثال 1 ص 16 وبنك الأسئلة 25).",
+      "explanationEn": "Evaluating the antiderivative at the limits gives [x³/3]_1^4 = 64/3 - 1/3 = 63/3 = 21 (Example 1, p. 16).",
       "pageRef": 16
     },
     {
@@ -895,6 +909,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "[sin x]_0^(π/2) = sin(π/2) - sin(0) = 1 - 0 = 1 (مثال 2 ص 16 وبنك الأسئلة 26).",
+      "explanationEn": "Since an antiderivative of cos x is sin x, evaluating gives [sin x]_0^(π/2) = sin(π/2) - sin(0) = 1 - 0 = 1 (Example 2, p. 16).",
       "pageRef": 16
     },
     {
@@ -913,6 +928,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "(4³ - 2×4) - ((-2)³ - 2(-2)) = (64 - 8) - (-8 + 4) = 56 - (-4) = 60 (مثال 3 ص 16 وبنك الأسئلة 27).",
+      "explanationEn": "Integrating gives [x³ - 2x]_(-2)^4 = (4³ - 2(4)) - ((-2)³ - 2(-2)) = (64 - 8) - (-8 + 4) = 56 - (-4) = 60 (Example 3, p. 16).",
       "pageRef": 16
     },
     {
@@ -931,6 +947,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "∫_1^5 f(x) dx = ∫_1^3 f(x) dx + ∫_3^5 f(x) dx = 5 + 4 = 9 (بنك الأسئلة سؤال 28).",
+      "explanationEn": "By the additive property of definite integrals (p. 17), ∫_1^5 f(x) dx = ∫_1^3 f(x) dx + ∫_3^5 f(x) dx = 5 + 4 = 9.",
       "pageRef": 17
     },
     {
@@ -949,6 +966,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "بما إن ∫_5^3 f = 4 إذن ∫_3^5 f = -4. وبالتالي ∫_1^5 f = 5 + (-4) = 1 (بنك الأسئلة سؤال 29).",
+      "explanationEn": "Reversing limits gives ∫_3^5 f(x) dx = -∫_5^3 f(x) dx = -4, so ∫_1^5 f(x) dx = ∫_1^3 f(x) dx + ∫_3^5 f(x) dx = 5 + (-4) = 1 (p. 17).",
       "pageRef": 17
     },
     {
@@ -967,6 +985,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "[x³/3 + x]_(-1)^2 = (8/3 + 2) - (-1/3 - 1) = 14/3 + 4/3 = 18/3 = 6 (مثال 2 ص 19 وبنك الأسئلة 31).",
+      "explanationEn": "Since x² + 1 > 0 everywhere, Area = [x³/3 + x]_(-1)^2 = (8/3 + 2) - (-1/3 - 1) = 14/3 + 4/3 = 18/3 = 6 square units (Example 2, p. 19).",
       "pageRef": 19
     },
     {
@@ -985,6 +1004,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "(125/15 + 15) - (8/15 + 6) = 117/15 + 9 = 7.8 + 9 = 16.8 (مثال 4 ص 20 وبنك الأسئلة 32).",
+      "explanationEn": "Integrating gives [(1/15)x³ + 3x]_2^5 = (125/15 + 15) - (8/15 + 6) = 117/15 + 9 = 7.8 + 9 = 16.8 square units (Example 4, p. 20).",
       "pageRef": 20
     },
     {
@@ -1003,6 +1023,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "V = π ∫_0^3 x² dx = π [x³/3]_0^3 = π(27/3 - 0) = 9π (بنك الأسئلة سؤال 34).",
+      "explanationEn": "By the disk formula V = π ∫_a^b [f(x)]² dx, V = π ∫_0^3 x² dx = π [x³/3]_0^3 = π(27/3 - 0) = 9π (p. 22).",
       "pageRef": 22
     },
     {
@@ -1021,6 +1042,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "V = π ∫_1^3 (x + 5) dx = π [x²/2 + 5x]_1^3 = π[(4.5 + 15) - (0.5 + 5)] = π(19.5 - 5.5) = 14π (بنك الأسئلة سؤال 36).",
+      "explanationEn": "Squaring f(x) = √(x + 5) gives V = π ∫_1^3 (x + 5) dx = π [x²/2 + 5x]_1^3 = π[(4.5 + 15) - (0.5 + 5)] = π(19.5 - 5.5) = 14π (p. 22).",
       "pageRef": 22
     },
     {
@@ -1039,6 +1061,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "V = π ∫_1^4 x⁻² dx = π [-1/x]_1^4 = π(-1/4 - (-1)) = (3/4)π = 0.75π (بنك الأسئلة سؤال 38).",
+      "explanationEn": "Using V = π ∫_1^4 (1/x)² dx = π ∫_1^4 x⁻² dx = π [-1/x]_1^4 = π(-1/4 - (-1)) = (3/4)π = 0.75π (p. 22).",
       "pageRef": 22
     },
     {
@@ -1057,6 +1080,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "V = π [e^(2x)/2]_0^2 = π(e⁴ - 1)/2 ≈ π(54.598 - 1)/2 ≈ 26.8π (اختبار الوحدة ص 26 وبنك الأسئلة 39).",
+      "explanationEn": "Since (e^x)² = e^(2x), V = π [e^(2x)/2]_0^2 = π(e⁴ - 1)/2 ≈ π(54.598 - 1)/2 ≈ 26.8π (unit test, p. 26).",
       "pageRef": 26
     },
     {
@@ -1069,6 +1093,7 @@
       "promptArHint": "راجع التحذير المهم في أول صفحة 10 (Integration by parts).",
       "correctAnswer": "False",
       "explanationAr": "غلط! الكتاب بيحذّر صراحة في ص 10 إن تكامل حاصل ضرب دالتين لا يساوي أبداً حاصل ضرب تكامليهما، ولذلك نستخدم Integration by Parts.",
+      "explanationEn": "False: the textbook explicitly warns (p. 10) that the integral of a product is NOT the product of the integrals; instead we use integration by parts.",
       "pageRef": 10
     },
     {
@@ -1081,6 +1106,7 @@
       "promptArHint": "راجع خواص التكامل المحدد ص 17.",
       "correctAnswer": "True",
       "explanationAr": "صح! من خواص التكامل المحدد في ص 17: عكس الحد الأعلى والأدنى يغيّر إشارة قيمة التكامل.",
+      "explanationEn": "True: by the definite integral properties (p. 17), swapping the upper and lower limits negates the value of the integral: ∫_a^b f(x) dx = -∫_b^a f(x) dx.",
       "pageRef": 17
     },
     {
@@ -1093,6 +1119,7 @@
       "promptArHint": "F(a) - F(a) يساوي كام؟",
       "correctAnswer": "True",
       "explanationAr": "صح! لأن F(a) − F(a) = 0 (خواص التكامل المحدد ص 17).",
+      "explanationEn": "True: when the lower and upper limits are equal, ∫_a^a f(x) dx = F(a) - F(a) = 0 (definite integral properties, p. 17).",
       "pageRef": 17
     },
     {
@@ -1105,6 +1132,7 @@
       "promptArHint": "اشتق x² + 6x + c وشوف بتدّي 2x + 6 ولا لأ.",
       "correctAnswer": "True",
       "explanationAr": "صح! ∫ (2x + 6) dx = x² + 6x + c (بنك الأسئلة سؤال 7).",
+      "explanationEn": "True: integrating term by term gives ∫ (2x + 6) dx = 2(x²/2) + 6x + c = x² + 6x + c (p. 3).",
       "pageRef": 3
     },
     {
@@ -1124,6 +1152,7 @@
         "3x^5 + C"
       ],
       "explanationAr": "15 · x⁵ / 5 + c = 3x⁵ + c (تمرين 11-1 ص 6 وبنك الأسئلة المختصر).",
+      "explanationEn": "Applying the power rule gives ∫ 15x⁴ dx = 15 · (x⁵ / 5) + c = 3x⁵ + c (Exercise 11-1, p. 6).",
       "pageRef": 6
     },
     {
@@ -1139,6 +1168,7 @@
         "1"
       ],
       "explanationAr": "[tan x]_0^(π/4) = tan(π/4) - tan(0) = 1 - 0 = 1 (بنك الأسئلة سؤال 45).",
+      "explanationEn": "Since ∫ sec²x dx = tan x + c, evaluating from 0 to π/4 gives [tan x]_0^(π/4) = tan(π/4) - tan(0) = 1 - 0 = 1 (p. 16).",
       "pageRef": 16
     },
     {
@@ -1154,6 +1184,7 @@
         "54"
       ],
       "explanationAr": "[x⁴ - x³]_1^3 = (81 - 27) - (1 - 1) = 54 - 0 = 54 (تأكد دايماً: 3⁴=81 و 3³=27، 81-27=54؛ في بنك الأسئلة س 42 الناتج الرياضي الصحيح 54).",
+      "explanationEn": "Finding the antiderivative gives [x⁴ - x³]_1^3 = (3⁴ - 3³) - (1⁴ - 1³) = (81 - 27) - (1 - 1) = 54 (p. 16).",
       "pageRef": 16
     },
     {
@@ -1170,6 +1201,7 @@
         "12 square units"
       ],
       "explanationAr": "∫_0^4 3 dx = [3x]_0^4 = 12 وحدة مساحة (تمرين 11-6 ص 21 وبنك الأسئلة المختصر).",
+      "explanationEn": "Integrating the constant function gives Area = ∫_0^4 3 dx = [3x]_0^4 = 12 - 0 = 12 square units (Exercise 11-6, p. 21).",
       "pageRef": 21
     },
     {
@@ -1188,6 +1220,7 @@
         "27 pi"
       ],
       "explanationAr": "V = π ∫_0^3 9 dx = π [9x]_0^3 = 27π (أسطوانة نصف قطرها 3 وارتفاعها 3، بنك الأسئلة سؤال 50).",
+      "explanationEn": "Using V = π ∫_0^3 3² dx = π ∫_0^3 9 dx = π [9x]_0^3 = 27π, which matches a cylinder of radius 3 and height 3 (p. 22).",
       "pageRef": 22
     },
     {
@@ -1218,6 +1251,7 @@
       ],
       "correctAnswer": "1->ln|x|+c, 2->tan x+c, 3->(1/2)e^(2x)+c, 4->-(1/2)sin(3-2x)+c",
       "explanationAr": "من جدول ص 5 و 7 و Group 2 في بنك الأسئلة: تكامل 1/x هو ln|x|+c، وتكامل sec²x هو tan x+c، وتكامل e^(2x) نقسم على 2، وتكامل cos(3-2x) نقسم على -2.",
+      "explanationEn": "From the standard integral tables (pp. 5, 7): ∫ (1/x) dx = ln|x| + c, ∫ sec²x dx = tan x + c, ∫ e^(2x) dx = (1/2)e^(2x) + c, and ∫ cos(3 - 2x) dx = -(1/2)sin(3 - 2x) + c.",
       "pageRef": 5
     },
     {
@@ -1230,6 +1264,7 @@
       "promptArHint": "افرض u = x² - 3 وهات dx بدلالة du ثم كامل ورجّع x.",
       "correctAnswer": "(1/3)(x² - 3)^(3/2) + c",
       "explanationAr": "نضع u = x² - 3 ⇐ du = 2x dx ⇐ dx = du/(2x). بالتعويض: ∫ x·u^(1/2)·du/(2x) = (1/2)∫ u^(1/2)du = (1/2)·(2/3)u^(3/2) + c = (1/3)(x² - 3)^(3/2) + c (مثال 4 ص 14).",
+      "explanationEn": "Let u = x² - 3 => du = 2x dx => dx = du/(2x). Substituting gives (1/2) ∫ u^(1/2) du = (1/2)(2/3)u^(3/2) + c = (1/3)(x² - 3)^(3/2) + c (Example 4, p. 14).",
       "pageRef": 14
     },
     {
@@ -1242,6 +1277,7 @@
       "promptArHint": "استخدم V = π ∫_0^1 [f(x)]² dx.",
       "correctAnswer": "(1/2)π volume units",
       "explanationAr": "V = π ∫_0^1 (√x)² dx = π ∫_0^1 x dx = π [x²/2]_0^1 = π(1/2 - 0) = (1/2)π وحدة حجم (مثال 2 ص 22–23).",
+      "explanationEn": "Applying the disk method gives V = π ∫_0^1 (√x)² dx = π ∫_0^1 x dx = π [x²/2]_0^1 = (1/2)π volume units (Example 2, pp. 22–23).",
       "pageRef": 23
     },
     {
@@ -1260,6 +1296,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "مثال محلول (1) ص 3: ∫ 2x⁸ dx = 2 · (x⁹ / 9) + c = (2/9)x⁹ + c.",
+      "explanationEn": "Applying the power rule ∫ xⁿ dx = x^(n+1)/(n + 1) + c gives ∫ 2x⁸ dx = 2 · (x⁹ / 9) + c = (2/9)x⁹ + c (Example 1, p. 3).",
       "pageRef": 3
     },
     {
@@ -1278,6 +1315,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "مثال محلول (1) ص 3 (وبنك الأسئلة س 4): ∫ x⁻⁴ dx = x⁻³ / (-3) + c = -1 / (3x³) + c.",
+      "explanationEn": "Rewriting 1/x⁴ as x⁻⁴ and applying the power rule gives x⁻³ / (-3) + c = -1 / (3x³) + c (Example 1, p. 3).",
       "pageRef": 3
     },
     {
@@ -1290,6 +1328,7 @@
       "promptArHint": "راجع تعريف التكامل (المشتقة العكسية) في ص 3.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 3: التكامل هو العملية العكسية للتفاضل لإيجاد الدالة الأصلية (anti-derivative) مضافاً إليها ثابت التكامل c.",
+      "explanationEn": "True: integration is the reverse process of differentiation, recovering the antiderivative family F(x) + c whenever F'(x) = f(x) (p. 3).",
       "pageRef": 3
     },
     {
@@ -1302,6 +1341,7 @@
       "promptArHint": "لو n = -1 المقام (n + 1) بيساوي كام؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! قاعدة القوة (ص 3 و 5) تشترط n ≠ -1؛ أما عند n = -1 فإن ∫ (1/x) dx = ln|x| + c.",
+      "explanationEn": "False: the power rule ∫ xⁿ dx = x^(n+1)/(n + 1) + c requires n ≠ -1; for n = -1 we instead get ∫ (1/x) dx = ln|x| + c (pp. 3, 5).",
       "pageRef": 5
     },
     {
@@ -1320,6 +1360,7 @@
         "x³ - x² + 3x + C"
       ],
       "explanationAr": "تمرين (11-1) س 1e (ص 6، وبنك الأسئلة س 8): ∫ (3x² - 2x + 3) dx = x³ - x² + 3x + c.",
+      "explanationEn": "Integrating each term of 3x² - 2x + 3 using the power rule yields 3(x³/3) - 2(x²/2) + 3x + c = x³ - x² + 3x + c (Exercise 11-1, No. 1e, p. 6).",
       "pageRef": 6
     },
     {
@@ -1339,6 +1380,7 @@
         "ln x + C"
       ],
       "explanationAr": "من جدول التكاملات (ص 5، وبنك الأسئلة س 11): ∫ (1/x) dx = ln|x| + c.",
+      "explanationEn": "From the standard table of indefinite integrals (p. 5), the antiderivative of 1/x is ln|x| + c.",
       "pageRef": 5
     },
     {
@@ -1351,6 +1393,7 @@
       "promptArHint": "حوّل √x إلى x^(1/2) و 1/x² إلى x⁻² ثم كامل كل حد.",
       "correctAnswer": "∫ (x^(1/2) + x⁻²) dx = [x^(3/2) / (3/2)] + [x⁻¹ / (-1)] + c = (2/3)x^(3/2) - (1/x) + c.",
       "explanationAr": "مثال محلول (2) ص 4: نكتبها ∫(x^(1/2) + x⁻²)dx = (2/3)x^(3/2) - x⁻¹ + c = (2/3)x^(3/2) - 1/x + c.",
+      "explanationEn": "Rewriting √x + 1/x² as x^(1/2) + x⁻² and applying the power rule yields x^(3/2)/(3/2) + x⁻¹/(-1) + c = (2/3)x^(3/2) - 1/x + c (Example 2, p. 4).",
       "pageRef": 4
     },
     {
@@ -1363,6 +1406,7 @@
       "promptArHint": "مشتقة (x² + 3) هي 2x، فاضرب جوه في 2 وبره في 1/2.",
       "correctAnswer": "Let f(x) = x² + 3, so f'(x) = 2x. Rewrite as (1/2) ∫ 2x(x² + 3)⁵ dx = (1/2) · [(x² + 3)⁶ / 6] + c = (x² + 3)⁶ / 12 + c.",
       "explanationAr": "مثال محلول (4) ص 5: نضرب داخل التكامل في 2 وخارجه في ½ فتصبح ½ × (x² + 3)⁶ / 6 + c = (x² + 3)⁶ / 12 + c.",
+      "explanationEn": "With f(x) = x² + 3 and f'(x) = 2x, multiplying inside by 2 and outside by 1/2 gives (1/2) · (x² + 3)⁶ / 6 + c = (x² + 3)⁶ / 12 + c (Example 4, p. 5).",
       "pageRef": 5
     },
     {
@@ -1381,6 +1425,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "مثال محلول (2) ص 7: ∫ sin(2x + 3) dx = (-1/2) cos(2x + 3) + c.",
+      "explanationEn": "Using ∫ sin(ax + b) dx = -(1/a) cos(ax + b) + c with a = 2 gives -(1/2) cos(2x + 3) + c (Example 2, p. 7).",
       "pageRef": 7
     },
     {
@@ -1399,6 +1444,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "مثال محلول (1) ص 7: ∫ (cos x - sec²x) dx = sin x - tan x + c.",
+      "explanationEn": "Integrating each trigonometric term directly using ∫ cos x dx = sin x + c and ∫ sec²x dx = tan x + c gives sin x - tan x + c (Example 1, p. 7).",
       "pageRef": 7
     },
     {
@@ -1417,6 +1463,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تمرين (11-2) س 1c (ص 9): ∫ 6 sec²(3x) dx = 6 · (1/3) tan(3x) + c = 2 tan(3x) + c.",
+      "explanationEn": "Using ∫ sec²(ax) dx = (1/a) tan(ax) + c with a = 3 gives 6 · (1/3) tan(3x) + c = 2 tan(3x) + c (Exercise 11-2, No. 1c, p. 9).",
       "pageRef": 9
     },
     {
@@ -1435,6 +1482,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تمرين (11-2) س 2e (ص 8-9): لأن sin²x + cos²x = 1 فإن ∫ 1 dx = x + c.",
+      "explanationEn": "By the Pythagorean identity sin²x + cos²x = 1, the integral simplifies to ∫ 1 dx = x + c (Exercise 11-2, No. 2e, pp. 8–9).",
       "pageRef": 9
     },
     {
@@ -1447,6 +1495,7 @@
       "promptArHint": "انتبه للإشارة! مشتقة cos x بتساوي -sin x مش +sin x.",
       "correctAnswer": "False",
       "explanationAr": "غلط! حسب ص 7: ∫ sin x dx = -cos x + c (بإشارة سالبة).",
+      "explanationEn": "False: since d/dx(-cos x) = sin x, the correct integral includes a negative sign: ∫ sin x dx = -cos x + c (p. 7).",
       "pageRef": 7
     },
     {
@@ -1459,6 +1508,7 @@
       "promptArHint": "راجع النتيجة الهامة رقم 2 في ص 7.",
       "correctAnswer": "True",
       "explanationAr": "صح! من النتائج الهامة (ص 7): ∫ cos(ax + b) dx = (1/a) sin(ax + b) + c.",
+      "explanationEn": "True: by the linear trigonometric integration rule (p. 7), ∫ cos(ax + b) dx = (1/a) sin(ax + b) + c for any a ≠ 0.",
       "pageRef": 7
     },
     {
@@ -1471,6 +1521,7 @@
       "promptArHint": "راجع النتيجة الهامة رقم 3 في ص 7.",
       "correctAnswer": "True",
       "explanationAr": "صح! من النتائج الهامة (ص 7): ∫ sec²(ax + b) dx = (1/a) tan(ax + b) + c.",
+      "explanationEn": "True: by the linear trigonometric integration rule (p. 7), ∫ sec²(ax + b) dx = (1/a) tan(ax + b) + c for any a ≠ 0.",
       "pageRef": 7
     },
     {
@@ -1489,6 +1540,7 @@
         "tan(x) + C"
       ],
       "explanationAr": "من جدول التكاملات المثلثية (ص 7 وبنك الأسئلة س 12): ∫ sec²x dx = tan x + c.",
+      "explanationEn": "From the trigonometric integral table (p. 7), since d/dx(tan x) = sec²x, we have ∫ sec²x dx = tan x + c.",
       "pageRef": 7
     },
     {
@@ -1507,6 +1559,7 @@
         "-0.5 sin(3 - 2x) + c"
       ],
       "explanationAr": "مثال محلول (3) ص 7 (وبنك الأسئلة س 9): معامل x هو -2، إذن الناتج (-1/2) sin(3 - 2x) + c.",
+      "explanationEn": "Because the coefficient of x inside cos(3 - 2x) is a = -2, dividing by -2 gives -(1/2) sin(3 - 2x) + c (Example 3, p. 7).",
       "pageRef": 7
     },
     {
@@ -1525,6 +1578,7 @@
         "x² - cos(x) + c"
       ],
       "explanationAr": "مثال محلول (1) ص 7: ∫ (2x + sin x) dx = (2x²/2) - cos x + c = x² - cos x + c.",
+      "explanationEn": "Integrating term by term gives ∫ 2x dx + ∫ sin x dx = (2x²/2) + (-cos x) + c = x² - cos x + c (Example 1, p. 7).",
       "pageRef": 7
     },
     {
@@ -1559,6 +1613,7 @@
       ],
       "correctAnswer": "1->-cos x + c, 2->sin x + c, 3->tan x + c, 4->-(1/5) cos(5x - 1) + c, 5->(1/3) sin(3x) + c",
       "explanationAr": "من قواعد ونتائج تكامل الدوال المثلثية (ص 7).",
+      "explanationEn": "This matches the standard trigonometric integrals and their linear-argument forms (p. 7): sin -> -cos, cos -> sin, sec² -> tan, dividing by a for ax + b.",
       "pageRef": 7
     },
     {
@@ -1571,6 +1626,7 @@
       "promptArHint": "كامل كل حد باستخدام نتيجتي cos(ax + b) و sin(ax + b) وانتبه لإشارة السالب في السالب.",
       "correctAnswer": "∫ cos(3x) dx - ∫ sin(5x) dx = (1/3) sin(3x) - [-(1/5) cos(5x)] + c = (1/3) sin(3x) + (1/5) cos(5x) + c.",
       "explanationAr": "مثال محلول (2) ص 7: تكامل cos(3x) هو (1/3)sin(3x)، وتكامل -sin(5x) هو -(-1/5)cos(5x) = +(1/5)cos(5x)، إذن الناتج (1/3)sin(3x) + (1/5)cos(5x) + c.",
+      "explanationEn": "Integrating each term gives (1/3) sin(3x) - [-(1/5) cos(5x)] + c = (1/3) sin(3x) + (1/5) cos(5x) + c (Example 2, p. 7).",
       "pageRef": 7
     },
     {
@@ -1583,6 +1639,7 @@
       "promptArHint": "لاحظ أن f(x) = sin x ومشتقتها f'(x) = cos x موجودة مباشرة!",
       "correctAnswer": "Let f(x) = sin x, then f'(x) = cos x. Applying ∫ [f(x)]² · f'(x) dx = [f(x)]³ / 3 + c gives (1/3) sin³x + c.",
       "explanationAr": "تمرين (11-2) س 2c (ص 9): نضع f(x) = sin x فتكون f'(x) = cos x، إذن الناتج (sin x)³ / 3 + c = (1/3) sin³x + c.",
+      "explanationEn": "Setting f(x) = sin x gives f'(x) = cos x, so ∫ [f(x)]² · f'(x) dx = (sin x)³ / 3 + c = (1/3) sin³x + c (Exercise 11-2, No. 2c, p. 9).",
       "pageRef": 9
     },
     {
@@ -1601,6 +1658,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بنك الأسئلة المختصر (التكامل بالتجزيء س 2، ص 11): u = 3x ← du = 3 dx، dv = e^(3x) dx ← v = (1/3)e^(3x). إذن الناتج x·e^(3x) - ∫ e^(3x) dx = x·e^(3x) - (1/3)e^(3x) + c.",
+      "explanationEn": "Setting u = 3x (du = 3 dx) and dv = e^(3x) dx (v = (1/3)e^(3x)) gives x·e^(3x) - ∫ e^(3x) dx = x·e^(3x) - (1/3)e^(3x) + c (p. 11).",
       "pageRef": 11
     },
     {
@@ -1613,6 +1671,7 @@
       "promptArHint": "راجع قانون التكامل بالتجزيء في ص 10.",
       "correctAnswer": "True",
       "explanationAr": "صح! قانون التكامل بالتجزيء الأساسي (ص 10): ∫ u dv = u · v - ∫ v du.",
+      "explanationEn": "True: the standard integration by parts formula derived from the product rule is ∫ u dv = u · v - ∫ v du (p. 10).",
       "pageRef": 10
     },
     {
@@ -1625,6 +1684,7 @@
       "promptArHint": "راجع المثال المحلول (3) في ص 11.",
       "correctAnswer": "True",
       "explanationAr": "صح! في المثال المحلول (3) ص 11: في المرة الأولى ينتج 2x²e^x - ∫ 4x·e^x dx، ثم نطبق التجزيء مرة تانية على ∫ 4x·e^x dx لنصل إلى 2x²e^x - 4xe^x + 4e^x + c.",
+      "explanationEn": "True: the first pass reduces the power of x² to x (giving 2x²e^x - ∫ 4xe^x dx), and a second pass evaluates ∫ 4xe^x dx to reach 2x²e^x - 4xe^x + 4e^x + c (Example 3, p. 11).",
       "pageRef": 11
     },
     {
@@ -1643,6 +1703,7 @@
         "∫ v·du"
       ],
       "explanationAr": "قانون التكامل بالتجزيء (ص 10): ∫ u dv = u · v - ∫ v du.",
+      "explanationEn": "By the integration by parts identity (p. 10), ∫ u dv equals u · v minus ∫ v du.",
       "pageRef": 10
     },
     {
@@ -1661,6 +1722,7 @@
         "(x/5)e^(5x) - (1/25)e^(5x) + c"
       ],
       "explanationAr": "بنك الأسئلة المختصر (التجزيء س 3، ص 11): u = x, dv = e^(5x) dx ← du = dx, v = (1/5)e^(5x) ⇐ (1/5)x·e^(5x) - (1/25)e^(5x) + c.",
+      "explanationEn": "Let u = x (du = dx) and dv = e^(5x) dx (v = (1/5)e^(5x)). Then ∫ x·e^(5x) dx = (1/5)x·e^(5x) - (1/5) ∫ e^(5x) dx = (1/5)x·e^(5x) - (1/25)e^(5x) + c (p. 11).",
       "pageRef": 11
     },
     {
@@ -1679,6 +1741,7 @@
         "0.5x·e^(4x) - 0.125e^(4x) + c"
       ],
       "explanationAr": "بنك الأسئلة المختصر (التجزيء س 4، ص 11): u = 2x, dv = e^(4x)dx ← du = 2dx, v = (1/4)e^(4x) ⇐ (1/2)x·e^(4x) - ∫ (1/2)e^(4x)dx = (1/2)x·e^(4x) - (1/8)e^(4x) + c.",
+      "explanationEn": "Let u = 2x (du = 2 dx) and dv = e^(4x) dx (v = (1/4)e^(4x)). Then (1/2)x·e^(4x) - ∫ (1/2)e^(4x) dx = (1/2)x·e^(4x) - (1/8)e^(4x) + c (p. 11).",
       "pageRef": 11
     },
     {
@@ -1713,6 +1776,7 @@
       ],
       "correctAnswer": "1->x·e^x - e^x + c, 2->-x cos x + sin x + c, 3->x sin x + cos x + c, 4->x ln x - x + c, 5->2x²·e^x - 4x·e^x + 4e^x + c",
       "explanationAr": "ملخص أشهر التكاملات بالتجزيء من دليل الطالب (ص 10-11) وبنك الأسئلة (س 15-18).",
+      "explanationEn": "These match the five classic integration-by-parts results from the Student's Guide (pp. 10–11), obtained by setting u to the polynomial or ln x factor.",
       "pageRef": 11
     },
     {
@@ -1725,6 +1789,7 @@
       "promptArHint": "ضع u = x و dv = e^x dx ثم طبّق ∫ u dv = u·v - ∫ v du.",
       "correctAnswer": "Let u = x and dv = e^x dx. Then du = dx and v = e^x. Applying ∫ u dv = u·v - ∫ v du gives ∫ x·e^x dx = x·e^x - ∫ e^x dx = x·e^x - e^x + c.",
       "explanationAr": "مثال محلول (2) ص 11: u = x ← du = dx، و dv = e^x dx ← v = e^x. بالتعويض في قانون التجزيء: x·e^x - ∫ e^x dx = x·e^x - e^x + c.",
+      "explanationEn": "Choose u = x => du = dx and dv = e^x dx => v = e^x. Substituting into ∫ u dv = u·v - ∫ v du gives x·e^x - ∫ e^x dx = x·e^x - e^x + c (Example 2, p. 11).",
       "pageRef": 11
     },
     {
@@ -1735,9 +1800,13 @@
       "type": "short",
       "promptEn": "Use integration by parts twice to evaluate ∫ 2x² · e^x dx.",
       "promptArHint": "ابدأ بـ u = 2x² و dv = e^x dx، ثم طبّق التجزيء مرة تانية على ∫ 4x · e^x dx.",
-      "correctAnswer": "First: u = 2x², dv = e^x dx => du = 4x dx, v = e^x, so ∫ 2x²·e^x dx = 2x²·e^x - ∫ 4x·e^x dx. Second: u = 4x, dv = e^x dx => du = 4 dx, v = e^x, so ∫ 4x·e^x dx = 4x·e^x - 4e^x + c. Substituting gives 2x²·e^x - 4x·e^x + 4e^x + c.",
+      "correctAnswer": "1) u = 2x², dv = e^x dx => 2x²e^x - ∫ 4xe^x dx. 2) u = 4x, dv = e^x dx => 4xe^x - 4e^x. Result: 2x²·e^x - 4x·e^x + 4e^x + c.",
       "explanationAr": "مثال محلول (3) ص 11: نطبق التجزيء مرتين فنصل إلى 2x²·e^x - [4x·e^x - 4e^x] + c = 2x²·e^x - 4x·e^x + 4e^x + c.",
-      "pageRef": 11
+      "explanationEn": "Applying integration by parts twice reduces x² to x and then to a constant: 2x²e^x - [4xe^x - 4e^x] + c = 2x²·e^x - 4x·e^x + 4e^x + c (Example 3, p. 11).",
+      "pageRef": 11,
+      "acceptedAnswers": [
+        "First: u = 2x², dv = e^x dx => du = 4x dx, v = e^x, so ∫ 2x²·e^x dx = 2x²·e^x - ∫ 4x·e^x dx. Second: u = 4x, dv = e^x dx => du = 4 dx, v = e^x, so ∫ 4x·e^x dx = 4x·e^x - 4e^x + c. Substituting gives 2x²·e^x - 4x·e^x + 4e^x + c."
+      ]
     },
     {
       "id": "math_u11_q67",
@@ -1749,6 +1818,7 @@
       "promptArHint": "راجع خطوات التكامل بالتعويض في ص 13.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 13: لا يكفي تغيير المتغير فقط، بل يجب تحويل dx بدلالة du باستخدام du = g'(x) dx.",
+      "explanationEn": "True: in u-substitution (p. 13), you must replace both the integrand expression and the differential dx using du = g'(x) dx.",
       "pageRef": 13
     },
     {
@@ -1761,6 +1831,7 @@
       "promptArHint": "du = 6x² dx ⇐ dx = du / (6x²)، اضرب 1/6 في 1/5.",
       "correctAnswer": "True",
       "explanationAr": "صح! مثال محلول (2) ص 13: du = 6x² dx ← (1/6) ∫ u⁴ du = (1/6)(u⁵/5) + c = (2x³ + 5)⁵ / 30 + c.",
+      "explanationEn": "True: with u = 2x³ + 5, du = 6x² dx => x² dx = (1/6) du, so (1/6) ∫ u⁴ du = (1/6)(u⁵/5) + c = (2x³ + 5)⁵ / 30 + c (Example 2, p. 13).",
       "pageRef": 13
     },
     {
@@ -1773,6 +1844,7 @@
       "promptArHint": "لا تنسَ الضرب في 1/3 الناتج من dx = (1/3) du!",
       "correctAnswer": "False",
       "explanationAr": "غلط! لأن du = 3 dx ⇐ dx = (1/3) du، إذن الناتج الصحيح هو (1/3) · (u⁸ / 8) + c = (3x + 2)⁸ / 24 + c وليس على 8 (ص 13).",
+      "explanationEn": "False: with u = 3x + 2, du = 3 dx => dx = (1/3) du, so the result is (1/3)(u⁸/8) + c = (3x + 2)⁸ / 24 + c, not divided by 8 (p. 13).",
       "pageRef": 13
     },
     {
@@ -1792,6 +1864,7 @@
         "ln|2x + 1| + c"
       ],
       "explanationAr": "بنك الأسئلة (س 23، ص 13): بوضع u = 1 + 2x فإن du = 2 dx، إذن ∫ (1/u) du = ln|u| + c = ln|1 + 2x| + c.",
+      "explanationEn": "Setting u = 1 + 2x gives du = 2 dx, so the integral becomes ∫ (1/u) du = ln|u| + c = ln|1 + 2x| + c (p. 13).",
       "pageRef": 13
     },
     {
@@ -1810,6 +1883,7 @@
         "e^(2x)/2 + c"
       ],
       "explanationAr": "بنك الأسئلة (س 13، ص 13): بوضع u = 2x فإن dx = ½ du، إذن ½ ∫ e^u du = (1/2)e^(2x) + c.",
+      "explanationEn": "Setting u = 2x gives du = 2 dx => dx = (1/2) du, so (1/2) ∫ e^u du = (1/2)e^(2x) + c (p. 13).",
       "pageRef": 13
     },
     {
@@ -1828,6 +1902,7 @@
         "ln(5x-2) + c"
       ],
       "explanationAr": "بنك الأسئلة (س 14، ص 13): u = 5x - 2 ⇐ du = 5 dx، إذن ∫ (1/u) du = ln|5x - 2| + c.",
+      "explanationEn": "Setting u = 5x - 2 gives du = 5 dx, transforming the integral into ∫ (1/u) du = ln|5x - 2| + c (p. 13).",
       "pageRef": 13
     },
     {
@@ -1858,6 +1933,7 @@
       ],
       "correctAnswer": "1->(2x³ + 5)⁵ / 30 + c, 2->-(x³ - 5)⁻⁶ / 18 + c, 3->(1/3)(x² - 3)^(3/2) + c, 4->(1/5)e^(x⁵) + c",
       "explanationAr": "من الأمثلة المحلولة (2، 3، 4 ص 13-14) وبنك الأسئلة (س 24).",
+      "explanationEn": "Each substitution integral matches its antiderivative from Examples 2–4 (pp. 13–14) after dividing by the inner derivative's constant factor.",
       "pageRef": 14
     },
     {
@@ -1870,6 +1946,7 @@
       "promptArHint": "اكتبها ∫ x²(x³ - 5)⁻⁷ dx وضع u = x³ - 5.",
       "correctAnswer": "Rewrite as ∫ x²(x³ - 5)⁻⁷ dx. Let u = x³ - 5, then du = 3x² dx => dx = du / (3x²). Substituting: (1/3) ∫ u⁻⁷ du = (1/3) · (u⁻⁶ / -6) + c = -(x³ - 5)⁻⁶ / 18 + c.",
       "explanationAr": "مثال محلول (3) ص 14: بوضع u = x³ - 5 يكون du = 3x² dx، فالتكامل = (1/3) ∫ u⁻⁷ du = -(u⁻⁶ / 18) + c = -(x³ - 5)⁻⁶ / 18 + c.",
+      "explanationEn": "With u = x³ - 5 and du = 3x² dx, the integral becomes (1/3) ∫ u⁻⁷ du = (1/3)(u⁻⁶ / -6) + c = -(x³ - 5)⁻⁶ / 18 + c (Example 3, p. 14).",
       "pageRef": 14
     },
     {
@@ -1882,6 +1959,7 @@
       "promptArHint": "راجع خواص التكامل المحدد في ص 17.",
       "correctAnswer": "True",
       "explanationAr": "صح! من خواص التكامل المحدد (ص 17): تكامل الدالة من a إلى b زائد تكاملها من b إلى c يساوي تكاملها من a إلى c.",
+      "explanationEn": "True: by the additive interval property (p. 17), splitting [a, c] at b gives ∫_a^b f(x) dx + ∫_b^c f(x) dx = ∫_a^c f(x) dx.",
       "pageRef": 17
     },
     {
@@ -1894,6 +1972,7 @@
       "promptArHint": "راجع الملاحظة الهامة بعد مثال (2) في ص 16.",
       "correctAnswer": "False",
       "explanationAr": "غلط! حسب الملاحظة الهامة (ص 16): عند حساب تكامل الدوال المثلثية بالآلة الحاسبة يجب استخدام نظام التقدير الدائري (radian mode) وليس الدرجات.",
+      "explanationEn": "False: as highlighted in the textbook note (p. 16), evaluating definite integrals of trigonometric functions on a calculator requires radian mode, not degree mode.",
       "pageRef": 16
     },
     {
@@ -1909,6 +1988,7 @@
         "75"
       ],
       "explanationAr": "بنك الأسئلة المختصر (التكامل المحدد س 4، ص 16): [3x²]_0^5 = 3(25) - 0 = 75.",
+      "explanationEn": "Integrating gives [3x²]_0^5 = 3(5²) - 3(0²) = 3(25) - 0 = 75 (p. 16).",
       "pageRef": 16
     },
     {
@@ -1924,6 +2004,7 @@
         "32"
       ],
       "explanationAr": "بنك الأسئلة المختصر (التكامل المحدد س 5، ص 16): [8t]_(-3)^1 = 8(1) - 8(-3) = 8 + 24 = 32.",
+      "explanationEn": "Integrating the constant 8 gives [8t]_(-3)^1 = 8(1) - 8(-3) = 8 + 24 = 32 (p. 16).",
       "pageRef": 16
     },
     {
@@ -1958,6 +2039,7 @@
       ],
       "correctAnswer": "1->21, 2->1, 3->0, 4->-2/3, 5->60",
       "explanationAr": "(1) 64/3 - 1/3 = 21؛ (2) sin(π/2) - sin(0) = 1؛ (3) sin(π) - sin(0) = 0؛ (4) (8/3 - 6) - (1/3 - 3) = -2/3؛ (5) [x³ - 2x]_(-2)^4 = 56 - (-4) = 60 (ص 16 وبنك الأسئلة).",
+      "explanationEn": "Evaluating each definite integral (p. 16): (1) 64/3 - 1/3 = 21; (2) sin(π/2) - sin(0) = 1; (3) sin(π) - sin(0) = 0; (4) (8/3 - 6) - (1/3 - 3) = -2/3; (5) 56 - (-4) = 60.",
       "pageRef": 16
     },
     {
@@ -1970,6 +2052,7 @@
       "promptArHint": "اعكس حدي التكامل الثاني أولاً لتغيير الإشارة ثم اجمع التكاملين.",
       "correctAnswer": "Since ∫_5^3 f(x) dx = -14, reversing limits gives ∫_3^5 f(x) dx = 14. By the additive property: ∫_1^5 f(x) dx = ∫_1^3 f(x) dx + ∫_3^5 f(x) dx = 6 + 14 = 20.",
       "explanationAr": "مثال محلول (4) ص 17: نعكس حدود التكامل الثاني فتصبح ∫_3^5 f(x) dx = +14، وبجمع الفترتين: ∫_1^5 f(x) dx = 6 + 14 = 20.",
+      "explanationEn": "Reversing the limits of the second integral gives ∫_3^5 f(x) dx = -(-14) = 14; adding intervals yields ∫_1^5 f(x) dx = 6 + 14 = 20 (Example 4, p. 17).",
       "pageRef": 17
     },
     {
@@ -1982,6 +2065,7 @@
       "promptArHint": "أوجد المشتقة العكسية F(x) = x³/3 - 3x ثم احسب F(2) - F(1).",
       "correctAnswer": "∫_1^2 (x² - 3) dx = [x³/3 - 3x]_1^2 = (8/3 - 6) - (1/3 - 3) = (-10/3) - (-8/3) = -2/3.",
       "explanationAr": "بنك الأسئلة المختصر (التكامل المحدد س 1، ص 16): [x³/3 - 3x]_1^2 = (8/3 - 6) - (1/3 - 3) = -10/3 + 8/3 = -2/3.",
+      "explanationEn": "Finding the antiderivative gives [x³/3 - 3x]_1^2 = (8/3 - 6) - (1/3 - 3) = -10/3 + 8/3 = -2/3 (p. 16).",
       "pageRef": 16
     },
     {
@@ -2000,6 +2084,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "مثال محلول (1) ص 19: المساحة = ∫_1^3 2x dx = [x²]_1^3 = 9 - 1 = 8 وحدات مربعة.",
+      "explanationEn": "Since 2x ≥ 0 on [1, 3], Area = ∫_1^3 2x dx = [x²]_1^3 = 9 - 1 = 8 square units (Example 1, p. 19).",
       "pageRef": 19
     },
     {
@@ -2018,6 +2103,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مثال محلول (3) ص 20: المساحة = ∫_0^5 x³ dx = [x⁴/4]_0^5 = 625 / 4 = 156.25 وحدة مربعة.",
+      "explanationEn": "Since x³ ≥ 0 on [0, 5], Area = ∫_0^5 x³ dx = [x⁴/4]_0^5 = 625 / 4 = 156.25 square units (Example 3, p. 20).",
       "pageRef": 20
     },
     {
@@ -2036,6 +2122,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "تمرين (11-6) س 2c (ص 21 وبنك الأسئلة المختصر س 3): المساحة = [x³]_(-2)^2 = 8 - (-8) = 16 وحدة مربعة.",
+      "explanationEn": "Since 3x² ≥ 0 on [-2, 2], Area = ∫_(-2)^2 3x² dx = [x³]_(-2)^2 = 8 - (-8) = 16 square units (Exercise 11-6, No. 2c, p. 21).",
       "pageRef": 21
     },
     {
@@ -2048,6 +2135,7 @@
       "promptArHint": "راجع قانون المساحة في المستوى في ص 19.",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب ص 19: المساحة تُعطى بالعلاقة Area = ∫_a^b |f(x)| dx لضمان أن المساحة دائماً غير سالبة.",
+      "explanationEn": "True: taking the absolute value inside Area = ∫_a^b |f(x)| dx ensures the geometric area is always non-negative (p. 19).",
       "pageRef": 19
     },
     {
@@ -2060,6 +2148,7 @@
       "promptArHint": "مساحة شبه المنحرف = [(b₁ + b₂) / 2] × h (ص 19).",
       "correctAnswer": "True",
       "explanationAr": "صح! من ملاحظة مثال (1) ص 19: القاعدتان 2 و 6 والارتفاع 2، إذن [(2 + 6)/2] × 2 = 8 وحدات مربعة، وهو نفس ناتج التكامل.",
+      "explanationEn": "True: the trapezoid has parallel vertical sides f(1) = 2 and f(3) = 6 and width 3 - 1 = 2, giving [(2 + 6)/2] × 2 = 8, matching the integral (Example 1, p. 19).",
       "pageRef": 19
     },
     {
@@ -2072,6 +2161,7 @@
       "promptArHint": "هل المساحة الهندسية ممكن تكون سالبة؟ راجع القيمة المطلقة |f(x)| في ص 19.",
       "correctAnswer": "False",
       "explanationAr": "غلط! المساحة دائماً قيمة موجبة (غير سالبة)، ولذلك نضع القيمة المطلقة |f(x)| داخل التكامل (ص 19).",
+      "explanationEn": "False: geometric area is always non-negative, which is why we integrate |f(x)| rather than raw f(x) when a curve dips below the x-axis (p. 19).",
       "pageRef": 19
     },
     {
@@ -2090,6 +2180,7 @@
         "6 2/3"
       ],
       "explanationAr": "تمرين (11-6) س 2d (ص 21): [9x - x³/3]_1^2 = (18 - 8/3) - (9 - 1/3) = 9 - 7/3 = 20/3 وحدة مربعة.",
+      "explanationEn": "Since 9 - x² ≥ 0 on [1, 2], Area = [9x - x³/3]_1^2 = (18 - 8/3) - (9 - 1/3) = 9 - 7/3 = 20/3 square units (Exercise 11-6, No. 2d, p. 21).",
       "pageRef": 21
     },
     {
@@ -2105,6 +2196,7 @@
         "6"
       ],
       "explanationAr": "بنك الأسئلة (س 33، ص 19): المساحة = ∫_2^4 x dx = [x²/2]_2^4 = (16/2) - (4/2) = 8 - 2 = 6 وحدات مربعة.",
+      "explanationEn": "Integrating y = x on [2, 4] gives Area = [x²/2]_2^4 = 16/2 - 4/2 = 8 - 2 = 6 square units (p. 19).",
       "pageRef": 19
     },
     {
@@ -2139,6 +2231,7 @@
       ],
       "correctAnswer": "1->8 square units, 2->6 square units, 3->12 square units, 4->16 square units, 5->156.25 square units",
       "explanationAr": "ملخص نتائج الأمثلة المحلولة وتمرين (11-6) (ص 19-21).",
+      "explanationEn": "Each pair matches a plane region from the worked examples and Exercise 11-6 (pp. 19–21) with its definite integral area ∫_a^b f(x) dx.",
       "pageRef": 20
     },
     {
@@ -2151,6 +2244,7 @@
       "promptArHint": "احسب ∫_(-1)^2 (x² + 1) dx خطوة بخطوة.",
       "correctAnswer": "Since x² + 1 > 0 on [-1, 2], Area = ∫_(-1)^2 (x² + 1) dx = [x³/3 + x]_(-1)^2 = (8/3 + 2) - (-1/3 - 1) = (14/3) - (-4/3) = 18/3 = 6 square units.",
       "explanationAr": "مثال محلول (2) ص 19: لأن x² + 1 > 0 دائماً، المساحة = [x³/3 + x]_(-1)^2 = (8/3 + 2) - (-1/3 - 1) = 18/3 = 6 وحدات مربعة.",
+      "explanationEn": "Because x² + 1 > 0 on [-1, 2], Area = [x³/3 + x]_(-1)^2 = (8/3 + 2) - (-1/3 - 1) = 14/3 + 4/3 = 18/3 = 6 square units (Example 2, p. 19).",
       "pageRef": 19
     },
     {
@@ -2163,6 +2257,7 @@
       "promptArHint": "بما أن 9 - x² ≥ 0 على [1, 2]، احسب التكامل المحدد مباشرة.",
       "correctAnswer": "On [1, 2], 9 - x² ≥ 0. Area = ∫_1^2 (9 - x²) dx = [9x - x³/3]_1^2 = (18 - 8/3) - (9 - 1/3) = (46/3) - (26/3) = 20/3 ≈ 6.67 square units.",
       "explanationAr": "تمرين (11-6) س 2d (ص 21): المساحة = [9x - x³/3]_1^2 = (18 - 8/3) - (9 - 1/3) = 20/3 وحدة مربعة.",
+      "explanationEn": "Because 9 - x² ≥ 0 on [1, 2], Area = [9x - x³/3]_1^2 = (18 - 8/3) - (9 - 1/3) = 46/3 - 26/3 = 20/3 square units (Exercise 11-6, No. 2d, p. 21).",
       "pageRef": 21
     },
     {
@@ -2181,6 +2276,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مثال محلول (1) ص 22: V = π [x⁵/5 + (2/3)x³ + x]_(-1)^1 = π [(1/5 + 2/3 + 1) - (-1/5 - 2/3 - 1)] = (56/15)π وحدة مكعبة.",
+      "explanationEn": "Expanding (x² + 1)² = x⁴ + 2x² + 1 gives V = π [x⁵/5 + (2/3)x³ + x]_(-1)^1 = π [(1/5 + 2/3 + 1) - (-1/5 - 2/3 - 1)] = (56/15)π cubic units (Example 1, p. 22).",
       "pageRef": 22
     },
     {
@@ -2193,6 +2289,7 @@
       "promptArHint": "راجع قانون حجم الجسم الدوراني حول محور x في ص 22.",
       "correctAnswer": "True",
       "explanationAr": "صح! قانون حجم الجسم الدوراني حول محور x (ص 22): V = π ∫_a^b [f(x)]² dx.",
+      "explanationEn": "True: revolving y = f(x) around the x-axis from a to b produces circular cross-sections of area π[f(x)]², giving V = π ∫_a^b [f(x)]² dx (p. 22).",
       "pageRef": 22
     },
     {
@@ -2205,6 +2302,7 @@
       "promptArHint": "انتبه لتربيع الدالة [f(x)]² داخل قانون الحجم!",
       "correctAnswer": "False",
       "explanationAr": "غلط! لازم نربّع الدالة داخل التكامل: V = π ∫_a^b [f(x)]² dx (ص 22).",
+      "explanationEn": "False: the revolution-volume formula requires squaring the radius f(x) inside the integral: V = π ∫_a^b [f(x)]² dx (p. 22).",
       "pageRef": 22
     },
     {
@@ -2217,6 +2315,7 @@
       "promptArHint": "احسب V = π ∫_0^3 5² dx = π ∫_0^3 25 dx.",
       "correctAnswer": "True",
       "explanationAr": "صح! اختبار الوحدة 11 س 4a (ص 26): V = π ∫_0^3 25 dx = π [25x]_0^3 = 75π وحدة مكعبة (وهي أسطوانة نصف قطرها 5 وارتفاعها 3).",
+      "explanationEn": "True: V = π ∫_0^3 5² dx = π [25x]_0^3 = 75π cubic units, matching a cylinder of radius 5 and height 3 (Unit 11 Test, No. 4a, p. 26).",
       "pageRef": 26
     },
     {
@@ -2235,6 +2334,7 @@
         "75 pi"
       ],
       "explanationAr": "اختبار الوحدة 11 س 4a (ص 26): V = π ∫_0^3 25 dx = 75π وحدة مكعبة.",
+      "explanationEn": "Using the disk method gives V = π ∫_0^3 5² dx = π ∫_0^3 25 dx = π [25x]_0^3 = 75π cubic units (Unit 11 Test, No. 4a, p. 26).",
       "pageRef": 26
     },
     {
@@ -2255,6 +2355,7 @@
         "0.25pi^2"
       ],
       "explanationAr": "بنك الأسئلة (س 40، ص 22): V = π ∫_0^(π/2) sin²(2x) dx = (π/2) ∫_0^(π/2) (1 - cos 4x) dx = (π/2)(π/2) = π²/4 = 0.25π².",
+      "explanationEn": "Using sin²(2x) = (1 - cos 4x)/2 gives V = (π/2) ∫_0^(π/2) (1 - cos 4x) dx = (π/2)[x - sin(4x)/4]_0^(π/2) = (π/2)(π/2) = π²/4 = 0.25π² (p. 22).",
       "pageRef": 22
     },
     {
@@ -2289,6 +2390,7 @@
       ],
       "correctAnswer": "1->(1/2)π, 2->9π, 3->27π, 4->0.75π (3π/4), 5->14π",
       "explanationAr": "من مثال (2) ص 23 وبنك الأسئلة (س 34، 36، 38، 50): كل حجم يُحسب بالقانون V = π ∫_a^b [f(x)]² dx.",
+      "explanationEn": "Each match evaluates V = π ∫_a^b [f(x)]² dx for the textbook's standard revolution solids (Example 2, p. 23, and question bank).",
       "pageRef": 23
     },
     {
@@ -2301,6 +2403,7 @@
       "promptArHint": "فك مربع (x² + 1)² = x⁴ + 2x² + 1 ثم كامل من -1 إلى 1 واضرب في π.",
       "correctAnswer": "V = π ∫_(-1)^1 (x² + 1)² dx = π ∫_(-1)^1 (x⁴ + 2x² + 1) dx = π [x⁵/5 + (2/3)x³ + x]_(-1)^1 = π [(1/5 + 2/3 + 1) - (-1/5 - 2/3 - 1)] = (56/15)π cubic units.",
       "explanationAr": "مثال محلول (1) ص 22: V = π ∫_(-1)^1 (x⁴ + 2x² + 1) dx = π (28/15 - (-28/15)) = (56/15)π وحدة مكعبة.",
+      "explanationEn": "Squaring f(x) gives V = π ∫_(-1)^1 (x⁴ + 2x² + 1) dx = π [x⁵/5 + (2/3)x³ + x]_(-1)^1 = π (28/15 - (-28/15)) = (56/15)π cubic units (Example 1, p. 22).",
       "pageRef": 22
     },
     {
@@ -2319,6 +2422,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بنك الأسئلة المختصر (س 11، ص 4): ∫ (x² - x + 2) dx = (1/3)x³ - (1/2)x² + 2x + c.",
+      "explanationEn": "Integrating each term by the power rule gives ∫ (x² - x + 2) dx = (1/3)x³ - (1/2)x² + 2x + c (p. 4).",
       "pageRef": 4
     },
     {
@@ -2337,6 +2441,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "بنك الأسئلة المختصر (س 22، ص 13): ∫ 4e^(4x) dx = 4 · (1/4)e^(4x) + c = e^(4x) + c.",
+      "explanationEn": "Dividing by the exponent's coefficient 4 gives ∫ 4e^(4x) dx = 4 · (1/4)e^(4x) + c = e^(4x) + c (p. 13).",
       "pageRef": 13
     },
     {
@@ -2355,6 +2460,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بنك الأسئلة المختصر (التكامل المحدد س 2، ص 16): [sin x]_0^π = sin(π) - sin(0) = 0 - 0 = 0.",
+      "explanationEn": "Evaluating the antiderivative sin x from 0 to π gives [sin x]_0^π = sin(π) - sin(0) = 0 - 0 = 0 (p. 16).",
       "pageRef": 16
     },
     {
@@ -2373,6 +2479,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بنك الأسئلة (س 35، ص 22): V = π ∫_0^4 (2x + 1)² dx = π [(2x + 1)³ / 6]_0^4 = π (729 - 1) / 6 = (364/3)π ≈ 121.33π.",
+      "explanationEn": "Using V = π ∫_0^4 (2x + 1)² dx = π [(2x + 1)³ / 6]_0^4 = π (729 - 1) / 6 = (364/3)π ≈ 121.33π (p. 22).",
       "pageRef": 22
     },
     {
@@ -2391,6 +2498,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بنك الأسئلة المختصر (س 19، ص 4): ∫ 5x^(-3/4) dx = 5 · [x^(1/4) / (1/4)] + c = 20 x^(1/4) + c.",
+      "explanationEn": "Rewriting 5 / ⁴√(x³) as 5x^(-3/4) and applying the power rule gives 5 · [x^(1/4) / (1/4)] + c = 20 x^(1/4) + c (p. 4).",
       "pageRef": 4
     },
     {
@@ -2403,6 +2511,7 @@
       "promptArHint": "فك القوس (x + 4)² = x² + 8x + 16 ثم كامل كل حد.",
       "correctAnswer": "True",
       "explanationAr": "صح! بنك الأسئلة المختصر (س 18، ص 6): ∫ (x² + 8x + 16) dx = (1/3)x³ + 4x² + 16x + c.",
+      "explanationEn": "True: expanding (x + 4)² = x² + 8x + 16 and integrating term by term yields (1/3)x³ + 4x² + 16x + c (p. 6).",
       "pageRef": 6
     },
     {
@@ -2415,6 +2524,7 @@
       "promptArHint": "المشتقة العكسية هي (3/4)x^(4/3)، احسب قيمتها عند 8 وعند -8.",
       "correctAnswer": "True",
       "explanationAr": "صح! بنك الأسئلة (س 43، ص 16): [(3/4)x^(4/3)]_(-8)^8 = (3/4)(16) - (3/4)(16) = 0.",
+      "explanationEn": "True: evaluating [(3/4)x^(4/3)]_(-8)^8 gives (3/4)(16) - (3/4)(16) = 0 (also because x^(1/3) is an odd function on a symmetric interval) (p. 16).",
       "pageRef": 16
     },
     {
@@ -2427,6 +2537,7 @@
       "promptArHint": "في التكامل بنقسم على معامل x مش بنضرب فيه!",
       "correctAnswer": "False",
       "explanationAr": "غلط! في التكامل نقسم على 8 (معامل x في الأس): ∫ 6e^(8x) dx = (6/8)e^(8x) + c = (3/4)e^(8x) + c (بنك الأسئلة المختصر س 17، ص 13).",
+      "explanationEn": "False: integrating e^(8x) divides by 8 rather than multiplying by 8, so ∫ 6e^(8x) dx = (6/8)e^(8x) + c = (3/4)e^(8x) + c (p. 13).",
       "pageRef": 13
     },
     {
@@ -2445,6 +2556,7 @@
         "4x^7 + C"
       ],
       "explanationAr": "تمرين (11-1) س 1c (ص 6): ∫ 28x⁶ dx = (28/7)x⁷ + c = 4x⁷ + c.",
+      "explanationEn": "Applying the power rule gives ∫ 28x⁶ dx = (28/7)x⁷ + c = 4x⁷ + c (Exercise 11-1, No. 1c, p. 6).",
       "pageRef": 6
     },
     {
@@ -2463,6 +2575,7 @@
         "t^3 - 2t^2 + 7t + C"
       ],
       "explanationAr": "بنك الأسئلة المختصر (س 14، ص 4): ∫ (3t² - 4t + 7) dt = t³ - 2t² + 7t + c.",
+      "explanationEn": "Integrating term by term with respect to t gives 3(t³/3) - 4(t²/2) + 7t + c = t³ - 2t² + 7t + c (p. 4).",
       "pageRef": 4
     },
     {
@@ -2481,6 +2594,7 @@
         "0.2e^(5x) + c"
       ],
       "explanationAr": "بنك الأسئلة المختصر (س 24، ص 13): ∫ e^(5x) dx = (1/5)e^(5x) + c.",
+      "explanationEn": "Using ∫ e^(ax) dx = (1/a)e^(ax) + c with a = 5 directly yields (1/5)e^(5x) + c (p. 13).",
       "pageRef": 13
     },
     {
@@ -2515,6 +2629,7 @@
       ],
       "correctAnswer": "1->∫ xⁿ dx = x^(n+1)/(n + 1) + c, 2->∫ u dv = u·v - ∫ v du, 3->∫_a^b f(x) dx = F(b) - F(a), 4->Area = ∫_a^b |f(x)| dx, 5->V = π ∫_a^b [f(x)]² dx",
       "explanationAr": "مراجعة شاملة لقوانين الوحدة الحادية عشرة (ص 3-22).",
+      "explanationEn": "This matches the five foundational Unit 11 formulas (pp. 3–22): power rule, integration by parts, Fundamental Theorem, plane area, and revolution volume.",
       "pageRef": 25
     },
     {
@@ -2527,6 +2642,7 @@
       "promptArHint": "طبّق V = π ∫_1^2 (2x)² dx.",
       "correctAnswer": "V = π ∫_1^2 (2x)² dx = π ∫_1^2 4x² dx = π [(4/3)x³]_1^2 = π [(32/3) - (4/3)] = (28/3)π cubic units.",
       "explanationAr": "اختبار الوحدة 11 س 4b (ص 26): V = π ∫_1^2 4x² dx = π [(4/3)x³]_1^2 = (28/3)π وحدة مكعبة.",
+      "explanationEn": "Using V = π ∫_1^2 (2x)² dx = π ∫_1^2 4x² dx = π [(4/3)x³]_1^2 = π (32/3 - 4/3) = (28/3)π cubic units (Unit 11 Test, No. 4b, p. 26).",
       "pageRef": 26
     },
     {
@@ -2539,6 +2655,7 @@
       "promptArHint": "ربّع e^x لتصبح e^(2x) ثم كامل من 0 إلى 2 واضرب في π.",
       "correctAnswer": "V = π ∫_0^2 (e^x)² dx = π ∫_0^2 e^(2x) dx = π [(1/2)e^(2x)]_0^2 = (π/2)(e⁴ - 1) ≈ 26.8π cubic units.",
       "explanationAr": "اختبار الوحدة 11 س 4d وبنك الأسئلة س 39 (ص 26): V = π ∫_0^2 e^(2x) dx = (π/2)(e⁴ - 1) ≈ 26.8π وحدة مكعبة.",
+      "explanationEn": "Using V = π ∫_0^2 (e^x)² dx = π ∫_0^2 e^(2x) dx = π [(1/2)e^(2x)]_0^2 = (π/2)(e⁴ - 1) ≈ 26.8π cubic units (Unit 11 Test, No. 4d, p. 26).",
       "pageRef": 26
     }
   ]

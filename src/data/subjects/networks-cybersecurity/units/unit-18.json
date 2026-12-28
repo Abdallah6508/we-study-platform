@@ -1078,6 +1078,7 @@
       "promptEn": "Port security allows an unlimited number of different source MAC addresses on a port.",
       "correctAnswer": "False",
       "explanationAr": "غلط — الـ Port Security بيحدد حد أقصى لعدد الـ MAC Addresses على البورت (وافتراضياً الحد الأقصى هو 1 فقط) (ص 44 و 46).",
+      "explanationEn": "False. Port security restricts the maximum number of MAC addresses allowed on a port, defaulting to a maximum of 1 MAC address (pp. 44, 46).",
       "pageRef": 46
     },
     {
@@ -1089,6 +1090,7 @@
       "promptEn": "Port security identifies devices based on the source MAC address of Ethernet frames.",
       "correctAnswer": "True",
       "explanationAr": "صح — السويتش بيفحص الـ Source MAC Address للإطارات الداخلة للمنفذ (ص 42).",
+      "explanationEn": "True. Switch port security inspects the source MAC address of incoming Ethernet frames on each interface to identify authorized devices (p. 42).",
       "pageRef": 42
     },
     {
@@ -1100,6 +1102,7 @@
       "promptEn": "Port security violations result in discarding all future incoming traffic on the violated port.",
       "correctAnswer": "True",
       "explanationAr": "صح — في الوضع الافتراضي (Shutdown) البورت بيدخل حالة `err-disabled` فيرفض كل الترافيك القادم والخارج (ص 42 و 53).",
+      "explanationEn": "True. Under the default shutdown violation mode, a violation places the port in err-disabled state, stopping and discarding all future traffic (pp. 42, 53).",
       "pageRef": 53
     },
     {
@@ -1111,6 +1114,7 @@
       "promptEn": "Sticky secure MAC addresses need to be preconfigured for port security.",
       "correctAnswer": "False",
       "explanationAr": "غلط — ميزة Sticky MAC بتتعلم العناوين تلقائياً بمجرد دخول أول Frame على البورت من غير كتابتها مسبقاً (ص 53).",
+      "explanationEn": "False. Sticky secure MAC addresses are learned dynamically when frames arrive on the port and are added automatically to the running-config without preconfiguration (p. 53).",
       "pageRef": 53
     },
     {
@@ -1128,6 +1132,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الأمر `show port-security interface <if>` بيعرض كل إعدادات وحالة الـ Port Security وعدد الـ MACs والمخالفات (ص 46–48).",
+      "explanationEn": "The command 'show port-security interface <if>' displays full port security status, violation mode, maximum MAC count, and violation counters (pp. 46–48).",
       "pageRef": 46
     },
     {
@@ -1145,6 +1150,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "لتفعيل الاستعادة التلقائية بنستخدم `errdisable recovery cause psecure-violation` (ص 51).",
+      "explanationEn": "In global configuration mode, 'errdisable recovery cause psecure-violation' enables automatic recovery of ports disabled by port security violations (p. 51).",
       "pageRef": 51
     },
     {
@@ -1162,6 +1168,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الأمر `show port-security interface <interfacename>` بيعرض الـ Port Status والـ Violation Mode (ص 46).",
+      "explanationEn": "The 'show port-security' command (specifically 'show port-security interface <if>') displays both the port security status ('secure-up') and the active violation mode ('protect') (p. 46).",
       "pageRef": 46
     },
     {
@@ -1179,6 +1186,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "وضع Protect بيحجب الترافيك المخالف بصمت ومش بيزوّد عداد المخالفات ولا بيبعت رسائل Log/SNMP (ص 52–53).",
+      "explanationEn": "In protect mode, the switch silently drops violating frames without incrementing the violation counter or sending syslog/SNMP messages (pp. 52–53).",
       "pageRef": 52
     },
     {
@@ -1196,6 +1204,7 @@
       ],
       "correctAnswer": "C, D",
       "explanationAr": "للتحقق من إعدادات Port Security على المنفذ Fa0/12 نستخدم الأمرين الصحيحين في Cisco IOS: `show port-security interface FastEthernet 0/12` (C) أو `show running-config` (D)؛ أما A و B فصيغتهما غير صحيحة (لا توجد كلمة switchport بعد show).",
+      "explanationEn": "In Cisco IOS, 'show port-security interface FastEthernet 0/12' (C) and 'show running-config' (D) verify port security; A and B use invalid 'show switchport' syntax (p. 74).",
       "pageRef": 74
     },
     {
@@ -1214,6 +1223,7 @@
       ],
       "correctAnswer": "E",
       "explanationAr": "حالة `err-disabled` على بورت السويتش بتشير إن الـ Port Security عطّلت المنفذ بسبب مخالفة أمنية (ص 42 و 48).",
+      "explanationEn": "An err-disabled status on a switch Ethernet interface indicates that port security has automatically disabled the port after a security violation (pp. 42, 48).",
       "pageRef": 48
     },
     {
@@ -1228,6 +1238,7 @@
         "shutdown"
       ],
       "explanationAr": "وضع المخالفة `Shutdown` هو الوضع الافتراضي الذي يقوم بتعطيل المنفذ تماماً (err-disabled) عند حدوث مخالفة لـ Port Security.",
+      "explanationEn": "Shutdown is the default violation mode, immediately disabling the switch interface into an err-disabled state when a violation occurs (p. 53).",
       "pageRef": 53
     },
     {
@@ -1242,6 +1253,7 @@
         "enabled"
       ],
       "explanationAr": "لإعادة تشغيل منفذ دخل في حالة `err-disabled` يدوياً، يجب أولاً تنفيذ `shutdown` ثم إعادة تفعيله (Enabled) بأمر `no shutdown`.",
+      "explanationEn": "Manual recovery from an err-disabled state requires disconnecting the offending device, running 'shutdown', and then re-enabling the interface with 'no shutdown' (p. 53).",
       "pageRef": 53
     },
     {
@@ -1256,6 +1268,7 @@
         "errdisable recovery cause psecure-violation"
       ],
       "explanationAr": "الأمر `errdisable recovery cause psecure-violation` يجعل السويتش يستعيد المنفذ تلقائياً بعد انتهاء المهلة المحددة من حالة err-disabled الناتجة عن Port Security.",
+      "explanationEn": "Configuring 'errdisable recovery cause psecure-violation' lets the switch automatically recover err-disabled ports after the recovery interval expires (pp. 51, 57).",
       "pageRef": 57
     },
     {
@@ -1270,6 +1283,7 @@
         "err-disabled"
       ],
       "explanationAr": "في وضع `shutdown` يتحول المنفذ فوراً إلى حالة `Err-disabled` ويتوقف عن تمرير أي ترافيك.",
+      "explanationEn": "In shutdown violation mode, the switch immediately puts the violated port into the err-disabled state and stops forwarding all traffic (pp. 52–55).",
       "pageRef": 55
     },
     {
@@ -1284,6 +1298,7 @@
         "forward"
       ],
       "explanationAr": "حالة `secure-up` في وضع `protect` تعني أن المنفذ لا يزال يعمل ويمرر (`Forward`) الترافيك السليم القادم من عناوين MAC المصرح بها فقط.",
+      "explanationEn": "In protect mode, the port stays in the 'secure-up' state so it keeps forwarding legitimate traffic from valid MAC addresses while dropping violating frames (p. 53).",
       "pageRef": 53
     },
     {
@@ -1298,6 +1313,7 @@
         "mac"
       ],
       "explanationAr": "تعتمد ميزة Port Security في السويتش على عنوان الـ MAC (الطبقة الثانية) للتعرف على الأجهزة المسموح لها بالاتصال بالمنفذ.",
+      "explanationEn": "Switch port security operates at Layer 2 and identifies permitted devices using the source MAC addresses of incoming Ethernet frames (pp. 34, 42).",
       "pageRef": 34
     },
     {
@@ -1312,6 +1328,7 @@
         "disabled"
       ],
       "explanationAr": "ظهور حالة `err-disabled` على منفذ Ethernet يشير غالباً إلى أن ميزة Port Security قامت بتعطيل (`Disabled`) المنفذ بسبب مخالفة أمنية.",
+      "explanationEn": "Seeing 'err-disabled' on a switch port indicates that port security has disabled the interface in response to an unauthorized MAC violation (p. 42).",
       "pageRef": 42
     },
     {
@@ -1326,6 +1343,7 @@
         "restrict"
       ],
       "explanationAr": "وضع `Restrict` يرفض الإطارات المخالفة، يرسل تنبيهات Syslog/SNMP، ويزيد عدّاد المخالفات لمساعدة المهندس في استكشاف الأخطاء (Troubleshooting) دون إغلاق المنفذ.",
+      "explanationEn": "Restrict mode drops violating traffic while keeping the port up, sending syslog/SNMP alerts, and incrementing the violation counter to aid troubleshooting (p. 52).",
       "pageRef": 52
     },
     {
@@ -1340,6 +1358,7 @@
         "protect"
       ],
       "explanationAr": "وضع `Protect` يسمح بمرور الترافيك من عناوين MAC الصحيحة ويحجب إطارات MAC غير المصرح بها بصمت بدون إرسال تنبيهات أو زيادة عداد المخالفات.",
+      "explanationEn": "Protect mode continues forwarding frames from authorized MAC addresses while silently discarding unauthorized frames without logging or counting violations (p. 53).",
       "pageRef": 53
     },
     {
@@ -1354,6 +1373,7 @@
         "switchport port-security mac-address sticky"
       ],
       "explanationAr": "الأمر `switchport port-security mac-address sticky` يجعل السويتش يتعلم عناوين MAC تلقائياً ويحفظها داخل ملف الإعدادات (`running-config`).",
+      "explanationEn": "The interface command 'switchport port-security mac-address sticky' dynamically learns connected MAC addresses and writes them into the running-config (pp. 53–55).",
       "pageRef": 55
     },
     {
@@ -1368,6 +1388,7 @@
         "discarding"
       ],
       "explanationAr": "عند حدوث مخالفة Port Security، السلوك الأساسي هو تجاهل وإسقاط (`Discarding`) الإطارات المخالفة لمنع الجهاز غير المصرح له من الوصول.",
+      "explanationEn": "Whenever a port security violation occurs, the switch protects the port by discarding violating frames from unauthorized MAC addresses (p. 53).",
       "pageRef": 53
     },
     {
@@ -1382,6 +1403,7 @@
         "sticky secure mac addresses"
       ],
       "explanationAr": "ميزة Sticky secure MAC addresses توفر على مدير الشبكة عناء جمع وكتابة عنوان MAC لكل جهاز يدوياً لأن السويتش يتعلمها ويحفظها تلقائياً.",
+      "explanationEn": "Sticky secure MAC addresses automate configuration by letting the switch dynamically learn and record connected device MAC addresses instead of manual entry (pp. 44, 53).",
       "pageRef": 44
     },
     {
@@ -1393,6 +1415,7 @@
       "promptEn": "What is the primary criterion for port security to identify devices?",
       "correctAnswer": "Port security identifies devices based on the source MAC address of Ethernet frames.",
       "explanationAr": "بتتعرف على الأجهزة بناءً على عنوان الـ Source MAC Address في إطارات الإيثرنت (ص 42).",
+      "explanationEn": "Cisco switch port security filters Layer 2 access by inspecting the source MAC address inside each incoming Ethernet frame (p. 42).",
       "pageRef": 42
     },
     {
@@ -1402,8 +1425,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "What is the purpose of using the \"sticky learn\" feature in port security?",
-      "correctAnswer": "The \"sticky learn\" feature dynamically learns source MAC addresses and adds them to the running configuration, making configuration easier.",
+      "correctAnswer": "Dynamically learns source MAC addresses and adds them to the running-config to simplify configuration.",
+      "acceptedAnswers": [
+        "The \"sticky learn\" feature dynamically learns source MAC addresses and adds them to the running configuration, making configuration easier."
+      ],
       "explanationAr": "بتخلي السويتش يتعلم عناوين الـ MAC تلقائياً ويضيفها للـ running-config بدل ما تكتبها يدوياً، وبنحفظها بـ `write memory` (ص 53).",
+      "explanationEn": "Sticky learning saves administrative effort by dynamically learning source MAC addresses into running-config; save with 'write memory' so they persist across reboots (p. 53).",
       "pageRef": 53
     },
     {
@@ -1413,8 +1440,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "What are the default actions taken upon a security violation in port security?",
-      "correctAnswer": "The default actions include protect, restrict, or shutdown, depending on the configuration.",
+      "correctAnswer": "Protect, restrict, or shutdown (default: shutdown, putting the port in err-disabled).",
+      "acceptedAnswers": [
+        "The default actions include protect, restrict, or shutdown, depending on the configuration."
+      ],
       "explanationAr": "في 3 أوضاع للمخالفة هما `protect` و `restrict` و `shutdown`، والوضع الافتراضي (Default) حسب الكتاب ص 53 هو `shutdown` اللي بيعطّل المنفذ ويحطه في حالة `err-disabled`.",
+      "explanationEn": "Port security supports three violation modes—protect, restrict, and shutdown—with shutdown as the default action that puts the port into err-disabled state (p. 53).",
       "pageRef": 53
     },
     {
@@ -1424,8 +1455,12 @@
       "tpkCode": "TPK22",
       "type": "short",
       "promptEn": "Refer to the exhibit. A network engineer started to configure port security on a new switch. These requirements must be met: • MAC addresses must be learned dynamically. Log messages must be generated without disabling the interface when unwanted traffic is seen.",
-      "correctAnswer": "SW(config-if)#switchport port-security mac-address sticky SW(config-if)#switchport port-security violation restrict",
+      "correctAnswer": "switchport port-security mac-address sticky; switchport port-security violation restrict",
+      "acceptedAnswers": [
+        "SW(config-if)#switchport port-security mac-address sticky SW(config-if)#switchport port-security violation restrict"
+      ],
       "explanationAr": "لتعلم عناوين MAC تلقائياً نستخدم `switchport port-security mac-address sticky`، ولتوليد رسائل سجل (Log) بدون إغلاق المنفذ نستخدم `switchport port-security violation restrict`.",
+      "explanationEn": "Use 'switchport port-security mac-address sticky' for dynamic MAC learning and 'switchport port-security violation restrict' to log violations without disabling the port (p. 53).",
       "pageRef": 53
     },
     {
@@ -1437,6 +1472,7 @@
       "promptEn": "Refer to the exhibit. Which port security violation mode is configured on interface Fa0/1?",
       "correctAnswer": "Shutdown",
       "explanationAr": "وضع المخالفة الافتراضي على منافذ Cisco عند تفعيل Port Security بدون تحديد وضع آخر هو `Shutdown` (ويظهر في مخرجات الأمر `show port-security interface`).",
+      "explanationEn": "Shutdown is the default port security violation mode on Cisco switch interfaces unless explicitly changed to protect or restrict (p. 53).",
       "pageRef": 53
     },
     {
@@ -1448,6 +1484,7 @@
       "promptEn": "A UPS is primarily used to protect network devices from unauthorized access.",
       "correctAnswer": "False",
       "explanationAr": "غلط — الـ UPS بيحمي الأجهزة من انقطاع وتذبذب الكهرباء مش من الوصول غير المصرح بيه (ص 20).",
+      "explanationEn": "False. A UPS (Uninterruptible Power Supply) protects network devices from power outages and spikes, not unauthorized access (p. 20).",
       "pageRef": 20
     },
     {
@@ -1459,6 +1496,7 @@
       "promptEn": "Video surveillance systems should be installed in critical areas like server rooms and data centers to monitor activity.",
       "correctAnswer": "True",
       "explanationAr": "صح — الكتاب ص 20 بيأكد وضع كاميرات CCTV في Server Rooms و Data Centers وأماكن الراوترات والسويتشات.",
+      "explanationEn": "True. Video surveillance (CCTV) should monitor critical areas such as server rooms, data centers, and router/switch locations to detect suspicious activity (p. 20).",
       "pageRef": 20
     },
     {
@@ -1470,6 +1508,7 @@
       "promptEn": "Biometrics provide a higher level of security because they rely on unique physical traits, such as fingerprints.",
       "correctAnswer": "True",
       "explanationAr": "صح — الاعتماد على البصمة أو الوجه بيسمح للمصرح لهم فقط بالدخول ويقلل خطر الاختراق (ص 20).",
+      "explanationEn": "True. Biometric systems rely on unique physical traits like fingerprints or facial recognition so only authorized personnel can enter secure areas (p. 20).",
       "pageRef": 20
     },
     {
@@ -1481,6 +1520,7 @@
       "promptEn": "A Layer 2 switch requires an IP address for remote management, but it does not route traffic between networks.",
       "correctAnswer": "True",
       "explanationAr": "صح — بنديله IP عبر SVI عشان نديره بـ Telnet أو SSH رغم إنه مش بيعمل Routing زي الراوتر (ص 24).",
+      "explanationEn": "True. Although a Layer 2 switch does not route traffic like a router, it requires an IP address on an SVI to allow remote management via Telnet or SSH (p. 24).",
       "pageRef": 24
     },
     {
@@ -1492,6 +1532,7 @@
       "promptEn": "The command service password-encryption encrypts all passwords stored on a Cisco device to enhance security.",
       "correctAnswer": "True",
       "explanationAr": "صح — الأمر ده بيشفّر كل الباسووردات على النظام عشان متظهرش واضحة (ص 23–24).",
+      "explanationEn": "True. Running 'service password-encryption' encrypts passwords stored in the Cisco device configuration so they cannot be read in plain text (pp. 23–24).",
       "pageRef": 23
     },
     {
@@ -1503,6 +1544,7 @@
       "promptEn": "Privilege levels on Cisco devices range from 0 to 10, with 10 being the highest level of access.",
       "correctAnswer": "False",
       "explanationAr": "غلط — مستويات الصلاحيات في Cisco بتتراوح من 0 إلى 15، وأعلى مستوى هو 15 (ص 21–22).",
+      "explanationEn": "False. Cisco IOS privilege levels range from 0 (lowest) to 15 (highest, Privileged EXEC mode), not 0 to 10 (pp. 21–22).",
       "pageRef": 21
     },
     {
@@ -1520,6 +1562,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الأسوار والبوابات هي خط الدفاع الأول لمنع الوصول المادي غير المصرح به لأجهزة الشبكة (ص 19).",
+      "explanationEn": "Physical barriers such as fences and gates serve as the first line of defense to stop unauthorized physical access to network equipment (p. 19).",
       "pageRef": 19
     },
     {
@@ -1537,6 +1580,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "أنظمة المراقبة بالفيديو (CCTV) بترصد الحركة غير المعتادة وتفعّل الإنذار (Trigger an alarm) لمنع العبث بالأجهزة (ص 20).",
+      "explanationEn": "Video surveillance (CCTV) monitors equipment rooms for unusual movement and should trigger an alarm to prevent tampering (p. 20).",
       "pageRef": 20
     },
     {
@@ -1554,6 +1598,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "أنظمة الإنذار بتحمي مادياً وتنبه فرق الأمن للاختراقات، لكن ملهاش علاقة بمراقبة استهلاك الـ Bandwidth (ص 20).",
+      "explanationEn": "Alarm systems alert security teams and deter physical breaches, whereas monitoring bandwidth usage is a network performance task unrelated to physical alarms (p. 20).",
       "pageRef": 20
     },
     {
@@ -1568,6 +1613,7 @@
         "unauthorized access"
       ],
       "explanationAr": "الـ Biometrics بتقلل خطر الوصول غير المصرح به (unauthorized access) (ص 20).",
+      "explanationEn": "Biometrics verify unique physical traits (fingerprints or faces), reducing the risk of unauthorized access to sensitive equipment areas (p. 20).",
       "pageRef": 20
     },
     {
@@ -1582,6 +1628,7 @@
         "email alerts"
       ],
       "explanationAr": "في ص 20: مختلف أنواع الإنذارات زي الأصوات العالية أو تنبيهات الإيميل (email alerts).",
+      "explanationEn": "Physical alarm systems notify security teams of breaches either by triggering loud audible alarms or sending email alerts (p. 20).",
       "pageRef": 20
     },
     {
@@ -1598,6 +1645,7 @@
         "SVI"
       ],
       "explanationAr": "بندي السويتش IP عبر واجهة Switch Virtual Interface (SVI) زي interface vlan 99 (ص 24).",
+      "explanationEn": "A Layer 2 switch receives its remote management IP address via a Switch Virtual Interface (SVI), such as 'interface vlan 99' (p. 24).",
       "pageRef": 24
     },
     {
@@ -1612,6 +1660,7 @@
         "line console 0."
       ],
       "explanationAr": "بعد كتابة `password <pw>` في `line con 0` بنكتب `login` لتفعيل طلب الباسوورد عند الدخول (ص 23).",
+      "explanationEn": "Console port security is configured under 'line console 0' ('line con 0'), where you set 'password <pw>' and enable authentication with 'login' (p. 23).",
       "pageRef": 23
     },
     {
@@ -1628,6 +1677,7 @@
         "Uninterruptible Power Supply"
       ],
       "explanationAr": "جهاز الـ UPS (مزود الطاقة غير المنقطع) يحمي أجهزة الشبكة من انقطاع الكهرباء وتذبذب التيار ويضمن استمرار العمل دون تلف أو فقدان بيانات.",
+      "explanationEn": "An Uninterruptible Power Supply (UPS) shields network hardware from power outages and voltage spikes, maintaining continuous operation (p. 20).",
       "pageRef": 20
     },
     {
@@ -1642,6 +1692,7 @@
         "biometric"
       ],
       "explanationAr": "الأنظمة البيومترية (`Biometric`) تعتمد على السمات الجسدية الفريدة مثل بصمة الإصبع أو التعرف على الوجه للتحكم في الدخول الفيزيائي.",
+      "explanationEn": "Biometric security systems control physical access using unique human traits such as fingerprints or facial recognition (p. 20).",
       "pageRef": 20
     },
     {
@@ -1656,6 +1707,7 @@
         "online"
       ],
       "explanationAr": "الأمان المنطقي (Logical Security) يركز على حماية الأنظمة والشبكات من الداخل ضد الهجمات الإلكترونية عبر الشبكة (`Online` attacks).",
+      "explanationEn": "Logical security defends the inside of computer systems and networks against online attacks using strong passwords and access permissions (p. 21).",
       "pageRef": 21
     },
     {
@@ -1670,6 +1722,7 @@
         "15"
       ],
       "explanationAr": "في أجهزة Cisco، مستوى الصلاحية `15` (Privilege Level 15) يمنح أعلى صلاحية وتحكم كامل في إعدادات الجهاز.",
+      "explanationEn": "Cisco privilege levels span 0 to 15, with privilege level 15 (Privileged EXEC mode) granting full administrative control over the device (pp. 21–22).",
       "pageRef": 21
     },
     {
@@ -1684,6 +1737,7 @@
         "login local"
       ],
       "explanationAr": "الأمر `login local` تحت `line console 0` يُلزم المستخدم بإدخال اسم مستخدم وكلمة مرور من قاعدة البيانات المحلية على الجهاز.",
+      "explanationEn": "Applying 'login local' under 'line console 0' forces console users to authenticate with a locally configured username and password (p. 23).",
       "pageRef": 23
     },
     {
@@ -1698,6 +1752,7 @@
         "1"
       ],
       "explanationAr": "VLAN `1` هي الـ VLAN الافتراضية لكل المنافذ على السويتش، لذلك استخدامها للإدارة يسهل استهدافها؛ والأفضل إنشاء VLAN منفصلة للإدارة مثل VLAN 99.",
+      "explanationEn": "VLAN 1 is the default VLAN containing all switch ports, making it a common target; use a dedicated management VLAN such as VLAN 99 instead (pp. 25, 53).",
       "pageRef": 53
     },
     {
@@ -1712,6 +1767,7 @@
         "exec-timeout"
       ],
       "explanationAr": "الأمر `exec-timeout` يُخرج المستخدم تلقائياً من جلسة الكونسول أو VTY بعد مدة محددة من عدم النشاط لحماية الجهاز.",
+      "explanationEn": "The 'exec-timeout' command under console or VTY lines automatically disconnects idle user sessions after a specified period of inactivity (pp. 23, 56).",
       "pageRef": 56
     },
     {
@@ -1741,6 +1797,7 @@
       ],
       "correctAnswer": "Biometrics → Uses unique physical traits to control access; Fencing → Acts as a physical barrier to prevent unauthorized access; UPS → Protects network devices from power spikes or failures; Video Surveillance → Monitors network equipment areas for suspicious activity",
       "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (Biometrics ← Uses unique physical traits to control access) | (Fencing ← Acts as a physical barrier to prevent unauthorized access) | (UPS ← Protects network devices from power spikes or failures) | (Video Surveillance ← Monitors network equipment areas for suspicious activity) (ص 20).",
+      "explanationEn": "Textbook pairings: Biometrics uses unique physical traits; Fencing is a physical barrier; UPS protects against power spikes/failures; Video Surveillance monitors equipment areas (p. 20).",
       "pageRef": 20
     },
     {
@@ -1766,6 +1823,7 @@
       ],
       "correctAnswer": "login local → Requires a username and password for console access; exec-timeout → Logs out idle users on the console port; service password- encryption → Encrypts all passwords on the device",
       "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (login local ← Requires a username and password for console access) | (exec-timeout ← Logs out idle users on the console port) | (service password- encryption ← Encrypts all passwords on the device) (ص 23).",
+      "explanationEn": "Textbook pairings: 'login local' requires a username and password on console; 'exec-timeout' logs out idle users; 'service password-encryption' encrypts all device passwords (p. 23).",
       "pageRef": 23
     },
     {
@@ -1777,6 +1835,7 @@
       "promptEn": "Why is it important to use video surveillance in areas where network devices are stored, like server rooms?",
       "correctAnswer": "Video surveillance helps detect suspicious activity and prevent tampering with network devices.",
       "explanationAr": "كاميرات المراقبة في غرف السيرفرات تكتشف أي نشاط مشبوه وتردع أي محاولة عبث أو وصول فيزيائي غير مصرح به لأجهزة الشبكة.",
+      "explanationEn": "Installing video surveillance (CCTV) in server rooms and data centers helps detect unusual movement, trigger alarms, and deter physical tampering (p. 20).",
       "pageRef": 20
     },
     {
@@ -1786,8 +1845,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "How does a UPS (Uninterruptible Power Supply) protect network devices, and why is it essential for network stability?",
-      "correctAnswer": "A UPS protects network devices by providing stable power during outages or power spikes, preventing equipment damage and data loss",
+      "correctAnswer": "Provides stable power during outages or spikes, preventing equipment damage and data loss for continuous stability.",
+      "acceptedAnswers": [
+        "A UPS protects network devices by providing stable power during outages or power spikes, preventing equipment damage and data loss"
+      ],
       "explanationAr": "الـ UPS يوفر طاقة كهربائية مستقرة أثناء انقطاع الكهرباء أو ارتفاع الجهد المفاجئ، مما يمنع تلف أجهزة الشبكة وفقدان البيانات ويحافظ على استقرار الشبكة.",
+      "explanationEn": "A UPS ensures continuous, stable power during electrical outages or surges, protecting hardware from damage and preventing data loss or downtime (p. 20).",
       "pageRef": 20
     },
     {
@@ -1797,8 +1860,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Why is it necessary to assign a default gateway when configuring an IP address on a Layer 2 switch for management?",
-      "correctAnswer": "Assigning a default gateway allows the Layer 2 switch to communicate with devices outside its local network by forwarding traffic to the router.",
+      "correctAnswer": "It allows the Layer 2 switch to reach devices outside its local network by forwarding traffic to the router.",
+      "acceptedAnswers": [
+        "Assigning a default gateway allows the Layer 2 switch to communicate with devices outside its local network by forwarding traffic to the router."
+      ],
       "explanationAr": "تحديد Default Gateway للسويتش (Layer 2) ضروري ليتمكن من التواصل مع مدير الشبكة أو الأجهزة الموجودة خارج شبكته المحلية عبر إرسال الترافيك للراوتر.",
+      "explanationEn": "Configuring 'ip default-gateway' in global config mode lets a Layer 2 switch send management replies to administrators located on remote networks via a router (p. 24).",
       "pageRef": 24
     },
     {
@@ -1808,8 +1875,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Explain the benefit of using the service password-encryption command in a Cisco device.",
-      "correctAnswer": "The service password-encryption command encrypts all passwords stored on the device, preventing unauthorized users from reading them in plain text.",
+      "correctAnswer": "Encrypts all passwords stored on the device so unauthorized users cannot read them in plain text.",
+      "acceptedAnswers": [
+        "The service password-encryption command encrypts all passwords stored on the device, preventing unauthorized users from reading them in plain text."
+      ],
       "explanationAr": "الأمر `service password-encryption` يشفر جميع كلمات المرور النصية المخزنة داخل ملف الإعدادات (`running-config`) حتى لا تظهر كنص واضح لأي شخص يطلع عليه.",
+      "explanationEn": "Running 'service password-encryption' hides plain-text passwords stored in the Cisco configuration file so unauthorized viewers cannot read them (pp. 23–24, 58).",
       "pageRef": 58
     },
     {
@@ -1819,8 +1890,12 @@
       "tpkCode": "TPK21",
       "type": "short",
       "promptEn": "Why is it considered a security best practice to create a new VLAN for switch management, such as VLAN 99, rather than using VLAN 1?",
-      "correctAnswer": "VLAN 1 is the default VLAN on most switches, meaning all devices are automatically part of it unless reconfigured. This makes it a common target for attackers. By creating a new VLAN, such as VLAN 99, for switch management, administrators can isolate management traffic from regular network traffic.",
+      "correctAnswer": "VLAN 1 is the default VLAN for all ports and a common attacker target; a dedicated VLAN (e.g., 99) isolates management traffic.",
+      "acceptedAnswers": [
+        "VLAN 1 is the default VLAN on most switches, meaning all devices are automatically part of it unless reconfigured. This makes it a common target for attackers. By creating a new VLAN, such as VLAN 99, for switch management, administrators can isolate management traffic from regular network traffic."
+      ],
       "explanationAr": "لأن VLAN 1 هي الافتراضية وتضم كل المنافذ تلقائياً فتكون هدفاً سهلاً للمهاجمين، بينما إنشاء VLAN خاصة للإدارة (مثل VLAN 99) يعزل ترافيك الإدارة عن ترافيك المستخدمين العادي.",
+      "explanationEn": "Because VLAN 1 is the default VLAN on all switch ports and a prime target for attackers, using a dedicated management VLAN like VLAN 99 isolates management traffic from user traffic (p. 25).",
       "pageRef": 25
     },
     {
@@ -1832,6 +1907,7 @@
       "promptEn": "A firewall can control what information enters and leaves your internal network.",
       "correctAnswer": "True",
       "explanationAr": "صح — كل البيانات بتعدي من خلاله ويقرر إيه يدخل وإيه يخرج (ص 31).",
+      "explanationEn": "True. A firewall serves as the single chokepoint controlling all traffic entering and leaving an internal network based on its access control policy (p. 31).",
       "pageRef": 31
     },
     {
@@ -1843,6 +1919,7 @@
       "promptEn": "Stateful firewalls operate only at Layers 3 and 4 of the OSI model.",
       "correctAnswer": "False",
       "explanationAr": "غلط — اللي بيشتغل على Layers 3 و 4 هو Packet Filtering (Stateless)، أما Stateful فبيشتغل على Layers 4 و 5 (ص 32–33).",
+      "explanationEn": "False. Packet filtering (stateless) firewalls operate at OSI Layers 3 and 4, whereas stateful firewalls track connection state at Layers 4 and 5 (pp. 32–33).",
       "pageRef": 33
     },
     {
@@ -1854,6 +1931,7 @@
       "promptEn": "Next-Generation Firewalls (NGFW) can run antivirus software to block harmful files.",
       "correctAnswer": "True",
       "explanationAr": "صح — بفضل ميزة Advanced Malware Protection (AMP) المذكورة في ص 34.",
+      "explanationEn": "True. Next-Generation Firewalls include Advanced Malware Protection (AMP), which runs antivirus scanning to block and inspect harmful files (p. 34).",
       "pageRef": 34
     },
     {
@@ -1865,6 +1943,7 @@
       "promptEn": "The firewall always allows traffic from the public network into the private network without any checks.",
       "correctAnswer": "False",
       "explanationAr": "غلط — الـ Firewall بيحجب الترافيك غير المصرح به من الشبكة العامة لحماية الشبكة الخاصة (ص 35).",
+      "explanationEn": "False. A firewall inspects traffic and blocks unsolicited or unauthorized incoming traffic from the public network to protect the private network (p. 35).",
       "pageRef": 35
     },
     {
@@ -1876,6 +1955,7 @@
       "promptEn": "In a DMZ setup, anyone from the public network can access the private network directly.",
       "correctAnswer": "False",
       "explanationAr": "غلط — الناس من الإنترنت يقدروا يوصلوا لخدمات معينة في الـ DMZ فقط، وممنوع دخولهم للشبكة الخاصة مباشرة (ص 36).",
+      "explanationEn": "False. In a DMZ setup, public users can only access specific public-facing services inside the DMZ and cannot access the private internal network directly (p. 36).",
       "pageRef": 36
     },
     {
@@ -1893,6 +1973,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الـ Firewall بيتحكم في تدفق البيانات بين الشبكات المختلفة زي حارس الأمن (ص 31).",
+      "explanationEn": "A firewall acts like a security guard whose primary purpose is controlling the flow of data between internal and external networks (p. 31).",
       "pageRef": 31
     },
     {
@@ -1910,6 +1991,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الـ Firewall بيتحكم في تدفق البيانات لكن ممكن يتخطوه أو تتنكر تهديدات كبيانات آمنة أو يحصل خطأ إعداد، يعني مش بيحمي لوحده من كل الهجمات (ص 31).",
+      "explanationEn": "A firewall only controls data flow and cannot block every attack alone; weaknesses include misconfiguration, bypassing, data issues, and disguised threats (p. 31).",
       "pageRef": 31
     },
     {
@@ -1927,6 +2009,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "Packet Filtering Firewall بيتسمى Stateless لأنه مش بيفتكر حالة الاتصالات السابقة وبيشتغل على Layers 3 & 4 (ص 32).",
+      "explanationEn": "A packet filtering firewall is called stateless because it does not remember previous connection states and filters each packet at Layers 3–4 using static rules (p. 32).",
       "pageRef": 32
     },
     {
@@ -1944,6 +2027,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "الـ NGFW فيها AVC و URL Filtering و Stateful tracking و AMP (تخزين الملفات الضارة للفحص مش تخزين الـ URLs) (ص 34).",
+      "explanationEn": "NGFWs provide stateful tracking, AVC, URL filtering, and AMP (which blocks and stores malicious files—not URLs—for inspection) (p. 34).",
       "pageRef": 34
     },
     {
@@ -1961,6 +2045,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الـ DMZ منطقة وسطية بتسمح بوصول عام محدد (زي موقع ويب أو إيميل) من غير ما تعرّض الشبكة الخاصة مباشرة للإنترنت (ص 35–36).",
+      "explanationEn": "A Demilitarized Zone (DMZ) acts as an intermediate buffer layer hosting public services (like web or mail servers) without directly exposing the private network (pp. 35–36).",
       "pageRef": 35
     },
     {
@@ -1975,6 +2060,7 @@
         "access control policy."
       ],
       "explanationAr": "القواعد دي اسمها Access Control Policy (ص 31).",
+      "explanationEn": "A firewall decides which users and traffic may use network resources by enforcing a defined set of rules called an Access Control Policy (p. 31).",
       "pageRef": 31
     },
     {
@@ -1989,6 +2075,7 @@
         "internet"
       ],
       "explanationAr": "في ص 31: Firewalls are designed to be strong against attacks from the internet or other networks.",
+      "explanationEn": "Firewalls are specifically engineered to withstand external attacks originating from the Internet or other untrusted networks (p. 31).",
       "pageRef": 31
     },
     {
@@ -2003,6 +2090,7 @@
         "stateful"
       ],
       "explanationAr": "الـ Stateful Firewall يتتبع حالة الاتصالات ويعمل على طبقتي 4 و 5 من الـ OSI (ص 33).",
+      "explanationEn": "A stateful firewall uses a state table to track whether connections are new or established, operating at OSI Layers 4 and 5 (p. 33).",
       "pageRef": 33
     },
     {
@@ -2017,6 +2105,7 @@
         "private network"
       ],
       "explanationAr": "الشبكة الداخلية الموثوقة داخل الشركة أو المنزل تُسمى الشبكة الخاصة (`Private Network`).",
+      "explanationEn": "The trusted internal network inside a home, school, or company is called the Private Network (p. 35).",
       "pageRef": 35
     },
     {
@@ -2031,6 +2120,7 @@
         "public network"
       ],
       "explanationAr": "الشبكة الخارجية غير الموثوقة مثل الإنترنت تُسمى الشبكة العامة (`Public Network`).",
+      "explanationEn": "The untrusted external network outside the firewall, such as the Internet, is called the Public Network (p. 34).",
       "pageRef": 34
     },
     {
@@ -2045,6 +2135,7 @@
         "dmz"
       ],
       "explanationAr": "المنطقة منزوعة السلاح (`DMZ`) منطقة وسطى أقل أماناً من الشبكة الداخلية تُوضع فيها السيرفرات العامة (مثل موقع الويب) لعزلها عن الشبكة الخاصة.",
+      "explanationEn": "A DMZ (Demilitarized Zone) is a less-secure buffer zone that hosts public-facing services and separates them from the internal private network (pp. 35–38).",
       "pageRef": 38
     },
     {
@@ -2070,6 +2161,7 @@
       ],
       "correctAnswer": "Packet Filtering (Stateless) → Filters traffic based on Layers 3 and 4; Stateful Firewall → Tracks the status of connections; Next- Generation Firewall (NGFW) → Advanced features like AVC and AMP",
       "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (Packet Filtering (Stateless) ← Filters traffic based on Layers 3 and 4) | (Stateful Firewall ← Tracks the status of connections) | (Next- Generation Firewall (NGFW) ← Advanced features like AVC and AMP) (ص 38).",
+      "explanationEn": "Textbook pairings: Packet Filtering (Stateless) filters at Layers 3 and 4; Stateful Firewall tracks connection status; NGFW adds advanced features like AVC and AMP (p. 38).",
       "pageRef": 38
     },
     {
@@ -2079,8 +2171,12 @@
       "tpkCode": "TPK19",
       "type": "short",
       "promptEn": "What does a firewall do when data tries to leave or enter the internal network?",
-      "correctAnswer": "The firewall checks the data and decides whether it can pass through based on its access control policy",
+      "correctAnswer": "It inspects the data and allows or blocks it based on its access control policy.",
+      "acceptedAnswers": [
+        "The firewall checks the data and decides whether it can pass through based on its access control policy"
+      ],
       "explanationAr": "الـ Firewall بيفحص البيانات ويقرر يسمح لها بالمرور أو يمنعها بناءً على قواعد الـ Access Control Policy (ص 31).",
+      "explanationEn": "Acting as the sole entry/exit chokepoint, the firewall checks all inbound and outbound data and permits or blocks it according to its access control policy (p. 31).",
       "pageRef": 31
     },
     {
@@ -2090,8 +2186,12 @@
       "tpkCode": "TPK19",
       "type": "short",
       "promptEn": "Why is it important that a firewall follows an \"access control policy\"?",
-      "correctAnswer": "The access control policy ensures that only authorized users and data can access or leave the internal network, keeping the network secure.",
+      "correctAnswer": "It ensures only authorized users and data can enter or leave the internal network, keeping it secure.",
+      "acceptedAnswers": [
+        "The access control policy ensures that only authorized users and data can access or leave the internal network, keeping the network secure."
+      ],
       "explanationAr": "اتباع الجدار الناري لسياسة التحكم في الوصول (Access Control Policy) يضمن دخول وخروج المستخدمين والبيانات المصرح بها فقط ومنع الترافيك الضار.",
+      "explanationEn": "Following an access control policy allows the firewall to enforce clear rules permitting only authorized users and traffic while blocking harmful data (pp. 8, 31).",
       "pageRef": 8
     },
     {
@@ -2103,6 +2203,7 @@
       "promptEn": "What happens when traffic from the public network tries to enter a private network without permission?",
       "correctAnswer": "The firewall blocks it to protect the private network.",
       "explanationAr": "الـ Firewall بيحجبه فوراً لحماية الشبكة الخاصة (ص 35).",
+      "explanationEn": "To defend the trusted internal network, the firewall automatically blocks unsolicited or unauthorized incoming traffic from the public network (p. 35).",
       "pageRef": 35
     },
     {
@@ -2112,8 +2213,12 @@
       "tpkCode": "TPK19",
       "type": "short",
       "promptEn": "Explain why a DMZ is important in network design, using an example of a school with a public website.",
-      "correctAnswer": "A DMZ allows the school’s public website to be accessed by anyone from the internet while keeping the private network secure. Visitors can access the public website in the DMZ, but they cannot access internal network.",
+      "correctAnswer": "A DMZ lets internet visitors access the school's public website while isolating and blocking access to the private internal network.",
+      "acceptedAnswers": [
+        "A DMZ allows the school’s public website to be accessed by anyone from the internet while keeping the private network secure. Visitors can access the public website in the DMZ, but they cannot access internal network."
+      ],
       "explanationAr": "الـ DMZ تسمح للزوار من الإنترنت بالوصول لموقع المدرسة العام الموجود بداخلها، وفي نفس الوقت تمنعهم من الوصول للشبكة الداخلية الخاصة للطلاب والإدارة.",
+      "explanationEn": "A DMZ separates public-facing servers (such as a school's public website) from the internal network so internet visitors can view the site without reaching private resources (pp. 34–36).",
       "pageRef": 34
     },
     {
@@ -2123,8 +2228,12 @@
       "tpkCode": "TPK19",
       "type": "short",
       "promptEn": "What is a key difference between a packet filtering firewall and a stateful firewall?",
-      "correctAnswer": "A packet filtering firewall is stateless and filters traffic based on specific rules, while a stateful firewall tracks the status of connections and offers stronger protection.",
+      "correctAnswer": "Packet filtering (stateless) checks packets against fixed rules (Layers 3–4); stateful tracks connection status (Layers 4–5) for stronger protection.",
+      "acceptedAnswers": [
+        "A packet filtering firewall is stateless and filters traffic based on specific rules, while a stateful firewall tracks the status of connections and offers stronger protection."
+      ],
       "explanationAr": "جدار Packet Filtering (Stateless) يفحص كل حزمة منفردة حسب قواعد ثابتة فقط، بينما الـ Stateful Firewall يتتبع حالة الاتصالات المفتوحة فيوفر حماية أقوى وأذكى.",
+      "explanationEn": "Stateless packet filtering evaluates each packet independently using static Layer 3–4 rules, whereas stateful firewalls track connection state at Layers 4–5 for stronger security (pp. 32–33).",
       "pageRef": 32
     },
     {
@@ -2136,6 +2245,7 @@
       "promptEn": "SSH uses TCP port 22 by default.",
       "correctAnswer": "True",
       "explanationAr": "صح — SSH بيشتغل على TCP Port 22 افتراضياً (ص 8).",
+      "explanationEn": "True. SSH (Secure Shell) operates over TCP port 22 by default for encrypted remote device management (p. 8).",
       "pageRef": 8
     },
     {
@@ -2147,6 +2257,7 @@
       "promptEn": "Telnet is still widely used today for secure communications.",
       "correctAnswer": "False",
       "explanationAr": "غلط — Telnet نادر الاستخدام حالياً لأنه بيبعت البيانات Plain Text، و SSH هو البديل الآمن (ص 8).",
+      "explanationEn": "False. Telnet transmits all data—including usernames and passwords—in plain text, so it is rarely used today and has been replaced by SSH (p. 8).",
       "pageRef": 8
     },
     {
@@ -2158,6 +2269,7 @@
       "promptEn": "VTY lines allow multiple remote users to connect to a device at the same time.",
       "correctAnswer": "True",
       "explanationAr": "صح — خطوط VTY (زي 0–4 أو 0–15) بتسمح بتعدد الاتصالات المتزامنة (ص 8).",
+      "explanationEn": "True. VTY (Virtual Teletype) lines—typically 5 (0–4) or 16 (0–15) on Cisco devices—support multiple simultaneous remote connections (p. 8).",
       "pageRef": 8
     },
     {
@@ -2169,6 +2281,7 @@
       "promptEn": "The RSA key size of 2048 bits is recommended for strong security when configuring SSH",
       "correctAnswer": "True",
       "explanationAr": "صح — الكتاب ص 13 بيوصي باختيار حجم مفتاح 2048 بت للأمان الجيد (والحد الأدنى لـ SSHv2 هو 768 بت).",
+      "explanationEn": "True. When generating RSA keys for SSH, 2048 bits is recommended for strong security (with 768 bits as the minimum required for SSHv2) (p. 13).",
       "pageRef": 13
     },
     {
@@ -2180,6 +2293,7 @@
       "promptEn": "Without setting a domain name, the RSA keys cannot be generated properly because the device wouldn't have a complete FQDN.",
       "correctAnswer": "True",
       "explanationAr": "صح — بدون Domain Name مش هيتكون FQDN كامل فمش هتتكوّن مفاتيح RSA صح (ص 13).",
+      "explanationEn": "True. A non-default hostname and domain name combine to form the FQDN required to label RSA keys, so keys cannot be generated properly without a domain name (p. 13).",
       "pageRef": 13
     },
     {
@@ -2197,6 +2311,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "بروتوكول Telnet بيستخدم TCP Port 23 افتراضياً (ص 8).",
+      "explanationEn": "Telnet uses TCP port 23 by default (whereas SSH uses TCP port 22) (p. 8).",
       "pageRef": 8
     },
     {
@@ -2214,6 +2329,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "عيب Telnet الخطير إنه بيبعت كل البيانات بما فيها اليوزرنيم والباسوورد كنص واضح Plain Text (ص 8).",
+      "explanationEn": "Telnet's major vulnerability is sending all session data—including usernames and passwords—in unencrypted plain text over the network (p. 8).",
       "pageRef": 8
     },
     {
@@ -2231,6 +2347,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "معظم أجهزة Cisco فيها 5 خطوط VTY مرقمة من 0 لـ 4 (وبعضها 16) (ص 8).",
+      "explanationEn": "Most Cisco devices provide 5 VTY lines by default (numbered 0 through 4), while some devices support up to 16 lines (0–15) (p. 8).",
       "pageRef": 8
     },
     {
@@ -2248,6 +2365,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الأمر `transport input telnet` هو اللي بيفعّل الدخول بـ Telnet على خطوط VTY (ص 9).",
+      "explanationEn": "Under VTY line configuration mode, 'transport input telnet' enables incoming Telnet connections on those VTY lines (p. 9).",
       "pageRef": 9
     },
     {
@@ -2265,6 +2383,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "SSH بيشفّر البيانات والاتصال فبيحميها من الهاكرز، عكس Telnet اللي بيبعتها Plain Text (ص 8 و 12).",
+      "explanationEn": "SSH's primary advantage over Telnet is encrypted communication (plus authentication), protecting credentials and commands from interception (pp. 8, 12).",
       "pageRef": 8
     },
     {
@@ -2282,6 +2401,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الكتاب ص 12 ذكر إننا بنتأكد بدعم الـ IOS للـ SSH بأمرين: `show ip ssh` و `show version`.",
+      "explanationEn": "Use 'show ip ssh' (alongside 'show version' to check for 'K9' in the IOS image name) to verify whether a Cisco device supports SSH (p. 12).",
       "pageRef": 12
     },
     {
@@ -2299,6 +2419,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الـ Domain Name مع الـ Hostname بيكوّن الـ Fully Qualified Domain Name (FQDN) اللازم لتسمية وإنشاء مفاتيح RSA (ص 13).",
+      "explanationEn": "The domain name combines with the device hostname to form the Fully Qualified Domain Name (FQDN) needed to label generated RSA keys (p. 13).",
       "pageRef": 13
     },
     {
@@ -2316,6 +2437,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "الأمر `transport input ssh` بيسمح باتصالات SSH بس على خطوط VTY (ص 13).",
+      "explanationEn": "Configuring 'transport input ssh' under VTY lines restricts remote access to SSH connections only and disallows insecure protocols like Telnet (p. 13).",
       "pageRef": 13
     },
     {
@@ -2330,6 +2452,7 @@
         "username, password"
       ],
       "explanationAr": "بننشئ حساب محلي فيه username و password عشان نستخدمه مع `login local` (ص 9).",
+      "explanationEn": "Securing Telnet access with 'login local' requires creating a local account with both a username and a password (p. 9).",
       "pageRef": 9
     },
     {
@@ -2344,6 +2467,7 @@
         "exec-timeout 5 0"
       ],
       "explanationAr": "الأمر `exec-timeout 5 0` (أو `exec-timeout 5`) بيفصل الجلسات غير النشطة بعد 5 دقائق (ص 9).",
+      "explanationEn": "The VTY subcommand 'exec-timeout 5 0' (5 minutes, 0 seconds) automatically closes inactive remote sessions after 5 minutes (p. 9).",
       "pageRef": 9
     },
     {
@@ -2358,6 +2482,7 @@
         "crypto key generate rsa"
       ],
       "explanationAr": "الأمر هو `crypto key generate rsa` في Global Config Mode (ص 13).",
+      "explanationEn": "In global configuration mode, 'crypto key generate rsa' generates the RSA key pair required to enable SSH encryption (p. 13).",
       "pageRef": 13
     },
     {
@@ -2387,6 +2512,7 @@
       ],
       "correctAnswer": "VTY lines → Allow remote access to network devices; SSH → Encrypted alternative to Telnet; Telnet → Unencrypted protocol for remote device access; TCP port 22 → Port number used by SSH",
       "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (VTY lines ← Allow remote access to network devices) | (SSH ← Encrypted alternative to Telnet) | (Telnet ← Unencrypted protocol for remote device access) | (TCP port 22 ← Port number used by SSH) (ص 8).",
+      "explanationEn": "Textbook pairings: VTY lines allow remote access; SSH is the encrypted alternative to Telnet; Telnet is unencrypted remote access; TCP port 22 is SSH's default port (p. 8).",
       "pageRef": 8
     },
     {
@@ -2412,6 +2538,7 @@
       ],
       "correctAnswer": "crypto key generate rsa → Generates the RSA keys; ip domain- name weschools.com → Configures the domain name for RSA key generation; transport input ssh → Sets up encrypted authentication for SSH",
       "explanationAr": "التوصيل الصحيح حسب الكتاب الرسمي: (crypto key generate rsa ← Generates the RSA keys) | (ip domain- name weschools.com ← Configures the domain name for RSA key generation) | (transport input ssh ← Sets up encrypted authentication for SSH) (ص 13).",
+      "explanationEn": "Textbook pairings: 'crypto key generate rsa' generates RSA keys; 'ip domain-name weschools.com' sets the domain for RSA keys; 'transport input ssh' enables SSH-only VTY access (p. 13).",
       "pageRef": 13
     },
     {
@@ -2421,8 +2548,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "Why is Telnet considered insecure, and what is the modern alternative to Telnet for secure remote access?",
-      "correctAnswer": "Telnet is considered insecure because it sends data, including usernames and passwords, in plain text, making it vulnerable to interception. The modern alternative is SSH, which encrypts the communication.",
+      "correctAnswer": "Telnet sends all data—including usernames and passwords—in plain text; the modern alternative is SSH, which encrypts communication.",
+      "acceptedAnswers": [
+        "Telnet is considered insecure because it sends data, including usernames and passwords, in plain text, making it vulnerable to interception. The modern alternative is SSH, which encrypts the communication."
+      ],
       "explanationAr": "بروتوكول Telnet غير آمن لأنه يرسل كل البيانات بما فيها أسماء المستخدمين وكلمات المرور كنص واضح (Plaintext) يسهل التنصت عليه؛ والبديل الآمن هو SSH الذي يشفر الاتصال بالكامل.",
+      "explanationEn": "Because Telnet transmits usernames, passwords, and commands in plain text that attackers can intercept, SSH replaced it by encrypting all remote traffic (p. 8).",
       "pageRef": 8
     },
     {
@@ -2432,8 +2563,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "What are VTY lines, and why are they important in configuring remote access for a device?",
-      "correctAnswer": "VTY lines (Virtual Teletype lines) allow remote users to access and control network devices such as routers or switches. They are important because they enable remote management using protocols like Telnet or SSH.",
+      "correctAnswer": "Virtual Teletype (VTY) lines allow remote access and management of routers and switches using protocols like Telnet or SSH.",
+      "acceptedAnswers": [
+        "VTY lines (Virtual Teletype lines) allow remote users to access and control network devices such as routers or switches. They are important because they enable remote management using protocols like Telnet or SSH."
+      ],
       "explanationAr": "خطوط VTY (Virtual Teletype) هي القنوات الافتراضية التي تتيح للمسؤولين الدخول عن بُعد لإدارة الراوترات والسويتشات عبر SSH أو Telnet.",
+      "explanationEn": "VTY (Virtual Teletype) lines act as virtual remote-access channels enabling multiple administrators to manage routers or switches simultaneously via SSH or Telnet (p. 8).",
       "pageRef": 8
     },
     {
@@ -2443,8 +2578,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "Explain the significance of setting an \"enable secret\" password before configuring remote access through Telnet.",
-      "correctAnswer": "The enable secret password is crucial because it secures access to privileged exec mode on the device.",
+      "correctAnswer": "It secures and controls access to Privileged EXEC mode during remote logins.",
+      "acceptedAnswers": [
+        "The enable secret password is crucial because it secures access to privileged exec mode on the device."
+      ],
       "explanationAr": "تعيين `enable secret` مهم جداً لأنه بيحمي ويتحكم في الدخول لـ Privileged EXEC Mode لما حد يتصل بالجهاز عبر Telnet (ص 9).",
+      "explanationEn": "Setting 'enable secret' is required when configuring remote Telnet access because it protects entry into Privileged EXEC mode (p. 9).",
       "pageRef": 9
     },
     {
@@ -2454,8 +2593,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "Discuss how SSH provides security compared to Telnet. Include details about the encryption mechanisms used by SSH.",
-      "correctAnswer": "SSH provides security by encrypting all communication between the client and server, ensuring that sensitive information like usernames, passwords, and commands cannot be intercepted by attackers. SSH uses various encryption techniques, such as symmetric encryption (AES), public-key cryptography (RSA), and hashing (SHA), making it a far more secure option than Telnet, which transmits data in plain text.",
+      "correctAnswer": "Unlike plain-text Telnet, SSH encrypts all traffic (usernames, passwords, commands) using symmetric encryption (AES), public-key cryptography (RSA), and hashing (SHA).",
+      "acceptedAnswers": [
+        "SSH provides security by encrypting all communication between the client and server, ensuring that sensitive information like usernames, passwords, and commands cannot be intercepted by attackers. SSH uses various encryption techniques, such as symmetric encryption (AES), public-key cryptography (RSA), and hashing (SHA), making it a far more secure option than Telnet, which transmits data in plain text."
+      ],
       "explanationAr": "بروتوكول SSH يشفر كافة البيانات والأوامر المتبادلة باستخدام تشفير متماثل (AES) وتشفير مفتاح عام (RSA) ودوال تجزئة (SHA)، بعكس Telnet الذي ينقلها دون تشفير.",
+      "explanationEn": "SSH protects credentials and commands from interception by encrypting all traffic using symmetric encryption (AES), public-key cryptography (RSA), and hashing (SHA), unlike unencrypted Telnet (p. 16).",
       "pageRef": 16
     },
     {
@@ -2465,8 +2608,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "What is the purpose of RSA keys in SSH configuration, and why is key size important?",
-      "correctAnswer": "RSA keys are used for encrypting, decrypting, and authenticating data in SSH connections. Key size is important because larger keys provide stronger security",
+      "correctAnswer": "RSA keys encrypt, decrypt, and authenticate SSH data; larger key sizes (e.g., 2048 bits) provide stronger security.",
+      "acceptedAnswers": [
+        "RSA keys are used for encrypting, decrypting, and authenticating data in SSH connections. Key size is important because larger keys provide stronger security"
+      ],
       "explanationAr": "مفاتيح RSA تُستخدم لتشفير وفك تشفير ومصادقة جلسات SSH، وكلما زاد طول المفتاح (مثلاً 1024 أو 2048 بت) زادت صعوبة كسره وقوة الأمان.",
+      "explanationEn": "RSA keys handle encryption, decryption, and authentication in SSH sessions, and larger key lengths (such as 2048 bits) are much harder to break (p. 13).",
       "pageRef": 13
     },
     {
@@ -2476,8 +2623,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "Explain the role of the Fully Qualified Domain Name (FQDN) in generating RSA keys for SSH.",
-      "correctAnswer": "The FQDN uniquely identifies the device and consists of the device's hostname and domain name. When RSA keys are generated, the FQDN labels the keys, ensuring they are uniquely",
+      "correctAnswer": "The FQDN (hostname + domain name) uniquely identifies the device and labels its generated RSA keys.",
+      "acceptedAnswers": [
+        "The FQDN uniquely identifies the device and consists of the device's hostname and domain name. When RSA keys are generated, the FQDN labels the keys, ensuring they are uniquely"
+      ],
       "explanationAr": "الاسم الكامل للنطاق (FQDN = Hostname + Domain Name) يميز الجهاز بشكل فريد ويُستخدم لتسمية مفاتيح RSA المولّدة على الجهاز.",
+      "explanationEn": "Combining the device's hostname and domain name forms the FQDN (e.g., R1.weschools.com), which uniquely identifies the device and labels its RSA keys (p. 13).",
       "pageRef": 13
     },
     {
@@ -2487,8 +2638,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "Describe the steps you would take to troubleshoot an SSH connection failure between a computer and a remote device.",
-      "correctAnswer": "First, verify that the remote device is powered on and connected to the network. Check the IP address and port number used for the SSH connection. Ensure SSH is enabled on the device and that the firewall is not blocking the connection.",
+      "correctAnswer": "1) Verify device power and network link; 2) Check target IP and SSH port (TCP 22); 3) Confirm SSH is enabled; 4) Check that firewalls do not block SSH.",
+      "acceptedAnswers": [
+        "First, verify that the remote device is powered on and connected to the network. Check the IP address and port number used for the SSH connection. Ensure SSH is enabled on the device and that the firewall is not blocking the connection."
+      ],
       "explanationAr": "لاستكشاف فشل اتصال SSH: نتأكد أولاً أن الجهاز يعمل ومتصل بالشبكة، ثم نراجع عنوان IP ورقم المنفذ (TCP 22)، ثم نتأكد من تفعيل SSH وعدم حجبه بواسطة الجدار الناري.",
+      "explanationEn": "Troubleshooting SSH follows a structured sequence: verify device power and connectivity, confirm the IP address and TCP port 22, check that SSH is enabled, and ensure no firewall blocks it (p. 15).",
       "pageRef": 15
     },
     {
@@ -2498,8 +2653,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "This is a brand new Router, the administrator configured a remote connection for 16 vty lines using SSH. Will SSH work on this Router? Why (3 reasons are required) ?",
-      "correctAnswer": "No SSH will not work on this router Because: No Hostname is configured No Secret Keys are configured. No enable secret is configured",
+      "correctAnswer": "No, SSH will not work because: 1) No hostname is configured; 2) No RSA secret keys are generated; 3) No enable secret is set.",
+      "acceptedAnswers": [
+        "No SSH will not work on this router Because: No Hostname is configured No Secret Keys are configured. No enable secret is configured"
+      ],
       "explanationAr": "لن يعمل SSH على الراوتر الجديد لثلاثة أسباب: لم يتم تغيير الـ Hostname الافتراضي، لم يتم توليد مفاتيح RSA السرية، ولم يتم ضبط كلمة مرور `enable secret`.",
+      "explanationEn": "SSH fails on a brand-new router when three prerequisites are missing: changing the default hostname, generating RSA secret keys, and configuring an 'enable secret' password (p. 13).",
       "pageRef": 13
     },
     {
@@ -2509,8 +2668,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "This is an output from the command show running-config. In your opinion, why this device is running SSH v1, although the IOS supports both version 1 and version 2?",
-      "correctAnswer": "Because the rsa key bis is less than 512 that’s why it is running SSH v1",
+      "correctAnswer": "The RSA key size is below the minimum required for SSHv2 (768 bits), so it runs SSHv1.",
+      "acceptedAnswers": [
+        "Because the rsa key bis is less than 512 that’s why it is running SSH v1"
+      ],
       "explanationAr": "يعمل الجهاز بإصدار SSH v1 لأن طول مفتاح RSA المولّد أقل من 768/512 بت (إصدار SSH v2 يتطلب مفتاحاً لا يقل عن 768 بت حسب معايير Cisco).",
+      "explanationEn": "Even when IOS supports SSHv1 and SSHv2 (version 1.99), Cisco devices fall back to SSHv1 if the generated RSA key is shorter than the 768-bit minimum required for SSHv2 (pp. 12–13).",
       "pageRef": 12
     },
     {
@@ -2520,8 +2683,12 @@
       "tpkCode": "TPK18",
       "type": "short",
       "promptEn": "This is an output from the command show running-config. In your opinion, how many remote connections using SSH can be opened at the same time on this device? How long each connection can stay open without activity.",
-      "correctAnswer": "Only one connection as the admin configured vty 0 only which means one line. The connection can remain opened for only 2 mins.",
+      "correctAnswer": "1 simultaneous connection (only 'line vty 0' is configured); 2 minutes of inactivity ('exec-timeout 2 0').",
+      "acceptedAnswers": [
+        "Only one connection as the admin configured vty 0 only which means one line. The connection can remain opened for only 2 mins."
+      ],
       "explanationAr": "يمكن فتح اتصال واحد فقط لأن المدير أعدّ `line vty 0` (خط واحد فقط)، وتظل الجلسة مفتوحة لمدة دقيقتين فقط بدون نشاط حسب إعداد `exec-timeout 2 0`.",
+      "explanationEn": "Configuring only 'line vty 0' restricts the device to 1 concurrent SSH session, and 'exec-timeout 2 0' disconnects idle sessions after 2 minutes (p. 11).",
       "pageRef": 11
     },
     {
@@ -2533,6 +2700,7 @@
       "promptEn": "A host needs ARP before it completes the DHCP process",
       "correctAnswer": "False",
       "explanationAr": "غلط — الجهاز بيخلص الـ DHCP الأول عشان ياخد IP، وبعدين يستخدم ARP (ص 71 و 73).",
+      "explanationEn": "False. A host completes the DHCP process first to obtain an IPv4 address, and only uses ARP afterward to resolve IP addresses to MAC addresses (pp. 71, 73).",
       "pageRef": 71
     },
     {
@@ -2544,6 +2712,7 @@
       "promptEn": "The \"shutdown\" action is the default response to a security violation in port security.",
       "correctAnswer": "True",
       "explanationAr": "صح — الكتاب ص 53 بيأكد: Remember, shutdown is the default setting.",
+      "explanationEn": "True. Shutdown is the default port security violation mode, automatically placing a violated switch port into err-disabled state (p. 53).",
       "pageRef": 53
     },
     {
@@ -2555,6 +2724,7 @@
       "promptEn": "The \"ip dhcp snooping trust\" interface subcommand overrides the default setting of not trusted.",
       "correctAnswer": "True",
       "explanationAr": "صح — كل البورتات Untrusted افتراضياً، والأمر `ip dhcp snooping trust` بيخلي بورت الـ Uplink موثوق (ص 64 و 69).",
+      "explanationEn": "True. All switch ports default to untrusted under DHCP Snooping, and 'ip dhcp snooping trust' marks an uplink interface as trusted (pp. 64, 69).",
       "pageRef": 69
     },
     {
@@ -2566,6 +2736,7 @@
       "promptEn": "The \"ip dhcp snooping global\" command is optional for configuring DHCP Snooping.",
       "correctAnswer": "False",
       "explanationAr": "غلط — الأمر `ip dhcp snooping` في الـ Global Config Mode أساسي وإجباري لتشغيل الميزة على السويتش (ص 68–69).",
+      "explanationEn": "False. Enabling DHCP Snooping globally with 'ip dhcp snooping' in global configuration mode is mandatory—not optional—for the feature to work (pp. 68–69).",
       "pageRef": 69
     },
     {
@@ -2577,6 +2748,7 @@
       "promptEn": "DAI only works for devices using static IP addresses.",
       "correctAnswer": "False",
       "explanationAr": "غلط — الـ DAI بيشتغل أساساً مع أجهزة الـ DHCP عبر جدول DHCP Snooping، وبيستخدم ARP ACLs بس للأجهزة ذات Static IP (ص 73–74).",
+      "explanationEn": "False. DAI primarily validates DHCP hosts using the DHCP Snooping binding table, and uses ARP ACLs only as an extra mechanism for static-IP devices (pp. 73–74).",
       "pageRef": 73
     },
     {
@@ -2588,6 +2760,7 @@
       "promptEn": "Configuring rate limits for DHCP Snooping is optional.",
       "correctAnswer": "True",
       "explanationAr": "صح — تحديد الـ Rate Limit (`ip dhcp snooping limit rate`) اختياري وليس إجبارياً لتشغيل DHCP Snooping الأساسي (ص 69).",
+      "explanationEn": "True. Setting a DHCP rate limit with 'ip dhcp snooping limit rate' is optional and not required for basic DHCP Snooping operation (p. 69).",
       "pageRef": 69
     },
     {
@@ -2599,6 +2772,7 @@
       "promptEn": "The \"ip dhcp snooping limit rate\" command sets a limit on DHCP messages per second.",
       "correctAnswer": "True",
       "explanationAr": "صح — الأمر ده بيحدد الحد الأقصى لعدد رسائل الـ DHCP المسموح باستقبالها في الثانية الواحدة على المنفذ.",
+      "explanationEn": "True. The interface subcommand 'ip dhcp snooping limit rate <pps>' caps the maximum number of DHCP messages per second accepted on that port (p. 69).",
       "pageRef": 69
     },
     {
@@ -2610,6 +2784,7 @@
       "promptEn": "The \"ip dhcp snooping vlan vlan-list\" command is used to enable DHCP Snooping on the switch.",
       "correctAnswer": "False",
       "explanationAr": "غلط — تفعيل DHCP Snooping عالمياً على السويتش يتم أولاً بالأمر `ip dhcp snooping`، أما `ip dhcp snooping vlan vlan-list` فيفعّله على VLANs محددة بعد التفعيل العام.",
+      "explanationEn": "False. 'ip dhcp snooping' enables DHCP Snooping globally on the switch, whereas 'ip dhcp snooping vlan <vlan-list>' activates it only on specific VLANs (pp. 56, 68–69).",
       "pageRef": 56
     },
     {
@@ -2621,6 +2796,7 @@
       "promptEn": "DAI allows ARP messages that match the data in DHCP Snooping binding tables.",
       "correctAnswer": "True",
       "explanationAr": "صح — لو رسالة الـ ARP طابقت سجل في جدول DHCP Snooping، الـ DAI بيسمح لها تعدي عادي (ص 73).",
+      "explanationEn": "True. On untrusted ports, Dynamic ARP Inspection (DAI) forwards ARP packets whose origin IP and MAC match an entry in the DHCP Snooping binding table (p. 73).",
       "pageRef": 73
     },
     {
@@ -2632,6 +2808,7 @@
       "promptEn": "Port security can automatically learn and configure MAC addresses using the sticky feature.",
       "correctAnswer": "True",
       "explanationAr": "صح — خاصية Sticky بتتعلم العناوين تلقائياً وتضيفها للـ running-config (ص 53).",
+      "explanationEn": "True. Enabling sticky MAC learning ('switchport port-security mac-address sticky') automatically learns source MACs and writes them into running-config (p. 53).",
       "pageRef": 53
     },
     {
@@ -2643,6 +2820,7 @@
       "promptEn": "ARP is used to discover the MAC address associated with an IPv4 address.",
       "correctAnswer": "True",
       "explanationAr": "صح — ده تعريف ARP في ص 71.",
+      "explanationEn": "True. Address Resolution Protocol (ARP) resolves a known IPv4 address to its corresponding Layer 2 MAC address on a local network (p. 71).",
       "pageRef": 71
     },
     {
@@ -2654,6 +2832,7 @@
       "promptEn": "DAI compares ARP messages on trusted ports to DHCP Snooping binding tables.",
       "correctAnswer": "False",
       "explanationAr": "غلط! حسب كتاب الطالب ص 73، الـ DAI بيفحص رسائل الـ ARP على المنافذ الـ Untrusted فقط، أما المنافذ الـ Trusted فمش بتتفحص ورسائل الـ ARP بتعدي عليها عادي.",
+      "explanationEn": "False. DAI inspects ARP messages only on untrusted ports against the DHCP Snooping binding table; ARP traffic on trusted ports passes without inspection (p. 73).",
       "pageRef": 73
     },
     {
@@ -2665,6 +2844,7 @@
       "promptEn": "Gratuitous ARP can be exploited by attackers to manipulate ARP tables.",
       "correctAnswer": "True",
       "explanationAr": "صح — المهاجمين بيبعتوا Gratuitous ARP مزيف عشان يغيّروا جداول الـ ARP ويعملوا Man-in-the-Middle Attack (ص 71–72).",
+      "explanationEn": "True. Attackers send forged Gratuitous ARP messages to poison victims' and routers' ARP tables and launch Man-in-the-Middle attacks (pp. 71–72).",
       "pageRef": 71
     },
     {
@@ -2679,6 +2859,7 @@
         "address resolution protocol"
       ],
       "explanationAr": "اختصار ARP هو `Address Resolution Protocol` (بروتوكول تحليل العناوين).",
+      "explanationEn": "ARP stands for Address Resolution Protocol, which maps IPv4 addresses to their corresponding MAC addresses (p. 71).",
       "pageRef": 71
     },
     {
@@ -2693,6 +2874,7 @@
         "mac"
       ],
       "explanationAr": "الوظيفة الأساسية لبروتوكول ARP هي معرفة عنوان الـ `MAC` المقابل لعنوان IPv4 معروف داخل الشبكة المحلية.",
+      "explanationEn": "ARP discovers the Layer 2 MAC address associated with a known IPv4 address so frames can be delivered across the LAN (p. 71).",
       "pageRef": 71
     },
     {
@@ -2707,6 +2889,7 @@
         "arp"
       ],
       "explanationAr": "رسالة Gratuitous ARP تُرسل لتنبيه باقي الأجهزة على الشبكة لتحديث جداول الـ `ARP` الخاصة بها.",
+      "explanationEn": "A host broadcasts a Gratuitous ARP message to prompt other devices on the network to update their ARP tables with its IP-to-MAC mapping (p. 71).",
       "pageRef": 71
     },
     {
@@ -2721,6 +2904,7 @@
         "dhcp"
       ],
       "explanationAr": "تقنية DAI (Dynamic ARP Inspection) تمنع هجمات ARP عن طريق مطابقة رسائل ARP مع جدول الربط الذي أنشأه `DHCP` Snooping.",
+      "explanationEn": "Dynamic ARP Inspection (DAI) stops ARP spoofing by validating ARP packets against the trusted IP-to-MAC entries in the DHCP Snooping binding table (pp. 73, 75).",
       "pageRef": 75
     },
     {
@@ -2735,6 +2919,7 @@
         "after"
       ],
       "explanationAr": "الجهاز يحصل على عنوان IP أولاً عبر DHCP، ثم يستخدم بروتوكول ARP بعدها (`After`) لمعرفة عناوين MAC الخاصة بالأجهزة أو الراوتر.",
+      "explanationEn": "A host must first complete DHCP to obtain an IP address, and then uses ARP afterward to discover MAC addresses on the network (p. 73).",
       "pageRef": 73
     },
     {
@@ -2749,6 +2934,7 @@
         "ip, mac"
       ],
       "explanationAr": "تتحقق DAI من صحة كل رسالة ARP بفحص عنوان الـ `IP` المصدر وعنوان الـ `MAC` المصدر معاً ومطابقتهما بجدول DHCP Snooping.",
+      "explanationEn": "DAI verifies each ARP message on untrusted ports by checking both its origin IP address and origin MAC address against the DHCP Snooping table (p. 73).",
       "pageRef": 73
     },
     {
@@ -2763,6 +2949,7 @@
         "correctness"
       ],
       "explanationAr": "يُستخدم جدول ربط DHCP Snooping كمرجع موثوق لتأكيد صحة (`Correctness`) رسائل ARP الواردة على المنافذ غير الموثوقة.",
+      "explanationEn": "DAI uses the DHCP Snooping binding table as its trusted reference to confirm the correctness of ARP packets arriving on untrusted ports (p. 73).",
       "pageRef": 73
     },
     {
@@ -2777,6 +2964,7 @@
         "arp acls"
       ],
       "explanationAr": "للأجهزة ذات العناوين الثابتة (التي لا تستخدم DHCP)، تعتمد DAI على قوائم ربط ثابتة بين IP و MAC تُسمى `ARP ACLs`.",
+      "explanationEn": "For hosts that do not use DHCP, DAI validates static IP-to-MAC address bindings configured manually in ARP Access Control Lists (ARP ACLs) (p. 73).",
       "pageRef": 73
     },
     {
@@ -2791,6 +2979,7 @@
         "static"
       ],
       "explanationAr": "قوائم `ARP ACLs` ضرورية مع DAI عندما تستخدم الأجهزة عناوين IP ثابتة (`Static`) غير مسجلة في جدول DHCP Snooping.",
+      "explanationEn": "Devices configured with static IP addresses do not appear in the DHCP Snooping table, so DAI requires ARP ACLs to validate their ARP traffic (pp. 73–74).",
       "pageRef": 74
     },
     {
@@ -2805,6 +2994,7 @@
         "poisoning"
       ],
       "explanationAr": "تحمي تقنية DAI الشبكة بشكل أساسي من هجمات تسميم الـ ARP (`ARP Poisoning`) وهجمات الرجل في المنتصف (Man-in-the-Middle).",
+      "explanationEn": "Dynamic ARP Inspection (DAI) primarily defends switches and hosts against ARP poisoning (spoofing) and resulting Man-in-the-Middle attacks (pp. 59, 71–73).",
       "pageRef": 59
     }
   ]

@@ -1168,6 +1168,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "أتمتة الشبكات بتضمن إدارة متسقة وفعّالة للشبكة وتقلل الأخطاء البشرية والوقت.",
+      "explanationEn": "Network automation replaces manual per-device configuration with scripts and tools, ensuring consistent, efficient management while reducing human errors and time (p. 3).",
       "pageRef": 3,
       "sourceFlag": "Question Bank"
     },
@@ -1187,6 +1188,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الكتاب ضرب مثال مباشر إن الـ Wireless LAN Controller (WLC) بيدير ويضبط ويراقب كل الـ Access Points في نفس الوقت.",
+      "explanationEn": "A Wireless LAN Controller (WLC) uses automation to centrally configure, monitor, and control multiple Wi-Fi Access Points simultaneously (p. 3).",
       "pageRef": 3,
       "sourceFlag": "Question Bank"
     },
@@ -1206,6 +1208,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الـ Control plane مسؤول عن بناء الجداول وإدارة قرارات التوجيه والتحويل (routing and switching decisions) باستخدام بروتوكولات زي OSPF و STP.",
+      "explanationEn": "The control plane builds routing and switching tables and manages forwarding decisions using protocols like OSPF, STP, and ARP (p. 3).",
       "pageRef": 3,
       "sourceFlag": "Question Bank"
     },
@@ -1225,6 +1228,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "بروتوكول Syslog ضمن الـ Management plane بيستخدم لتسجيل أحداث أجهزة الشبكة.",
+      "explanationEn": "Syslog operates in the management plane and is widely used to log events from routers, switches, and other network devices (p. 3).",
       "pageRef": 3,
       "sourceFlag": "Question Bank"
     },
@@ -1244,6 +1248,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "Cisco DNA Center بتوفر لوحة تحكم رسومية (dashboard) لإدارة وأتمتة ومراقبة وتأمين الشبكة.",
+      "explanationEn": "Cisco DNA Center provides a graphical dashboard (GUI) to automate tasks, monitor health, and secure enterprise network settings (p. 3).",
       "pageRef": 3,
       "sourceFlag": "Question Bank"
     },
@@ -1263,6 +1268,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الـ Data plane (أو forwarding plane) وظيفته توجيه وتمرير حزم البيانات بناءً على الجداول والقرارات اللي بيبنيها الـ Control plane.",
+      "explanationEn": "The data plane (forwarding plane) forwards actual user packets and frames using the routing and MAC tables built by the control plane (p. 3).",
       "pageRef": 3,
       "sourceFlag": "Question Bank"
     },
@@ -1282,6 +1288,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في SDN بيتم فصل الـ Control plane عن أجهزة الشبكة ومركزته في Controller برمجي واحد.",
+      "explanationEn": "Software-Defined Networking (SDN) separates the control plane from individual network devices and centralizes it in a software controller (p. 3).",
       "pageRef": 3,
       "sourceFlag": "Question Bank"
     },
@@ -1301,6 +1308,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الهدف الأساسي من Cisco DNA Center هو إدارة وأتمتة إعدادات الشبكة بشكل مركزي من لوحة تحكم واحدة.",
+      "explanationEn": "Cisco DNA Center's primary purpose is centrally managing, automating, monitoring, and securing network configurations from one platform (p. 4).",
       "pageRef": 4,
       "sourceFlag": "Question Bank"
     },
@@ -1320,6 +1328,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "REST APIs بتسمح بتبادل البيانات وإرسال الأوامر بين الأنظمة والتطبيقات والـ Controller عبر HTTP.",
+      "explanationEn": "REST APIs enable standardized data exchange and command automation between applications, administrators, and network controllers over HTTP (p. 4).",
       "pageRef": 4,
       "sourceFlag": "Question Bank"
     },
@@ -1339,6 +1348,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "حسب بنك الأسئلة والكتاب، Netmiko هي مكتبة Python المخصصة لأتمتة مهام أجهزة الشبكة عبر SSH.",
+      "explanationEn": "Netmiko is the Python library specifically designed for automating CLI tasks and configuring network devices securely over SSH (p. 4).",
       "pageRef": 4,
       "sourceFlag": "Question Bank"
     },
@@ -1358,6 +1368,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "Cisco DNA Center بتشتغل بنظام ترخيص بالاشتراك (Subscription-based) لمدة 1 أو 3 أو 5 سنوات.",
+      "explanationEn": "Cisco DNA Center operates under a subscription-based license model available for 1-, 3-, or 5-year terms (p. 4).",
       "pageRef": 4,
       "sourceFlag": "Question Bank"
     },
@@ -1377,6 +1388,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "أهم ما يميز Cisco Meraki إنها بتستخدم الإدارة السحابية بالكامل (cloud-based management) عبر الإنترنت.",
+      "explanationEn": "Cisco Meraki is distinguished by its 100% cloud-based management over the Internet rather than on-premises management servers (p. 4).",
       "pageRef": 4,
       "sourceFlag": "Question Bank"
     },
@@ -1396,6 +1408,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "NAPALM بتوفر واجهة API موحّدة (consistent API) للتعامل مع أنواع مختلفة من الأجهزة بنفس الطريقة.",
+      "explanationEn": "Unlike Netmiko's CLI focus, NAPALM offers a consistent, standardized API for managing different vendor device types uniformly (p. 4).",
       "pageRef": 4,
       "sourceFlag": "Question Bank"
     },
@@ -1415,6 +1428,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "Cisco DNA Center بيدعم الإعداد المركزي المبني على السياسات (centralized policy-based configuration) بعكس الإعداد اليدوي جهاز بجهاز في الشبكات التقليدية.",
+      "explanationEn": "Cisco DNA Center supports centralized policy-based configuration across devices, whereas traditional networks rely on manual per-device configuration (p. 4).",
       "pageRef": 4,
       "sourceFlag": "Question Bank"
     },
@@ -1434,6 +1448,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "حسب مصطلحات الكتاب، الـ Loopback Interface هي واجهة افتراضية (virtual interface) تُستخدم للاختبار وإدارة أجهزة الشبكة.",
+      "explanationEn": "A loopback interface is a virtual interface on a network device used for testing and management rather than a physical port (p. 4).",
       "pageRef": 4,
       "sourceFlag": "Question Bank"
     },
@@ -1453,6 +1468,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الاستخدام الأساسي لـ Netmiko هو التعامل مع اتصالات SSH الآمنة لتنفيذ الأوامر وأتمتة الأجهزة.",
+      "explanationEn": "Netmiko's primary use is handling secure SSH connections to run CLI commands and automate device configurations (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1472,6 +1488,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مكتبة Telnetlib هي المخصصة للتفاعل وأتمتة الأجهزة اللي بتستخدم بروتوكول Telnet.",
+      "explanationEn": "Telnetlib is Python's library tailored for interacting with and automating network devices that use the Telnet protocol (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1485,6 +1502,7 @@
       "promptArHint": "هل الـ Data plane مسؤول عن بناء جداول التوجيه وإدارة البروتوكولات؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، الـ Control plane هو المسؤول عن بناء وإدارة جداول التوجيه والبروتوكولات؛ أما الـ Data plane فبيمرر الحزم بناءً على الجداول دي.",
+      "explanationEn": "False: The control plane builds routing tables and runs routing protocols, while the data plane forwards packets using those tables (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1498,6 +1516,7 @@
       "promptArHint": "هل SDN بتفصل الـ Control plane عن الأجهزة لمركزة الإدارة؟",
       "correctAnswer": "True",
       "explanationAr": "صح، دي الفكرة الأساسية في SDN: فصل الـ Control plane وتجميعه في Controller مركزي.",
+      "explanationEn": "True: SDN's core principle is decoupling the control plane from devices and centralizing decision-making in an SDN controller (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1511,6 +1530,7 @@
       "promptArHint": "هل NETCONF بروتوكول Northbound Interface بيستخدم للـ APIs؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، NETCONF هو بروتوكول Southbound Interface (SBI) بيستخدم XML لإعداد ومراقبة الأجهزة.",
+      "explanationEn": "False: NETCONF is a Southbound Interface (SBI) protocol that uses XML to configure and monitor network devices, not an NBI protocol (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1524,6 +1544,7 @@
       "promptArHint": "هل الـ Management plane بيتعامل مباشرة مع توجيه بيانات المستخدم؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، الـ Management plane للإعداد والمراقبة (SSH و SNMP و Syslog) ولا ينقل بيانات المستخدم مباشرة؛ اللي بينقلها هو الـ Data plane.",
+      "explanationEn": "False: The management plane configures and monitors devices (SSH, SNMP, Syslog); the data plane directly forwards user data (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1537,6 +1558,7 @@
       "promptArHint": "هل OpenFlow بروتوكول Southbound Interface؟",
       "correctAnswer": "True",
       "explanationAr": "صح، OpenFlow من أشهر بروتوكولات الـ Southbound Interface (SBI) وطورته منظمة ONF.",
+      "explanationEn": "True: OpenFlow, developed by the Open Networking Foundation (ONF), is a key Southbound Interface (SBI) protocol for direct flow control (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1550,6 +1572,7 @@
       "promptArHint": "هل الـ Controller في SDN بيتصل بالأجهزة عبر الـ Northbound Interface؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، الـ Controller بيتصل بالأجهزة عبر Southbound Interface (SBI)، أما NBI فللتواصل مع المديرين والتطبيقات.",
+      "explanationEn": "False: The SDN controller communicates with network devices via the Southbound Interface (SBI); the NBI links the controller to admins and apps (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1563,6 +1586,7 @@
       "promptArHint": "هل Cisco Meraki بتشتغل من غير احتياج لاتصال إنترنت؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، Cisco Meraki بتعتمد على الإدارة السحابية عبر الإنترنت (cloud-based management).",
+      "explanationEn": "False: Cisco Meraki relies on cloud-based management and requires an Internet connection to control devices and networks (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1576,6 +1600,7 @@
       "promptArHint": "هل Cisco SD-WAN بتحسن أداء الشبكة بإعطاء أولوية للتطبيقات المهمة؟",
       "correctAnswer": "True",
       "explanationAr": "صح، Cisco SD-WAN بتدي أولوية للتطبيقات الحرجة زي VoIP و video conferencing عشان تشتغل بسلاسة.",
+      "explanationEn": "True: Cisco SD-WAN boosts performance by prioritizing critical applications such as VoIP and video conferencing (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1589,6 +1614,7 @@
       "promptArHint": "هل REST APIs بتستخدم بس للأتمتة في البيئات السحابية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، REST APIs بتستخدم في السحابة وفي الـ SDN Controllers والمنصات المحلية زي Cisco DNA Center أيضاً.",
+      "explanationEn": "False: REST APIs are used across cloud environments, SDN controllers, and on-premises platforms like Cisco DNA Center (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1602,6 +1628,7 @@
       "promptArHint": "هل سكربتات Python تقدر تأتمت مهام زي ضبط Loopback ونسخ الإعدادات احتياطياً؟",
       "correctAnswer": "True",
       "explanationAr": "صح، شوفنا في الدرس الرابع والخامس سكربتات telnetlib لضبط Loopback و VLANs وسكربت Netmiko لنسخ running-config احتياطياً.",
+      "explanationEn": "True: Python scripts (using Telnetlib and Netmiko) automate tasks such as configuring loopback interfaces, creating VLANs, and backing up running configs (p. 5).",
       "pageRef": 5,
       "sourceFlag": "Question Bank"
     },
@@ -1615,6 +1642,7 @@
       "promptArHint": "هل مكتبة Telnetlib ينفع تستخدم لإدارة الأجهزة عبر SSH؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، Telnetlib مخصصة لبروتوكول Telnet فقط، أما للـ SSH فبنستخدم Netmiko أو Paramiko.",
+      "explanationEn": "False: Telnetlib only supports Telnet; SSH-based device management requires libraries such as Netmiko or Paramiko (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Question Bank"
     },
@@ -1628,6 +1656,7 @@
       "promptArHint": "هل Netmiko أبطأ من NAPALM في تنفيذ الأوامر البسيطة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، العكس هو الصحيح: Netmiko أسرع من NAPALM وممتازة للأوامر البسيطة عبر SSH.",
+      "explanationEn": "False: Netmiko is faster than NAPALM and excels at running simple CLI commands over SSH (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Question Bank"
     },
@@ -1645,6 +1674,7 @@
         "Management"
       ],
       "explanationAr": "الـ Management plane هو المسؤول عن الإعداد والمراقبة وتسجيل الأحداث (SSH و SNMP و Syslog و NTP).",
+      "explanationEn": "The management plane handles configuring, monitoring, and logging network devices through tools like SSH, SNMP, Syslog, and NTP (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Question Bank"
     },
@@ -1662,6 +1692,7 @@
         "Cisco SD-WAN"
       ],
       "explanationAr": "Cisco SD-WAN مصممة لإدارة وتحسين اتصالات الـ WAN وإعطاء أولوية لتطبيقات زي VoIP و video conferencing.",
+      "explanationEn": "Cisco SD-WAN manages and optimizes WAN links across branches while prioritizing latency-sensitive apps like VoIP and video conferencing (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Question Bank"
     },
@@ -1680,6 +1711,7 @@
         "Controller"
       ],
       "explanationAr": "الـ Controller هو العقل المركزي البرمجي في SDN اللي بيحسب أفضل المسارات ويبعت التعليمات للأجهزة.",
+      "explanationEn": "In SDN, the software controller serves as the centralized brain that calculates optimal routes and pushes instructions to devices (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Question Bank"
     },
@@ -1697,6 +1729,7 @@
         "cloud"
       ],
       "explanationAr": "Cisco Meraki بتتميز بلوحة تحكم سحابية (cloud-based dashboard) بتُدار عبر الإنترنت.",
+      "explanationEn": "Cisco Meraki streamlines remote administration by managing devices and locations through a unified cloud-based dashboard (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Question Bank"
     },
@@ -1713,6 +1746,7 @@
         "automate"
       ],
       "explanationAr": "Cisco DNA Center بتساعد الشركات تأتمت (automate) مهام الشبكة الروتينية لتوفير الوقت وتقليل الأخطاء.",
+      "explanationEn": "Cisco DNA Center lets organizations automate repetitive network tasks such as updates and configuration changes, saving time and cutting errors (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Question Bank"
     },
@@ -1744,6 +1778,7 @@
       ],
       "correctAnswer": "Control Plane -> Manages routing and switching protocols; WLC -> Manages Wi-Fi access points centrally; API -> A programming interface for automation; Data Plane -> Handles packet forwarding",
       "explanationAr": "توصيل مباشر لمفاهيم الدرس الأول الأساسية (Control Plane و WLC و API و Data Plane).",
+      "explanationEn": "Pairings: Control Plane manages routing/switching protocols; WLC manages Wi-Fi APs centrally; API is a programming interface for automation; Data Plane forwards packets (p. 8).",
       "pageRef": 8,
       "sourceFlag": "Question Bank"
     },
@@ -1775,6 +1810,7 @@
       ],
       "correctAnswer": "SDN Controller -> Centralized software for network management; Control Plane -> Makes routing and switching decisions; Management Plane -> Configures and monitors devices; Data Plane -> Forwards packets to their destinations",
       "explanationAr": "توصيل وظيفة الـ SDN Controller والمستويات المنطقية الثلاثة (Control و Management و Data).",
+      "explanationEn": "Pairings: SDN Controller is centralized management software; Control Plane makes routing/switching decisions; Management Plane configures/monitors devices; Data Plane forwards packets (p. 8).",
       "pageRef": 8,
       "sourceFlag": "Question Bank"
     },
@@ -1806,6 +1842,7 @@
       ],
       "correctAnswer": "Netmiko -> SSH-based device configuration; Telnetlib -> Automate tasks using Telnet; Paramiko -> Secure SSH communication and file transfer; NAPALM -> Standardized API for managing multiple devices",
       "explanationAr": "مقارنة سريعة لوظائف المكتبات الأربعة: Netmiko للـ SSH config، Telnetlib للـ Telnet، Paramiko للـ SSH ونقل الملفات، و NAPALM كـ API موحّد.",
+      "explanationEn": "Pairings: Netmiko handles SSH device config; Telnetlib automates Telnet tasks; Paramiko handles secure SSH/file transfer; NAPALM offers a standardized multi-device API (p. 9).",
       "pageRef": 9,
       "sourceFlag": "Question Bank"
     },
@@ -1845,6 +1882,7 @@
       ],
       "correctAnswer": "Cisco DNA Center: monitors cloud for software updates, uses CLI templates for consistent multi-device config, uses NetFlow for threat analysis. Traditional Device Management: SSH terminal changes, per-device config, perimeter firewall security.",
       "explanationAr": "في Cisco DNA Center بنستخدم قوالب CLI موحدة ومراقبة التحديثات السحابية وتحليل التهديدات بـ NetFlow؛ أما الإدارة التقليدية فتعتمد على التعديل جهاز بجهاز عبر SSH والـ Firewalls عند حدود الشبكة.",
+      "explanationEn": "DNA Center monitors the cloud for updates, applies CLI templates across devices, and uses NetFlow for threat analysis; Traditional management uses per-device SSH config and perimeter firewalls (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Question Bank"
     },
@@ -1856,8 +1894,12 @@
       "type": "short",
       "promptEn": "Compare between Traditional networks and Software-Defined Networks (SDN).",
       "promptArHint": "قارن بين الشبكات التقليدية والشبكات المعرّفة بالبرمجيات (SDN).",
-      "correctAnswer": "Traditional networks combine control and data, while SDNs separate them for easier management. SDNs are more flexible and programmable compared to manually-configured traditional networks. SDNs scale and innovate faster than hardware-reliant traditional networks.",
+      "correctAnswer": "Traditional: combined control/data planes, hardware-reliant, manual config. SDN: separated planes, flexible, programmable, and faster to scale and innovate.",
+      "acceptedAnswers": [
+        "Traditional networks combine control and data, while SDNs separate them for easier management. SDNs are more flexible and programmable compared to manually-configured traditional networks. SDNs scale and innovate faster than hardware-reliant traditional networks."
+      ],
       "explanationAr": "الشبكات التقليدية بتدمج الـ Control والـ Data وتعتمد على الإعداد اليدوي والهاردوير، بينما SDN بتفصلهم فتكون أكثر مرونة وقابلية للبرمجة وأسرع في التوسع والتطوير.",
+      "explanationEn": "Traditional networks tie control and data to hardware with manual per-device setup, whereas SDN separates the control plane for programmable, scalable automation (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Question Bank"
     },
@@ -1869,8 +1911,12 @@
       "type": "short",
       "promptEn": "Describe how the Southbound Interface (SBI) helps in network automation.",
       "promptArHint": "اوصف إزاي الـ Southbound Interface (SBI) بتساعد في أتمتة الشبكات.",
-      "correctAnswer": "The SBI enables the SDN controller to communicate with network devices using protocols like OpenFlow, allowing centralized control and automation.",
+      "correctAnswer": "It links the SDN controller to network devices using protocols like OpenFlow for centralized control and automation.",
+      "acceptedAnswers": [
+        "The SBI enables the SDN controller to communicate with network devices using protocols like OpenFlow, allowing centralized control and automation."
+      ],
       "explanationAr": "الـ SBI بتخلي الـ SDN Controller يتواصل مع أجهزة الشبكة ببروتوكولات زي OpenFlow و NETCONF عشان يتحكم فيها ويأتمتها مركزياً.",
+      "explanationEn": "The Southbound Interface (SBI) uses protocols like OpenFlow and NETCONF so the SDN controller can program and automate devices centrally (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Question Bank"
     },
@@ -1882,8 +1928,12 @@
       "type": "short",
       "promptEn": "How does the separation of the control plane benefit SDN?",
       "promptArHint": "إزاي فصل الـ Control plane بيفيد الـ SDN؟",
-      "correctAnswer": "It centralizes decision-making, simplifies network management, and allows for dynamic updates and automation.",
+      "correctAnswer": "It centralizes decision-making, simplifies management, and enables dynamic updates and automation.",
+      "acceptedAnswers": [
+        "It centralizes decision-making, simplifies network management, and allows for dynamic updates and automation."
+      ],
       "explanationAr": "فصل الـ Control plane بيخلي اتخاذ القرار مركزي في مكان واحد، ويبسّط الإدارة ويسمح بالتحديثات السريعة والأتمتة.",
+      "explanationEn": "Decoupling the control plane into a central controller streamlines administration and allows rapid, automated network-wide adjustments (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Question Bank"
     },
@@ -1895,8 +1945,12 @@
       "type": "short",
       "promptEn": "Explain the purpose of the Northbound Interface in SDN.",
       "promptArHint": "اشرح الغرض من الـ Northbound Interface (NBI) في SDN.",
-      "correctAnswer": "It allows administrators and applications to interact with the SDN controller using APIs, automating tasks and providing insights into network performance.",
+      "correctAnswer": "It lets administrators and apps interact with the SDN controller via APIs to automate tasks and get performance insights.",
+      "acceptedAnswers": [
+        "It allows administrators and applications to interact with the SDN controller using APIs, automating tasks and providing insights into network performance."
+      ],
       "explanationAr": "الـ NBI بتسمح للمديرين والتطبيقات يتفاعلوا مع الـ SDN Controller عن طريق APIs لأتمتة المهام ومتابعة أداء الشبكة.",
+      "explanationEn": "The Northbound Interface (NBI) connects admins and external applications to the controller through GUIs, CLI, or REST APIs for automation and visibility (p. 7).",
       "pageRef": 7,
       "sourceFlag": "Question Bank"
     },
@@ -1908,8 +1962,12 @@
       "type": "short",
       "promptEn": "How does Cisco SD-WAN save costs for organizations?",
       "promptArHint": "إزاي Cisco SD-WAN بتوفر التكاليف للمؤسسات؟",
-      "correctAnswer": "By utilizing affordable broadband and LTE connections instead of expensive MPLS while maintaining secure and reliable communication.",
+      "correctAnswer": "By using affordable broadband and LTE instead of expensive MPLS while keeping connections secure and reliable.",
+      "acceptedAnswers": [
+        "By utilizing affordable broadband and LTE connections instead of expensive MPLS while maintaining secure and reliable communication."
+      ],
       "explanationAr": "عن طريق استخدام خطوط إنترنت أرخص زي broadband و LTE بدل الاعتماد بس على MPLS الغالي، مع الحفاظ على الأمان والموثوقية.",
+      "explanationEn": "Cisco SD-WAN reduces WAN expenses by leveraging lower-cost broadband and LTE links alongside or instead of costly MPLS circuits (p. 7).",
       "pageRef": 7,
       "sourceFlag": "Question Bank"
     },
@@ -1921,8 +1979,12 @@
       "type": "short",
       "promptEn": "What advantage does the Cisco Meraki dashboard provide?",
       "promptArHint": "إيه الميزة اللي بتقدمها لوحة تحكم Cisco Meraki؟",
-      "correctAnswer": "It allows centralized, cloud-based control of devices and networks, reducing the need for on-site management.",
+      "correctAnswer": "Centralized cloud-based control of devices and networks, reducing on-site management needs.",
+      "acceptedAnswers": [
+        "It allows centralized, cloud-based control of devices and networks, reducing the need for on-site management."
+      ],
       "explanationAr": "بتوفر تحكم مركزي سحابي في كل الأجهزة والشبكات عن بُعد، وده بيقلل الحاجة للتواجد والإدارة في الموقع.",
+      "explanationEn": "The Meraki cloud dashboard lets administrators monitor and configure multi-site devices remotely over the Internet without local servers (p. 7).",
       "pageRef": 7,
       "sourceFlag": "Question Bank"
     },
@@ -1934,8 +1996,12 @@
       "type": "short",
       "promptEn": "Why is it important to automate repetitive tasks in network management?",
       "promptArHint": "ليه مهم أتمتة المهام المتكررة في إدارة الشبكات؟",
-      "correctAnswer": "Automation reduces human error, saves time, ensures consistency, and improves overall network efficiency.",
+      "correctAnswer": "It reduces human error, saves time, ensures consistency, and boosts network efficiency.",
+      "acceptedAnswers": [
+        "Automation reduces human error, saves time, ensures consistency, and improves overall network efficiency."
+      ],
       "explanationAr": "لأن الأتمتة بتقلل الأخطاء البشرية، بتوفر الوقت، بتضمن الاتساق بين الأجهزة، وبتحسن الكفاءة الكلية للشبكة.",
+      "explanationEn": "Automating routine tasks prevents manual typos, accelerates changes, standardizes configurations across devices, and raises efficiency (p. 7).",
       "pageRef": 7,
       "sourceFlag": "Question Bank"
     },
@@ -1947,8 +2013,12 @@
       "type": "short",
       "promptEn": "What role does Python play in modern network automation?",
       "promptArHint": "إيه الدور اللي بتلعبه لغة Python في أتمتة الشبكات الحديثة؟",
-      "correctAnswer": "Python provides libraries like Netmiko, Telnetlib, and NAPALM, enabling automated configuration, monitoring, and management of network devices.",
+      "correctAnswer": "Its libraries (Netmiko, Telnetlib, NAPALM) automate device configuration, monitoring, and management.",
+      "acceptedAnswers": [
+        "Python provides libraries like Netmiko, Telnetlib, and NAPALM, enabling automated configuration, monitoring, and management of network devices."
+      ],
       "explanationAr": "Python بتوفر مكتبات قوية زي Netmiko و Telnetlib و NAPALM بتخلي إعداد ومراقبة وإدارة أجهزة الشبكة تتم تلقائياً.",
+      "explanationEn": "Python powers modern network automation through specialized libraries like Netmiko, Telnetlib, Paramiko, NAPALM, and PySNMP (p. 7).",
       "pageRef": 7,
       "sourceFlag": "Question Bank"
     },
@@ -1960,8 +2030,12 @@
       "type": "short",
       "promptEn": "Describe a scenario where Telnetlib would be preferred over Netmiko.",
       "promptArHint": "اوصف سيناريو نفضل فيه استخدام Telnetlib بدل Netmiko.",
-      "correctAnswer": "Telnetlib is ideal for automating older devices that only support Telnet for remote management.",
+      "correctAnswer": "Automating older devices that only support Telnet for remote management.",
+      "acceptedAnswers": [
+        "Telnetlib is ideal for automating older devices that only support Telnet for remote management."
+      ],
       "explanationAr": "نستخدم Telnetlib لما نتعامل مع أجهزة قديمة بتدعم بروتوكول Telnet بس ومفيهاش SSH.",
+      "explanationEn": "Because Netmiko targets SSH, Telnetlib is preferred when managing legacy network devices limited to Telnet (p. 7).",
       "pageRef": 7,
       "sourceFlag": "Question Bank"
     },
@@ -1973,8 +2047,12 @@
       "type": "short",
       "promptEn": "How does a centralized dashboard like Cisco DNA Center improve network troubleshooting?",
       "promptArHint": "إزاي لوحة تحكم مركزية زي Cisco DNA Center بتحسن حل أعطال الشبكة؟",
-      "correctAnswer": "It provides real-time insights into network health and device statuses, allowing administrators to identify and resolve issues more efficiently.",
+      "correctAnswer": "It provides real-time network health and device status insights to spot and fix issues faster.",
+      "acceptedAnswers": [
+        "It provides real-time insights into network health and device statuses, allowing administrators to identify and resolve issues more efficiently."
+      ],
       "explanationAr": "بتدي رؤية لحظية لصحة الشبكة وحالة الأجهزة في مكان واحد، فبتخلي المديرين يكتشفوا ويحلوا الأعطال بسرعة وكفاءة أكبر.",
+      "explanationEn": "A centralized dashboard consolidates live health metrics and device status in one view so admins can diagnose and resolve faults quickly (p. 7).",
       "pageRef": 7,
       "sourceFlag": "Question Bank"
     },
@@ -1986,8 +2064,12 @@
       "type": "short",
       "promptEn": "Compare the use cases of NAPALM and Netmiko.",
       "promptArHint": "قارن بين حالات استخدام NAPALM و Netmiko.",
-      "correctAnswer": "NAPALM is better for standardized, large-scale configuration management, while Netmiko is faster for simple SSH-based commands and smaller tasks.",
+      "correctAnswer": "NAPALM: standardized, large-scale configuration management; Netmiko: faster for simple SSH commands and smaller tasks.",
+      "acceptedAnswers": [
+        "NAPALM is better for standardized, large-scale configuration management, while Netmiko is faster for simple SSH-based commands and smaller tasks."
+      ],
       "explanationAr": "NAPALM أنسب للإدارة القياسية واسعة النطاق بـ API موحّد، بينما Netmiko أسرع وأفضل لأوامر الـ SSH البسيطة والمهام الصغيرة.",
+      "explanationEn": "NAPALM provides a consistent multi-vendor API for large-scale standardized setups, while Netmiko excels in speed for quick SSH CLI tasks (p. 7).",
       "pageRef": 7,
       "sourceFlag": "Question Bank"
     },
@@ -2007,6 +2089,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الهدف الأساسي من أتمتة الشبكات هو تقليل الأخطاء وتوفير الوقت وإدارة الشبكات بكفاءة عالية.",
+      "explanationEn": "Network automation aims to eliminate error-prone manual configuration, save time, and manage growing networks efficiently (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -2026,6 +2109,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "المستويات المنطقية التلاتة هما: Data plane و Control plane و Management plane.",
+      "explanationEn": "Network device operations are organized into three logical planes: the Data plane, Control plane, and Management plane (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -2045,6 +2129,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "بروتوكول STP (Spanning Tree Protocol) بيشتغل في الـ Control plane لمنع الـ Layer 2 loops.",
+      "explanationEn": "Spanning Tree Protocol (STP) runs in the control plane to prevent Layer 2 switching loops (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -2064,6 +2149,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "OpenFlow و OpFlex و SNMP و NETCONF كلها SBI، أما REST APIs فبتُستخدم في الـ Northbound Interface (NBI).",
+      "explanationEn": "OpenFlow, OpFlex, SNMP, and NETCONF are Southbound Interface protocols, whereas REST APIs belong to the Northbound Interface (NBI) (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -2077,6 +2163,7 @@
       "promptArHint": "هل الـ Data plane مسؤول عن اتخاذ قرارات التوجيه والتحويل؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، اتخاذ القرارات وبناء الجداول مهمة الـ Control plane، أما الـ Data plane فبينفذ التمرير الفعلي.",
+      "explanationEn": "False: The control plane makes routing and switching decisions and builds tables, whereas the data plane executes packet forwarding (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -2090,6 +2177,7 @@
       "promptArHint": "هل الـ Southbound Interface (SBI) بتسمح للتطبيقات بالتواصل مع الـ Controller؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، اللي بيسمح للتطبيقات والمديرين بالتواصل مع الـ Controller هو الـ Northbound Interface (NBI) مش SBI.",
+      "explanationEn": "False: Applications and administrators communicate with the controller via the Northbound Interface (NBI); the SBI links the controller to devices (p. 16).",
       "pageRef": 16,
       "sourceFlag": "Student Guide"
     },
@@ -2107,6 +2195,7 @@
         "control"
       ],
       "explanationAr": "الـ Control plane هو المسؤول عن OSPF و STP وبناء جداول التوجيه والتحويل.",
+      "explanationEn": "The Control plane builds routing and switching tables using protocols such as OSPF and runs STP to prevent Layer 2 loops (p. 16).",
       "pageRef": 16,
       "sourceFlag": "Student Guide"
     },
@@ -2124,6 +2213,7 @@
         "REST API"
       ],
       "explanationAr": "في الـ NBI، المديرون بيكتبوا سكربتات تستخدم REST APIs لأتمتة مهام المراقبة وتعديل المسارات.",
+      "explanationEn": "Via the NBI, administrators script REST APIs to automate monitoring tasks like detecting overloaded devices and adjusting traffic paths (p. 16).",
       "pageRef": 16,
       "sourceFlag": "Student Guide"
     },
@@ -2141,6 +2231,7 @@
         "Data"
       ],
       "explanationAr": "الـ Data plane بيستخدم جداول التوجيه والـ MAC و NAT و ACLs لتوجيه البيانات بكفاءة وأمان.",
+      "explanationEn": "The data plane uses forwarding structures like MAC address tables, routing tables, NAT, and ACLs to move user traffic efficiently and securely (p. 16).",
       "pageRef": 16,
       "sourceFlag": "Student Guide"
     },
@@ -2152,8 +2243,12 @@
       "type": "short",
       "promptEn": "How does the management plane support the control and data planes?",
       "promptArHint": "إزاي الـ Management plane بيدعم الـ Control plane والـ Data plane؟",
-      "correctAnswer": "It sets up and monitors devices using tools like SSH and SNMP, helping keep the network running smoothly.",
+      "correctAnswer": "It configures and monitors devices using SSH and SNMP to keep the network running smoothly.",
+      "acceptedAnswers": [
+        "It sets up and monitors devices using tools like SSH and SNMP, helping keep the network running smoothly."
+      ],
       "explanationAr": "الـ Management plane بيضبط ويراقب الأجهزة بأدوات زي SSH و SNMP و Syslog و NTP عشان الشبكة تفضل شغالة بسلاسة.",
+      "explanationEn": "Although it does not forward user data, the management plane supports the control and data planes via configuration, monitoring, and logging tools (p. 16).",
       "pageRef": 16,
       "sourceFlag": "Student Guide"
     },
@@ -2165,8 +2260,12 @@
       "type": "short",
       "promptEn": "How does SDN solve problems in traditional networks?",
       "promptArHint": "إزاي SDN بتحل مشاكل الشبكات التقليدية؟",
-      "correctAnswer": "SDN centralizes control, making networks easier to automate, manage, and adapt quickly to new needs.",
+      "correctAnswer": "It centralizes control, making networks easier to automate, manage, and adapt quickly.",
+      "acceptedAnswers": [
+        "SDN centralizes control, making networks easier to automate, manage, and adapt quickly to new needs."
+      ],
       "explanationAr": "SDN بتجمع التحكم في مكان مركزي واحد، وده بيسهل أتمتة الشبكة وإدارتها وتعديلها بسرعة لتلبية الاحتياجات الجديدة.",
+      "explanationEn": "SDN overcomes rigid per-device manual setup by moving control logic into a central controller that enables rapid, programmable changes (p. 16).",
       "pageRef": 16,
       "sourceFlag": "Student Guide"
     },
@@ -2186,6 +2285,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "لوحة تحكم Cisco DNA Center بتُستخدم لأتمتة المهام ومراقبة الشبكة وتأمينها من التهديدات.",
+      "explanationEn": "Cisco DNA Center's dashboard centrally automates network tasks, monitors performance, and secures the network against threats (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -2205,6 +2305,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "اللي بيميز Cisco Meraki إنها بتستخدم الإدارة السحابية بالكامل (cloud-based management) عبر الإنترنت.",
+      "explanationEn": "Cisco Meraki stands out because all its devices and locations are managed completely through the cloud over the Internet (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -2224,6 +2325,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من أهم مميزات Cisco SD-WAN إنها بتدي أولوية للتطبيقات المهمة زي VoIP و video conferencing.",
+      "explanationEn": "A core feature of Cisco SD-WAN is prioritizing business-critical applications like VoIP and video conferencing while optimizing WAN bandwidth (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -2243,6 +2345,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "Meraki Dashboard API مبنية بنفس هيكل الـ Meraki Dashboard GUI، فالتنقل بين الاتنين سهل جداً.",
+      "explanationEn": "The Cisco Meraki Dashboard API mirrors the exact structure of the Meraki Dashboard GUI, making it easy to move between both (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -2256,6 +2359,7 @@
       "promptArHint": "هل Cisco DNA Center بتشتغل على أجهزة هاردوير (appliances) بتوفرها Cisco؟",
       "correctAnswer": "True",
       "explanationAr": "صح، Cisco DNA Center برنامج بيشتغل على جهاز مخصص من Cisco اسمه appliance.",
+      "explanationEn": "True: Cisco DNA Center is a software platform installed and run locally on dedicated physical hardware appliances provided by Cisco (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -2269,6 +2373,7 @@
       "promptArHint": "هل Cisco SD-WAN بتعتمد فقط على اتصالات MPLS الغالية للفروع؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، Cisco SD-WAN بتوفر التكلفة باستخدام broadband و LTE واتصالات تانية أرخص بدل الاعتماد بس على MPLS.",
+      "explanationEn": "False: Cisco SD-WAN lowers costs by using affordable broadband and LTE connections rather than relying solely on expensive MPLS circuits (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -2282,6 +2387,7 @@
       "promptArHint": "هل Meraki Dashboard API بتعكس نفس هيكل الـ GUI لتسهيل التبديل بينهم؟",
       "correctAnswer": "True",
       "explanationAr": "صح، هيكل الـ API مطابق لهيكل الـ GUI عشان يسهل التبديل بين الشغل اليدوي والأتمتة.",
+      "explanationEn": "True: Because the Meraki Dashboard API mirrors the GUI layout, engineers can easily transition between manual GUI actions and automated scripts (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -2295,6 +2401,7 @@
       "promptArHint": "هل Cisco DNA Center بتُدار بالكامل عبر السحابة زي Cisco Meraki؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، Cisco DNA Center بتُدار محلياً على جهاز Appliance، بينما Cisco Meraki هي اللي بتُدار بالكامل عبر السحابة.",
+      "explanationEn": "False: Cisco DNA Center runs locally on an on-premises physical appliance, whereas Cisco Meraki is managed entirely through the cloud (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2308,6 +2415,7 @@
       "promptArHint": "هل Cisco Meraki بتشمل أدوات مراقبة الفيديو (video surveillance) ضمن حلولها؟",
       "correctAnswer": "True",
       "explanationAr": "صح، منتجات Cisco Meraki بتشمل wireless و switching و security و video surveillance.",
+      "explanationEn": "True: Cisco Meraki's cloud-managed portfolio covers wireless, switching, security, and video surveillance tools (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2325,6 +2433,7 @@
         "Cisco DNA Center"
       ],
       "explanationAr": "المنصة المقصودة هي Cisco DNA Center.",
+      "explanationEn": "Cisco DNA Center provides centralized automation, monitoring, and threat protection that save time and reduce operational costs (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2342,6 +2451,7 @@
         "Cisco Meraki"
       ],
       "explanationAr": "المنصة السحابية اللي بتشمل wireless و switching و security و video surveillance هي Cisco Meraki.",
+      "explanationEn": "Cisco Meraki delivers cloud-managed wireless, switching, security, and video surveillance tools controlled over the Internet (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2359,6 +2469,7 @@
         "Cisco SD-WAN"
       ],
       "explanationAr": "الحل المخصص لتحسين أداء الـ WAN وإعطاء أولوية لـ VoIP ومؤتمرات الفيديو هو Cisco SD-WAN.",
+      "explanationEn": "Cisco SD-WAN enhances WAN performance by optimizing bandwidth and prioritizing critical apps like VoIP and video conferencing (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2370,8 +2481,12 @@
       "type": "short",
       "promptEn": "What is the main benefit of the Cisco Meraki Dashboard API?",
       "promptArHint": "إيه الفائدة الرئيسية لـ Cisco Meraki Dashboard API؟",
-      "correctAnswer": "It works like the Meraki interface, so switching between manual and automated tasks is easy.",
+      "correctAnswer": "It mirrors the Meraki GUI, making switching between manual and automated tasks easy.",
+      "acceptedAnswers": [
+        "It works like the Meraki interface, so switching between manual and automated tasks is easy."
+      ],
       "explanationAr": "لأن هيكل الـ API مطابق تماماً لهيكل واجهة Meraki Dashboard، فالتنقل بين الشغل اليدوي والأتمتة بيكون سهل جداً.",
+      "explanationEn": "Because the Meraki Dashboard API matches the GUI's hierarchy, engineers familiar with one can seamlessly work with the other (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2383,8 +2498,12 @@
       "type": "short",
       "promptEn": "What’s the key difference between Cisco DNA Center and Cisco Meraki?",
       "promptArHint": "إيه الفرق الأساسي بين Cisco DNA Center و Cisco Meraki؟",
-      "correctAnswer": "Cisco DNA Center is managed locally with a device (appliance). Cisco Meraki is cloud-based, managed through the internet.",
+      "correctAnswer": "Cisco DNA Center runs locally on a physical appliance; Cisco Meraki is cloud-based over the Internet.",
+      "acceptedAnswers": [
+        "Cisco DNA Center is managed locally with a device (appliance). Cisco Meraki is cloud-based, managed through the internet."
+      ],
       "explanationAr": "Cisco DNA Center بتُدار محلياً على جهاز Appliance، أما Cisco Meraki فبتُدار بالكامل سحابياً عبر الإنترنت.",
+      "explanationEn": "DNA Center is deployed on-premises on a dedicated Cisco hardware appliance, while Meraki is managed 100% through the cloud (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2396,8 +2515,12 @@
       "type": "short",
       "promptEn": "How does Cisco DNA Center save costs?",
       "promptArHint": "إزاي Cisco DNA Center بتوفر التكاليف؟",
-      "correctAnswer": "It automates tasks like updates and monitoring, saving time and lowering work costs.",
+      "correctAnswer": "Automating updates and monitoring saves time and lowers manual work costs.",
+      "acceptedAnswers": [
+        "It automates tasks like updates and monitoring, saving time and lowering work costs."
+      ],
       "explanationAr": "عن طريق أتمتة المهام زي التحديثات والمراقبة، وده بيوفر الوقت ويقلل تكاليف العمل اليدوي.",
+      "explanationEn": "By automating repetitive configuration updates and monitoring tasks, Cisco DNA Center reduces manual IT effort and operational expenses (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2409,8 +2532,12 @@
       "type": "short",
       "promptEn": "Why is cloud-based management important in Cisco Meraki?",
       "promptArHint": "ليه الإدارة السحابية مهمة في Cisco Meraki؟",
-      "correctAnswer": "It lets administrators control networks remotely, making work easier and scalable.",
+      "correctAnswer": "It enables remote network control, making management easier and scalable.",
+      "acceptedAnswers": [
+        "It lets administrators control networks remotely, making work easier and scalable."
+      ],
       "explanationAr": "بتسمح للمديرين بالتحكم في المواقع والشبكات عن بُعد من مكان واحد، فبتسهل الشغل والتوسع.",
+      "explanationEn": "Cloud management lets Meraki administrators configure and monitor multiple remote sites from one online dashboard without on-site presence (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2422,8 +2549,12 @@
       "type": "short",
       "promptEn": "How does Cisco SD-WAN improve app performance?",
       "promptArHint": "إزاي Cisco SD-WAN بتحسّن أداء التطبيقات؟",
-      "correctAnswer": "It prioritizes important apps like video calls and routes traffic efficiently for faster speeds.",
+      "correctAnswer": "It prioritizes critical apps (e.g., VoIP, video calls) and routes traffic efficiently.",
+      "acceptedAnswers": [
+        "It prioritizes important apps like video calls and routes traffic efficiently for faster speeds."
+      ],
       "explanationAr": "بتدي أولوية للتطبيقات المهمة زي مكالمات الصوت والفيديو (VoIP و video conferencing) وتوجه الترافيك بكفاءة.",
+      "explanationEn": "Cisco SD-WAN ensures smooth performance by giving priority to sensitive apps like VoIP and video conferencing and optimizing WAN paths (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2435,8 +2566,12 @@
       "type": "short",
       "promptEn": "How do REST APIs help automate Cisco networks?",
       "promptArHint": "إزاي REST APIs بتساعد في أتمتة شبكات Cisco؟",
-      "correctAnswer": "They allow tasks like updates and monitoring to be done with simple code, saving time and effort.",
+      "correctAnswer": "They automate updates and monitoring via simple code, saving time and effort.",
+      "acceptedAnswers": [
+        "They allow tasks like updates and monitoring to be done with simple code, saving time and effort."
+      ],
       "explanationAr": "بتخلي مهام زي التحديثات والمراقبة وإرسال الأوامر تتعمل بكود بسيط وسكربتات، فبتوفر الوقت والمجهود.",
+      "explanationEn": "REST APIs let administrators script routine updates, data collection, and monitoring across Cisco platforms without repetitive manual clicks (p. 26).",
       "pageRef": 26,
       "sourceFlag": "Student Guide"
     },
@@ -2456,6 +2591,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "مع نمو الشبكة، الإعدادات بتاخد وقت طويل جداً لأن كل جهاز لازم يتضبط يدوياً واحد بواحد.",
+      "explanationEn": "As traditional networks expand, configuring each router and switch manually one by one becomes slow and time-consuming (p. 36).",
       "pageRef": 36,
       "sourceFlag": "Student Guide"
     },
@@ -2475,6 +2611,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الـ Network Controller بيأتمت الإعداد والمراقبة وحل الأعطال لكل الأجهزة من مكان مركزي واحد.",
+      "explanationEn": "A Network Controller centralizes and automates configuration, monitoring, and troubleshooting across all network devices from one place (p. 36).",
       "pageRef": 36,
       "sourceFlag": "Student Guide"
     },
@@ -2494,6 +2631,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "بنضيف بيانات دخول الأجهزة من قسم Provisioning ثم نختار تبويب Credentials.",
+      "explanationEn": "Device login credentials are entered in the Provisioning section under the Credentials tab before running device discovery (p. 36).",
       "pageRef": 36,
       "sourceFlag": "Student Guide"
     },
@@ -2507,6 +2645,7 @@
       "promptArHint": "هل الـ Network Controller بيسمح بدفع الإعدادات لكل أجهزة الشبكة في نفس الوقت؟",
       "correctAnswer": "True",
       "explanationAr": "صح، من خلال تبويب Policy -> Network Settings تقدر تضغط PUSH CONFIG وتبعت الإعدادات لكل الأجهزة دفعة واحدة.",
+      "explanationEn": "True: Under Policy -> Network Settings, clicking PUSH CONFIG deploys standardized settings to all managed devices at once (p. 36).",
       "pageRef": 36,
       "sourceFlag": "Student Guide"
     },
@@ -2520,6 +2659,7 @@
       "promptArHint": "هل لازم بيانات الدخول اللي بتضيفها في الـ Controller تطابق الموجودة على الأجهزة عشان الـ Discovery يشتغل؟",
       "correctAnswer": "True",
       "explanationAr": "صح، لازم الـ username والـ password والـ enable password في Provisioning -> Credentials تطابق المتضبطة على الأجهزة عشان ينجح الاكتشاف.",
+      "explanationEn": "True: The username, password, and enable password saved under Provisioning -> Credentials must match the devices' configured logins for discovery to succeed (p. 36).",
       "pageRef": 36,
       "sourceFlag": "Student Guide"
     },
@@ -2531,8 +2671,12 @@
       "type": "short",
       "promptEn": "What are the benefits of using the same usernames, passwords, and settings across network devices?",
       "promptArHint": "إيه فوائد توحيد أسماء المستخدمين وكلمات المرور والإعدادات عبر الأجهزة؟",
-      "correctAnswer": "It makes the network safer, easier to manage, and faster to fix problems (ensuring consistency, security, and easier troubleshooting).",
+      "correctAnswer": "Ensures consistency, improves security, simplifies management, and speeds troubleshooting.",
+      "acceptedAnswers": [
+        "It makes the network safer, easier to manage, and faster to fix problems (ensuring consistency, security, and easier troubleshooting)."
+      ],
       "explanationAr": "توحيد الإعدادات وبيانات الدخول بيضمن الاتساق ويخلي الشبكة أكثر أماناً وأسهل في الإدارة وأسرع في حل الأعطال.",
+      "explanationEn": "Standardizing credentials and settings across devices keeps configurations uniform, strengthens security, and accelerates administration and fault resolution (p. 36).",
       "pageRef": 36,
       "sourceFlag": "Student Guide"
     },
@@ -2544,8 +2688,12 @@
       "type": "short",
       "promptEn": "What tasks can a Network Controller automate?",
       "promptArHint": "إيه المهام اللي يقدر الـ Network Controller يأتمتها؟",
-      "correctAnswer": "Updating settings (configuration), checking performance (monitoring), and fixing problems (troubleshooting).",
+      "correctAnswer": "Configuration (settings updates), monitoring (performance), and troubleshooting (fixing problems).",
+      "acceptedAnswers": [
+        "Updating settings (configuration), checking performance (monitoring), and fixing problems (troubleshooting)."
+      ],
       "explanationAr": "المهام الأساسية التلاتة اللي بيأتمتها الـ Network Controller هي تحديث الإعدادات، ومراقبة الأداء، وحل المشاكل.",
+      "explanationEn": "A Network Controller automates three core repetitive network tasks: pushing configuration updates, monitoring performance, and troubleshooting issues (p. 36).",
       "pageRef": 36,
       "sourceFlag": "Student Guide"
     },
@@ -2557,8 +2705,12 @@
       "type": "short",
       "promptEn": "How does the Network Controller dashboard help?",
       "promptArHint": "إزاي لوحة تحكم الـ Network Controller بتساعدك؟",
-      "correctAnswer": "It shows the network’s health, device status, and problems in one place for quick fixes.",
+      "correctAnswer": "It displays network health, device status, and issues in one place for quick fixes.",
+      "acceptedAnswers": [
+        "It shows the network’s health, device status, and problems in one place for quick fixes."
+      ],
       "explanationAr": "بتعرض صحة الشبكة وحالة الأجهزة المُدارة ونسبة الـ ping والمشاكل في مكان واحد مركزي عشان تصلحها بسرعة.",
+      "explanationEn": "The dashboard consolidates real-time ping reachability, managed device statuses, and active problems in a single view for fast remediation (p. 36).",
       "pageRef": 36,
       "sourceFlag": "Student Guide"
     },
@@ -2570,8 +2722,12 @@
       "type": "short",
       "promptEn": "How does automating tasks improve performance?",
       "promptArHint": "إزاي أتمتة المهام بتحسن الأداء؟",
-      "correctAnswer": "It saves time, reduces errors, and makes updates and fixes faster and more efficient.",
+      "correctAnswer": "Saves time, reduces errors, and speeds up updates and fixes efficiently.",
+      "acceptedAnswers": [
+        "It saves time, reduces errors, and makes updates and fixes faster and more efficient."
+      ],
       "explanationAr": "بتوفر الوقت وتقلل الأخطاء البشرية وتخلي التحديثات والإصلاحات أسرع وأكفأ بكتير.",
+      "explanationEn": "Automation eliminates slow manual changes and typos, allowing network-wide updates and fixes to run faster and more reliably (p. 36).",
       "pageRef": 36,
       "sourceFlag": "Student Guide"
     },
@@ -2591,6 +2747,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 29–31، خيار `Real World` (بعد تفعيل External Access for Network Controller REST API على HTTP Port 58000) بيخليك تفتح لوحة الـ Network Controller من متصفح جهازك العادي.",
+      "explanationEn": "Enabling the Real World option (with External Access for the Network Controller REST API on HTTP Port 58000) opens the dashboard at localhost:58000 (pp. 29–31).",
       "pageRef": 29,
       "sourceFlag": "Student Guide"
     },
@@ -2610,6 +2767,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 34–35، عشان تدفع إعدادات موحدة (AAA, DNS, NetFlow, NTP, Syslog) لكل الأجهزة في وقت واحد بتروح لتبويب `Policy` وتختار `Network Settings`.",
+      "explanationEn": "Navigating to Policy -> Network Settings lets administrators configure and push standardized AAA, DNS, NetFlow, NTP, and Syslog settings to all devices at once (pp. 34–35).",
       "pageRef": 34,
       "sourceFlag": "Student Guide"
     },
@@ -2623,6 +2781,7 @@
       "promptArHint": "هل تبويب Assurance في الـ Network Controller بيعرض قائمة بكل الأجهزة (Hosts) المتصلة في التوبولوجي؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في ص 34، تبويب `Assurance` بيسمحلك تعرض قائمة بكل الـ hosts المتاحة في التوبولوجي ومعلومات اتصالها.",
+      "explanationEn": "True: The Assurance tab displays a list of all available hosts connected in the network topology along with their connection details (p. 34).",
       "pageRef": 34,
       "sourceFlag": "Student Guide"
     },
@@ -2640,6 +2799,7 @@
         "real world"
       ],
       "explanationAr": "في ص 29، خيار `Real World` بيسمح بفتح الـ Network Controller من المتصفح العادي على `localhost:58000`.",
+      "explanationEn": "Packet Tracer's Real World option exposes the Network Controller so administrators can access it in their normal browser via localhost:58000 (p. 29).",
       "pageRef": 29,
       "sourceFlag": "Student Guide"
     },
@@ -2657,6 +2817,7 @@
         "Add Discovery"
       ],
       "explanationAr": "في ص 32، بعد إضافة الـ Credentials بننتقل لتبويب `Discovery` ونختار `Add Discovery` وندخل بيانات R1 و R2 وباقي الأجهزة.",
+      "explanationEn": "After saving credentials in Provisioning, devices like R1 and R2 are onboarded under the Discovery tab via Add Discovery (p. 32).",
       "pageRef": 32,
       "sourceFlag": "Student Guide"
     },
@@ -2674,6 +2835,7 @@
         "network settings"
       ],
       "explanationAr": "في ص 34–35، من تبويب `Policy` بنختار `Network Settings` عشان نضبط وندفع الإعدادات لكل الأجهزة دفعة واحدة.",
+      "explanationEn": "Selecting Network Settings under the Policy tab lets you push standardized configurations simultaneously to all managed devices (pp. 34–35).",
       "pageRef": 34,
       "sourceFlag": "Student Guide"
     },
@@ -2709,6 +2871,7 @@
       ],
       "correctAnswer": "Dashboard -> centralized real-time health; Credentials -> store device logins; Discovery -> add/link devices; Assurance -> list hosts; Policy -> Network Settings -> push configs simultaneously",
       "explanationAr": "توصيل مباشر لأقسام الـ Network Controller الخمسة في الدرس الثالث (ص 31–35).",
+      "explanationEn": "Pairings: Dashboard shows live health/ping; Credentials stores device logins; Discovery links devices; Assurance lists hosts; Policy -> Network Settings pushes unified configs (pp. 31–35).",
       "pageRef": 32,
       "sourceFlag": "Student Guide"
     },
@@ -2728,6 +2891,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 41، مكتبة `getpass` ودالة `getpass.getpass()` بتطلب كلمة المرور بأمان من المستخدم من غير ما تظهر على الشاشة.",
+      "explanationEn": "The getpass.getpass() function securely prompts the user for a password without echoing characters on the screen (p. 41).",
       "pageRef": 41,
       "sourceFlag": "Student Guide"
     },
@@ -2747,6 +2911,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 45، `net_connect.enable()` بتدخل وضع Privileged EXEC (زي كتابة أمر `enable` على الـ CLI) باستخدام قيمة `secret` في قاموس الجهاز.",
+      "explanationEn": "Calling net_connect.enable() enters Cisco privileged EXEC mode using the 'secret' value defined in the Netmiko device dictionary (p. 45).",
       "pageRef": 45,
       "sourceFlag": "Student Guide"
     },
@@ -2760,6 +2925,7 @@
       "promptArHint": "في قاموس الجهاز (Dictionary) في Netmiko، هل حقل `secret` بيخزّن كلمة مرور `enable` لوضع Privileged EXEC؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في ص 45، القاموس `R1` بيحتوي على `device_type`, `host`, `username`, `password`, و `secret` (اللي هي الـ Enable password لوضع Privileged EXEC).",
+      "explanationEn": "True: In a Netmiko device dictionary (device_type, host, username, password, secret), 'secret' stores the enable password for privileged EXEC mode (p. 45).",
       "pageRef": 45,
       "sourceFlag": "Student Guide"
     },
@@ -2777,6 +2943,7 @@
         "paramiko"
       ],
       "explanationAr": "في ص 38 و 57، مكتبة Paramiko بتتعامل مع اتصال SSH الآمن، وغالباً بتُستخدم لنقل الملفات (File transfers) وتشغيل الأوامر.",
+      "explanationEn": "Paramiko is a Python library for secure SSH communication, commonly used for file transfers and executing remote commands (pp. 38, 57).",
       "pageRef": 38,
       "sourceFlag": "Student Guide"
     },
@@ -2794,6 +2961,7 @@
         "send_command()"
       ],
       "explanationAr": "في ص 45، `net_connect.send_command(\"show ip interface brief\")` بتنفذ الأمر وترجّع المخرجات عشان نطبعها بـ `print()`.",
+      "explanationEn": "In Netmiko, net_connect.send_command() runs a CLI command such as 'show ip interface brief' and returns its output for printing (p. 45).",
       "pageRef": 45,
       "sourceFlag": "Student Guide"
     },
@@ -2811,6 +2979,7 @@
         "pysnmp"
       ],
       "explanationAr": "في ص 38، مكتبة PySNMP بتساعد في مراقبة وجمع البيانات من أجهزة الشبكة باستخدام بروتوكول SNMP.",
+      "explanationEn": "PySNMP is the Python library designed to monitor network devices and collect data via the SNMP protocol (p. 38).",
       "pageRef": 38,
       "sourceFlag": "Student Guide"
     },
@@ -2830,6 +2999,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 48–49، لما تدي المستخدم `username we privilege 15` بيدخل مباشرة بـ Privileged EXEC، وساعتها تقدر تحط `#` قبل سطور `enable` عشان متتنفذش.",
+      "explanationEn": "Configuring 'username we privilege 15' on the Cisco device grants immediate privileged EXEC access on login, letting you comment out (#) the enable lines (pp. 48–49).",
       "pageRef": 48,
       "sourceFlag": "Student Guide"
     },
@@ -2849,6 +3019,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 51–52، أمر `terminal length 0` بيلغي تقسيم الصفحات (Page breaks / pagination) عشان يسحب كامل الـ running-config من غير توقف.",
+      "explanationEn": "Sending 'terminal length 0' disables page breaks (pagination) so the entire 'show running-config' output is retrieved without pausing (pp. 51–52).",
       "pageRef": 52,
       "sourceFlag": "Student Guide"
     },
@@ -2868,6 +3039,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في ص 53، مكتبة Netmiko بتدعم أكتر من 100 نظام تشغيل شبكات (Over 100 NOS) منها Cisco و Juniper و Arista و Huawei و HP.",
+      "explanationEn": "Netmiko supports over 100 network operating systems, including Cisco, Juniper, Arista, Huawei, and HP (p. 53).",
       "pageRef": 53,
       "sourceFlag": "Student Guide"
     },
@@ -2887,6 +3059,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في ص 53–54، Netmiko أسرع وتدعم أكتر من 100 نظام وممتازة لأوامر SSH CLI، بينما NAPALM أبطأ وتدعم مجموعة أصغر (Cisco, Juniper, Arista, NX-OS) لكنها توفر API موحّد للإدارة القياسية.",
+      "explanationEn": "Netmiko is faster and supports 100+ NOS for SSH CLI tasks, whereas NAPALM is slower with fewer vendors (Cisco, Juniper, Arista, NX-OS) but offers a consistent API (pp. 53–54).",
       "pageRef": 53,
       "sourceFlag": "Student Guide"
     },
@@ -2900,6 +3073,7 @@
       "promptArHint": "في سكربتات Python، هل وضع علامة `#` في بداية السطر بيحوّله لتعليق لا يتم تنفيذه؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في ص 49، علامة `#` بتخلّي السطر comment لا يُنفذ في الكود (زي ما عملنا مع سطري `enable` بعد تفعيل `privilege 15`).",
+      "explanationEn": "True: Starting a Python line with '#' turns it into a comment that Python skips during execution, such as disabling the enable commands (p. 49).",
       "pageRef": 49,
       "sourceFlag": "Student Guide"
     },
@@ -2913,6 +3087,7 @@
       "promptArHint": "هل مكتبة NAPALM بتدعم عدد أنظمة تشغيل شبكات أكتر من Netmiko؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في ص 53–54، Netmiko بتدعم أكتر من 100 نظام تشغيل، بينما NAPALM بتدعم مجموعة أصغر (Cisco, Juniper, Arista, NX-OS).",
+      "explanationEn": "False: Netmiko supports over 100 network operating systems, whereas NAPALM supports a smaller vendor subset (Cisco, Juniper, Arista, NX-OS) (pp. 53–54).",
       "pageRef": 54,
       "sourceFlag": "Student Guide"
     },
@@ -2930,6 +3105,7 @@
         "privilege level 15"
       ],
       "explanationAr": "في ص 48، الأمر `username we privilege 15` بيمنح صلاحية كاملة فور الدخول فبيخلي السكربت أبسط وأسرع بدون أوامر `enable`.",
+      "explanationEn": "Setting 'username we privilege 15' gives immediate full privileged EXEC access at login so the Python script can omit enable commands (p. 48).",
       "pageRef": 48,
       "sourceFlag": "Student Guide"
     },
@@ -2946,6 +3122,7 @@
         "terminal length 0"
       ],
       "explanationAr": "في ص 51–52، الأمر `terminal length 0` بيلغي الـ pagination عشان الـ `show running-config` يتسحب كامل مرة واحدة.",
+      "explanationEn": "The Cisco command 'terminal length 0' disables screen pagination so 'show running-config' returns completely in one capture (pp. 51–52).",
       "pageRef": 52,
       "sourceFlag": "Student Guide"
     },
@@ -2963,6 +3140,7 @@
         "show run"
       ],
       "explanationAr": "في ص 51–52، السكربت بيبعت `show running-config` ويحفظ الناتج في ملف باسم الجهاز زي `config_R1.txt`.",
+      "explanationEn": "The Netmiko backup script runs 'show running-config' on each device and saves the output to a file such as config_R1.txt (pp. 51–52).",
       "pageRef": 52,
       "sourceFlag": "Student Guide"
     },
@@ -2998,6 +3176,7 @@
       ],
       "correctAnswer": "username we privilege 15 -> skips enable password; # -> Python comment; terminal length 0 -> disables pagination; Netmiko -> faster SSH CLI across 100+ NOS; NAPALM -> consistent multi-vendor API",
       "explanationAr": "ملخص كامل لمفاهيم وأوامر الدرس الخامس (ص 48–54): `privilege 15` و `#` و `terminal length 0` و Netmiko و NAPALM.",
+      "explanationEn": "Pairings: privilege 15 skips enable; # comments Python lines; terminal length 0 disables pagination; Netmiko is faster SSH CLI (100+ NOS); NAPALM is a consistent multi-vendor API (pp. 48–54).",
       "pageRef": 52,
       "sourceFlag": "Student Guide"
     },
@@ -3009,8 +3188,12 @@
       "tpkCode": "TPK23",
       "promptEn": "Describe how the Netmiko backup script (conf.py) retrieves and saves configurations from multiple devices.",
       "promptArHint": "اشرح إزاي سكربت Netmiko (`conf.py`) بيسحب ويحفظ إعدادات عدة أجهزة تلقائياً.",
-      "correctAnswer": "It loops through a list of device dictionaries over SSH, enters privileged mode with enable(), disables pagination with 'terminal length 0', extracts each device's hostname from the prompt, pulls 'show running-config', saves it to a file named config_<hostname>.txt, handles errors with try-except, and disconnects.",
+      "correctAnswer": "1) Loop devices via SSH; 2) enable(); 3) 'terminal length 0' (no pagination); 4) read hostname from prompt; 5) run 'show running-config'; 6) save config_<hostname>.txt; 7) try-except and disconnect().",
+      "acceptedAnswers": [
+        "It loops through a list of device dictionaries over SSH, enters privileged mode with enable(), disables pagination with 'terminal length 0', extracts each device's hostname from the prompt, pulls 'show running-config', saves it to a file named config_<hostname>.txt, handles errors with try-except, and disconnects."
+      ],
       "explanationAr": "في ص 50–52، السكربت بيلف على قائمة `devices` بـ `for` loop عبر SSH، يعمل `enable()` و `terminal length 0`، ياخد اسم الجهاز من الـ prompt، يسحب `show running-config` ويحفظه في `config_<hostname>.txt` ثم يعمل `disconnect()`.",
+      "explanationEn": "Using a for loop over the devices list, conf.py connects via SSH, disables pagination, reads each hostname from the prompt, backs up running-config to config_<hostname>.txt, handles errors, and disconnects (pp. 50–52).",
       "pageRef": 52,
       "sourceFlag": "Student Guide"
     }

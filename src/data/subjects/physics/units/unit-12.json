@@ -739,6 +739,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "عند 0 K تكون جميع الروابط التساهمية سليمة ولا توجد إلكترونات حرة فيتصرف شبه الموصل النقي كعازل مثالي (Insulator) (ص 26 وبنك الأسئلة ص 3).",
+      "explanationEn": "At 0 K, all covalent bonds in a pure semiconductor remain completely intact with zero free charge carriers, so it behaves as a perfect insulator (p. 26).",
       "pageRef": 26
     },
     {
@@ -757,6 +758,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "السيليكون والجرمانيوم عناصر رباعية التكافؤ تحتوي على 4 إلكترونات في المدار الخارجي (ص 26 وبنك الأسئلة ص 3).",
+      "explanationEn": "Silicon and germanium are tetravalent semiconductor elements, meaning each atom has 4 valence electrons in its outermost shell (p. 26).",
       "pageRef": 26
     },
     {
@@ -775,6 +777,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الفراغ الموجب الذي يتركه الإلكترون المتحرر في الرابطة المكسورة يُسمى فجوة (Hole) (ص 27 وبنك الأسئلة ص 4).",
+      "explanationEn": "When thermal energy frees an electron from a covalent bond in a semiconductor crystal, the positively charged vacancy left behind is called a hole (p. 27).",
       "pageRef": 27
     },
     {
@@ -787,6 +790,7 @@
       "promptArHint": "هل أشباه الموصلات توصيليتها الكهربية تقع بين الموصلات والعوازل؟",
       "correctAnswer": "True",
       "explanationAr": "صح — ده التعريف الأساسي لأشباه الموصلات في الكتاب (ص 26 وبنك الأسئلة ص 2).",
+      "explanationEn": "True: semiconductors are defined as materials whose electrical conductivity lies intermediate between conductors and insulators (p. 26).",
       "pageRef": 26
     },
     {
@@ -804,6 +808,7 @@
         "Dynamic (thermal) equilibrium"
       ],
       "explanationAr": "ده تعريف الاتزان الحراري / الديناميكي (Thermal / Dynamic equilibrium) (ص 27 وبنك الأسئلة ص 5).",
+      "explanationEn": "Thermal (dynamic) equilibrium occurs when the rate of breaking covalent bonds per second equals the rate of mending bonds per second, keeping n = p constant (p. 27).",
       "pageRef": 27
     },
     {
@@ -822,6 +827,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "التطعيم (Doping) هو إضافة نسبة صغيرة من ذرات الشوائب (Impurity atoms) ثلاثية أو خماسية لزيادة التوصيلية (ص 28 وبنك الأسئلة ص 4).",
+      "explanationEn": "Doping intentionally introduces a small percentage of trivalent or pentavalent impurity atoms into a pure semiconductor to boost its electrical conductivity (p. 28).",
       "pageRef": 28
     },
     {
@@ -840,6 +846,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "شبه الموصل P-type (المطعّم بذرات ثلاثية مستقبلة) تكون فيه الفجوات هي حاملات الشحنة الأغلبية (p > n) (ص 28 وبنك الأسئلة ص 6).",
+      "explanationEn": "A P-type semiconductor (doped with trivalent acceptor atoms) has positive holes as its majority charge carriers (p > n) (p. 28).",
       "pageRef": 28
     },
     {
@@ -852,6 +859,7 @@
       "promptArHint": "هل إضافة شائبة خماسية التكافؤ (زي الفوسفور) للسيليكون النقي بتعمل P-type؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — الشائبة الخماسية (المانحة) بتعمل **N-type**، أما P-type فبيتعمل بشائبة ثلاثية التكافؤ (مستقبلة مثل البورون) (ص 28 وبنك الأسئلة ص 2 و 4).",
+      "explanationEn": "False: adding a pentavalent donor impurity (such as Phosphorus) supplies extra free electrons to create an N-type semiconductor, not P-type (p. 28).",
       "pageRef": 28
     },
     {
@@ -864,6 +872,7 @@
       "promptArHint": "هل إضافة شائبة ثلاثية التكافؤ بتعمل N-type؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — الشائبة الثلاثية (المستقبلة) بتعمل **P-type** لأنها تخلق فجوات (ص 28 وبنك الأسئلة ص 2).",
+      "explanationEn": "False: adding a trivalent acceptor impurity (such as Boron or Aluminum) creates extra positive holes, forming a P-type semiconductor, not N-type (p. 28).",
       "pageRef": 28
     },
     {
@@ -874,8 +883,12 @@
       "type": "short",
       "promptEn": "Give a reason: Adding small amounts of donor or acceptor impurity atoms increases the electrical conductivity of a pure semiconductor.",
       "promptArHint": "علّل: إضافة ذرات شوائب مانحة أو مستقبلة تزيد التوصيلية الكهربية لشبه الموصل النقي.",
-      "correctAnswer": "Because doping increases the concentration of free charge carriers (free electrons from donors or holes from acceptors), which increases conductivity.",
+      "correctAnswer": "Doping increases the concentration of free charge carriers (free electrons from donors or holes from acceptors).",
+      "acceptedAnswers": [
+        "Because doping increases the concentration of free charge carriers (free electrons from donors or holes from acceptors), which increases conductivity."
+      ],
       "explanationAr": "لأن التطعيم بيزوّد عدد حاملات الشحنة الحرة (إلكترونات حرة أو فجوات)، وبحركتها تزداد التوصيلية الكهربية (ص 28 وبنك الأسئلة ص 5).",
+      "explanationEn": "Introducing donor or acceptor impurities increases the concentration of free charge carriers (electrons or holes), directly raising electrical conductivity (p. 28).",
       "pageRef": 28
     },
     {
@@ -894,6 +907,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الوصلة الثنائية هي التقاء بلورة من النوع P وبلورة من النوع N (ص 29 وبنك الأسئلة ص 6).",
+      "explanationEn": "A P-N junction diode is formed by joining a P-type semiconductor region and an N-type semiconductor region in a single crystal (p. 29).",
       "pageRef": 29
     },
     {
@@ -912,6 +926,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "المنطقة القاحلة هي المنطقة الوسطى الخالية من حاملات الشحنة الحرة (تحتوي فقط على أيونات ثابتة) (ص 29 وبنك الأسئلة ص 6).",
+      "explanationEn": "The depletion region is the boundary zone of a P-N junction depleted of free electrons and holes, containing only immobile fixed ions (p. 29).",
       "pageRef": 29
     },
     {
@@ -930,6 +945,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في التوصيل الأمامي يعاكس مجال البطارية المجال الداخلي فيقل (يضيق) سمك المنطقة القاحلة (ص 30 وبنك الأسئلة ص 7).",
+      "explanationEn": "Under forward bias, the external battery field opposes the junction's internal field, causing the depletion region to narrow (decrease in width) (p. 30).",
       "pageRef": 30
     },
     {
@@ -948,6 +964,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "الدايود له مقاومة صغيرة في التوصيل الأمامي (يمر تيار كبير) ومقاومة كبيرة جداً في التوصيل العكسي (ص 30–31 وبنك الأسئلة ص 7).",
+      "explanationEn": "A P-N junction diode offers low resistance in forward bias (allowing large current) and very high resistance in reverse bias (blocking current) (pp. 30–31).",
       "pageRef": 30
     },
     {
@@ -966,6 +983,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الدايود يسمح بمرور التيار في اتجاه واحد فقط فيُستخدم في تقويم التيار المتردد إلى مستمر (ص 30–31 وبنك الأسئلة ص 7).",
+      "explanationEn": "Because a P-N diode conducts easily in only one direction, rectification circuits use it to convert alternating current (AC) into unidirectional direct current (DC) (pp. 30–31).",
       "pageRef": 31
     },
     {
@@ -978,6 +996,7 @@
       "promptArHint": "هل في التوصيل العكسي للدايود بتضيق المنطقة القاحلة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في التوصيل العكسي بيكون مجال البطارية في نفس اتجاه المجال الداخلي فـ **تتسع** المنطقة القاحلة (ص 30 وبنك الأسئلة ص 8).",
+      "explanationEn": "False: in reverse bias, the external battery field reinforces the internal barrier field, making the depletion region wider rather than narrower (p. 30).",
       "pageRef": 30
     },
     {
@@ -995,6 +1014,7 @@
         "Forward Connection (forward bias)"
       ],
       "explanationAr": "ده تعريف التوصيل الأمامي (Forward bias / Forward connection) (ص 30 وبنك الأسئلة ص 12).",
+      "explanationEn": "Forward bias (forward connection) connects the P-type side of a diode to the positive battery terminal and the N-type side to the negative terminal (p. 30).",
       "pageRef": 30
     },
     {
@@ -1013,6 +1033,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "ترانزستور NPN يتكون من طبقة P في المنتصف محصورة بين طبقتين من N (ص 32 وبنك الأسئلة ص 7).",
+      "explanationEn": "An NPN bipolar transistor consists of a thin P-type base layer sandwiched between two N-type layers (emitter and collector) (p. 32).",
       "pageRef": 32
     },
     {
@@ -1031,6 +1052,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "القاعدة مطعّمة بضعف ورقيقة جداً وتعمل كمتحكّم (Controller / filter) في تدفق التيار بين الباعث والمجمّع (ص 33–34 وبنك الأسئلة ص 7).",
+      "explanationEn": "The thin, lightly doped base region acts as a controller regulating the current flowing from the emitter to the collector (pp. 33–34).",
       "pageRef": 33
     },
     {
@@ -1049,6 +1071,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "معامل التكبير β هو النسبة بين تيار المجمّع وتيار القاعدة: β = IC / IB (أما IC / IE فهي αe) (ص 34 وبنك الأسئلة ص 7).",
+      "explanationEn": "Transistor current gain is defined as β = I_C / I_B (collector current divided by base current), whereas αe = I_C / I_E is the transport factor (p. 34).",
       "pageRef": 34
     },
     {
@@ -1061,6 +1084,7 @@
       "promptArHint": "هل الباعث (Emitter) في الترانزستور مطعّم بنسبة أعلى من المجمّع (Collector)؟",
       "correctAnswer": "True",
       "explanationAr": "صح — الباعث مطعّم بشدة (Heavily doped) والمجمّع بدرجة متوسطة (Moderately) والقاعدة بدرجة ضعيفة (Lightly) (ص 33 وبنك الأسئلة ص 8).",
+      "explanationEn": "True: in a BJT, the emitter is heavily doped to inject abundant carriers, the collector is moderately doped, and the base is lightly doped (p. 33).",
       "pageRef": 33
     },
     {
@@ -1073,6 +1097,7 @@
       "promptArHint": "هل القاعدة في الترانزستور مطعّمة بنسبة أعلى من الباعث؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — الباعث هو الأكثر تطعيماً والقاعدة هي الأقل تطعيماً (ص 33 وبنك الأسئلة ص 8).",
+      "explanationEn": "False: the emitter has the highest impurity concentration (heavily doped), whereas the base has the lowest concentration (lightly doped) (p. 33).",
       "pageRef": 33
     },
     {
@@ -1085,6 +1110,7 @@
       "promptArHint": "لو 1% من إلكترونات الباعث تُفقد في القاعدة و 99% تصل للمجمّع، احسب معامل التكبير β = IC / IB.",
       "correctAnswer": "99",
       "explanationAr": "IB = 0.01 IE و IC = 0.99 IE، إذن β = IC / IB = 0.99 / 0.01 = 99 (بنك الأسئلة ص 10).",
+      "explanationEn": "If 1% of emitter carriers recombine in the base, then I_B = 0.01 I_E and I_C = 0.99 I_E, giving current gain β = I_C / I_B = 0.99 / 0.01 = 99 (p. 34).",
       "pageRef": 34
     },
     {
@@ -1097,6 +1123,7 @@
       "promptArHint": "تيار المجمّع 10 mA وتيار القاعدة 100 μA (= 0.1 mA)، احسب β و αe.",
       "correctAnswer": "β = 100, αe = 0.99",
       "explanationAr": "IB = 100 μA = 0.1 mA و IC = 10 mA ⇒ IE = 10.1 mA. إذن β = 10 / 0.1 = 100، و αe = 10 / 10.1 ≈ 0.99 (الملخص ص 32).",
+      "explanationEn": "Converting I_B = 100 μA = 0.1 mA with I_C = 10 mA gives I_E = 10.1 mA; therefore β = I_C / I_B = 10 / 0.1 = 100 and αe = I_C / I_E = 10 / 10.1 ≈ 0.99 (p. 34).",
       "pageRef": 34
     },
     {
@@ -1107,8 +1134,12 @@
       "type": "short",
       "promptEn": "Give a reason: The base region of a bipolar junction transistor must be very thin (narrow).",
       "promptArHint": "علّل: يجب أن يكون سمك القاعدة في الترانزستور صغيراً جداً.",
-      "correctAnswer": "To minimize the chance of recombination of charge carriers inside the base, so that most carriers emitted by the emitter reach the collector.",
+      "correctAnswer": "To minimize carrier recombination in the base so most emitter carriers reach the collector.",
+      "acceptedAnswers": [
+        "To minimize the chance of recombination of charge carriers inside the base, so that most carriers emitted by the emitter reach the collector."
+      ],
       "explanationAr": "لتقليل فرصة التئام الإلكترونات مع الفجوات داخل القاعدة فيصل معظم التيار المبعوث من الباعث إلى المجمّع (ص 33 وبنك الأسئلة ص 12).",
+      "explanationEn": "Making the base very thin reduces carrier recombination inside it, ensuring that almost all carriers injected from the emitter pass through to the collector (p. 33).",
       "pageRef": 33
     },
     {
@@ -1127,6 +1158,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "بوابة العاكس (NOT gate) لها مدخل واحد ومخرج واحد يعكس حالة المدخل (ص 36 وبنك الأسئلة ص 7).",
+      "explanationEn": "The NOT gate (inverter) has a single input and outputs its logical inverse (1 becomes 0, and 0 becomes 1) (p. 36).",
       "pageRef": 36
     },
     {
@@ -1145,6 +1177,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "بوابة AND تعطي مخرجاً عالياً (1) فقط عندما تكون جميع مداخلها عالية (1) (ص 36 وبنك الأسئلة ص 7).",
+      "explanationEn": "An AND gate produces a HIGH (1) output only when all of its inputs are HIGH (1), so inputs (1, 1) give output 1 (p. 36).",
       "pageRef": 36
     },
     {
@@ -1163,6 +1196,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بوابة OR تعطي 0 فقط عندما تكون جميع مداخلها 0 (ص 36 وبنك الأسئلة ص 8).",
+      "explanationEn": "An OR gate produces a LOW (0) output only when all of its inputs are LOW (0), so inputs (0, 0) yield 0 (p. 36).",
       "pageRef": 36
     },
     {
@@ -1181,6 +1215,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "بوابة NOR (هي OR متبوعة بـ NOT) تعطي 1 فقط عندما تكون كل مداخلها 0 (ص 37).",
+      "explanationEn": "A NOR gate (OR followed by NOT) gives a HIGH (1) output only when every input is LOW (0) (p. 37).",
       "pageRef": 37
     },
     {
@@ -1199,6 +1234,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "بوابة NAND (هي AND متبوعة بـ NOT) تعطي 0 فقط عندما تكون كل مداخلها 1 (ص 37).",
+      "explanationEn": "A NAND gate (AND followed by NOT) gives a LOW (0) output only when every input is HIGH (1) (p. 37).",
       "pageRef": 37
     },
     {
@@ -1211,6 +1247,7 @@
       "promptArHint": "هل البوابات المنطقية بتعالج الإشارات الرقمية (0 و 1) مش التناظرية؟",
       "correctAnswer": "True",
       "explanationAr": "صح — البوابات المنطقية هي دوائر رقمية تعمل بالنظام الثنائي (0 و 1) (ص 35–36 وبنك الأسئلة ص 9).",
+      "explanationEn": "True: logic gates are digital circuits operating exclusively on binary digital signals (0 and 1), not continuous analog signals (pp. 35–36).",
       "pageRef": 36
     },
     {
@@ -1223,6 +1260,7 @@
       "promptArHint": "هل بوابة NAND بتعطي 1 لو أي مدخل من مداخلها 0؟",
       "correctAnswer": "True",
       "explanationAr": "صح — بوابة NAND تعطي 0 فقط عندما تكون كل المداخل 1، وتعطي 1 إذا كان أي مدخل 0 (ص 37 وبنك الأسئلة ص 9).",
+      "explanationEn": "True: a NAND gate outputs 0 only when all inputs are 1, so whenever at least one input is 0 (LOW), its output is 1 (HIGH) (p. 37).",
       "pageRef": 37
     },
     {
@@ -1235,6 +1273,7 @@
       "promptArHint": "هل البوابة المنطقية يمكن أن يكون لها أكثر من مخرج واحد؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — كل بوابة منطقية لها **مخرج واحد فقط (One output)** بينما يمكن أن يكون لها مدخل واحد أو أكثر (ص 36–37 وبنك الأسئلة ص 14).",
+      "explanationEn": "False: a logic gate may accept one or multiple inputs, but it always has exactly one output terminal (pp. 36–37).",
       "pageRef": 36
     },
     {
@@ -1251,6 +1290,7 @@
         "digital electronics"
       ],
       "explanationAr": "ده تعريف الإلكترونيات الرقمية (Digital electronics) (ص 35 وبنك الأسئلة ص 13).",
+      "explanationEn": "Digital electronics processes information encoded as discrete binary states (0 and 1) rather than continuous waveforms (p. 35).",
       "pageRef": 35
     },
     {
@@ -1261,8 +1301,12 @@
       "type": "short",
       "promptEn": "Give a reason: Digital electronics is preferred over analog electronics.",
       "promptArHint": "علّل: تُفضّل الإلكترونيات الرقمية على الإلكترونيات التناظرية.",
-      "correctAnswer": "Because digital electronics has a high ability to overcome electrical noise by coding information in binary form (0 or 1).",
+      "correctAnswer": "It overcomes electrical noise by encoding signals in binary form (0 or 1).",
+      "acceptedAnswers": [
+        "Because digital electronics has a high ability to overcome electrical noise by coding information in binary form (0 or 1)."
+      ],
       "explanationAr": "لقدرة الإلكترونيات الرقمية العالية على التغلب على الضوضاء الكهربية (Electrical noise) واعتمادها على التشفير الثنائي 0 و 1 (بنك الأسئلة ص 12).",
+      "explanationEn": "Digital electronics is preferred over analog systems because binary coding (0 and 1) provides strong immunity against electrical noise (p. 35).",
       "pageRef": 35
     },
     {
@@ -1297,6 +1341,7 @@
         }
       ],
       "explanationAr": "تلخيص قواعد البوابات المنطقية الخمس الموجودة في الكتاب ص 36–37.",
+      "explanationEn": "NOT inverts one input, OR outputs 1 if any input is 1, AND outputs 1 only if all inputs are 1, NAND outputs 0 only if all inputs are 1, and NOR outputs 1 only if all inputs are 0 (pp. 36–37).",
       "pageRef": 36
     },
     {
@@ -1315,6 +1360,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "السيليكون (Silicon) هو أكثر عناصر أشباه الموصلات شيوعاً واستخداماً في صناعة الإلكترونيات (بنك أسئلة الوحدة 12، ص 26).",
+      "explanationEn": "Silicon is the most widely used semiconductor material in modern electronic devices and integrated circuits (p. 26).",
       "pageRef": 26
     },
     {
@@ -1333,6 +1379,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تزداد التوصيلية الكهربية لشبه الموصل النقي بطريقتين: رفع درجة الحرارة (كسر الروابط التساهمية) أو التطعيم بشوائب مناسبة (Doping) (بنك أسئلة الوحدة 12، ص 27).",
+      "explanationEn": "A pure semiconductor's conductivity can be raised either by increasing its temperature (breaking covalent bonds) or by doping it with suitable impurities (p. 27).",
       "pageRef": 27
     },
     {
@@ -1345,6 +1392,7 @@
       "promptArHint": "هل السيليكون هو أكثر المواد شبه الموصلة استخداماً؟",
       "correctAnswer": "True",
       "explanationAr": "صح — السيليكون هو المادة شبه الموصلة الأساسية والأكثر انتشاراً في الإلكترونيات (بنك أسئلة الوحدة 12، ص 26).",
+      "explanationEn": "True: silicon is the primary and most commonly used semiconductor material throughout the electronics industry (p. 26).",
       "pageRef": 26
     },
     {
@@ -1357,6 +1405,7 @@
       "promptArHint": "هل أشباه الموصلات لها توصيلية كهربية مماثلة للموصلات الجيدة عند الصفر كلفن؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — توصيلية أشباه الموصلات تقع بين الموصلات والعوازل، وعند 0 K تعمل أشباه الموصلات النقية كعازل مثالي تماماً (بنك أسئلة الوحدة 12، ص 26).",
+      "explanationEn": "False: semiconductor conductivity lies between metals and insulators, and at 0 K a pure semiconductor acts as a perfect insulator, not a conductor (p. 26).",
       "pageRef": 26
     },
     {
@@ -1374,6 +1423,7 @@
         "crystal"
       ],
       "explanationAr": "ده تعريف البلورة (The crystal) (بنك أسئلة الوحدة 12، ص 26).",
+      "explanationEn": "A crystal is a solid structure characterized by a regular, repeating geometric arrangement of atoms (p. 26).",
       "pageRef": 26
     },
     {
@@ -1392,6 +1442,7 @@
         "Positive hole"
       ],
       "explanationAr": "ده تعريف الفجوة (Hole) وهي موجبة الشحنة وتسهم في التوصيل الكهربي (بنك أسئلة الوحدة 12، ص 27).",
+      "explanationEn": "A hole is the positively charged vacancy left in a broken covalent bond when an electron escapes; it contributes to electrical conduction (p. 27).",
       "pageRef": 27
     },
     {
@@ -1422,6 +1473,7 @@
         }
       ],
       "explanationAr": "مراجعة شاملة لمفاهيم الدرس الأول في الوحدة 12: البلورة النقية والفجوات والاتزان الديناميكي الحراري (ص 26–27).",
+      "explanationEn": "Pure semiconductors insulate at 0 K, Si/Ge form four covalent bonds, holes are positive vacancies in broken bonds, and thermal equilibrium balances bond breaking and mending (pp. 26–27).",
       "pageRef": 27
     },
     {
@@ -1432,8 +1484,12 @@
       "type": "short",
       "promptEn": "Give a reason: At absolute zero temperature (0 K), a pure silicon crystal behaves as a perfect insulator.",
       "promptArHint": "علل: تتصرف بلورة السيليكون النقية كعازل تام عند درجة الصفر المطلق (0 K).",
-      "correctAnswer": "Because all covalent bonds in the crystal are completely unbroken, so there are no free electrons or holes to conduct electric current.",
+      "correctAnswer": "All covalent bonds remain unbroken, leaving no free electrons or holes to conduct current.",
+      "acceptedAnswers": [
+        "Because all covalent bonds in the crystal are completely unbroken, so there are no free electrons or holes to conduct electric current."
+      ],
       "explanationAr": "عند 0 K تكون جميع الروابط التساهمية مكتملة وغير مكسورة فلا توجد إلكترونات حرة أو فجوات للتوصيل (بنك أسئلة الوحدة 12، ص 26).",
+      "explanationEn": "At 0 K, no covalent bonds are broken in pure silicon, leaving zero free electrons or holes to carry electric current (p. 26).",
       "pageRef": 26
     },
     {
@@ -1444,8 +1500,12 @@
       "type": "short",
       "promptEn": "Mention the two methods used to increase the electrical conductivity of a pure semiconductor.",
       "promptArHint": "اذكر الطريقتين المستخدمتين لزيادة التوصيلية الكهربية لشبه موصل نقي.",
-      "correctAnswer": "1) Increasing the temperature (heating to break covalent bonds). 2) Doping the pure semiconductor with suitable impurity atoms (pentavalent or trivalent).",
+      "correctAnswer": "1) Raising temperature (breaking covalent bonds); 2) Doping with pentavalent or trivalent impurities.",
+      "acceptedAnswers": [
+        "1) Increasing the temperature (heating to break covalent bonds). 2) Doping the pure semiconductor with suitable impurity atoms (pentavalent or trivalent)."
+      ],
       "explanationAr": "الطريقة الأولى هي رفع درجة الحرارة، والطريقة الثانية هي التطعيم بشوائب خماسية أو ثلاثية التكافؤ (بنك أسئلة الوحدة 12، ص 27).",
+      "explanationEn": "Pure semiconductor conductivity is increased either by heating (breaking covalent bonds to create electron-hole pairs) or by doping with pentavalent or trivalent impurities (p. 27).",
       "pageRef": 27
     },
     {
@@ -1464,6 +1524,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "الهدف الرئيسي من التطعيم (Doping) هو زيادة التوصيلية الكهربية (Electrical conductivity) لشبه الموصل عن طريق زيادة حاملات الشحنة (بنك أسئلة الوحدة 12، ص 28).",
+      "explanationEn": "Doping adds controlled impurities primarily to boost charge-carrier concentration and increase the semiconductor's electrical conductivity (p. 28).",
       "pageRef": 28
     },
     {
@@ -1482,6 +1543,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الذرات خماسية التكافؤ المانحة (Donors) مثل الفسفور (P) أو الزرنيخ (As) أو الأنتيمون (Sb) تعطي إلكتروناً حراً لكل ذرة فتكوّن N-type (بنك أسئلة الوحدة 12، ص 28).",
+      "explanationEn": "Pentavalent donor impurities such as Phosphorus (P), Arsenic (As), or Antimony (Sb) contribute a free fifth electron per atom, producing an N-type semiconductor (p. 28).",
       "pageRef": 28
     },
     {
@@ -1500,6 +1562,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الذرات ثلاثية التكافؤ المستقبلة (Acceptors مثل البورون والألومنيوم) تترك فجوة موجبة في إحدى الروابط، فتكون الفجوات (Positive holes) هي حاملات الشحنة الأغلبية (ص 28).",
+      "explanationEn": "Trivalent acceptor atoms (Boron, Aluminum) have only three valence electrons, creating a positive hole in the fourth bond so holes become the majority carriers (p. 28).",
       "pageRef": 28
     },
     {
@@ -1512,6 +1575,7 @@
       "promptArHint": "هل يمكن تطعيم أشباه الموصلات بنسبة ضئيلة من الشوائب لتغيير وتحسين خصائصها الكهربية؟",
       "correctAnswer": "True",
       "explanationAr": "صح — التطعيم (Doping) هو إضافة نسبة ضئيلة جداً من شوائب مناسبة لتغيير خصائص شبه الموصل وزيادة توصيليته (بنك أسئلة الوحدة 12، ص 28).",
+      "explanationEn": "True: doping introduces a tiny fraction of impurity atoms specifically to tailor a semiconductor's electrical properties and enhance conductivity (p. 28).",
       "pageRef": 28
     },
     {
@@ -1524,6 +1588,7 @@
       "promptArHint": "هل تُطعَّم أشباه الموصلات من النوع N بذرات شائبة عدد إلكترونات تكافؤها أقل من السيليكون؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — النوع السالب N-type يُطعَّم بشوائب خماسية التكافؤ (5 إلكترونات) أي أكثر من السيليكون (4 إلكترونات)؛ أما الأقل (ثلاثية) فتنتج النوع P-type (بنك أسئلة الوحدة 12، ص 28).",
+      "explanationEn": "False: N-type semiconductors use pentavalent impurities (5 valence electrons, more than silicon's 4); impurities with fewer valence electrons (3) create P-type material (p. 28).",
       "pageRef": 28
     },
     {
@@ -1542,6 +1607,7 @@
         "doping"
       ],
       "explanationAr": "ده تعريف عملية التطعيم (Doping of Semiconductor) (بنك أسئلة الوحدة 12، ص 28).",
+      "explanationEn": "Doping is the controlled addition of a small percentage of suitable impurity atoms to a pure semiconductor to increase its conductivity (p. 28).",
       "pageRef": 28
     },
     {
@@ -1560,6 +1626,7 @@
         "p-type"
       ],
       "explanationAr": "ده شبه الموصل من النوع الموجب (P-type semiconductor) (بنك أسئلة الوحدة 12، ص 28).",
+      "explanationEn": "Doping a pure semiconductor with trivalent acceptor impurities yields a P-type semiconductor with positive holes as majority carriers (p. 28).",
       "pageRef": 28
     },
     {
@@ -1578,6 +1645,7 @@
         "n-type"
       ],
       "explanationAr": "ده شبه الموصل من النوع السالب (N-type semiconductor) (بنك أسئلة الوحدة 12، ص 28).",
+      "explanationEn": "Doping a pure semiconductor with pentavalent donor impurities yields an N-type semiconductor with free electrons as majority carriers (p. 28).",
       "pageRef": 28
     },
     {
@@ -1608,6 +1676,7 @@
         }
       ],
       "explanationAr": "مقارنة مركزة بين شوائب التطعيم المانحة والمستقبلة والنوعين N-type و P-type (ص 28).",
+      "explanationEn": "Pentavalent donors (P, As, Sb) create N-type material with free electrons as majority carriers (n > p), while trivalent acceptors (B, Al) create P-type material with holes as majority carriers (p > n) (p. 28).",
       "pageRef": 28
     },
     {
@@ -1618,8 +1687,12 @@
       "type": "short",
       "promptEn": "Compare between N-type and P-type semiconductors in terms of the type of impurity added and the majority charge carriers in each.",
       "promptArHint": "قارن بين شبه الموصل N-type و P-type من حيث نوع الشائبة وحاملات الشحنة الأغلبية.",
-      "correctAnswer": "N-type is produced by doping with pentavalent donor atoms (e.g., Phosphorus, Arsenic, Antimony) and its majority carriers are free electrons. P-type is produced by doping with trivalent acceptor atoms (e.g., Boron, Aluminum) and its majority carriers are positive holes.",
+      "correctAnswer": "N-type: pentavalent donors (P, As, Sb); majority carriers are free electrons. P-type: trivalent acceptors (B, Al); majority carriers are holes.",
+      "acceptedAnswers": [
+        "N-type is produced by doping with pentavalent donor atoms (e.g., Phosphorus, Arsenic, Antimony) and its majority carriers are free electrons. P-type is produced by doping with trivalent acceptor atoms (e.g., Boron, Aluminum) and its majority carriers are positive holes."
+      ],
       "explanationAr": "N-type: شائبة خماسية مانحة وحاملاتها الأغلبية إلكترونات حرة؛ P-type: شائبة ثلاثية مستقبلة وحاملاتها الأغلبية فجوات موجبة (بنك أسئلة الوحدة 12، ص 28).",
+      "explanationEn": "N-type semiconductors use pentavalent donor impurities (P, As, Sb) with free electrons as majority carriers, whereas P-type semiconductors use trivalent acceptors (B, Al) with positive holes as majority carriers (p. 28).",
       "pageRef": 28
     },
     {
@@ -1638,6 +1711,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الدايود يسمح بمرور التيار الكهربي في اتجاه واحد فقط (في التوصيل الأمامي) ويمنعه في الاتجاه العكسي، لذلك يُستخدم كمفتاح وفي تقويم التيار (بنك أسئلة الوحدة 12، ص 30).",
+      "explanationEn": "A P-N junction diode conducts current easily in forward bias and blocks it in reverse bias, enabling unidirectional conduction for switching and rectification (p. 30).",
       "pageRef": 30
     },
     {
@@ -1650,6 +1724,7 @@
       "promptArHint": "هل المنطقة القاحلة (Depletion region) في الوصلة الثنائية خالية تقريباً من حاملات الشحنة الحرة؟",
       "correctAnswer": "True",
       "explanationAr": "صح — المنطقة القاحلة تتكون نتيجة التحام الإلكترونات والفجوات عند الحد الفاصل فتصبح خالية من حاملات الشحنة الحرة ولا تحتوي إلا على الأيونات الثابتة (بنك أسئلة الوحدة 12، ص 29).",
+      "explanationEn": "True: carrier diffusion and recombination at the P-N boundary leave behind a depletion region virtually empty of free carriers and containing only fixed ions (p. 29).",
       "pageRef": 29
     },
     {
@@ -1662,6 +1737,7 @@
       "promptArHint": "عند توصيل الدايود توصيلاً أمامياً، هل يتسع سُمك المنطقة القاحلة ويمنع مرور التيار؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — في التوصيل الأمامي (Forward bias) يضيق سُمك المنطقة القاحلة وتقل المقاومة فيمر تيار كبير؛ أما في التوصيل العكسي فتتسع المنطقة القاحلة ويُمنع التيار (بنك أسئلة الوحدة 12، ص 30).",
+      "explanationEn": "False: forward bias narrows the depletion region and lowers resistance so large current flows; reverse bias widens the depletion region and blocks current (p. 30).",
       "pageRef": 30
     },
     {
@@ -1680,6 +1756,7 @@
         "reverse connection"
       ],
       "explanationAr": "ده التوصيل العكسي (Reverse bias / Reverse connection) الذي يوسّع المنطقة القاحلة ويمنع مرور التيار (بنك أسئلة الوحدة 12، ص 30).",
+      "explanationEn": "Reverse bias connects the N-type region to the battery's positive terminal and the P-type region to the negative terminal, widening the depletion region and blocking current (p. 30).",
       "pageRef": 30
     },
     {
@@ -1698,6 +1775,7 @@
         "Half-wave rectification"
       ],
       "explanationAr": "عملية تقويم التيار المتردد (Rectification) هي من أهم استخدامات الدايود (ص 31).",
+      "explanationEn": "Rectification uses a P-N junction diode's one-way conduction to convert alternating current (AC) into unidirectional (DC) current (p. 31).",
       "pageRef": 31
     },
     {
@@ -1728,6 +1806,7 @@
         }
       ],
       "explanationAr": "ملخص كامل لدرس الوصلة الثنائية (الدايود): المنطقة القاحلة والتوصيل الأمامي والعكسي والتقويم (ص 29–31).",
+      "explanationEn": "The depletion region holds fixed ions, forward bias narrows it to conduct (closed switch), reverse bias widens it to block current (open switch), and rectification converts AC to unidirectional current (pp. 29–31).",
       "pageRef": 30
     },
     {
@@ -1738,8 +1817,12 @@
       "type": "short",
       "promptEn": "Give a reason: A P-N junction diode can be used as an electrical switch.",
       "promptArHint": "علل: يمكن استخدام الدايود كمفتاح كهربي.",
-      "correctAnswer": "Because it allows current to flow in only one direction: it acts as a closed (conducting) switch with low resistance under forward bias, and as an open (non-conducting) switch with very high resistance under reverse bias.",
+      "correctAnswer": "Forward bias gives low resistance and conducts (closed switch); reverse bias gives very high resistance and blocks current (open switch).",
+      "acceptedAnswers": [
+        "Because it allows current to flow in only one direction: it acts as a closed (conducting) switch with low resistance under forward bias, and as an open (non-conducting) switch with very high resistance under reverse bias."
+      ],
       "explanationAr": "لأن الدايود يمرر التيار في التوصيل الأمامي (مفتاح مغلق مقاومته صغيرة) ويمنع مروره في التوصيل العكسي (مفتاح مفتوح مقاومته كبيرة جداً) (بنك أسئلة الوحدة 12، ص 30).",
+      "explanationEn": "A diode functions as a switch because forward bias gives low resistance and conducts (closed switch), while reverse bias gives very high resistance and stops current (open switch) (p. 30).",
       "pageRef": 30
     },
     {
@@ -1750,8 +1833,12 @@
       "type": "short",
       "promptEn": "Explain briefly how the depletion region is formed at a P-N junction.",
       "promptArHint": "اشرح باختصار كيف تتكون المنطقة القاحلة عند تلامس بلورتين من النوع P و N.",
-      "correctAnswer": "Free electrons diffuse from the N-region to the P-region and holes diffuse from the P-region to the N-region, recombining near the boundary and leaving behind fixed positive donor ions and negative acceptor ions, forming a carrier-free depletion region with a potential barrier.",
+      "correctAnswer": "Electrons diffuse from N to P and holes from P to N and recombine, leaving fixed positive donor and negative acceptor ions that form a carrier-free potential barrier.",
+      "acceptedAnswers": [
+        "Free electrons diffuse from the N-region to the P-region and holes diffuse from the P-region to the N-region, recombining near the boundary and leaving behind fixed positive donor ions and negative acceptor ions, forming a carrier-free depletion region with a potential barrier."
+      ],
       "explanationAr": "تنتشر الإلكترونات من N إلى P والفجوات من P إلى N وتلتحم عند الحد الفاصل فتتبقى أيونات موجبة وسالبة ثابتة تكوّن المنطقة القاحلة والجهد الحاجز الذي يوقف استمرار الانتشار (ص 29).",
+      "explanationEn": "Electrons diffuse from N to P and holes from P to N, recombining near the boundary to leave fixed positive donor and negative acceptor ions that create the depletion region and potential barrier (p. 29).",
       "pageRef": 29
     },
     {
@@ -1770,6 +1857,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "ترانزستور PNP يتكون من طبقة رقيقة من النوع N محصورة بين طبقتين من النوع P (بعكس NPN) (بنك أسئلة الوحدة 12، ص 32).",
+      "explanationEn": "A PNP bipolar junction transistor consists of a thin N-type base layer sandwiched between two P-type semiconductor regions (emitter and collector) (p. 32).",
       "pageRef": 32
     },
     {
@@ -1788,6 +1876,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "أهم استخدامين للترانزستور هما التكبير (Amplifier) وكمفتاح إلكتروني (Switch) (بنك أسئلة الوحدة 12، ص 34).",
+      "explanationEn": "The two principal electronic applications of a bipolar junction transistor are amplifying weak signals (amplifier) and turning circuits on or off (electronic switch) (p. 34).",
       "pageRef": 34
     },
     {
@@ -1806,6 +1895,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "دائماً تيار الباعث يساوي مجموع تيار المجمع وتيار القاعدة: I_E = I_C + I_B (حيث I_E > I_C > I_B) (ص 34).",
+      "explanationEn": "By current conservation in a transistor, emitter current always equals the sum of collector current and base current: I_E = I_C + I_B (p. 34).",
       "pageRef": 34
     },
     {
@@ -1818,6 +1908,7 @@
       "promptArHint": "هل الغالبية العظمى من تيار الباعث تعبر القاعدة الرقيقة وتصل إلى المجمع؟",
       "correctAnswer": "True",
       "explanationAr": "صح — بسبب رقة القاعدة وضعف تطعيمها يعبر معظم التيار إلى المجمع وتكون نسبة التوزيع α_e = I_C / I_E قريبة جداً من 1 (بنك أسئلة الوحدة 12، ص 33–34).",
+      "explanationEn": "True: because the base is extremely thin and lightly doped, nearly all carriers injected by the emitter cross to the collector, making α_e = I_C / I_E close to 1 (pp. 33–34).",
       "pageRef": 33
     },
     {
@@ -1830,6 +1921,7 @@
       "promptArHint": "هل يُعرَّف معامل التكبير β للترانزستور بأنه نسبة تيار الباعث إلى تيار القاعدة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — معامل التكبير (β) هو نسبة تيار المجمع إلى تيار القاعدة (β = I_C / I_B) وليس تيار الباعث (بنك أسئلة الوحدة 12، ص 34).",
+      "explanationEn": "False: current gain β is defined as collector current divided by base current (β = I_C / I_B), not emitter current divided by base current (p. 34).",
       "pageRef": 34
     },
     {
@@ -1849,6 +1941,7 @@
         "βe"
       ],
       "explanationAr": "ده تعريف معامل التكبير (Current gain β = I_C / I_B) (بنك أسئلة الوحدة 12، ص 34).",
+      "explanationEn": "Current gain (β = I_C / I_B) measures how strongly a bipolar transistor amplifies a small base current into a larger collector current (p. 34).",
       "pageRef": 34
     },
     {
@@ -1867,6 +1960,7 @@
         "αe"
       ],
       "explanationAr": "دي نسبة التوزيع أو معامل النقل (Current division / transport factor α_e = I_C / I_E) وتكون قريبة جداً من 1 (ص 34).",
+      "explanationEn": "The current transport (division) factor α_e = I_C / I_E represents the fraction of emitter current reaching the collector and is always close to 1 (p. 34).",
       "pageRef": 34
     },
     {
@@ -1884,6 +1978,7 @@
         "The emitter"
       ],
       "explanationAr": "الباعث (Emitter) يكون عالي التطعيم (Heavily doped) ليبعث أكبر عدد من حاملات الشحنة عبر القاعدة الرقيقة إلى المجمع (ص 32–33).",
+      "explanationEn": "The emitter is the heavily doped terminal region of a BJT designed to inject abundant charge carriers across the thin base to the collector (pp. 32–33).",
       "pageRef": 32
     },
     {
@@ -1918,6 +2013,7 @@
         }
       ],
       "explanationAr": "مراجعة مركزة لأطراف الترانزستور الثلاثة ومعاملَي التوزيع والتكبير (ص 32–34).",
+      "explanationEn": "In a BJT, the heavily doped emitter injects carriers, the thin lightly doped base controls flow, the moderately doped collector gathers carriers, α_e = I_C/I_E, and β = I_C/I_B = α_e/(1 − α_e) (pp. 32–34).",
       "pageRef": 34
     },
     {
@@ -1928,8 +2024,12 @@
       "type": "short",
       "promptEn": "A lamp of resistance 22 Ω is switched ON by a BJT with supply voltage V_CC = 5 V and collector-emitter voltage V_CE = 0.1 V. If the current gain β = 80, calculate the collector current I_C and the minimum base current I_B required.",
       "promptArHint": "مصباح مقاومته 22 Ω يعمل بترانزستور (V_CC = 5 V، V_CE = 0.1 V، β = 80)؛ احسب I_C و I_B.",
-      "correctAnswer": "I_C = 0.223 A (222.7 mA); I_B = 0.00278 A (2.78 mA) (from V_CC = I_C R_C + V_CE ⇒ 5 = 22 I_C + 0.1 ⇒ I_C = 4.9/22 ≈ 0.2227 A; I_B = I_C / β = 0.2227/80 ≈ 0.00278 A).",
+      "correctAnswer": "I_C = 0.223 A (222.7 mA); I_B = 0.00278 A (2.78 mA)",
+      "acceptedAnswers": [
+        "I_C = 0.223 A (222.7 mA); I_B = 0.00278 A (2.78 mA) (from V_CC = I_C R_C + V_CE ⇒ 5 = 22 I_C + 0.1 ⇒ I_C = 4.9/22 ≈ 0.2227 A; I_B = I_C / β = 0.2227/80 ≈ 0.00278 A)."
+      ],
       "explanationAr": "من معادلة دائرة الخرج V_CC = I_C R_C + V_CE ⇒ 5 = 22 I_C + 0.1 ⇒ I_C = 4.9 / 22 ≈ 0.2227 A، ثم I_B = I_C / β = 0.2227 / 80 ≈ 0.00278 A (بنك أسئلة الوحدة 12، ص 34).",
+      "explanationEn": "From the output loop equation V_CC = I_C R_C + V_CE, 5 = 22 I_C + 0.1 gives I_C = 4.9 / 22 ≈ 0.2227 A (0.223 A / 222.7 mA); then I_B = I_C / β = 0.2227 / 80 ≈ 0.00278 A (2.78 mA) (p. 34).",
       "pageRef": 34
     },
     {
@@ -1948,6 +2048,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "بوابة NOT تعكس إشارة الدخل؛ فإذا كان الدخل 0 يكون الخرج 1، وإذا كان الدخل 1 يكون الخرج 0 (بنك أسئلة الوحدة 12، ص 36).",
+      "explanationEn": "A NOT gate (inverter) outputs the logical opposite of its input, so an input of 0 (LOW) produces an output of 1 (HIGH) (p. 36).",
       "pageRef": 36
     },
     {
@@ -1960,6 +2061,7 @@
       "promptArHint": "هل بوابات AND و OR و NOT هي الأنواع الوحيدة فقط من البوابات المنطقية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — بالإضافة إلى البوابات الأساسية (AND, OR, NOT) توجد بوابات مركبة مثل NAND و NOR كما درسناها في الكتاب (بنك أسئلة الوحدة 12، ص 36–37).",
+      "explanationEn": "False: beyond the three basic gates (AND, OR, NOT), digital electronics also uses compound gates such as NAND and NOR (pp. 36–37).",
       "pageRef": 37
     },
     {
@@ -1977,6 +2079,7 @@
         "Analogue electronics"
       ],
       "explanationAr": "ده تعريف الإلكترونيات التناظرية (Analog electronics) مثل الميكروفون والتلفزيون العادي (بنك أسئلة الوحدة 12، ص 35).",
+      "explanationEn": "Analog electronics converts physical quantities into continuous, smoothly time-varying electrical signals (as in microphones and conventional TVs) (p. 35).",
       "pageRef": 35
     },
     {
@@ -1994,6 +2097,7 @@
         "logic gates"
       ],
       "explanationAr": "دي البوابات المنطقية (Logic Gates) (بنك أسئلة الوحدة 12، ص 36).",
+      "explanationEn": "Logic gates are digital electronic circuits that perform logical operations on binary inputs (0 and 1) and produce one binary output (p. 36).",
       "pageRef": 36
     },
     {
@@ -2004,8 +2108,12 @@
       "type": "short",
       "promptEn": "Mention four practical applications of logic gates in modern digital electronics.",
       "promptArHint": "اذكر أربعة تطبيقات عملية للبوابات المنطقية في الإلكترونيات الرقمية.",
-      "correctAnswer": "Computers (computer circuits), calculators, digital watches, robots, industrial control systems, and telecommunications.",
+      "correctAnswer": "Computers, calculators, digital watches, robots, industrial control systems, and telecommunications.",
+      "acceptedAnswers": [
+        "Computers (computer circuits), calculators, digital watches, robots, industrial control systems, and telecommunications."
+      ],
       "explanationAr": "تُستخدم البوابات المنطقية في الحاسبات والآلات الحاسبة والساعات الرقمية والروبوتات وأنظمة التحكم الصناعي والاتصالات (بنك أسئلة الوحدة 12، ص 36).",
+      "explanationEn": "Logic gates form the building blocks of computers, calculators, digital watches, robots, industrial control systems, and telecommunications equipment (p. 36).",
       "pageRef": 36
     },
     {
@@ -2016,8 +2124,12 @@
       "type": "short",
       "promptEn": "Explain how a NAND gate and a NOR gate are constructed from basic logic gates, and state the output rule of each.",
       "promptArHint": "اشرح كيف تتكون بوبتا NAND و NOR من البوابات الأساسية واذكر قاعدة الخرج لكل منهما.",
-      "correctAnswer": "A NAND gate is an AND gate followed by a NOT gate; it gives a LOW (0) output only when all inputs are HIGH (1) (and HIGH otherwise). A NOR gate is an OR gate followed by a NOT gate; it gives a HIGH (1) output only when all inputs are LOW (0) (and LOW otherwise).",
+      "correctAnswer": "NAND (AND + NOT) outputs LOW (0) only when all inputs are HIGH (1); NOR (OR + NOT) outputs HIGH (1) only when all inputs are LOW (0).",
+      "acceptedAnswers": [
+        "A NAND gate is an AND gate followed by a NOT gate; it gives a LOW (0) output only when all inputs are HIGH (1) (and HIGH otherwise). A NOR gate is an OR gate followed by a NOT gate; it gives a HIGH (1) output only when all inputs are LOW (0) (and LOW otherwise)."
+      ],
       "explanationAr": "NAND = AND + NOT (تعطي 0 فقط لو كل المدخلات 1)، و NOR = OR + NOT (تعطي 1 فقط لو كل المدخلات 0) (بنك أسئلة الوحدة 12، ص 37).",
+      "explanationEn": "A NAND gate combines AND + NOT and outputs LOW (0) only when all inputs are HIGH (1), while a NOR gate combines OR + NOT and outputs HIGH (1) only when all inputs are LOW (0) (p. 37).",
       "pageRef": 37
     }
   ]

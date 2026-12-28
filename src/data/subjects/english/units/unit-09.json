@@ -410,6 +410,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q1) وص 199: galaxy هي المجرة.",
+      "explanationEn": "A 'galaxy' is a massive system of stars, gas, and dust held together by gravity, such as our Milky Way (p. 199).",
       "pageRef": 199,
       "sourceFlag": "qb-u9"
     },
@@ -429,6 +430,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q3) وص 192 و 199: event horizon هو أفق الحدث (نقطة اللاعودة).",
+      "explanationEn": "The 'event horizon' is the outer boundary around a black hole beyond which nothing—not even light—can escape (pp. 192, 199).",
       "pageRef": 192,
       "sourceFlag": "qb-u9"
     },
@@ -448,6 +450,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q5) وص 199: singularity هي نقطة المفردة الكونية ذات الكثافة اللانهائية.",
+      "explanationEn": "A 'singularity' is the tiny center of a black hole where a collapsed star's matter is crushed to infinite density (p. 199).",
       "pageRef": 199,
       "sourceFlag": "qb-u9"
     },
@@ -467,6 +470,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q6) وص 199–200: Milky Way (مجرة درب التبانة).",
+      "explanationEn": "Earth and our Solar System sit inside the spiral 'Milky Way' galaxy, which also hosts a supermassive black hole at its center (pp. 199–200).",
       "pageRef": 199,
       "sourceFlag": "qb-u9"
     },
@@ -486,6 +490,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q11) وص 199: black holes can actually bend space and time around them.",
+      "explanationEn": "As Einstein predicted over a century ago, massive black holes can actually 'bend' space and time around them (p. 199).",
       "pageRef": 199,
       "sourceFlag": "qb-u9"
     },
@@ -505,6 +510,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q15) وص 201: Red Herring هو دليل مضلل أو خادع (fake/misleading clue) لإرباك المحقق.",
+      "explanationEn": "In mystery writing, a 'red herring' is a fake or misleading clue deliberately planted to confuse the detective and trick readers (p. 201).",
       "pageRef": 201,
       "sourceFlag": "qb-u9"
     },
@@ -524,6 +530,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q17) وص 192: 'curiosity is the key to understanding them.'",
+      "explanationEn": "The closing line of 'A Journey to a Black Hole' reminds us that 'curiosity' is the key to understanding the universe's mysteries (p. 192).",
       "pageRef": 192,
       "sourceFlag": "qb-u9"
     },
@@ -543,6 +550,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q26) وص 196: الفعل `hope` من أفعال `to + infinitive` ← `to find`.",
+      "explanationEn": "The verb 'hope' belongs to the to-infinitive group ('hope + to + base verb'), making 'to find' the only grammatical choice (p. 196).",
       "pageRef": 196,
       "sourceFlag": "qb-u9"
     },
@@ -562,6 +570,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q27) وص 196: الفعل `enjoy` دائماً يتبعه `Gerund (V-ing)` ← `reading`.",
+      "explanationEn": "The verb 'enjoy' is always followed by a gerund ('verb + -ing'), so 'enjoy reading' is correct (p. 196).",
       "pageRef": 196,
       "sourceFlag": "qb-u9"
     },
@@ -581,6 +590,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q29) وص 196: الفعل `avoid` دائماً يتبعه `V-ing` ← `saying`.",
+      "explanationEn": "'Avoid' always takes a gerund ('verb + -ing'), never an infinitive, giving 'avoid saying' (p. 196).",
       "pageRef": 196,
       "sourceFlag": "qb-u9"
     },
@@ -600,6 +610,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q30) وص 197: تذكّر حدث وقع بالفعل في الماضي بياخد `remember + V-ing` ← `seeing`.",
+      "explanationEn": "'Remember + verb-ing' expresses recalling a completed past memory—here remembering the 2019 photo—so 'seeing' is correct (p. 197).",
       "pageRef": 197,
       "sourceFlag": "qb-u9"
     },
@@ -619,6 +630,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q31) وص 197: تذكير بمهمة يجب القيام بها لاحقاً بياخد `forget/remember + to + inf` ← `to turn off`.",
+      "explanationEn": "'Forget + to-infinitive' reminds someone not to neglect a required task afterward, making 'to turn off' correct (p. 197).",
       "pageRef": 197,
       "sourceFlag": "qb-u9"
     },
@@ -638,6 +650,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q32) وص 196: الفعل `suggest` يتبعه `V-ing` ← `collecting`.",
+      "explanationEn": "The verb 'suggest' is followed directly by a gerund ('verb + -ing'), so 'suggested collecting' is required (p. 196).",
       "pageRef": 196,
       "sourceFlag": "qb-u9"
     },
@@ -657,6 +670,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q40) وص 197: التوقف النهائي عن نشاط بياخد `stop + V-ing` ← `talking`.",
+      "explanationEn": "'Stop + verb-ing' means quitting or ending an activity—telling someone to quit talking requires 'Stop talking' (p. 197).",
       "pageRef": 197,
       "sourceFlag": "qb-u9"
     },
@@ -676,6 +690,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 9 (Q39): الفعل `manage` (يتمكن من) يتبعه `to + infinitive` ← `to capture`.",
+      "explanationEn": "The verb 'manage' takes 'to + base verb' (to-infinitive) to express succeeding in doing something: 'managed to capture' (p. 196).",
       "pageRef": 196,
       "sourceFlag": "qb-u9"
     },
@@ -695,6 +710,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من ص 198 و 200: الثقوب السوداء فائقة الكتلة بتقعد في مراكز معظم المجرات ومنها درب التبانة (`at the center of most galaxies`).",
+      "explanationEn": "Lesson 4 explains that supermassive black holes are millions or billions of times heavier than the Sun and typically sit at the center of galaxies (pp. 198, 200).",
       "pageRef": 200,
       "sourceFlag": "guide-full"
     },
@@ -711,6 +727,7 @@
         "gravity"
       ],
       "explanationAr": "من تمرين ص 199 وبنك أسئلة الوحدة 9: `gravity` هي قوة الجاذبية.",
+      "explanationEn": "'Gravity' is the pulling force between objects that keeps people and things on Earth instead of floating away into space (p. 199).",
       "pageRef": 199,
       "sourceFlag": "guide-full"
     },
@@ -727,6 +744,7 @@
         "explaining"
       ],
       "explanationAr": "من تمرين ص 197 وبنك أسئلة الوحدة 9: الفعل `mind` دائماً يتبعه `Gerund (V-ing)` ← `explaining`.",
+      "explanationEn": "The verb 'mind' always takes a gerund ('verb + -ing'), so 'Do you mind explaining...?' is correct (p. 197).",
       "pageRef": 197,
       "sourceFlag": "guide-full"
     },
@@ -739,6 +757,7 @@
       "promptArHint": "هل العلماء يقدروا يشوفوا الثقوب السوداء مباشرة بالتلسكوبات لأن الضوء بيهرب منها؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — من ص 194–195: الضوء لا يستطيع الهروب من الثقب الأسود، وبالتالي هي غير مرئية ولا يمكن رؤيتها مباشرة بالتلسكوب.",
+      "explanationEn": "False: Not even light can escape a black hole, so black holes are invisible and cannot be seen directly with ordinary telescopes (pp. 194–195).",
       "pageRef": 194,
       "sourceFlag": "guide-full"
     },
@@ -769,6 +788,7 @@
       ],
       "correctAnswer": "boundary -> edge/limit; curiosity -> desire to know; universe -> everything that exists; gravity -> force pulling objects together",
       "explanationAr": "التعريفات دي مأخوذة نصاً من تمارين ص 193 و ص 199 في كتاب الطالب.",
+      "explanationEn": "Each Unit 9 term matches its exact textbook meaning: boundary (edge/limit), curiosity (desire to learn), universe (everything that exists), and gravity (pulling force) (pp. 193, 199).",
       "pageRef": 199,
       "sourceFlag": "guide-full"
     },
@@ -781,6 +801,7 @@
       "promptArHint": "اشرح الفرق في المعنى بين `stop + to + inf` و `stop + V-ing` (من ص 197).",
       "correctAnswer": "(1) He paused what he was doing in order to observe the stars. (2) He quit/gave up the activity of observing the stars.",
       "explanationAr": "من صندوق القواعد ص 197: `stop + to + inf` معناها توقف لكي يفعل شيئاً، بينما `stop + V-ing` معناها توقف عن النشاط وأقلع عنه.",
+      "explanationEn": "'Stop + to-infinitive' means pausing in order to do something else, whereas 'stop + verb-ing' means quitting the activity itself (p. 197).",
       "pageRef": 197,
       "sourceFlag": "guide-full"
     },
@@ -799,6 +820,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من تمرين 3c ص 193: النص بيتناول الثقوب السوداء كأماكن غامضة ورمزية تثير الفضول العلمي.",
+      "explanationEn": "The passage portrays black holes not just as monsters, but as mysterious and symbolic places that spark human curiosity (pp. 192–193).",
       "pageRef": 193,
       "sourceFlag": "guide-full"
     },
@@ -817,6 +839,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين 3c ص 195: الثقوب السوداء تساعد في تماسك المجرات (They keep galaxies together).",
+      "explanationEn": "In Lesson 2's broadcast, black holes are important in space because their gravity helps keep galaxies together (pp. 194–195).",
       "pageRef": 195,
       "sourceFlag": "guide-full"
     },
@@ -835,6 +858,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين 3a ص 194: trapdoor = a secret or hidden door.",
+      "explanationEn": "Lesson 2 defines a 'trapdoor' as a secret or hidden door, contrasting it with 'horizon' and 'boundary' (p. 194).",
       "pageRef": 194,
       "sourceFlag": "guide-full"
     },
@@ -853,6 +877,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من تمرين 3b ص 194 و Myth Examples ص 195: أفق الحدث (event horizon) هو حافة الثقب الأسود، بينما الباقي خرافات (myths).",
+      "explanationEn": "That the event horizon is the edge of a black hole is a scientific fact; swallowing galaxies, direct telescope viewing, and escaping light are myths (pp. 194–195).",
       "pageRef": 194,
       "sourceFlag": "guide-full"
     },
@@ -865,6 +890,7 @@
       "promptArHint": "هل صحيح إن الثقوب السوداء بتبتلع المجرة كلها؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — في ص 195 دي خرافة (Myth): الثقوب السوداء بتجذب فقط الأجسام اللي بتقرب منها جداً، ولو الشمس بقت ثقب أسود فالأرض هتفضل في مدارها.",
+      "explanationEn": "False: Swallowing a whole galaxy is a myth—black holes only pull in very close objects, and Earth would keep orbiting if the Sun became one (p. 195).",
       "pageRef": 195,
       "sourceFlag": "guide-full"
     },
@@ -877,6 +903,7 @@
       "promptArHint": "هل الثقوب السوداء بتساعد في تماسك وتشكيل المجرات؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة في ص 192 ('silently shaping galaxies') وفي ص 194–195 ('keep galaxies together').",
+      "explanationEn": "True: Both Lessons 1 and 2 state that black holes silently shape galaxies and help keep them together (pp. 192, 194–195).",
       "pageRef": 194,
       "sourceFlag": "guide-full"
     },
@@ -892,6 +919,7 @@
         "invisible"
       ],
       "explanationAr": "من تمرين 3a ص 194 ونص ص 192: invisible = something that cannot be seen.",
+      "explanationEn": "'Invisible' means something that cannot be seen—the exact word describing black holes because light cannot escape them (pp. 192, 194).",
       "pageRef": 194,
       "sourceFlag": "guide-full"
     },
@@ -907,6 +935,7 @@
         "curiosity"
       ],
       "explanationAr": "من تمرين 3b ص 193: curiosity = a strong desire to know or learn something.",
+      "explanationEn": "Lesson 1 defines 'curiosity' as a strong desire to know or learn something, calling it the key to cosmic mysteries (p. 193).",
       "pageRef": 193,
       "sourceFlag": "guide-full"
     },
@@ -922,6 +951,7 @@
         "boundary"
       ],
       "explanationAr": "من تمرين 3b ص 193: boundary = the edge or limit of an area.",
+      "explanationEn": "A 'boundary' is the edge or limit of an area—such as the event horizon surrounding a black hole (pp. 192–193).",
       "pageRef": 193,
       "sourceFlag": "guide-full"
     },
@@ -932,8 +962,12 @@
       "type": "short",
       "promptEn": "According to 'A Journey to a Black Hole', how do writers and moviemakers use black holes, and what two things do black holes remind us of?",
       "promptArHint": "إزاي الكُتّاب وصنّاع الأفلام بيستخدموا الثقوب السوداء، وإيه الحاجتين اللي الثقوب السوداء بتفكرنا بيهم في ص 192؟",
-      "correctAnswer": "Writers and moviemakers use black holes as symbols of the unknown—representing danger for some and opportunity (or gateways to other dimensions) for others. Black holes remind us of two things: that the universe is full of mysteries, and that curiosity is the key to understanding them.",
+      "correctAnswer": "As symbols of the unknown (danger or opportunity). They remind us that the universe is full of mysteries and curiosity is the key to understanding them.",
+      "acceptedAnswers": [
+        "Writers and moviemakers use black holes as symbols of the unknown—representing danger for some and opportunity (or gateways to other dimensions) for others. Black holes remind us of two things: that the universe is full of mysteries, and that curiosity is the key to understanding them."
+      ],
       "explanationAr": "من ص 192 وتمرين 3a ص 192–193: رمز للمجهول (خطر أو فرصة)، وبتفكرنا بغموض الكون وإن الفضول هو مفتاح الفهم.",
+      "explanationEn": "Stories and films treat black holes as symbols of danger, opportunity, or gateways, while they remind us of cosmic mystery and curiosity (pp. 192–193).",
       "pageRef": 192,
       "sourceFlag": "guide-full"
     },
@@ -944,8 +978,12 @@
       "type": "short",
       "promptEn": "Correct two common myths about black holes mentioned in Unit 9 Lesson 2 (p. 195).",
       "promptArHint": "صحّح خرافتين شائعتين عن الثقوب السوداء اتذكروا في نشاط Myth or Fact ص 195.",
-      "correctAnswer": "(1) Myth: Black holes swallow everything / the whole galaxy. Fact: They only pull in things that get very close (if the Sun became a black hole, Earth would stay in orbit). (2) Myth: We can see black holes directly with telescopes. Fact: They are invisible because not even light can escape.",
+      "correctAnswer": "(1) They don't swallow whole galaxies; they only pull in very close objects. (2) They can't be seen directly; they are invisible as light cannot escape.",
+      "acceptedAnswers": [
+        "(1) Myth: Black holes swallow everything / the whole galaxy. Fact: They only pull in things that get very close (if the Sun became a black hole, Earth would stay in orbit). (2) Myth: We can see black holes directly with telescopes. Fact: They are invisible because not even light can escape."
+      ],
       "explanationAr": "من نشاط Myth or Fact ص 194–195 بكتاب الطالب.",
+      "explanationEn": "The 'Myth or Fact?' activity debunks galaxy-swallowing (only nearby matter is pulled in) and direct telescope viewing (no light escapes, making them invisible) (pp. 194–195).",
       "pageRef": 195,
       "sourceFlag": "guide-full"
     },
@@ -958,6 +996,7 @@
       "promptArHint": "هل أفعال زي enjoy و avoid و suggest و finish و practice و mind بيجي بعدها V-ing؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — من صندوق Language in Context ص 196: قائمة أفعال Verbs + Gerund (verb + -ing).",
+      "explanationEn": "True: All six verbs—enjoy, avoid, suggest, finish, practice, and mind—are textbook gerund verbs followed by 'verb + -ing' (p. 196).",
       "pageRef": 196,
       "sourceFlag": "guide-full"
     },
@@ -970,6 +1009,7 @@
       "promptArHint": "هل جملتي 'I remember to call him' و 'I remember calling him' ليهم نفس المعنى بالضبط؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — في ص 197: remember + to inf معناها لا ينسى أن يفعل مهمة (future action)، أما remember + V-ing فمعناها يتذكر ذكرى فعلها في الماضي.",
+      "explanationEn": "False: 'Remember to call' means not forgetting a future duty, whereas 'remember calling' means recalling a call already made in the past (p. 197).",
       "pageRef": 197,
       "sourceFlag": "guide-full"
     },
@@ -982,6 +1022,7 @@
       "promptArHint": "هل أفعال زي want و hope و plan و decide و refuse و tend بيجي بعدها to + المصدر؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في صندوق Language in Context ص 196.",
+      "explanationEn": "True: Verbs such as want, hope, plan, decide, refuse, and tend all take the to-infinitive ('to + base verb') (p. 196).",
       "pageRef": 196,
       "sourceFlag": "guide-full"
     },
@@ -997,6 +1038,7 @@
         "to comment"
       ],
       "explanationAr": "من تمرين 3 ص 196: الفعل refuse بيتبعه to + infinitive → refused to comment.",
+      "explanationEn": "The verb 'refuse' is followed by 'to + base verb' (to-infinitive), giving 'refused to comment' (p. 196).",
       "pageRef": 196,
       "sourceFlag": "guide-full"
     },
@@ -1012,6 +1054,7 @@
         "using"
       ],
       "explanationAr": "من تمرين 3 ص 196: الفعل practice من الأفعال اللي بتاخد Gerund (V-ing) → practice using.",
+      "explanationEn": "The verb 'practice' always takes a gerund ('verb + -ing'), making 'practice using' the correct form (p. 196).",
       "pageRef": 196,
       "sourceFlag": "guide-full"
     },
@@ -1042,6 +1085,7 @@
       ],
       "correctAnswer": "want -> want to discover; finish -> finished analyzing; remember+to -> remember to call (future); remember+ing -> remember calling (past memory)",
       "explanationAr": "الأمثلة مأخوذة نصاً من صناديق القواعد ص 196–197 بكتاب الطالب.",
+      "explanationEn": "Each verb pattern matches its exact p. 196–197 example: want + to-inf ('want to discover'), finish + gerund ('finished analyzing'), remember + to-inf (task), and remember + gerund (past memory).",
       "pageRef": 197,
       "sourceFlag": "guide-full"
     },
@@ -1052,8 +1096,12 @@
       "type": "short",
       "promptEn": "Complete both sentences from p. 197 paying attention to meaning: (1) I .......... (remember / set) my alarm last night. [I recall doing it] (2) Please .......... (remember / set) your alarm tonight. [Don't forget]",
       "promptArHint": "أكمل الجملتين من تمرين 4 ص 197 مع التفرقة بين remember + V-ing و remember + to-inf.",
-      "correctAnswer": "(1) remember setting (recalling a past action done last night). (2) remember to set (not forgetting to perform a future task tonight).",
+      "correctAnswer": "(1) remember setting (past memory). (2) remember to set (future task—don't forget).",
+      "acceptedAnswers": [
+        "(1) remember setting (recalling a past action done last night). (2) remember to set (not forgetting to perform a future task tonight)."
+      ],
       "explanationAr": "من تمرين 4 ص 197: تذكر حدث ماضي يأخذ V-ing (remember setting)، أما التذكير بفعل مهمة فبياخد to + المصدر (remember to set).",
+      "explanationEn": "Recalling a past action from last night takes gerund ('remember setting'), while reminding about a task tonight takes to-infinitive ('remember to set') (p. 197).",
       "pageRef": 197,
       "sourceFlag": "guide-full"
     },
@@ -1066,6 +1114,7 @@
       "promptArHint": "هل أغلب الثقوب السوداء بتتكون لما نجوم ضخمة أثقل من الشمس بـ 20 مرة على الأقل ينفد وقودها وتنهار؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في ص 198: 'Most black holes are created when massive stars, at least 20 times heavier than our sun, reach the end of their lives.'",
+      "explanationEn": "True: Lesson 4 states that most black holes form when massive stars at least 20 times heavier than our Sun run out of fuel and collapse (p. 198).",
       "pageRef": 198,
       "sourceFlag": "guide-full"
     },
@@ -1078,6 +1127,7 @@
       "promptArHint": "هل العلماء في 2019 التقطوا أول صورة لظل ثقب أسود وأثبتوا كتير من نظريات أينشتاين؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في ص 199: 'In 2019, scientists captured the first photograph of a black hole's shadow, proving many theories about these incredible objects.'",
+      "explanationEn": "True: In 2019, scientists captured the first photograph of a black hole's shadow, proving many of Einstein's theories (p. 199).",
       "pageRef": 199,
       "sourceFlag": "guide-full"
     },
@@ -1090,6 +1140,7 @@
       "promptArHint": "لما تكتب قصة غموض (Mystery Story)، هل المفروض تقول الحل من البداية خالص؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — نصائح ص 202 (Tips for Mystery Writers): 'Keep the reader guessing! Don't tell the answer too soon.' الحل بيتكشف في النهاية بعد تجميع الأدلة.",
+      "explanationEn": "False: Mystery writing tips warn 'Keep the reader guessing! Don't tell the answer too soon'—reveal the logical solution at the end (p. 202).",
       "pageRef": 202,
       "sourceFlag": "guide-full"
     },
@@ -1106,6 +1157,7 @@
         "cosmos"
       ],
       "explanationAr": "من تمرين 3b ص 199: universe = everything that exists—space, time, matter, and energy.",
+      "explanationEn": "The 'universe' (or 'cosmos') encompasses everything that exists: billions of stars, planets, galaxies, space, time, matter, and energy (p. 199).",
       "pageRef": 199,
       "sourceFlag": "guide-full"
     },
@@ -1121,6 +1173,7 @@
         "cosmos"
       ],
       "explanationAr": "من تمرين 3b ص 200: 'Poets sometimes use the word cosmos instead of universe.'",
+      "explanationEn": "Exercise 3b specifically notes that poets sometimes use 'cosmos' instead of 'universe' to describe all of existence (p. 200).",
       "pageRef": 200,
       "sourceFlag": "guide-full"
     },
@@ -1155,6 +1208,7 @@
       ],
       "correctAnswer": "Think of a Mystery -> start with a puzzle/question; Detective -> main character solving it; Clues -> real hints; Red Herrings -> fake/misleading clues; Solve -> put clues together logically at the end",
       "explanationAr": "الخطوات الأربع وعناصر قصة الغموض مأخوذة نصاً من صندوق Writing Tip ص 201.",
+      "explanationEn": "All five mystery-story components match p. 201: opening puzzle, detective with a skill, real clues, misleading red herrings, and a logical ending reveal.",
       "pageRef": 201,
       "sourceFlag": "guide-full"
     },
@@ -1165,8 +1219,12 @@
       "type": "short",
       "promptEn": "What are the two main types of black holes mentioned in 'The Mystery of Black Holes', and what positive role do black holes play in the universe?",
       "promptArHint": "إيه النوعين الرئيسيين للثقوب السوداء في نص ص 198–199، وإيه الدور الإيجابي اللي بتلعبه في الكون؟",
-      "correctAnswer": "The two main types are: (1) Stellar black holes (formed from collapsed massive stars; the most common type) and (2) Supermassive black holes (millions or billions of times heavier than the Sun, sitting at the center of most galaxies including the Milky Way). Positively, black holes help control how galaxies form and evolve, acting like cosmic vacuum cleaners.",
+      "correctAnswer": "(1) Stellar (from collapsed massive stars) and (2) Supermassive (at galaxy centers). Positively, they help control how galaxies form and evolve.",
+      "acceptedAnswers": [
+        "The two main types are: (1) Stellar black holes (formed from collapsed massive stars; the most common type) and (2) Supermassive black holes (millions or billions of times heavier than the Sun, sitting at the center of most galaxies including the Milky Way). Positively, black holes help control how galaxies form and evolve, acting like cosmic vacuum cleaners."
+      ],
       "explanationAr": "من تمرين 3d ص 200 ونص ص 198–199: النوعان هما Stellar و Supermassive، ودورها الإيجابي تنظيم تشكل وتطور المجرات.",
+      "explanationEn": "Lesson 4 classifies stellar (most common) and supermassive (at galaxy centers like the Milky Way) black holes, noting they regulate galaxy formation and evolution (pp. 198–200).",
       "pageRef": 200,
       "sourceFlag": "guide-full"
     },
@@ -1177,8 +1235,12 @@
       "type": "short",
       "promptEn": "What is the difference between real clues and 'red herrings' in a mystery story, and how many of each does the Student Book suggest using?",
       "promptArHint": "إيه الفرق بين الـ Clues و الـ Red Herrings في قصة الغموض، والكتاب بينصح بكام واحد من كل نوع في ص 201؟",
-      "correctAnswer": "Clues are real hints (like a muddy footprint or note) that help the detective solve the mystery, while red herrings are fake or misleading clues that confuse the detective and misdirect suspicion. The Student Book recommends using 2–3 real clues and 1 red herring.",
+      "correctAnswer": "Clues are real hints that help solve the mystery; red herrings are fake/misleading clues that confuse the detective. Use 2–3 clues and 1 red herring.",
+      "acceptedAnswers": [
+        "Clues are real hints (like a muddy footprint or note) that help the detective solve the mystery, while red herrings are fake or misleading clues that confuse the detective and misdirect suspicion. The Student Book recommends using 2–3 real clues and 1 red herring."
+      ],
       "explanationAr": "من خطوة 3 في صندوق Writing Tip ص 201: استخدم 2–3 أدلة حقيقية + دليل مضلل واحد (1 red herring).",
+      "explanationEn": "Step 3 contrasts genuine clues with misleading red herrings and advises including 2–3 real clues alongside 1 red herring (p. 201).",
       "pageRef": 201,
       "sourceFlag": "guide-full"
     }

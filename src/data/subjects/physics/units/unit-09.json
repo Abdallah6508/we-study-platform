@@ -868,6 +868,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بما إن مستوى الملف عمودي على المجال فالزاوية بين العمودي والمجال θ = 0°، إذن Φm = B A cos 0° = 1 × 10⁻² × 1 = 10⁻² Wb (امتحان دور أول 2024، ص 6).",
+      "explanationEn": "Because the coil plane is perpendicular to the field, the angle between the normal and the field is θ = 0°, so Φm = B A cos 0° = 1 × 10⁻² × 1 = 10⁻² Wb (p. 6).",
       "pageRef": 6
     },
     {
@@ -886,6 +887,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "لأن Φm = B A cosθ، فالفيض يتناسب طردياً مع كثافة الفيض B، فمضاعفة B تضاعف Φm (امتحان دور أول 2023، ص 6).",
+      "explanationEn": "From Φm = B A cosθ, magnetic flux is directly proportional to magnetic flux density B, so doubling B doubles Φm (p. 6).",
       "pageRef": 6
     },
     {
@@ -904,6 +906,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "المساحة A = 0.05 × 0.08 = 0.004 m²، وبما إن الملف عمودي على المجال فإن Φm = B A = 2 × 0.004 = 0.008 Wb (امتحان تجريبي، ص 6).",
+      "explanationEn": "Converting dimensions to meters gives A = 0.05 × 0.08 = 0.004 m²; since the plane is perpendicular to B (θ = 0°), Φm = B A = 2 × 0.004 = 0.008 Wb (p. 6).",
       "pageRef": 6
     },
     {
@@ -916,6 +919,7 @@
       "promptArHint": "هل القيمة العظمى للفيض المغناطيسي تحدث عندما تكون خطوط المجال موازية للسطح؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — القيمة العظمى (Φm = BA) تحدث عندما تكون خطوط الفيض عمودية (Perpendicular) على السطح، أما عندما تكون موازية فالفيض = صفر (دور أول 2023، ص 6).",
+      "explanationEn": "False: magnetic flux reaches its maximum (Φm = B A) when field lines are perpendicular to the surface, whereas parallel lines give zero flux (p. 6).",
       "pageRef": 6
     },
     {
@@ -928,6 +932,7 @@
       "promptArHint": "هل خطوط المجال داخل المغناطيس تسير من القطب الجنوبي إلى القطب الشمالي؟",
       "correctAnswer": "True",
       "explanationAr": "صح — خارج المغناطيس تسير من الشمالي للجنوبي، وداخل المغناطيس تكمل حلقات مغلقة من الجنوبي إلى الشمالي (ص 6).",
+      "explanationEn": "True: magnetic field lines form continuous closed loops, running from North to South outside a magnet and from South to North inside it (p. 6).",
       "pageRef": 6
     },
     {
@@ -945,6 +950,7 @@
         "Φm"
       ],
       "explanationAr": "ده تعريف الفيض المغناطيسي Magnetic Flux (Φm) (دور ثان 2023، ص 6).",
+      "explanationEn": "Magnetic flux (Φm) is defined as the total number of magnetic flux lines passing through a given surface, measured in Weber (Wb) (p. 6).",
       "pageRef": 6
     },
     {
@@ -955,8 +961,12 @@
       "type": "short",
       "promptEn": "State the two types of electron motions inside atoms that give rise to magnetism.",
       "promptArHint": "اذكر نوعي حركة الإلكترونات داخل الذرات واللذين تنشأ عنهما المغناطيسية.",
-      "correctAnswer": "1) Orbital motion of electrons around the nucleus. 2) Spin motion of electrons around their own axis.",
+      "correctAnswer": "1) Orbital motion around the nucleus; 2) Spin motion around their own axis.",
+      "acceptedAnswers": [
+        "1) Orbital motion of electrons around the nucleus. 2) Spin motion of electrons around their own axis."
+      ],
       "explanationAr": "تنشأ المغناطيسية من دوران الإلكترون في مداره حول النواة (مثل الكواكب حول الشمس) ودورانه حول محوره (Spin) مثل الأرض حول محورها (ص 5).",
+      "explanationEn": "Atomic magnetism originates from two electron motions: orbital motion around the nucleus and spin motion of electrons around their own axis (p. 5).",
       "pageRef": 5
     },
     {
@@ -975,6 +985,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من قانون أمبير B = μI / (2πd)، العلاقة بين B و d عكسية؛ لزيادة B أربع مرات لازم المسافة تقل للربع (d/4) (امتحان تجريبي، ص 8).",
+      "explanationEn": "By Ampere's Circular Law B = μI / (2πd), flux density B is inversely proportional to distance d, so quadrupling B to 4B requires distance d/4 (p. 8).",
       "pageRef": 8
     },
     {
@@ -993,6 +1004,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "لأن B = μI / (2πd)، تتناسب B طردياً مع شدة التيار I، فعند مضاعفة I تتضاعف B إلى 2X (تجريبي ودور أول 2025، ص 8).",
+      "explanationEn": "From B = μI / (2πd), the magnetic flux density around a straight wire is directly proportional to current I, so doubling I doubles B to 2X (p. 8).",
       "pageRef": 8
     },
     {
@@ -1011,6 +1023,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "B = (μI) / (2πd) = (4π × 10⁻⁷ × 10) / (2π × 0.1) = 2 × 10⁻⁵ T (تجريبي 2025، ص 8).",
+      "explanationEn": "Converting d = 10 cm = 0.1 m and applying B = μI / (2πd) gives B = (4π × 10⁻⁷ × 10) / (2π × 0.1) = 2 × 10⁻⁵ T (p. 8).",
       "pageRef": 8
     },
     {
@@ -1023,6 +1036,7 @@
       "promptArHint": "هل عند عكس اتجاه التيار في السلك ينعكس اتجاه المجال المغناطيسي؟",
       "correctAnswer": "True",
       "explanationAr": "صح — عند عكس اتجاه التيار تنحرف إبرة البوصلة في الاتجاه المعاكس مما يثبت انعكاس اتجاه المجال المغناطيسي (دور أول 2025، ص 7).",
+      "explanationEn": "True: reversing the current in a straight wire deflects a nearby compass needle in the opposite direction, confirming that the magnetic field reverses (p. 7).",
       "pageRef": 7
     },
     {
@@ -1040,6 +1054,7 @@
         "Ampere's right hand rule"
       ],
       "explanationAr": "دي قاعدة اليد اليمنى لأمبير (Ampere's Right-Hand Rule) (دور أول 2025، ص 8).",
+      "explanationEn": "Ampere's Right-Hand Rule determines the magnetic field direction around a straight current-carrying wire using the right thumb along the current and curled fingers along the field (p. 8).",
       "pageRef": 8
     },
     {
@@ -1050,8 +1065,12 @@
       "type": "short",
       "promptEn": "Mention the shape of the magnetic field due to an electric current passing through a straight wire.",
       "promptArHint": "اذكر شكل خطوط المجال المغناطيسي الناتج عن مرور تيار في سلك مستقيم.",
-      "correctAnswer": "Concentric circles whose centers lie on the wire, closer together near the wire and farther apart as distance increases.",
+      "correctAnswer": "Concentric circles centered on the wire, denser near the wire and farther apart with distance.",
+      "acceptedAnswers": [
+        "Concentric circles whose centers lie on the wire, closer together near the wire and farther apart as distance increases."
+      ],
       "explanationAr": "دوائر متحدة المركز مركزها السلك، تكون متزاحمة بجوار السلك وتتباعد كلما ابتعدنا عنه (تجريبي 2025، ص 7).",
+      "explanationEn": "Iron filings around a straight current-carrying wire arrange into concentric circles centered on the wire, crowded near the wire and sparser farther away (p. 7).",
       "pageRef": 7
     },
     {
@@ -1070,6 +1089,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "بما إن B = μNI/(2r) فالنسبة B_A / B_B = (I/r) / (2I/2r) = 1/1 (دور أول 2024، ص 9).",
+      "explanationEn": "For a circular ring, B = μNI / (2r) with N = 1, so B_A / B_B = (I / r) / (2I / 2r) = 1 / 1 (p. 9).",
       "pageRef": 9
     },
     {
@@ -1088,6 +1108,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "B = (μ N I) / (2r) = (4 × 3.14 × 10⁻⁷ × 1 × 2) / (2 × 0.0157) = 8 × 10⁻⁵ T (تجريبي 2025، ص 9).",
+      "explanationEn": "Using B = μNI / (2r) with N = 1, I = 2 A, and r = 0.0157 m gives B = (4 × 3.14 × 10⁻⁷ × 1 × 2) / (2 × 0.0157) = 8 × 10⁻⁵ T (p. 9).",
       "pageRef": 9
     },
     {
@@ -1106,6 +1127,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "حسب قاعدة عقارب الساعة: التيار مع عقارب الساعة يعطي قطباً جنوبياً (S)، وعكس عقارب الساعة يعطي قطباً شمالياً (N) (ص 9).",
+      "explanationEn": "By the Clockwise Rule, a circular coil face carrying anticlockwise current acts as a North Pole (N), while clockwise current forms a South Pole (S) (p. 9).",
       "pageRef": 9
     },
     {
@@ -1118,6 +1140,7 @@
       "promptArHint": "هل تزداد كثافة الفيض عند مركز ملف دائري عند تقليل مساحة مقطع الملف؟",
       "correctAnswer": "True",
       "explanationAr": "صح — تقليل مساحة المقطع معناه تقليل نصف القطر (r)، وبما إن B ∝ 1/r فكثافة الفيض عند المركز بتزيد (دور أول 2025، ص 9).",
+      "explanationEn": "True: decreasing a circular coil's cross-sectional area reduces its radius r, and since B = μNI / (2r) is inversely proportional to r, B at the center increases (p. 9).",
       "pageRef": 9
     },
     {
@@ -1130,6 +1153,7 @@
       "promptArHint": "احسب شدة التيار في ملف دائري قطره 22 cm وعدد لفاته 49 لفة وينتج B = 7×10⁻⁵ T عند مركزه.",
       "correctAnswer": "0.25 A",
       "explanationAr": "نصف القطر r = 11 cm = 0.11 m. من B = μNI/(2r) ⇒ I = (2 B r)/(μ N) = (2 × 7×10⁻⁵ × 0.11) / (4 × (22/7) × 10⁻⁷ × 49) = 0.25 A (دور ثان 2023، ص 9).",
+      "explanationEn": "With radius r = 22/2 = 11 cm = 0.11 m, B = μNI / (2r) gives I = 2Br / (μN) = (2 × 7 × 10⁻⁵ × 0.11) / (4 × (22/7) × 10⁻⁷ × 49) = 0.25 A (p. 9).",
       "pageRef": 9
     },
     {
@@ -1148,6 +1172,7 @@
         "Right-hand screw rule"
       ],
       "explanationAr": "تُستخدم قاعدة البريمة اليمنى لماكسويل (Right Cork Screw Rule / Maxwell's Screw Rule) (تجريبي، ص 9).",
+      "explanationEn": "Maxwell's Right Cork Screw Rule gives the magnetic field direction at a circular coil's center: screw rotation matches current and its advance gives the field direction (p. 9).",
       "pageRef": 9
     },
     {
@@ -1166,6 +1191,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "لأن B = μNI/L، ضغط اللفات يقلل طول الملف L فتزداد كثافة الفيض المغناطيسي B (دور أول 2023، ص 11).",
+      "explanationEn": "From B = μNI / L, compressing a solenoid's turns decreases its length L while keeping N and I constant, which increases the interior magnetic flux density B (p. 11).",
       "pageRef": 11
     },
     {
@@ -1184,6 +1210,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تزداد كثافة الفيض B لأن الحديد المطاوع له معامل نفاذية مغناطيسية عالٍ فيركز خطوط الفيض داخله (ص 11).",
+      "explanationEn": "Soft iron has a very high magnetic permeability (μ), so inserting it concentrates magnetic flux lines inside the solenoid and increases B along its axis (p. 11).",
       "pageRef": 11
     },
     {
@@ -1202,6 +1229,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "لأن B ∝ 1/L، مضاعفة الطول L تقلل كثافة الفيض إلى النصف، فنصف 2B يساوي B (تجريبي 2025، ص 11).",
+      "explanationEn": "Since B = μNI / L is inversely proportional to solenoid length L, stretching the solenoid to double its length halves B from 2B to B (p. 11).",
       "pageRef": 11
     },
     {
@@ -1220,6 +1248,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "داخل الملف اللولبي عند المحور تكون خطوط الفيض مستقيمة ومتوازية مع محور الملف مما يدل على انتظام المجال (دور أول 2025، ص 11).",
+      "explanationEn": "Along the interior axis of a current-carrying solenoid, magnetic flux lines are straight and parallel to the axis, indicating a uniform magnetic field (p. 11).",
       "pageRef": 11
     },
     {
@@ -1236,6 +1265,7 @@
         "The neutral point"
       ],
       "explanationAr": "دي نقطة التعادل Neutral Point حيث Bt = 0 و B1 = B2 في اتجاهين متضادين (دور ثان 2023، ص 12).",
+      "explanationEn": "A neutral point is a location where two equal and opposite magnetic fields cancel out, making the net magnetic flux density zero (Bt = 0) (p. 12).",
       "pageRef": 12
     },
     {
@@ -1248,6 +1278,7 @@
       "promptArHint": "احسب B داخل ملف لولبي عدد لفاته 100 وطوله 10 cm وتياره 0.5 A.",
       "correctAnswer": "6.28 × 10⁻⁴ T",
       "explanationAr": "n = N/L = 100 / 0.1 = 1000 turns/m. إذن B = μ n I = 4π × 10⁻⁷ × 1000 × 0.5 = 2π × 10⁻⁴ = 6.28 × 10⁻⁴ T (دور أول 2025، ص 11).",
+      "explanationEn": "First find turns per unit length: n = N / L = 100 / 0.1 = 1000 turns/m. Then B = μnI = 4π × 10⁻⁷ × 1000 × 0.5 = 2π × 10⁻⁴ = 6.28 × 10⁻⁴ T (p. 11).",
       "pageRef": 11
     },
     {
@@ -1266,6 +1297,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من F = B I l ⇒ l = F / (B I) = 1.5 / (0.5 × 3) = 1 m (دور أول 2023، ص 13).",
+      "explanationEn": "For a perpendicular conductor (sin 90° = 1), F = BIl gives l = F / (BI) = 1.5 / (0.5 × 3) = 1 m (p. 13).",
       "pageRef": 13
     },
     {
@@ -1284,6 +1316,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الطول l = 30 cm = 0.3 m، إذن F = B I l = 0.5 × 10 × 0.3 = 1.5 N (دور أول 2025، ص 13).",
+      "explanationEn": "Converting length l = 30 cm = 0.3 m and using F = BIl sin 90° yields F = 0.5 × 10 × 0.3 = 1.5 N (p. 13).",
       "pageRef": 13
     },
     {
@@ -1302,6 +1335,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من F = B I l sinθ، تكون القوة عظمى عندما sinθ = 1 أي θ = 90° (السلك عمودي على خطوط المجال) (تجريبي، ص 13).",
+      "explanationEn": "From F = BIl sinθ, the magnetic force reaches its maximum value (F = BIl) when sinθ = 1, i.e., θ = 90° (current perpendicular to the field lines) (p. 13).",
       "pageRef": 13
     },
     {
@@ -1314,6 +1348,7 @@
       "promptArHint": "هل تقل القوة المغناطيسية المؤثرة على سلك بزيادة طول السلك؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — القوة المغناطيسية F = BIl sinθ تتناسب طردياً مع طول السلك l، يعني بتزيد بزيادة طول السلك (تجريبي 2025، ص 13).",
+      "explanationEn": "False: from F = BIl sinθ, the magnetic force is directly proportional to wire length l, so increasing length increases the force (p. 13).",
       "pageRef": 13
     },
     {
@@ -1326,6 +1361,7 @@
       "promptArHint": "سلك طوله 0.25 m عمودي على مجال 40 mT يتأثر بقوة 60 mN، احسب شدة التيار.",
       "correctAnswer": "6 A",
       "explanationAr": "I = F / (B l) = (60 × 10⁻³) / (40 × 10⁻³ × 0.25) = 60 / 10 = 6 A (دور أول 2025، ص 13).",
+      "explanationEn": "Using F = BIl with F = 60 × 10⁻³ N, B = 40 × 10⁻³ T, and l = 0.25 m gives I = F / (Bl) = (60 × 10⁻³) / (40 × 10⁻³ × 0.25) = 6 A (p. 13).",
       "pageRef": 13
     },
     {
@@ -1344,6 +1380,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "لما يكون مستوى الملف عمودي على المجال، العمودي على الملف بيكون موازي للمجال (θ = 0°)، إذن τ = BIAN sin 0° = 0 (ص 15–16).",
+      "explanationEn": "When the coil plane is perpendicular to B, the normal to the coil is parallel to B (θ = 0°), so τ = BIAN sin 0° = 0 (pp. 15–16).",
       "pageRef": 15
     },
     {
@@ -1362,6 +1399,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "τ = B I A N sin 30° = 0.25 × 10 × 0.2 × 500 × 0.5 = 125 N·m (ص 15).",
+      "explanationEn": "Applying τ = BIAN sinθ with θ = 30° between the normal and the field gives τ = 0.25 × 10 × 0.2 × 500 × 0.5 = 125 N·m (p. 15).",
       "pageRef": 15
     },
     {
@@ -1380,6 +1418,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الكتاب (ص 16) بيذكر إن فكرة عزم الازدواج المغناطيسي هي أساس عمل الجلفانومتر ذي الملف المتحرك والموتور الكهربي.",
+      "explanationEn": "Magnetic torque acting on a current-carrying coil is the operating principle of both the moving-coil galvanometer and the electric motor (p. 16).",
       "pageRef": 16
     },
     {
@@ -1398,6 +1437,7 @@
         "Nm/T"
       ],
       "explanationAr": "من القانون |md| = τ_max / B، تكون وحدته N·m/T وتكافئ A·m² (ص 16).",
+      "explanationEn": "From |md| = τ_max / B, the magnetic dipole moment is measured in N·m/T, which is equivalent to A·m² from |md| = IAN (p. 16).",
       "pageRef": 16
     },
     {
@@ -1410,6 +1450,7 @@
       "promptArHint": "ملف مستطيل أبعاده 0.12 m و 0.1 m وعدد لفاته 50 وتياره 3 A، احسب عزم ثنائي القطب |md|.",
       "correctAnswer": "1.8 A·m²",
       "explanationAr": "المساحة A = 0.12 × 0.1 = 0.012 m². إذن |md| = I A N = 3 × 0.012 × 50 = 1.8 A·m² (ص 16).",
+      "explanationEn": "The coil area is A = 0.12 × 0.1 = 0.012 m², so its magnetic dipole moment is |md| = IAN = 3 × 0.012 × 50 = 1.8 A·m² (p. 16).",
       "pageRef": 16
     },
     {
@@ -1440,6 +1481,7 @@
         }
       ],
       "explanationAr": "مراجعة سريعة لقواعد الاتجاهات في الوحدة 9: أمبير لليد اليمنى (سلك مستقيم/ملف لولبي)، البريمة اليمنى لماكسويل (ملف دائري)، عقارب الساعة (قطبية الوجه)، فلمنج لليد اليسرى (اتجاه القوة/الحركة) (ص 8–13).",
+      "explanationEn": "Ampere's Right-Hand Rule gives straight-wire field direction, Maxwell's Cork Screw Rule gives circular-coil center field, Clockwise Rule gives pole polarity, and Fleming's Left-Hand Rule gives magnetic force direction (pp. 8–13).",
       "pageRef": 13
     },
     {
@@ -1458,6 +1500,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "تنشأ المغناطيسية داخل الذرات نتيجة حركتي الإلكترونات معاً: دورانها في مدارات حول النواة (Orbital motion) ودورانها المغزلي حول محورها (Spin motion) (بنك أسئلة الوحدة 9، ص 5).",
+      "explanationEn": "Magnetism in matter arises from the combined effect of electrons orbiting the nucleus and spinning around their own axes (p. 5).",
       "pageRef": 5
     },
     {
@@ -1476,6 +1519,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في القانون Φm = B A cosθ تكون الزاوية θ هي الزاوية المحصورة بين العمودي على السطح (Normal to the surface) واتجاه خطوط المجال المغناطيسي (بنك أسئلة الوحدة 9، ص 6).",
+      "explanationEn": "In Φm = B A cosθ, θ is defined as the angle between the normal (perpendicular) to the surface and the magnetic field lines (p. 6).",
       "pageRef": 6
     },
     {
@@ -1494,6 +1538,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "مساحة الوجه العلوي للمكعب X هي A_x = L² وللمكعب Y هي A_y = (2L)² = 4L²، وبما إن Φm = B A عند نفس المجال العمودي، إذن (Φm)y = 4(Φm)x (بنك أسئلة الوحدة 9، ص 6).",
+      "explanationEn": "Cube X has upper face area A_x = L² while cube Y has A_y = (2L)² = 4L²; in the same perpendicular field (Φm = BA), (Φm)y = 4(Φm)x (p. 6).",
       "pageRef": 6
     },
     {
@@ -1506,6 +1551,7 @@
       "promptArHint": "هل يمكن لخطوط المجال المغناطيسي أن تتقاطع عند المناطق القوية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — من أهم خصائص خطوط المجال المغناطيسي أنها لا تتقاطع أبداً (Never cross each other) وتكوّن حلقات مغلقة مستمرة (بنك أسئلة الوحدة 9، ص 6).",
+      "explanationEn": "False: magnetic field lines never cross one another; they form smooth, continuous closed loops whose spacing reflects field strength (p. 6).",
       "pageRef": 6
     },
     {
@@ -1518,6 +1564,7 @@
       "promptArHint": "هل تُستخدم برادة الحديد لإظهار شكل المجال المغناطيسي بينما تُستخدم البوصلة لتحديد اتجاهه؟",
       "correctAnswer": "True",
       "explanationAr": "صح — نستخدم برادة الحديد (Iron filings) لتخطيط شكل المجال المغناطيسي، والبوصلة (Compass) لتحديد اتجاه خطوط المجال (بنك أسئلة الوحدة 9، ص 5).",
+      "explanationEn": "True: sprinkled iron filings reveal the pattern (shape) of a magnetic field, while a compass needle indicates the field's direction (p. 5).",
       "pageRef": 5
     },
     {
@@ -1535,6 +1582,7 @@
         "magnetic field"
       ],
       "explanationAr": "ده تعريف المجال المغناطيسي (Magnetic Field) (بنك أسئلة الوحدة 9، ص 5).",
+      "explanationEn": "A magnetic field is the region surrounding a magnet or current-carrying conductor within which magnetic forces act (p. 5).",
       "pageRef": 5
     },
     {
@@ -1552,6 +1600,7 @@
         "Magnetic effect of electric current"
       ],
       "explanationAr": "ده تعريف الكهرومغناطيسية أو التأثير المغناطيسي للتيار الكهربي (Electromagnetism) اللي اكتشفه أورستد سنة 1820 (بنك أسئلة الوحدة 9، ص 5).",
+      "explanationEn": "Electromagnetism (discovered by Oersted in 1820) is the production of a magnetic field around a conductor carrying an electric current (p. 5).",
       "pageRef": 5
     },
     {
@@ -1582,6 +1631,7 @@
         }
       ],
       "explanationAr": "ملخص مفاهيم الدرس الأول: تجربة أورستد، دور برادة الحديد والبوصلة، وقانون الفيض المغناطيسي ووحدته الويبر (ص 5–6).",
+      "explanationEn": "Oersted's experiment linked electric current to magnetism, iron filings show field shape, compass needles indicate field direction, and Φm = BA cosθ quantifies magnetic flux in Webers (pp. 5–6).",
       "pageRef": 6
     },
     {
@@ -1592,8 +1642,12 @@
       "type": "short",
       "promptEn": "When a square coil of area 0.2 m² is placed perpendicular to a uniform magnetic field of flux density B, the magnetic flux passing through it is Φm. What angle must the plane of the coil make with the magnetic field lines so that the flux becomes Φm / 2?",
       "promptArHint": "ملف مربع عمودي على مجال فيضه Φm؛ ما الزاوية بين مستوى الملف وخطوط المجال ليصبح الفيض Φm/2؟",
-      "correctAnswer": "30° (since cosθ = 0.5 gives θ = 60° between the normal to the coil and the field, so the angle between the coil plane and the field is 90° − 60° = 30°).",
+      "correctAnswer": "30°",
+      "acceptedAnswers": [
+        "30° (since cosθ = 0.5 gives θ = 60° between the normal to the coil and the field, so the angle between the coil plane and the field is 90° − 60° = 30°)."
+      ],
       "explanationAr": "لكي يقل الفيض إلى النصف (Φm/2) يجب أن يكون cosθ = 0.5 أي الزاوية بين العمودي والمجال θ = 60°، وبالتالي الزاوية بين مستوى الملف وخطوط المجال = 90° − 60° = 30° (بنك أسئلة الوحدة 9، ص 6).",
+      "explanationEn": "For Φm/2 = BA cosθ, cosθ = 0.5 gives θ = 60° between the normal and the field; thus the angle between the coil plane and the field is 90° − 60° = 30° (p. 6).",
       "pageRef": 6
     },
     {
@@ -1604,8 +1658,12 @@
       "type": "short",
       "promptEn": "A rectangular loop of dimensions 3 cm × 5 cm is placed perpendicular to a uniform magnetic field of flux density 0.1 T. Calculate the magnetic flux passing through the loop.",
       "promptArHint": "ملف مستطيل أبعاده 3 cm × 5 cm موضوع عمودياً على مجال كثافته 0.1 T، احسب الفيض المغناطيسي.",
-      "correctAnswer": "1.5 × 10⁻⁴ Wb (A = 0.03 × 0.05 = 1.5 × 10⁻³ m²; Φm = B A cos 0° = 0.1 × 1.5 × 10⁻³ = 1.5 × 10⁻⁴ Wb).",
+      "correctAnswer": "1.5 × 10⁻⁴ Wb",
+      "acceptedAnswers": [
+        "1.5 × 10⁻⁴ Wb (A = 0.03 × 0.05 = 1.5 × 10⁻³ m²; Φm = B A cos 0° = 0.1 × 1.5 × 10⁻³ = 1.5 × 10⁻⁴ Wb)."
+      ],
       "explanationAr": "نحوّل الأبعاد للمتر: A = 0.03 × 0.05 = 1.5 × 10⁻³ m²، وبما إن الملف عمودي على المجال فإن θ = 0° و Φm = 0.1 × 1.5 × 10⁻³ × 1 = 1.5 × 10⁻⁴ Wb (بنك أسئلة الوحدة 9، ص 6).",
+      "explanationEn": "Converting dimensions to meters gives A = 0.03 × 0.05 = 1.5 × 10⁻³ m²; with the loop perpendicular to B (θ = 0°), Φm = B A cos 0° = 0.1 × 1.5 × 10⁻³ = 1.5 × 10⁻⁴ Wb (p. 6).",
       "pageRef": 6
     },
     {
@@ -1624,6 +1682,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من قانون أمبير الدائري B = μI/(2πd) نجد أن μ = 2πBd/I فتُقاس بوحدة T·m/A وتكافئ Wb/A·m (بنك أسئلة الوحدة 9، ص 8).",
+      "explanationEn": "Rearranging Ampere's Circular Law B = μI / (2πd) gives μ = 2πBd / I, so magnetic permeability is measured in T·m/A (equivalent to Wb/A·m) (p. 8).",
       "pageRef": 8
     },
     {
@@ -1642,6 +1701,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من قانون B = μI/(2πd) ⇒ d = μI/(2πB) = (4π × 10⁻⁷ × 4)/(2π × 2 × 10⁻⁵) = 8 × 10⁻⁷ / (2 × 10⁻⁵) = 0.04 m (بنك أسئلة الوحدة 9، ص 8).",
+      "explanationEn": "From B = μI / (2πd), solving for distance gives d = μI / (2πB) = (4π × 10⁻⁷ × 4) / (2π × 2 × 10⁻⁵) = 0.04 m (p. 8).",
       "pageRef": 8
     },
     {
@@ -1660,6 +1720,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "لأن كثافة الفيض B تتناسب عكسياً مع المسافة d (B ∝ 1/d)، فعند مضاعفة المسافة إلى 2d تقل كثافة الفيض إلى النصف فتصبح 0.4 / 2 = 0.2 T (بنك أسئلة الوحدة 9، ص 8).",
+      "explanationEn": "Because B = μI / (2πd) is inversely proportional to d, doubling the distance from d to 2d halves the flux density from 0.4 T to 0.2 T (p. 8).",
       "pageRef": 8
     },
     {
@@ -1672,6 +1733,7 @@
       "promptArHint": "هل تكون الدوائر المغناطيسية حول السلك المستقيم متزاحمة بالقرب منه وتتباعد كلما ابتعدنا عنه؟",
       "correctAnswer": "True",
       "explanationAr": "صح — لأن كثافة الفيض المغناطيسي تقل عكسياً مع البُعد عن السلك، فتكون الخطوط أكثر تزاحماً بالقرب من السلك وتتباعد بالابتعاد عنه (بنك أسئلة الوحدة 9، ص 7).",
+      "explanationEn": "True: since B decreases inversely with distance d from a straight wire, the concentric field lines are crowded near the wire and spread out farther away (p. 7).",
       "pageRef": 7
     },
     {
@@ -1684,6 +1746,7 @@
       "promptArHint": "هل تزداد كثافة الفيض حول سلك مستقيم كلما ابتعدنا عن السلك؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — العلاقة بين B و d علاقة عكسية (B = μI / 2πd)، فكلما زادت المسافة d قلّت كثافة الفيض B (بنك أسئلة الوحدة 9، ص 8).",
+      "explanationEn": "False: by B = μI / (2πd), magnetic flux density around a long straight wire decreases inversely as perpendicular distance d increases (p. 8).",
       "pageRef": 8
     },
     {
@@ -1702,6 +1765,7 @@
         "Permeability of medium"
       ],
       "explanationAr": "ده تعريف معامل النفاذية المغناطيسية للوسط (Magnetic Permeability μ) (بنك أسئلة الوحدة 9، ص 8).",
+      "explanationEn": "Magnetic permeability (μ) measures a medium's ability to allow magnetic flux lines to penetrate through it (p. 8).",
       "pageRef": 8
     },
     {
@@ -1720,6 +1784,7 @@
         "B"
       ],
       "explanationAr": "ده تعريف كثافة الفيض المغناطيسي (Magnetic Flux Density B = Φm / A) وتُقاس بالتسلا (بنك أسئلة الوحدة 9، ص 7).",
+      "explanationEn": "Magnetic flux density (B = Φm / A), measured in Tesla (T = Wb/m²), is the total number of magnetic flux lines passing normally through unit area (p. 7).",
       "pageRef": 7
     },
     {
@@ -1750,6 +1815,7 @@
         }
       ],
       "explanationAr": "ملخص قوانين وثوابت درس السلك المستقيم: قانون أمبير الدائري، كثافة الفيض، نفاذية الهواء، وقاعدة اليد اليمنى لأمبير (ص 7–8).",
+      "explanationEn": "Straight-wire magnetism uses B = μI / (2πd) (Ampere's Circular Law), B = Φm / A in Tesla, μ_air = 4π × 10⁻⁷ Wb/A·m, and Ampere's Right-Hand Rule for field direction (pp. 7–8).",
       "pageRef": 8
     },
     {
@@ -1760,8 +1826,12 @@
       "type": "short",
       "promptEn": "A long straight wire carries a current of 1 mA in air. Find the magnitude of the magnetic flux density at a perpendicular distance of 2 m from the wire (μ_air = 4π × 10⁻⁷ Wb/A·m).",
       "promptArHint": "سلك مستقيم طويل يمر به تيار 1 mA في الهواء، احسب كثافة الفيض على بُعد 2 m منه.",
-      "correctAnswer": "1 × 10⁻¹⁰ T (B = μI / (2πd) = (4π × 10⁻⁷ × 10⁻³) / (2π × 2) = 1 × 10⁻¹⁰ T).",
+      "correctAnswer": "1 × 10⁻¹⁰ T",
+      "acceptedAnswers": [
+        "1 × 10⁻¹⁰ T (B = μI / (2πd) = (4π × 10⁻⁷ × 10⁻³) / (2π × 2) = 1 × 10⁻¹⁰ T)."
+      ],
       "explanationAr": "نحوّل التيار للأمبير I = 1 × 10⁻³ A، ثم نطبّق B = (4π × 10⁻⁷ × 10⁻³) / (2π × 2) = 1 × 10⁻¹⁰ T (بنك أسئلة الوحدة 9، ص 8).",
+      "explanationEn": "Converting I = 1 mA = 10⁻³ A and substituting into B = μI / (2πd) gives B = (4π × 10⁻⁷ × 10⁻³) / (2π × 2) = 1 × 10⁻¹⁰ T (p. 8).",
       "pageRef": 8
     },
     {
@@ -1772,8 +1842,12 @@
       "type": "short",
       "promptEn": "Compare between Ampere's Circular Law and Ampere's Right-Hand Rule in terms of the application of each for a straight current-carrying wire.",
       "promptArHint": "قارن بين قانون أمبير الدائري وقاعدة اليد اليمنى لأمبير من حيث الاستخدام لكل منهما.",
-      "correctAnswer": "Ampere's Circular Law (B = μI / 2πd) is used to calculate the magnitude of the magnetic flux density at a point near a straight wire, whereas Ampere's Right-Hand Rule is used to determine the direction of the magnetic field lines around the wire.",
+      "correctAnswer": "Ampere's Circular Law calculates the magnitude of magnetic flux density B; Ampere's Right-Hand Rule determines the magnetic field direction.",
+      "acceptedAnswers": [
+        "Ampere's Circular Law (B = μI / 2πd) is used to calculate the magnitude of the magnetic flux density at a point near a straight wire, whereas Ampere's Right-Hand Rule is used to determine the direction of the magnetic field lines around the wire."
+      ],
       "explanationAr": "قانون أمبير الدائري لحساب مقدار (شدة) كثافة الفيض B، بينما قاعدة اليد اليمنى لأمبير لتحديد اتجاه خطوط المجال حول السلك (بنك أسئلة الوحدة 9، ص 8).",
+      "explanationEn": "Ampere's Circular Law (B = μI / 2πd) gives the numerical magnitude of flux density around a straight wire, whereas Ampere's Right-Hand Rule finds the magnetic field's direction (p. 8).",
       "pageRef": 8
     },
     {
@@ -1792,6 +1866,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "يشبه المجال المغناطيسي للملف الدائري مجال المغناطيس القصير (Short bar magnet)، بخلاف الملف اللولبي الذي يشبه مغناطيساً طويلاً (بنك أسئلة الوحدة 9، ص 9).",
+      "explanationEn": "The magnetic field pattern of a current-carrying circular coil closely resembles that of a short bar magnet, unlike a solenoid which resembles a long bar magnet (p. 9).",
       "pageRef": 9
     },
     {
@@ -1810,6 +1885,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "عند مركز الملف الدائري تصبح خطوط الفيض مستقيمة ومتوازية وعمودية على مستوى الملف، مما يعني أن المجال المغناطيسي عند المركز منتظم (بنك أسئلة الوحدة 9، ص 9).",
+      "explanationEn": "At the center of a circular coil, the magnetic flux lines become straight, parallel, and perpendicular to the coil plane, forming a uniform magnetic field (p. 9).",
       "pageRef": 9
     },
     {
@@ -1828,6 +1904,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من القانون B = μNI/(2r) تتناسب B عكسياً مع نصف القطر r (ومساحة المقطع A = πr²)، لذلك تقليل مساحة المقطع أو نصف القطر يزيد كثافة الفيض (بنك أسئلة الوحدة 9، ص 9).",
+      "explanationEn": "From B = μNI / (2r), magnetic flux density at the center is inversely proportional to radius r (and cross-sectional area A = πr²), so reducing the area increases B (p. 9).",
       "pageRef": 9
     },
     {
@@ -1840,6 +1917,7 @@
       "promptArHint": "حسب قاعدة عقارب الساعة، هل الوجه الذي يمر فيه التيار مع عقارب الساعة يكون قطباً جنوبياً؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في قاعدة عقارب الساعة: التيار مع عقارب الساعة (Clockwise) يُكوّن قطباً جنوبياً (S)، وعكس عقارب الساعة يُكوّن قطباً شمالياً (N) (ص 9).",
+      "explanationEn": "True: according to the Clockwise Rule, a coil face where current flows clockwise acts as a South Pole (S), and the opposite anticlockwise face acts as a North Pole (N) (p. 9).",
       "pageRef": 9
     },
     {
@@ -1852,6 +1930,7 @@
       "promptArHint": "هل عند عكس اتجاه التيار في ملف دائري يظل اتجاه المجال عند مركزه ثابتاً؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — عند عكس اتجاه التيار الكهربي في الملف الدائري ينعكس اتجاه المجال المغناطيسي وتنقلب قطبية وجهَي الملف (ص 9).",
+      "explanationEn": "False: reversing the electric current in a circular coil reverses both the direction of the magnetic field at its center and the magnetic polarity of its faces (p. 9).",
       "pageRef": 9
     },
     {
@@ -1871,6 +1950,7 @@
         "2*pi*r*N"
       ],
       "explanationAr": "طول السلك يساوي محيط اللفة الواحدة (2πr) مضروباً في عدد اللفات (N)، أي l = 2πrN (ص 9).",
+      "explanationEn": "Since one circular turn has circumference 2πr, a wire of length l wound into N turns satisfies l = 2πrN (p. 9).",
       "pageRef": 9
     },
     {
@@ -1889,6 +1969,7 @@
         "Polarity rule"
       ],
       "explanationAr": "قاعدة عقارب الساعة (Clockwise Rule) هي القاعدة المستخدمة لتحديد قطبية وجهي الملف الدائري أو اللولبي (ص 9).",
+      "explanationEn": "The Clockwise Rule identifies magnetic polarity: clockwise current indicates a South pole (S) and anticlockwise current indicates a North pole (N) (p. 9).",
       "pageRef": 9
     },
     {
@@ -1919,6 +2000,7 @@
         }
       ],
       "explanationAr": "مراجعة شاملة لدرس الملف الدائري: شكل المجال، القانون، قاعدة البريمة اليمنى، وقاعدة عقارب الساعة (ص 9).",
+      "explanationEn": "A circular coil produces a short-bar-magnet field with center flux density B = μNI / (2r); Maxwell's Cork Screw Rule gives field direction and the Clockwise Rule gives face polarity (p. 9).",
       "pageRef": 9
     },
     {
@@ -1929,8 +2011,12 @@
       "type": "short",
       "promptEn": "A single-turn circular loop of radius 0.1 m carries a current of 10 A in air. Calculate the magnetic flux density at its center (μ_air = 4π × 10⁻⁷ Wb/A·m).",
       "promptArHint": "حلقة دائرية من لفة واحدة نصف قطرها 0.1 m ويمر بها تيار 10 A، احسب B عند مركزها.",
-      "correctAnswer": "6.28 × 10⁻⁵ T (B = μNI / (2r) = (4π × 10⁻⁷ × 1 × 10) / (2 × 0.1) = 2π × 10⁻⁵ ≈ 6.28 × 10⁻⁵ T).",
+      "correctAnswer": "6.28 × 10⁻⁵ T",
+      "acceptedAnswers": [
+        "6.28 × 10⁻⁵ T (B = μNI / (2r) = (4π × 10⁻⁷ × 1 × 10) / (2 × 0.1) = 2π × 10⁻⁵ ≈ 6.28 × 10⁻⁵ T)."
+      ],
       "explanationAr": "نعوّض في B = μNI/(2r) مع N = 1 و I = 10 A و r = 0.1 m فنجد B = (4π × 10⁻⁷ × 10) / 0.2 = 2π × 10⁻⁵ ≈ 6.28 × 10⁻⁵ T (بنك أسئلة الوحدة 9، ص 9).",
+      "explanationEn": "Substituting N = 1, I = 10 A, and r = 0.1 m into B = μNI / (2r) yields B = (4π × 10⁻⁷ × 1 × 10) / (2 × 0.1) = 2π × 10⁻⁵ ≈ 6.28 × 10⁻⁵ T (p. 9).",
       "pageRef": 9
     },
     {
@@ -1941,8 +2027,12 @@
       "type": "short",
       "promptEn": "A current of 0.1 A passes through a circular coil of diameter 12.56 cm and 100 turns in air. Calculate the magnetic flux density at the center of the coil (π = 3.14, μ_air = 4π × 10⁻⁷ Wb/A·m).",
       "promptArHint": "ملف دائري قطره 12.56 cm وعدد لفاته 100 لفة وتياره 0.1 A، احسب كثافة الفيض عند مركزه.",
-      "correctAnswer": "1 × 10⁻⁴ T (2r = 0.1256 m; B = (4 × 3.14 × 10⁻⁷ × 100 × 0.1) / 0.1256 = 1 × 10⁻⁴ T).",
+      "correctAnswer": "1 × 10⁻⁴ T",
+      "acceptedAnswers": [
+        "1 × 10⁻⁴ T (2r = 0.1256 m; B = (4 × 3.14 × 10⁻⁷ × 100 × 0.1) / 0.1256 = 1 × 10⁻⁴ T)."
+      ],
       "explanationAr": "القطر 2r = 12.56 cm = 0.1256 m، ونعلم أن 4π = 4 × 3.14 = 12.56، إذن B = (12.56 × 10⁻⁷ × 100 × 0.1) / 0.1256 = 1 × 10⁻⁴ T (بنك أسئلة الوحدة 9، ص 9).",
+      "explanationEn": "With diameter 2r = 12.56 cm = 0.1256 m and 4π = 12.56, B = μNI / (2r) = (12.56 × 10⁻⁷ × 100 × 0.1) / 0.1256 = 1 × 10⁻⁴ T (p. 9).",
       "pageRef": 9
     },
     {
@@ -1961,6 +2051,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "المجال المغناطيسي للملف اللولبي يشبه مجال المغناطيس القضيبي الطويل (Long bar magnet) (بنك أسئلة الوحدة 9، ص 11).",
+      "explanationEn": "A current-carrying solenoid produces a magnetic field pattern similar to that of a long bar magnet, with distinct North and South ends (p. 11).",
       "pageRef": 11
     },
     {
@@ -1979,6 +2070,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الرمز n يمثل عدد اللفات لوحدة الأطوال (n = N/L) وتُقاس بوحدة turns/m (بنك أسئلة الوحدة 9، ص 11).",
+      "explanationEn": "In the solenoid equation B = μnI, n stands for the number of turns per unit length (n = N / L), measured in turns/m (p. 11).",
       "pageRef": 11
     },
     {
@@ -1991,6 +2083,7 @@
       "promptArHint": "هل خطوط الفيض في منتصف الملف اللولبي مستقيمة وموازية لمحوره مما يجعل المجال منتظماً؟",
       "correctAnswer": "True",
       "explanationAr": "صح — داخل الملف اللولبي تكون خطوط الفيض مستقيمة ومتوازية مع المحور مما يعني انتظام المجال المغناطيسي داخله (بنك أسئلة الوحدة 9، ص 11).",
+      "explanationEn": "True: inside a current-carrying solenoid, the flux lines run straight and parallel to the axis, showing that the interior magnetic field is uniform (p. 11).",
       "pageRef": 11
     },
     {
@@ -2003,6 +2096,7 @@
       "promptArHint": "هل إدخال قضيب من الحديد المطاوع داخل ملف لولبي يقلل كثافة الفيض المغناطيسي؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — الحديد المطاوع له معامل نفاذية مغناطيسية عالٍ جداً فيركز خطوط الفيض ويزيد كثافة الفيض B داخل الملف اللولبي (بنك أسئلة الوحدة 9، ص 11).",
+      "explanationEn": "False: soft iron has very high magnetic permeability, so inserting a soft iron core concentrates flux lines and increases B along the solenoid axis (p. 11).",
       "pageRef": 11
     },
     {
@@ -2015,6 +2109,7 @@
       "promptArHint": "عند تطبيق قاعدة اليد اليمنى لأمبير على ملف لولبي، هل تشير الأصابع الملتفة لاتجاه التيار والإبهام للقطب الشمالي؟",
       "correctAnswer": "True",
       "explanationAr": "صح — في الملف اللولبي تُلف أصابع اليد اليمنى مع اتجاه التيار التقليدي فيشير الإبهام إلى القطب الشمالي (اتجاه المجال داخل الملف) (ص 12).",
+      "explanationEn": "True: gripping a solenoid with the right hand so the fingers follow conventional current makes the thumb point toward the North pole (interior field direction) (p. 12).",
       "pageRef": 12
     },
     {
@@ -2033,6 +2128,7 @@
         "number of turns per unit length"
       ],
       "explanationAr": "n = N/L وهو عدد اللفات في وحدة الأطوال (ص 11).",
+      "explanationEn": "In B = μnI = μ(N / L)I, the linear turn density n equals the total number of turns divided by the solenoid length, N / L (p. 11).",
       "pageRef": 11
     },
     {
@@ -2051,6 +2147,7 @@
         "iron"
       ],
       "explanationAr": "الحديد المطاوع (Soft iron) يتميز بنفاذية مغناطيسية عالية جداً تركز خطوط الفيض داخل الملف اللولبي (ص 11).",
+      "explanationEn": "Soft iron has a very high magnetic permeability (μ), concentrating magnetic flux lines inside a solenoid and strongly boosting its flux density (p. 11).",
       "pageRef": 11
     },
     {
@@ -2081,6 +2178,7 @@
         }
       ],
       "explanationAr": "ملخص مفاهيم درس الملف اللولبي ونقطة التعادل (ص 11–12).",
+      "explanationEn": "Solenoid lines loop from N to S outside and run uniformly parallel to the axis inside; soft iron cores boost B via high μ, and neutral points have zero net field (pp. 11–12).",
       "pageRef": 12
     },
     {
@@ -2091,8 +2189,12 @@
       "type": "short",
       "promptEn": "Mention the factors affecting the magnetic flux density at a point along the interior axis of a current-carrying solenoid.",
       "promptArHint": "اذكر العوامل التي تتوقف عليها كثافة الفيض المغناطيسي عند نقطة على محور ملف لولبي يمر به تيار.",
-      "correctAnswer": "1) Electric current intensity (I, directly), 2) Magnetic permeability of the medium (μ, directly), 3) Number of turns per unit length (n = N/L: directly with number of turns N and inversely with solenoid length L).",
+      "correctAnswer": "1) Current intensity I (direct), 2) Core permeability μ (direct), 3) Turns per unit length n = N/L (direct with N, inverse with length L).",
+      "acceptedAnswers": [
+        "1) Electric current intensity (I, directly), 2) Magnetic permeability of the medium (μ, directly), 3) Number of turns per unit length (n = N/L: directly with number of turns N and inversely with solenoid length L)."
+      ],
       "explanationAr": "من القانون B = μNI/L = μnI: شدة التيار (طردياً)، معامل نفاذية الوسط (طردياً)، وعدد اللفات لوحدة الأطوال n = N/L (امتحان دور أول 2023 و 2024، ص 11).",
+      "explanationEn": "From B = μNI / L = μnI, axial flux density depends directly on current I, core permeability μ, and turns per unit length n = N / L (directly on N and inversely on L) (p. 11).",
       "pageRef": 11
     },
     {
@@ -2103,8 +2205,12 @@
       "type": "short",
       "promptEn": "Find the magnetic flux density at a point along the interior axis of an air-core solenoid of length 40 cm and 400 turns carrying a current of 5 A (μ_air = 4π × 10⁻⁷ Wb/A·m).",
       "promptArHint": "ملف لولبي طوله 40 cm وعدد لفاته 400 لفة ويمر به تيار 5 A في الهواء، احسب كثافة الفيض على محوره.",
-      "correctAnswer": "6.28 × 10⁻³ T (n = 400 / 0.4 = 1000 turns/m; B = 4π × 10⁻⁷ × 1000 × 5 = 2π × 10⁻³ ≈ 6.28 × 10⁻³ T).",
+      "correctAnswer": "6.28 × 10⁻³ T",
+      "acceptedAnswers": [
+        "6.28 × 10⁻³ T (n = 400 / 0.4 = 1000 turns/m; B = 4π × 10⁻⁷ × 1000 × 5 = 2π × 10⁻³ ≈ 6.28 × 10⁻³ T)."
+      ],
       "explanationAr": "نحسب عدد اللفات لوحدة الأطوال n = 400 / 0.4 = 1000 turns/m، ثم B = μnI = 4π × 10⁻⁷ × 1000 × 5 = 2π × 10⁻³ ≈ 6.28 × 10⁻³ T (بنك أسئلة الوحدة 9، ص 11).",
+      "explanationEn": "First calculate n = N / L = 400 / 0.4 = 1000 turns/m. Then B = μnI = 4π × 10⁻⁷ × 1000 × 5 = 2π × 10⁻³ ≈ 6.28 × 10⁻³ T (p. 11).",
       "pageRef": 11
     },
     {
@@ -2123,6 +2229,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "عندما يكون السلك موازياً لخطوط المجال تكون θ = 0° أو 180°، وبما إن sin 0° = 0 فإن القوة F = BIl sin 0° = 0 فلا يتحرك السلك (بنك أسئلة الوحدة 9، ص 13).",
+      "explanationEn": "When a straight wire lies parallel to the magnetic field, θ = 0° (or 180°), so sinθ = 0 and the magnetic force F = BIl sin 0° = 0 (p. 13).",
       "pageRef": 13
     },
     {
@@ -2141,6 +2248,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "نحوّل الطول للمتر l = 0.35 m، وبما إن السلك عمودي (sin 90° = 1) فإن F = BIl = 0.5 × 10 × 0.35 = 1.75 N (بنك أسئلة الوحدة 9، ص 13).",
+      "explanationEn": "Converting length l = 35 cm = 0.35 m and applying F = BIl sin 90° gives F = 0.5 × 10 × 0.35 = 1.75 N (p. 13).",
       "pageRef": 13
     },
     {
@@ -2159,6 +2267,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في قاعدة فلمنج لليد اليسرى: الإبهام = اتجاه القوة (الحركة)، السبابة (First finger) = اتجاه المجال المغناطيسي، الوسطى (Second finger) = اتجاه التيار (ص 13).",
+      "explanationEn": "In Fleming's Left-Hand Rule, the thumb gives the force (motion), the first finger (pointer) gives the magnetic field direction, and the second finger gives the current (p. 13).",
       "pageRef": 13
     },
     {
@@ -2171,6 +2280,7 @@
       "promptArHint": "هل تُستخدم قاعدة اليد اليمنى لأمبير لتحديد اتجاه القوة المغناطيسية المؤثرة على سلك؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — القاعدة المستخدمة لتحديد اتجاه القوة (الحركة) المؤثرة على سلك يمر به تيار هي قاعدة فلمنج لليد اليسرى (Fleming's Left-Hand Rule) (بنك أسئلة الوحدة 9، ص 13).",
+      "explanationEn": "False: Fleming's Left-Hand Rule determines the magnetic force (motion) on a current-carrying wire, whereas Ampere's Right-Hand Rule determines the magnetic field direction (p. 13).",
       "pageRef": 13
     },
     {
@@ -2183,6 +2293,7 @@
       "promptArHint": "هل ينعكس اتجاه القوة المغناطيسية على السلك عند عكس اتجاه التيار أو اتجاه المجال؟",
       "correctAnswer": "True",
       "explanationAr": "صح — ينعكس اتجاه القوة المؤثرة على السلك إذا عكسنا اتجاه التيار الكهربي أو عكسنا اتجاه المجال المغناطيسي (ص 13).",
+      "explanationEn": "True: reversing either the electric current direction or the magnetic field direction reverses the resulting magnetic force on the wire (p. 13).",
       "pageRef": 13
     },
     {
@@ -2201,6 +2312,7 @@
         "Fleming's left hand rule"
       ],
       "explanationAr": "دي قاعدة فلمنج لليد اليسرى (Fleming's Left-Hand Rule) (بنك أسئلة الوحدة 9، ص 13).",
+      "explanationEn": "Fleming's Left-Hand Rule uses three mutually perpendicular fingers of the left hand (thumb = force, first finger = field, second finger = current) to find force direction (p. 13).",
       "pageRef": 13
     },
     {
@@ -2219,6 +2331,7 @@
         "tesla"
       ],
       "explanationAr": "ده التعريف الثاني لوحدة التسلا (Tesla = N / (A·m) = Wb/m²) (ص 14).",
+      "explanationEn": "One Tesla (T = N / (A·m) = Wb/m²) is the flux density that exerts a 1 N magnetic force on a 1 m wire carrying 1 A perpendicular to the field (p. 14).",
       "pageRef": 14
     },
     {
@@ -2239,6 +2352,7 @@
         "BIl sin(θ)"
       ],
       "explanationAr": "قانون القوة المغناطيسية على سلك مستقيم هو F = BIl sinθ حيث θ الزاوية بين السلك وخطوط المجال (ص 13).",
+      "explanationEn": "The magnitude of the magnetic force on a straight wire of length l carrying current I at angle θ to uniform field B is F = BIl sinθ (p. 13).",
       "pageRef": 13
     },
     {
@@ -2249,8 +2363,12 @@
       "type": "short",
       "promptEn": "Calculate the magnetic force acting on a straight wire of length 50 cm carrying an electric current of 2 A placed perpendicular to a uniform magnetic field of flux density 0.2 T.",
       "promptArHint": "احسب القوة المغناطيسية على سلك طوله 50 cm وتياره 2 A موضوع عمودياً على مجال 0.2 T.",
-      "correctAnswer": "0.2 N (F = BIl sin 90° = 0.2 × 2 × 0.5 × 1 = 0.2 N).",
+      "correctAnswer": "0.2 N",
+      "acceptedAnswers": [
+        "0.2 N (F = BIl sin 90° = 0.2 × 2 × 0.5 × 1 = 0.2 N)."
+      ],
       "explanationAr": "نحوّل الطول l = 0.5 m، ثم نطبق F = BIl sin 90° = 0.2 × 2 × 0.5 = 0.2 N (بنك أسئلة الوحدة 9، ص 13).",
+      "explanationEn": "Converting l = 50 cm = 0.5 m and using F = BIl sin 90° gives F = 0.2 × 2 × 0.5 × 1 = 0.2 N (p. 13).",
       "pageRef": 13
     },
     {
@@ -2261,8 +2379,12 @@
       "type": "short",
       "promptEn": "A straight wire of length 50 cm carries a current of 1 A in a uniform magnetic field of 0.2 T. At what angle θ to the magnetic field must the wire be placed so that a magnetic force of 0.05 N acts on it?",
       "promptArHint": "سلك طوله 50 cm وتياره 1 A في مجال 0.2 T، ما الزاوية التي يجب أن يصنعها مع المجال ليتأثر بقوة 0.05 N؟",
-      "correctAnswer": "30° (F = BIl sinθ ⇒ 0.05 = 0.2 × 1 × 0.5 × sinθ ⇒ sinθ = 0.5 ⇒ θ = 30°).",
+      "correctAnswer": "30°",
+      "acceptedAnswers": [
+        "30° (F = BIl sinθ ⇒ 0.05 = 0.2 × 1 × 0.5 × sinθ ⇒ sinθ = 0.5 ⇒ θ = 30°)."
+      ],
       "explanationAr": "بالتعويض في F = BIl sinθ: 0.05 = 0.2 × 1 × 0.5 × sinθ = 0.1 sinθ، إذن sinθ = 0.5 وبالتالي θ = 30° (بنك أسئلة الوحدة 9، ص 13).",
+      "explanationEn": "Substituting l = 0.5 m into F = BIl sinθ gives 0.05 = 0.2 × 1 × 0.5 × sinθ = 0.1 sinθ, so sinθ = 0.5 and θ = 30° (p. 13).",
       "pageRef": 13
     },
     {
@@ -2281,6 +2403,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "يكون عزم الازدواج قيمة عظمى (τ = BIAN) عندما يكون مستوى الملف موازياً لخطوط المجال، لأن الزاوية θ بين العمودي على الملف والمجال تكون 90° و sin 90° = 1 (بنك أسئلة الوحدة 9، ص 15).",
+      "explanationEn": "Magnetic torque τ = BIAN sinθ is maximum (BIAN) when the coil plane is parallel to B, because the normal to the coil makes θ = 90° with the field (sin 90° = 1) (p. 15).",
       "pageRef": 15
     },
     {
@@ -2299,6 +2422,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "عزم الازدواج τ يُقاس بوحدة نيوتن·متر (N·m) وتكافئ T·A·m² (بنك أسئلة الوحدة 9، ص 15).",
+      "explanationEn": "Magnetic torque (τ = BIAN sinθ) is measured in the SI unit Newton·meter (N·m), equivalent to T·A·m² (p. 15).",
       "pageRef": 15
     },
     {
@@ -2317,6 +2441,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "لأن |md| = τ_max / B = I A N، فعندما B = 1 T يكون عزم الازدواج الأقصى مساوياً عددياً لعزم ثنائي القطب المغناطيسي |md| (بنك أسئلة الوحدة 9، ص 16).",
+      "explanationEn": "From |md| = τ_max / B = IAN, when B = 1 T and the coil plane is parallel to the field, the maximum torque numerically equals the magnetic dipole moment |md| (p. 16).",
       "pageRef": 16
     },
     {
@@ -2329,6 +2454,7 @@
       "promptArHint": "عندما يكون العمودي على مستوى الملف عمودياً على المجال (θ = 90°)، هل عزم الازدواج يساوي صفر؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — عندما يكون العمودي على الملف عمودياً على المجال تكون θ = 90° (أي مستوى الملف موازٍ للمجال) وبالتالي sin 90° = 1 ويكون عزم الازدواج قيمة عظمى τ = BIAN (بنك أسئلة الوحدة 9، ص 15).",
+      "explanationEn": "False: when the normal to the coil is perpendicular to the field (θ = 90°), the coil plane is parallel to B, so sin 90° = 1 and magnetic torque is maximum (τ = BIAN) (p. 15).",
       "pageRef": 15
     },
     {
@@ -2341,6 +2467,7 @@
       "promptArHint": "إذا كان العمودي على مستوى الملف عمودياً على المجال، فهل مستوى الملف نفسه موازٍ للمجال؟",
       "correctAnswer": "True",
       "explanationAr": "صح — إذا كان العمودي على السطح عمودياً على خطوط المجال، فإن مستوى السطح نفسه يكون موازياً لخطوط المجال (بنك أسئلة الوحدة 9، ص 15).",
+      "explanationEn": "True: because the normal is perpendicular to the coil plane, having the normal perpendicular to the magnetic field means the coil plane itself lies parallel to the field (p. 15).",
       "pageRef": 15
     },
     {
@@ -2353,6 +2480,7 @@
       "promptArHint": "هل يتوقف مقدار عزم ثنائي القطب المغناطيسي |md| على زاوية ميل الملف في المجال (|md| = IAN sinθ)؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — عزم ثنائي القطب المغناطيسي |md| = I A N فقط ولا يتوقف على الزاوية θ ولا على كثافة الفيض B (امتحان دور أول 2023، ص 16).",
+      "explanationEn": "False: the magnetic dipole moment is given solely by |md| = IAN and does not depend on the orientation angle θ or the external flux density B (p. 16).",
       "pageRef": 16
     },
     {
@@ -2371,6 +2499,7 @@
         "|md|"
       ],
       "explanationAr": "ده تعريف عزم ثنائي القطب المغناطيسي (Magnetic Dipole Moment |md|) (دور أول 2024، ص 16).",
+      "explanationEn": "The magnetic dipole moment (|md| = τ_max / B = IAN) is defined as the magnetic torque on a coil placed parallel to a uniform 1 T magnetic field (p. 16).",
       "pageRef": 16
     },
     {
@@ -2389,6 +2518,7 @@
         "Motor"
       ],
       "explanationAr": "تعتمد فكرة عمل كل من الجلفانومتر (Galvanometer) والموتور الكهربي (Electric motor / DC motor) على عزم الازدواج المغناطيسي، أما الدينامو فيعتمد على الحث الكهرومغناطيسي (بنك أسئلة الوحدة 9، ص 16).",
+      "explanationEn": "Both the moving-coil galvanometer and the electric motor operate on magnetic torque acting on a current-carrying coil (whereas a dynamo uses electromagnetic induction) (p. 16).",
       "pageRef": 16
     },
     {
@@ -2419,6 +2549,7 @@
         }
       ],
       "explanationAr": "مراجعة مركزة لقوانين وحالات عزم الازدواج وعزم ثنائي القطب المغناطيسي (ص 15–16).",
+      "explanationEn": "Magnetic torque τ = BIAN sinθ is maximum (BIAN) when the coil plane is parallel to B (θ = 90°) and zero when perpendicular (θ = 0°), while |md| = IAN = τ_max / B (pp. 15–16).",
       "pageRef": 15
     },
     {
@@ -2429,8 +2560,12 @@
       "type": "short",
       "promptEn": "A rectangular coil of 500 turns and dimensions 0.2 m × 0.1 m carries a current of 5 A. The plane of the coil makes an angle of 60° with a uniform magnetic field of flux density 0.8 T. Calculate the magnetic torque acting on the coil.",
       "promptArHint": "ملف مستطيل 500 لفة أبعاده 0.2 m × 0.1 m وتياره 5 A يصنع مستواه زاوية 60° مع مجال 0.8 T، احسب عزم الازدواج.",
-      "correctAnswer": "20 N·m (A = 0.02 m²; θ = 90° − 60° = 30° between normal and B; τ = 0.8 × 5 × 0.02 × 500 × sin 30° = 20 N·m).",
+      "correctAnswer": "20 N·m",
+      "acceptedAnswers": [
+        "20 N·m (A = 0.02 m²; θ = 90° − 60° = 30° between normal and B; τ = 0.8 × 5 × 0.02 × 500 × sin 30° = 20 N·m)."
+      ],
       "explanationAr": "انتبه: الزاوية المعطاة 60° هي بين مستوى الملف والمجال، إذن الزاوية بين العمودي والمجال θ = 90° − 60° = 30°. بالتعويض: τ = 0.8 × 5 × (0.2 × 0.1) × 500 × 0.5 = 20 N·m (دور أول 2023، ص 15).",
+      "explanationEn": "Area A = 0.2 × 0.1 = 0.02 m² and the normal-to-field angle is θ = 90° − 60° = 30°; therefore τ = BIAN sinθ = 0.8 × 5 × 0.02 × 500 × sin 30° = 20 N·m (p. 15).",
       "pageRef": 15
     },
     {
@@ -2441,8 +2576,12 @@
       "type": "short",
       "promptEn": "A loop of cross-sectional area 0.1 m² and 100 turns carries a current of 20 A and is placed parallel to a uniform magnetic field of flux density 0.5 T. Calculate the magnetic torque acting on the loop.",
       "promptArHint": "ملف مساحته 0.1 m² وعدد لفاته 100 لفة وتياره 20 A موضوع موازياً لمجال 0.5 T، احسب عزم الازدواج.",
-      "correctAnswer": "100 N·m (plane parallel to B ⇒ θ = 90°; τ = BIAN sin 90° = 0.5 × 20 × 0.1 × 100 × 1 = 100 N·m).",
+      "correctAnswer": "100 N·m",
+      "acceptedAnswers": [
+        "100 N·m (plane parallel to B ⇒ θ = 90°; τ = BIAN sin 90° = 0.5 × 20 × 0.1 × 100 × 1 = 100 N·m)."
+      ],
       "explanationAr": "بما إن مستوى الملف موازٍ للمجال فإن الزاوية بين العمودي والمجال θ = 90° ويكون العزم قيمة عظمى: τ = 0.5 × 20 × 0.1 × 100 = 100 N·m (دور ثان 2023، ص 15).",
+      "explanationEn": "Because the loop plane is parallel to the field, θ = 90° (sin 90° = 1), giving maximum torque τ = BIAN = 0.5 × 20 × 0.1 × 100 = 100 N·m (p. 15).",
       "pageRef": 15
     }
   ]

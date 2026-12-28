@@ -474,6 +474,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 5 و ص 75: القاعدة `have + person + infinitive` (مصدر بدون to) ← `fix`.",
+      "explanationEn": "Active causative with 'have' takes 'have + person + bare infinitive' (without 'to' or '-s'), so 'had the mechanic fix' is correct (p. 75).",
       "pageRef": 75,
       "sourceFlag": "qb-u5"
     },
@@ -493,6 +494,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من بنك أسئلة الوحدة 5 و ص 75: القاعدة `get + person + to + infinitive` ← `to help`.",
+      "explanationEn": "Active causative with 'get' requires 'get + person + to + infinitive', making 'to help' the only grammatically correct choice (p. 75).",
       "pageRef": 75,
       "sourceFlag": "qb-u5"
     },
@@ -512,6 +514,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 5 و ص 75: مع غير العاقل نستخدم `get + object + p.p.` ← `cleaned`.",
+      "explanationEn": "Because 'the carpets' is a non-human object receiving the action, use Passive Causative: 'get + object + past participle' -> 'cleaned' (p. 75).",
       "pageRef": 75,
       "sourceFlag": "qb-u5"
     },
@@ -531,6 +534,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من بنك أسئلة الوحدة 5 (ص 3): الفعل `let + person + bare infinitive` يعني يسمح (أما allow فمحتاج `to eat`).",
+      "explanationEn": "Because 'eat' is a bare infinitive (without 'to') and the meaning is permission, use 'let + person + bare infinitive'—whereas 'allow' would require 'to eat' (p. 74).",
       "pageRef": 74,
       "sourceFlag": "qb-u5"
     },
@@ -550,6 +554,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 5 (ص 3): الفعل الوحيد هنا اللي بياخد `person + to + infinitive` هو `allow` (أما let/have/make فبياخدوا مصدر بدون to).",
+      "explanationEn": "Only 'allow' takes 'person + to + infinitive' ('to use') among these options; 'let', 'have', and 'make' all require the bare infinitive without 'to' (p. 74).",
       "pageRef": 74,
       "sourceFlag": "qb-u5"
     },
@@ -569,6 +574,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 5: `make + person + inf` معناها جعل أو دفع شخصاً لرد فعل، وفي الماضي `made` (وكمان `That scary scene` مفرد فـ `make` خطأ صرفياً).",
+      "explanationEn": "'Make + person + bare infinitive' means to cause or force a reaction; with singular subject 'That scary scene' in a past context, use 'made' (p. 74).",
       "pageRef": 74,
       "sourceFlag": "qb-u5"
     },
@@ -588,6 +594,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك أسئلة الوحدة 5: صيغة Passive Causative هي `have/get + object + p.p.` ← `had the project approved`.",
+      "explanationEn": "With an object ('the project') followed by a past participle ('approved'), Passive Causative requires 'have/get + object + p.p.': 'had the project approved' (p. 74).",
       "pageRef": 74,
       "sourceFlag": "qb-u5"
     },
@@ -607,6 +614,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من تمرين ص 75 و Review 2 ص 99: المضارع المستمر في السببية المجهولة هو `am/is/are + having/getting + object + p.p.` ← `having our website designed`.",
+      "explanationEn": "Passive Causative in the Present Continuous follows 'am/is/are + having/getting + object + p.p.', giving 'having our website designed' (p. 75, p. 99).",
       "pageRef": 75,
       "sourceFlag": "guide-full"
     },
@@ -626,6 +634,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من كتاب الطالب ص 73 وبنك أسئلة الوحدة 5: Emotional intelligence معناها the ability to manage your own and others' feelings.",
+      "explanationEn": "As defined on p. 73, 'emotional intelligence' is the ability to understand and manage your own and others' feelings.",
       "pageRef": 73,
       "sourceFlag": "qb-u5"
     },
@@ -645,6 +654,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من ص 70 وبنك أسئلة الوحدة 5: digital literacy معناها الإلمام الرقمي واستخدام أدوات التكنولوجيا.",
+      "explanationEn": "From Lesson 1 (p. 70), 'digital literacy' is defined as the ability to understand and effectively use digital tools and technology.",
       "pageRef": 70,
       "sourceFlag": "qb-u5"
     },
@@ -664,6 +674,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من ص 73 وبنك أسئلة الوحدة 5: flexibility = being able to change and adapt easily.",
+      "explanationEn": "From Lesson 2 (p. 73), 'flexibility' means being able to change and adapt easily to new situations.",
       "pageRef": 73,
       "sourceFlag": "qb-u5"
     },
@@ -683,6 +694,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من تمرين ص 71: البقاء في الطليعة (stay ahead of the curve) يتطلب التعلم المستمر ومتابعة الاتجاهات الجديدة.",
+      "explanationEn": "According to Exercise 3 (p. 71), workers who want to 'stay ahead of the curve' (stay better prepared than others) must learn continuously and follow new trends.",
       "pageRef": 71,
       "sourceFlag": "guide-full"
     },
@@ -702,6 +714,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من نص ص 77 وبنك أسئلة الوحدة 5: الفعل diagnosed معناه شخّص الأمراض.",
+      "explanationEn": "In 'The Power of Human Connection' (p. 77), 'diagnosed' means identified medical illnesses accurately.",
       "pageRef": 77,
       "sourceFlag": "qb-u5"
     },
@@ -721,6 +734,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من ص 77 وبنك أسئلة الوحدة 5: الفعل imitate معناه يقلّد أو يحاكي.",
+      "explanationEn": "From Lesson 4 (p. 77), 'imitate' means to copy or reproduce something, as no AI program could imitate the magic of Amina's storytelling.",
       "pageRef": 77,
       "sourceFlag": "qb-u5"
     },
@@ -740,6 +754,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من ص 77 وبنك أسئلة الوحدة 5: الصفة flawless معناها خالٍ من العيوب والأخطاء.",
+      "explanationEn": "From Lesson 4 (p. 77), the adjective 'flawless' means completely free from faults or mistakes, fitting the linking verb 'is'.",
       "pageRef": 77,
       "sourceFlag": "qb-u5"
     },
@@ -759,6 +774,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من ص 70 وبنك أسئلة الوحدة 5: repetitive = happening again and again in the same way.",
+      "explanationEn": "As defined on p. 70, 'repetitive' describes tasks that happen again and again in the exact same way.",
       "pageRef": 70,
       "sourceFlag": "qb-u5"
     },
@@ -775,6 +791,7 @@
         "capture"
       ],
       "explanationAr": "من بنك أسئلة الوحدة 5 (ص 5) و ص 78: الفعل capture معناه يلتقط أو يجذب الاهتمام/المشاعر.",
+      "explanationEn": "From Lesson 4 (p. 78), the verb 'capture' means to catch and hold attention, interest, or genuine emotions.",
       "pageRef": 78,
       "sourceFlag": "qb-u5"
     },
@@ -791,6 +808,7 @@
         "let"
       ],
       "explanationAr": "من بنك أسئلة الوحدة 5 (ص 5): بعد `don't` نحتاج فعل في المصدر بمعنى يسمح وياخد مصدر بدون to (`stay`) ← `let`.",
+      "explanationEn": "Following 'don't', we need a bare-infinitive permission verb that takes 'person + bare infinitive' ('me stay'), which is 'let' (p. 74).",
       "pageRef": 74,
       "sourceFlag": "qb-u5"
     },
@@ -803,6 +821,7 @@
       "promptArHint": "هل نظام الذكاء الاصطناعي بتاع د. سامي قدر يلتقط شهقات وابتسامات الأطفال وشغفهم؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — النص في ص 78 بيقول: 'it couldn't capture the gasps, smiles, and wide eyes of the children... We can copy the words, but we can't restore the passion.'",
+      "explanationEn": "False—in 'The Power of Human Connection' (p. 78), Dr. Sami's AI failed to capture the children's gasps, smiles, and wonder, showing it could copy words but not restore passion.",
       "pageRef": 78,
       "sourceFlag": "guide-full"
     },
@@ -833,6 +852,7 @@
       ],
       "correctAnswer": "collaboration -> working together; mindset -> way of thinking; think outside the box -> creative/different thinking; climb the career ladder -> move up to higher job positions",
       "explanationAr": "التعريفات دي مأخوذة نصاً من ص 70 في كتاب الطالب.",
+      "explanationEn": "These four definitions match the exact career vocabulary and idiom entries from Unit 5 Lesson 1 (p. 70).",
       "pageRef": 70,
       "sourceFlag": "guide-full"
     },
@@ -845,6 +865,7 @@
       "promptArHint": "أعد كتابة الجملتين بصيغة السببية المجهولة (have / get + object + p.p.) مع الحفاظ على زمن كل جملة.",
       "correctAnswer": "(1) She will have/get her dress made. (2) I had/got my teeth checked.",
       "explanationAr": "من تمرين ص 75: في المستقبل نستخدم `will have/get + her dress + made`، وفي الماضي `had/got + my teeth + checked`.",
+      "explanationEn": "Passive Causative ('have/get + object + p.p.') keeps the original tense: future 'will have/get her dress made' and past simple 'had/got my teeth checked' (p. 75).",
       "pageRef": 75,
       "sourceFlag": "guide-full"
     },
@@ -863,6 +884,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك الأسئلة الرسمي qb-u5 (سؤال 19) وجدول ص 70: كلمة construction معناها البناء والتشييد (under construction = تحت الإنشاء).",
+      "explanationEn": "From the Lesson 1 vocabulary table (p. 70), 'construction' means building or creating structures, commonly used in 'under construction'.",
       "pageRef": 70,
       "sourceFlag": "qb-u5"
     },
@@ -875,6 +897,7 @@
       "promptArHint": "هل المهارات الشخصية زي التفكير النقدي والتواصل والذكاء العاطفي تقدر الآلات تستبدلها بسهولة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — النص في ص 69 بيؤكد: 'These abilities cannot be replaced by machines and are essential in modern work environments.'",
+      "explanationEn": "False—the Lesson 1 text (p. 69) explicitly states that soft skills such as critical thinking, communication, and emotional intelligence cannot be replaced by machines.",
       "pageRef": 69,
       "sourceFlag": "guide-full"
     },
@@ -887,6 +910,7 @@
       "promptArHint": "هل الشخص اللي عنده عقلية نمو (growth mindset) بيرحّب بالتعلم المستمر والتطور؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — من تمرين ص 71 ونص ص 70: صاحب الـ growth mindset يرحّب بالتعلم والتطور المستمر.",
+      "explanationEn": "True—Lesson 1 (pp. 70–71) defines a person with a growth mindset as someone who welcomes continuous learning and ongoing improvement.",
       "pageRef": 71,
       "sourceFlag": "guide-full"
     },
@@ -899,6 +923,7 @@
       "promptArHint": "هل تعبير 'think outside the box' معناه التفكير بطريقة إبداعية ومختلفة؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — مذكورة نصاً في صندوق Idioms ص 70: Think outside the box = think in a creative and different way.",
+      "explanationEn": "True—the Idioms box on p. 70 defines 'think outside the box' verbatim as thinking in a creative and different way.",
       "pageRef": 70,
       "sourceFlag": "guide-full"
     },
@@ -914,6 +939,7 @@
         "collaboration"
       ],
       "explanationAr": "من بنك الأسئلة qb-u5 ص 5 وجدول ص 70: كلمة collaboration معناها التعاون والعمل الجماعي لتحقيق هدف.",
+      "explanationEn": "From Lesson 1 (p. 70), 'collaboration' means working together with other people to achieve a shared goal.",
       "pageRef": 70,
       "sourceFlag": "qb-u5"
     },
@@ -929,6 +955,7 @@
         "mindset"
       ],
       "explanationAr": "من بنك الأسئلة qb-u5 ص 5 وجدول ص 70: كلمة mindset معناها العقلية أو طريقة التفكير.",
+      "explanationEn": "From Lesson 1 (p. 70), 'mindset' refers to a person's way of thinking or attitude toward challenges.",
       "pageRef": 70,
       "sourceFlag": "qb-u5"
     },
@@ -944,6 +971,7 @@
         "repetitive"
       ],
       "explanationAr": "من بنك الأسئلة qb-u5 ص 5 وجدول ص 70: كلمة repetitive معناها متكرر بنفس الطريقة.",
+      "explanationEn": "From Lesson 1 (p. 70), 'repetitive' means happening again and again in the same routine way.",
       "pageRef": 70,
       "sourceFlag": "qb-u5"
     },
@@ -954,8 +982,12 @@
       "type": "short",
       "promptEn": "How have workplaces changed from the past to today according to 'Discover Your Future!'?",
       "promptArHint": "إزاي بيئة العمل اتغيرت من الماضي للنهاردة حسب نص ص 69–70؟",
-      "correctAnswer": "In the past, many jobs depended on physical effort and strength (farming, manufacturing, construction). Today, advanced systems handle repetitive tasks while human workers focus on creativity, judgment, soft skills, digital literacy, mental flexibility, and human insight.",
+      "correctAnswer": "Past jobs relied on physical strength; today, machines handle repetitive tasks while humans focus on creativity, judgment, soft skills, and digital literacy.",
+      "acceptedAnswers": [
+        "In the past, many jobs depended on physical effort and strength (farming, manufacturing, construction). Today, advanced systems handle repetitive tasks while human workers focus on creativity, judgment, soft skills, digital literacy, mental flexibility, and human insight."
+      ],
       "explanationAr": "من نص ص 69–70 وتمرين 3a: الشغل اتحول من الاعتماد على القوة الجسدية (muscles) للتركيز على المهارات الذهنية والناعمة والإلمام الرقمي (mindset).",
+      "explanationEn": "In 'Discover Your Future!' (pp. 69–70), jobs shifted from physical effort in farming, manufacturing, and construction to machines doing repetitive work while humans apply creativity, soft skills, and digital literacy.",
       "pageRef": 69,
       "sourceFlag": "guide-full"
     },
@@ -966,8 +998,12 @@
       "type": "short",
       "promptEn": "Name the three soft skills mentioned in Unit 5 Lesson 1 and explain what 'climb the career ladder' means.",
       "promptArHint": "اذكر المهارات الشخصية التلاتة (soft skills) في الدرس الأول، ووضح معنى تعبير climb the career ladder.",
-      "correctAnswer": "The three soft skills are critical thinking, communication, and emotional intelligence. 'Climb the career ladder' means to move up to higher positions in your job.",
+      "correctAnswer": "Critical thinking, communication, and emotional intelligence. 'Climb the career ladder' means moving up to higher positions in your job.",
+      "acceptedAnswers": [
+        "The three soft skills are critical thinking, communication, and emotional intelligence. 'Climb the career ladder' means to move up to higher positions in your job."
+      ],
       "explanationAr": "المهارات التلاتة في ص 69 والتعبير في صندوق Idioms ص 70.",
+      "explanationEn": "Lesson 1 lists critical thinking, communication, and emotional intelligence as key soft skills (p. 69), and defines 'climb the career ladder' as moving up to higher job positions (p. 70).",
       "pageRef": 70,
       "sourceFlag": "guide-full"
     },
@@ -980,6 +1016,7 @@
       "promptArHint": "في السببية المعلومة (Active Causative)، هل have + شخص بيجي بعدها مصدر بدون to بينما get + شخص بيجي بعدها to + المصدر؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — القاعدة في ص 74: have + person + inf (I had a mechanic repair my car) vs. get + person + to + inf (I got a mechanic to repair my car).",
+      "explanationEn": "True—the Language in Context box (p. 74) contrasts 'have + person + bare infinitive' ('had a mechanic repair') with 'get + person + to + infinitive' ('got a mechanic to repair').",
       "pageRef": 74,
       "sourceFlag": "guide-full"
     },
@@ -992,6 +1029,7 @@
       "promptArHint": "هل الفعلين let و allow الاتنين بياخدوا to + المصدر بعد الشخص؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — في ص 74: الفعل let بياخد مصدر بدون to (lets Asmaa go)، بينما allow بياخد to + مصدر (allows Asmaa to go).",
+      "explanationEn": "False—only 'allow' takes 'to + infinitive' ('allows Asmaa to go'); 'let' always takes the bare infinitive without 'to' ('lets Asmaa go', p. 74).",
       "pageRef": 74,
       "sourceFlag": "guide-full"
     },
@@ -1004,6 +1042,7 @@
       "promptArHint": "هل صيغة have/get + المفعول + p.p. معناها إننا رتبنا مع حد تاني يعمل لنا الحاجة دي؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — في صندوق Language in Context ص 74: I had my car fixed yesterday = خليت حد يصلّح لي عربيتي مش أنا اللي صلحتها بنفسي.",
+      "explanationEn": "True—Passive Causative ('have/get + object + p.p.', p. 74) shows that we arranged for someone else to do the task for us rather than doing it ourselves.",
       "pageRef": 74,
       "sourceFlag": "guide-full"
     },
@@ -1019,6 +1058,7 @@
         "have"
       ],
       "explanationAr": "من بنك الأسئلة qb-u5 ص 5: هنا بعد the technician فيه مصدر بدون to (check)، إذن نستخدم have.",
+      "explanationEn": "Because the structure has a person ('the technician') followed by a bare infinitive ('check'), active causative requires 'have' (p. 74).",
       "pageRef": 74,
       "sourceFlag": "qb-u5"
     },
@@ -1034,6 +1074,7 @@
         "made"
       ],
       "explanationAr": "من بنك الأسئلة qb-u5 ص 5 وقاعدة ص 74: الفعل make (في الماضي made) يُستخدم للإجبار وبيجي بعده عاقل + مصدر بدون to (run).",
+      "explanationEn": "Forcing someone to do something uses 'make + person + bare infinitive' ('run'); in this past situation, use 'made' (p. 74).",
       "pageRef": 74,
       "sourceFlag": "qb-u5"
     },
@@ -1068,6 +1109,7 @@
       ],
       "correctAnswer": "have+person+inf -> I had a mechanic repair...; get+person+to+inf -> I got a mechanic to repair...; have/get+obj+p.p. -> getting her eyes checked; make -> makes Sama tidy; allow -> allows Asmaa to go",
       "explanationAr": "كل الأمثلة دي مأخوذة حرفياً من صندوق Language in Context ص 74 في كتاب الطالب.",
+      "explanationEn": "Each match pairs a causative or permission rule directly with its exact textbook example from the Language in Context box (p. 74).",
       "pageRef": 74,
       "sourceFlag": "guide-full"
     },
@@ -1078,8 +1120,12 @@
       "type": "short",
       "promptEn": "Find the mistake in each sentence and correct it: (1) I had the electrician fixes the lights yesterday. (2) She got her laptop repair at the shop. (3) We will have the gardener to water the plants tomorrow.",
       "promptArHint": "اكتشف الخطأ وصححه في الجمل التلاتة (من تمرين 6 ص 75 بالكتاب).",
-      "correctAnswer": "(1) 'fixes' -> 'fix' (have + person + bare infinitive). (2) 'repair' -> 'repaired' (get + object + past participle). (3) 'to water' -> 'water' (have + person + bare infinitive).",
+      "correctAnswer": "(1) 'fixes' -> 'fix' (had the electrician fix). (2) 'repair' -> 'repaired' (got her laptop repaired). (3) 'to water' -> 'water' (have the gardener water).",
+      "acceptedAnswers": [
+        "(1) 'fixes' -> 'fix' (have + person + bare infinitive). (2) 'repair' -> 'repaired' (get + object + past participle). (3) 'to water' -> 'water' (have + person + bare infinitive)."
+      ],
       "explanationAr": "من تمرين 6 ص 75: مع have + عاقل بنستخدم مصدر بدون s أو to، ومع get + غير عاقل (laptop) بنستخدم التصريف التالت repaired.",
+      "explanationEn": "From Exercise 6 (p. 75), 'have + person' requires bare infinitive ('fix' and 'water', with no '-s' or 'to'), while 'get + object' requires a past participle ('repaired').",
       "pageRef": 75,
       "sourceFlag": "guide-full"
     },
@@ -1098,6 +1144,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من بنك الأسئلة qb-u5 (سؤال 14) وتمرين 3b ص 78: كلمة magic معناها سحر أو جاذبية خاصة.",
+      "explanationEn": "From Exercise 3b (p. 78), 'magic' refers to the special charm and emotional power in Amina's storytelling that technology could not explain.",
       "pageRef": 78,
       "sourceFlag": "qb-u5"
     },
@@ -1116,6 +1163,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك الأسئلة qb-u5 (سؤال 15) وتمرين 3b ص 78: صفة advanced معناها متقدم أو متطور.",
+      "explanationEn": "From Exercise 3b (p. 78), the adjective 'advanced' means highly developed or modern, describing technology that replaced many jobs.",
       "pageRef": 78,
       "sourceFlag": "qb-u5"
     },
@@ -1134,6 +1182,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من ص 80: Setting = The time and place where the story happens (الزمان والمكان).",
+      "explanationEn": "In Lesson 5's characteristics of Narrative Writing (p. 80), 'Setting' refers to the time and place where the story happens.",
       "pageRef": 80,
       "sourceFlag": "guide-full"
     },
@@ -1146,6 +1195,7 @@
       "promptArHint": "هل أحداث قصة ص 77 بتدور في سنة 2045 في مقهى صغير بالقاهرة؟",
       "correctAnswer": "True",
       "explanationAr": "صح (True) — النص في ص 77 يبدأ بـ 'We are now in the year 2045' ويذكر 'in a quiet corner of Cairo, a small café'.",
+      "explanationEn": "True—the story 'The Power of Human Connection' (p. 77) opens in the year 2045 and centers on a small café in a quiet corner of Cairo.",
       "pageRef": 77,
       "sourceFlag": "guide-full"
     },
@@ -1158,6 +1208,7 @@
       "promptArHint": "هل المساعد الذكي Noor في نص ص 80 بيدي الطالب إجابات الواجب جاهزة مباشرة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (False) — النص في ص 80 بيقول: 'Noor helps me do my homework, but she doesn't give me the answers—she asks questions to guide me.'",
+      "explanationEn": "False—in 'Life in the Year 2050' (p. 80), the narrator states that Noor does NOT give the homework answers directly; instead, she asks guiding questions.",
       "pageRef": 80,
       "sourceFlag": "guide-full"
     },
@@ -1173,6 +1224,7 @@
         "curious"
       ],
       "explanationAr": "من تمرين 3b ص 78 وبنك الأسئلة qb-u5: صفة curious معناها فضولي أو شغوف بالمعرفة.",
+      "explanationEn": "From Exercise 3b (p. 78), 'curious' means eager to learn or find out what made Amina's stories so special.",
       "pageRef": 78,
       "sourceFlag": "guide-full"
     },
@@ -1188,6 +1240,7 @@
         "warmth"
       ],
       "explanationAr": "من تمرين 3b ص 78: كلمة warmth معناها الدفء والمودة الإنسانية.",
+      "explanationEn": "From Exercise 3b (p. 78), 'warmth' refers to friendly human kindness and emotional closeness in Amina's café.",
       "pageRef": 78,
       "sourceFlag": "guide-full"
     },
@@ -1222,6 +1275,7 @@
       ],
       "correctAnswer": "Characters -> participants; Setting -> time and place; Plot -> sequence of events with conflict/resolution; Point of View -> first or third person; Theme -> deeper lesson/meaning",
       "explanationAr": "دي العناصر الأساسية للـ Narrative Writing كما وردت في ص 80–81 بكتاب الطالب.",
+      "explanationEn": "All five matches come directly from the characteristics of Narrative Writing defined in Unit 5 Lesson 5 (pp. 80–81).",
       "pageRef": 81,
       "sourceFlag": "guide-full"
     },
@@ -1232,8 +1286,12 @@
       "type": "short",
       "promptEn": "In 'The Power of Human Connection', how did governments and schools respond to job loss, and what lesson did Dr. Sami learn at the end?",
       "promptArHint": "إزاي الحكومات والمدارس استجابت لفقدان الوظائف، وإيه الدرس اللي اتعلمه د. سامي في نهاية القصة؟",
-      "correctAnswer": "Governments introduced basic income, and schools began teaching 'future-proof' skills. At the end, Dr. Sami realized that while machines can copy words, metaphors, and plot twists, they cannot restore true human passion or capture the genuine wonder of listeners.",
+      "correctAnswer": "Governments added basic income and schools taught 'future-proof' skills. Dr. Sami learned machines can copy words but cannot restore human passion.",
+      "acceptedAnswers": [
+        "Governments introduced basic income, and schools began teaching 'future-proof' skills. At the end, Dr. Sami realized that while machines can copy words, metaphors, and plot twists, they cannot restore true human passion or capture the genuine wonder of listeners."
+      ],
       "explanationAr": "من تمرين 3a ص 78 ونص ص 77–78: الحكومات وفّرت دخل أساسي والمدارس درّست مهارات مستقبلية، ود. سامي قال: 'We can copy the words, but we can't restore the passion.'",
+      "explanationEn": "In Lesson 4 (pp. 77–78), governments introduced basic income and schools taught 'future-proof' skills; Dr. Sami concluded machines can copy words but cannot restore human passion.",
       "pageRef": 78,
       "sourceFlag": "guide-full"
     },
@@ -1244,8 +1302,12 @@
       "type": "short",
       "promptEn": "What is narrative writing, and what final hope does the narrator express in 'Life in the Year 2050: My AI Assistant'?",
       "promptArHint": "إيه هي الكتابة السردية (Narrative Writing)، وإيه الأمنية الأخيرة اللي عبّر عنها الراوي في نموذج 2050 ص 80؟",
-      "correctAnswer": "Narrative writing is a type of writing that tells a real or imagined story following a clear sequence of events. At the end of 'My AI Assistant', the narrator misses doing things independently and says: 'Technology helps me a lot, but I hope I don't forget how to be human.'",
+      "correctAnswer": "Writing that tells a real or imagined story in a clear sequence. The narrator hopes: 'Technology helps me a lot, but I hope I don't forget how to be human.'",
+      "acceptedAnswers": [
+        "Narrative writing is a type of writing that tells a real or imagined story following a clear sequence of events. At the end of 'My AI Assistant', the narrator misses doing things independently and says: 'Technology helps me a lot, but I hope I don't forget how to be human.'"
+      ],
       "explanationAr": "من ص 80: الكتابة السردية بتحكي قصة حقيقية أو خيالية بتسلسل واضح، والراوي ختم برسالة إنه بيتمنى ماينساش إزاي يكون إنسان وسط التكنولوجيا.",
+      "explanationEn": "Lesson 5 (p. 80) defines narrative writing as telling a real or imagined story in clear sequence, ending the 2050 model with the hope not to 'forget how to be human'.",
       "pageRef": 80,
       "sourceFlag": "guide-full"
     }

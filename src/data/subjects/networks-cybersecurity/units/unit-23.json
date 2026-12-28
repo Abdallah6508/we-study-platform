@@ -826,6 +826,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "حسب الكتاب، في اشتراك Free trial بتتعطل الخدمات (disabled) لما تنتهي مدة الـ 12 شهر أو لما يخلص رصيد الـ 30 يوم، إلا لو حوّلت الاشتراك لاشتراك مدفوع.",
+      "explanationEn": "In an Azure free trial, services are disabled once the 12-month period or 30-day credit expires unless you convert to a paid subscription (p. 9).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -845,6 +846,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في اشتراك Pay-as-you-go بتدفع مقابل الخدمات والموارد على قد ما بتستهلكها فعلياً (as you consume them).",
+      "explanationEn": "A pay-as-you-go subscription bills you strictly for the Azure services and resources you actually consume rather than a flat monthly fee (p. 9).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -864,6 +866,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الكتاب بيذكر نصاً إن تكاليف التخزين (storage costs) بتعتمد على النوع (type) ومستوى الأداء (performance tier) ومستوى الوصول (access tier).",
+      "explanationEn": "Azure storage costs depend directly on the storage resource type, performance tier, and access tier (p. 9).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -883,6 +886,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "في Azure، البيانات الداخلة (incoming traffic) مجانية، أما البيانات الخارجة (outgoing network traffic) عليها رسوم خاصة بين القارات أو عبر شبكات مايكروسوفت.",
+      "explanationEn": "In Azure, incoming network traffic is free, whereas outgoing network traffic incurs charges—especially across regions or continents (p. 9).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -902,6 +906,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "أداة Pricing Calculator بتقدم تقدير أدق للتكلفة التشغيلية لموارد وأحمال عمل (workloads) محددة على Azure.",
+      "explanationEn": "The Azure Pricing Calculator provides detailed operational cost estimates for specific Azure workloads and selected resources (p. 9).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -915,6 +920,7 @@
       "promptArHint": "هل اشتراك Pay-as-you-go بيتطلب دفع مقدم؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، في Pay-as-you-go بتدفع على قد استهلاكك الفعلي (وممكن بس تختار prepaid invoices لو حبيت تاخد خصومات حجم، لكنه مش شرط).",
+      "explanationEn": "False: Pay-as-you-go charges for actual resource consumption with no mandatory upfront payment, though optional prepaid invoices offer volume discounts (p. 9).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -928,6 +934,7 @@
       "promptArHint": "هل TCO Calculator بتشمل تكاليف زي الكهرباء والعمالة والتبريد؟",
       "correctAnswer": "True",
       "explanationAr": "صح، أداة TCO Calculator بتحسب التكاليف الظاهرة وغير الملموسة زي الكهرباء والتبريد والمرافق والتراخيص والهاردوير والعمالة.",
+      "explanationEn": "True: The TCO Calculator accounts for both direct and less tangible on-premises expenses, including electricity, cooling, facilities, hardware, licenses, and labor (p. 9).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -941,6 +948,7 @@
       "promptArHint": "هل لما تقفل VM بتتوقف كل التكاليف المرتبطة بيها فوراً؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، إيقاف الـ VM بيوقف تكلفة الـ compute بس، لكن تكلفة التخزين (storage costs) بتفضل مستمرة.",
+      "explanationEn": "False: Shutting down a virtual machine stops compute charges only, while storage costs continue because the VM's disk remains allocated (p. 9).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -954,6 +962,7 @@
       "promptArHint": "هل Software Assurance (SA) بتساعد في تقليل التكاليف عند الانتقال إلى Azure؟",
       "correctAnswer": "True",
       "explanationAr": "صح، الـ Software Assurance (SA) بتوفر مزايا ترخيص بتقلل تكلفة نقل أحمال العمل المحلية إلى Azure.",
+      "explanationEn": "True: Software Assurance (SA) offers licensing benefits that lower costs when migrating existing on-premises workloads to Azure (p. 9).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -967,6 +976,7 @@
       "promptArHint": "هل Pricing Calculator مفيدة للشركات الكبيرة بس ومش للشركات الصغيرة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، الـ Pricing Calculator مفيدة لأي حد عايز يقدّر تكلفة موارد أو تطبيق معين على Azure بغض النظر عن حجم الشركة.",
+      "explanationEn": "False: The Azure Pricing Calculator benefits any organization—small or large—seeking operational cost estimates for specific Azure workloads (p. 9).",
       "pageRef": 9,
       "sourceFlag": "Student Guide"
     },
@@ -984,6 +994,7 @@
         "a credit"
       ],
       "explanationAr": "الاشتراك التجريبي المجاني بيديك 12 شهر خدمات مجانية مختارة ومعاهم رصيد (credit) لمدة 30 يوم لأي خدمة Azure.",
+      "explanationEn": "The Azure free trial includes 12 months of selected free services plus a 30-day credit usable on any Azure service (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1000,6 +1011,7 @@
         "data transfer"
       ],
       "explanationAr": "التوفير من اختيار region أرخص ممكن يتلغي بسبب رسوم نقل البيانات (data transfer fees).",
+      "explanationEn": "Choosing a cheaper Azure region may not reduce total spending because outgoing data transfer fees can offset compute savings (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1018,6 +1030,7 @@
         "Total Cost of Ownership"
       ],
       "explanationAr": "أداة Total Cost of Ownership (TCO) Calculator مخصصة لمقارنة تكلفة الـ on-premises بتكلفة Azure.",
+      "explanationEn": "The Total Cost of Ownership (TCO) Calculator compares existing on-premises IT costs against estimated Azure operating costs over time (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1034,6 +1047,7 @@
         "operational"
       ],
       "explanationAr": "الـ Pricing Calculator بتحسب التكاليف التشغيلية (operational costs) لموارد محددة في الحل بتاعك.",
+      "explanationEn": "The Azure Pricing Calculator lets users configure specific Azure products to estimate the operational costs of a planned solution (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1051,6 +1065,7 @@
         "pay-as-you-go"
       ],
       "explanationAr": "نموذج Pay-as-you-go بيخليك تدفع فقط على قد استهلاكك الفعلي للخدمات.",
+      "explanationEn": "A Pay-as-you-go subscription charges solely based on actual Azure service consumption (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1086,6 +1101,7 @@
       ],
       "correctAnswer": "Pay-as-you-go -> pay only for what you use; TCO Calculator -> Azure vs. on-premises; Pricing Calculator -> specific workloads; Azure meters -> tracking resource usage; Outgoing network traffic -> charges across regions",
       "explanationAr": "كل مفهوم متوصل بوصفه المباشر من الدرس الأول: Pay-as-you-go للدفع حسب الاستخدام، TCO للمقارنة مع on-premises، Pricing Calculator لموارد محددة، Azure meters لتتبع الاستهلاك، و Outgoing traffic للرسوم عند نقل البيانات.",
+      "explanationEn": "Pairings: Pay-as-you-go = pay for usage; TCO Calculator = Azure vs. on-premises; Pricing Calculator = workload estimates; Azure meters = usage tracking; Outgoing traffic = cross-region charges (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1097,8 +1113,12 @@
       "type": "short",
       "promptEn": "What are two key benefits of starting with a free trial subscription before switching to pay-as-you-go?",
       "promptArHint": "اذكر ميزتين للبدء بالاشتراك التجريبي المجاني قبل التحويل لـ Pay-as-you-go.",
-      "correctAnswer": "Users can explore Azure features without financial commitment and test services before investing in a paid plan.",
+      "correctAnswer": "Explore Azure features with no financial commitment; test services before a paid plan.",
+      "acceptedAnswers": [
+        "Users can explore Azure features without financial commitment and test services before investing in a paid plan."
+      ],
       "explanationAr": "البدء بالـ Free trial بيخليك تستكشف مميزات Azure بدون التزام مالي وتجرب الخدمات وتفهمها قبل ما تدفع في خطة مدفوعة.",
+      "explanationEn": "Starting with a free trial lets users explore Azure capabilities without financial risk and evaluate services before committing to pay-as-you-go (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1110,8 +1130,12 @@
       "type": "short",
       "promptEn": "Explain why shutting down a virtual machine does not completely eliminate costs.",
       "promptArHint": "اشرح ليه إغلاق الـ VM مش بيوقف التكاليف بالكامل.",
-      "correctAnswer": "While shutting down a VM stops compute charges, storage costs still apply because the VM’s disk storage remains allocated.",
+      "correctAnswer": "Compute charges stop, but storage costs persist because the VM's disk remains allocated.",
+      "acceptedAnswers": [
+        "While shutting down a VM stops compute charges, storage costs still apply because the VM’s disk storage remains allocated."
+      ],
       "explanationAr": "لما تقفل الـ VM بتتوقف تكاليف الـ compute بس، لكن مساحة التخزين (disk storage) بتفضل محجوزة وبالتالي تكلفة الـ storage بتستمر.",
+      "explanationEn": "Powering off a VM halts compute billing, yet Azure still bills for the allocated disk storage attached to the VM (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1123,8 +1147,12 @@
       "type": "short",
       "promptEn": "How does Software Assurance (SA) help reduce migration costs?",
       "promptArHint": "إزاي Software Assurance (SA) بتساعد في تقليل تكاليف الانتقال لـ Azure؟",
-      "correctAnswer": "SA provides licensing benefits that lower costs when moving on-premises workloads to Azure.",
+      "correctAnswer": "SA offers licensing benefits that lower on-premises-to-Azure migration costs.",
+      "acceptedAnswers": [
+        "SA provides licensing benefits that lower costs when moving on-premises workloads to Azure."
+      ],
       "explanationAr": "الـ Software Assurance بتقدم مزايا ترخيص (licensing benefits) بتقلل التكاليف وقت نقل الأنظمة المحلية إلى Azure.",
+      "explanationEn": "Covered licenses under Software Assurance (SA) provide licensing benefits that reduce the expense of moving on-premises workloads to Azure (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1138,6 +1166,7 @@
       "promptArHint": "اذكر عاملين يأثروا على التكلفة الإجمالية للملكية (TCO) في Azure.",
       "correctAnswer": "Electricity costs and IT staff wages.",
       "explanationAr": "من العوامل المذكورة في الكتاب ضمن الـ TCO: تكاليف الكهرباء (electricity costs)، أجور موظفي الـ IT (IT staff wages)، التبريد، الصيانة، التراخيص، والهاردوير.",
+      "explanationEn": "The TCO Calculator factors in tangible and hidden expenses such as electricity costs, IT staff wages, cooling, maintenance, hardware, and licensing (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1149,8 +1178,12 @@
       "type": "short",
       "promptEn": "Why might a business choose a more expensive Azure region over a lower-cost one?",
       "promptArHint": "ليه شركة ممكن تختار Azure region أغلى بدل region أرخص؟",
-      "correctAnswer": "A more expensive region may have lower data transfer fees, better performance, or compliance with regulatory requirements.",
+      "correctAnswer": "For lower data transfer fees, better performance, or regulatory compliance.",
+      "acceptedAnswers": [
+        "A more expensive region may have lower data transfer fees, better performance, or compliance with regulatory requirements."
+      ],
       "explanationAr": "ممكن الـ region الأغلى يكون عندها رسوم نقل بيانات أقل (lower data transfer fees) أو أداء أفضل أو توافق مع القوانين واللوائح.",
+      "explanationEn": "A pricier Azure region can deliver better overall value through lower data transfer fees, higher performance, or regulatory compliance (p. 10).",
       "pageRef": 10,
       "sourceFlag": "Student Guide"
     },
@@ -1170,6 +1203,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الكتاب وضح إن نشر 50 VM من الـ portal بيبقى غير فعّال (inefficient) وبياخد وقت، بعكس السكربتات.",
+      "explanationEn": "Deploying or managing many VMs (such as 50 VMs) manually through the Azure portal is slow and inefficient compared to scripted automation (p. 14).",
       "pageRef": 14,
       "sourceFlag": "Student Guide"
     },
@@ -1189,6 +1223,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "Azure portal بيتميز بواجهة رسومية سهلة الاستخدام وقدرات عرض مرئي، وده بيخليه أبسط حل للموارد الفردية.",
+      "explanationEn": "The Azure portal offers an intuitive, easy-to-use graphical interface with visual dashboards, making it ideal for single-resource management (p. 14).",
       "pageRef": 14,
       "sourceFlag": "Student Guide"
     },
@@ -1208,6 +1243,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "أوامر Azure CLI متوافقة مع Bash shell، عشان كده هي الأنسب والأكثر ألفة لمستخدمي Linux.",
+      "explanationEn": "Azure CLI uses command syntax aligned with the Bash shell, making it the most natural and familiar tool for Linux users (p. 14).",
       "pageRef": 14,
       "sourceFlag": "Student Guide"
     },
@@ -1227,6 +1263,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "Azure Cloud Shell بيوفر سطر أوامر جوه المتصفح بأدوات جاهزة ومثبتة مسبقاً (PowerShell و CLI) من غير أي تثبيت محلي.",
+      "explanationEn": "Azure Cloud Shell provides a browser-based shell with pre-installed Azure PowerShell and Azure CLI tools, requiring no local installation (p. 14).",
       "pageRef": 14,
       "sourceFlag": "Student Guide"
     },
@@ -1246,6 +1283,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الاتنين بيشتغلوا على Windows/Linux/Mac عبر REST API، لكن الفرق إن Azure CLI بتستخدم Bash syntax فمفضلة لمستخدمي Linux، بينما PowerShell بتستخدم cmdlets.",
+      "explanationEn": "Both tools run cross-platform over the Azure REST API, but Azure CLI uses Bash syntax preferred by Linux users while PowerShell uses cmdlets (p. 14).",
       "pageRef": 14,
       "sourceFlag": "Student Guide"
     },
@@ -1259,6 +1297,7 @@
       "promptArHint": "هل Azure PowerShell و Azure CLI الاتنين بيستخدموا Azure REST API؟",
       "correctAnswer": "True",
       "explanationAr": "صح، الاتنين بيتواصلوا مع Azure من خلال الـ Azure REST API لتنفيذ مهام الإدارة.",
+      "explanationEn": "True: Both Azure PowerShell and Azure CLI communicate with Azure through the underlying Azure REST API to manage resources (p. 14).",
       "pageRef": 14,
       "sourceFlag": "Student Guide"
     },
@@ -1272,6 +1311,7 @@
       "promptArHint": "هل Azure portal بيتطلب تثبيت برامج محلية على جهازك؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، Azure portal واجهة ويب (web-based) بتفتحها من المتصفح على أي جهاز من غير تثبيت.",
+      "explanationEn": "False: The Azure portal is a web-based interface accessed directly through a browser on Windows, Android, or tablets with no local installation (p. 14).",
       "pageRef": 14,
       "sourceFlag": "Student Guide"
     },
@@ -1285,6 +1325,7 @@
       "promptArHint": "هل Azure Cloud Shell بيحتاج تسجيل دخول منفصل عن Azure portal؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، Azure Cloud Shell بياخد مصادقة تلقائية ببيانات دخولك وصلاحياتك في Azure portal.",
+      "explanationEn": "False: Azure Cloud Shell automatically inherits your Azure portal login credentials and permissions without separate authentication (p. 14).",
       "pageRef": 14,
       "sourceFlag": "Student Guide"
     },
@@ -1298,6 +1339,7 @@
       "promptArHint": "هل Azure CLI مينفعش يشتغل في المتصفح؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، تقدر تشغل Azure CLI في المتصفح بسهولة من خلال Azure Cloud Shell.",
+      "explanationEn": "False: Azure CLI can run directly inside a web browser through Azure Cloud Shell whenever local installation is unavailable (p. 14).",
       "pageRef": 14,
       "sourceFlag": "Student Guide"
     },
@@ -1311,6 +1353,7 @@
       "promptArHint": "هل سكربتات Azure PowerShell تقدر تأتمت عمليات النشر الضخمة؟",
       "correctAnswer": "True",
       "explanationAr": "صح، بدمج الـ cmdlets تقدر Azure PowerShell تأتمت وتنشر مئات الموارد في دقائق.",
+      "explanationEn": "True: Combining Azure PowerShell cmdlets into scripts automates and orchestrates large-scale deployments of hundreds of resources in minutes (p. 14).",
       "pageRef": 14,
       "sourceFlag": "Student Guide"
     },
@@ -1329,6 +1372,7 @@
         "graphical"
       ],
       "explanationAr": "حسب نموذج الإجابة في الكتاب، Azure portal بيوفر واجهة web-based لإدارة موارد Azure.",
+      "explanationEn": "The Azure portal provides a web-based graphical interface for viewing, creating, and managing Azure resources from a browser (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1347,6 +1391,7 @@
         "the Bash shell"
       ],
       "explanationAr": "أوامر Azure CLI متوافقة مع Bash، عشان كده مناسبة أكتر لمستخدمي Linux.",
+      "explanationEn": "Azure CLI syntax matches the Bash shell, making it especially familiar and convenient for Linux users (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1364,6 +1409,7 @@
         "command-lets"
       ],
       "explanationAr": "Azure PowerShell بتعتمد على أوامر اسمها cmdlets (اختصار command-lets).",
+      "explanationEn": "Azure PowerShell manages Azure resources using commands called cmdlets (short for command-lets) over the Azure REST API (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1382,6 +1428,7 @@
         "PowerShell, CLI"
       ],
       "explanationAr": "Azure Cloud Shell بيدعم الأداتين مع بعض: Azure PowerShell و Azure CLI.",
+      "explanationEn": "Azure Cloud Shell supports both Azure PowerShell and Azure CLI (Bash) inside the same browser-based shell (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1400,6 +1447,7 @@
         "Bash"
       ],
       "explanationAr": "Azure CLI مألوفة أكتر لمستخدمي نظام Linux لأنها بتستخدم Bash syntax.",
+      "explanationEn": "Because Azure CLI aligns with Bash syntax, it is more familiar to administrators who work with Linux (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1435,6 +1483,7 @@
       ],
       "correctAnswer": "Azure portal -> Web-based graphical interface; Azure PowerShell -> Uses cmdlets; Azure CLI -> Bash syntax for Linux users; Azure Cloud Shell -> browser-based shell; Azure REST API -> Underlying system used by CLI and PowerShell",
       "explanationAr": "توصيل مباشر لتعريف كل أداة من الأدوات الأربع بالإضافة لـ Azure REST API اللي بتعتمد عليه CLI و PowerShell.",
+      "explanationEn": "Pairings: Portal is the web GUI; PowerShell uses cmdlets; CLI uses Bash syntax for Linux; Cloud Shell is browser-based; REST API underlies CLI and PowerShell (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1446,8 +1495,12 @@
       "type": "short",
       "promptEn": "Why is the Azure portal not suitable for managing large-scale deployments?",
       "promptArHint": "ليه Azure portal مش مناسب لإدارة عمليات النشر واسعة النطاق؟",
-      "correctAnswer": "Because managing multiple resources through a graphical interface is time-consuming and inefficient.",
+      "correctAnswer": "Managing multiple resources in a graphical interface is time-consuming and inefficient.",
+      "acceptedAnswers": [
+        "Because managing multiple resources through a graphical interface is time-consuming and inefficient."
+      ],
       "explanationAr": "لأن إدارة عدد كبير من الموارد (زي 50 VM) من خلال واجهة رسومية بيكون بطيء وبياخد وقت وغير فعّال.",
+      "explanationEn": "Manual point-and-click actions in the Azure portal do not scale well for large deployments like dozens of VMs, unlike scripts (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1459,8 +1512,12 @@
       "type": "short",
       "promptEn": "What are two key advantages of using Azure PowerShell?",
       "promptArHint": "اذكر ميزتين رئيسيتين لاستخدام Azure PowerShell.",
-      "correctAnswer": "It supports automation through scripts and can deploy multiple resources efficiently.",
+      "correctAnswer": "Supports script-based automation and deploys multiple resources efficiently.",
+      "acceptedAnswers": [
+        "It supports automation through scripts and can deploy multiple resources efficiently."
+      ],
       "explanationAr": "بيدعم الأتمتة عن طريق السكربتات ويقدر ينشر مئات الموارد بسرعة وكفاءة عالية.",
+      "explanationEn": "Azure PowerShell combines cmdlets into reusable scripts to automate and orchestrate large-scale resource deployments rapidly (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1472,8 +1529,12 @@
       "type": "short",
       "promptEn": "How does Azure Cloud Shell eliminate the need for local installation?",
       "promptArHint": "إزاي Azure Cloud Shell بيلغي الحاجة للتثبيت المحلي؟",
-      "correctAnswer": "It is a browser-based shell with pre-installed tools for managing Azure resources.",
+      "correctAnswer": "It runs as a browser-based shell with pre-installed Azure management tools.",
+      "acceptedAnswers": [
+        "It is a browser-based shell with pre-installed tools for managing Azure resources."
+      ],
       "explanationAr": "لأنه سطر أوامر شغال جوه المتصفح (browser-based) وفيه أدوات إدارة Azure جاهزة مسبقاً بدون أي تثبيت أو إعداد محلي.",
+      "explanationEn": "Cloud Shell runs completely inside your web browser from the Azure portal with PowerShell and CLI pre-installed, requiring zero local setup (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1487,6 +1548,7 @@
       "promptArHint": "إيه الفائدة الرئيسية لـ Azure CLI لمستخدمي Linux؟",
       "correctAnswer": "It uses Bash syntax, which is familiar to Linux users.",
       "explanationAr": "بتستخدم صياغة أوامر Bash اللي مستخدمي Linux متعودين عليها ومألوفة بالنسبالهم.",
+      "explanationEn": "Azure CLI's command syntax mirrors the Bash shell, allowing Linux users to manage Azure with familiar command patterns (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1498,8 +1560,12 @@
       "type": "short",
       "promptEn": "Why might a company prefer Azure PowerShell over Azure CLI?",
       "promptArHint": "ليه شركة ممكن تفضل Azure PowerShell عن Azure CLI؟",
-      "correctAnswer": "Because Azure PowerShell uses cmdlets, which integrate well with Windows-based administration tools.",
+      "correctAnswer": "It uses cmdlets that integrate well with Windows-based administration tools.",
+      "acceptedAnswers": [
+        "Because Azure PowerShell uses cmdlets, which integrate well with Windows-based administration tools."
+      ],
       "explanationAr": "لأن Azure PowerShell بتستخدم cmdlets وبتتكامل بشكل ممتاز مع أدوات إدارة أنظمة Windows.",
+      "explanationEn": "Organizations built around Windows administration often choose Azure PowerShell because its cmdlet model integrates seamlessly with Windows tools (p. 15).",
       "pageRef": 15,
       "sourceFlag": "Student Guide"
     },
@@ -1519,6 +1585,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "مورد Azure هو أي كيان بيديره Azure زي الـ virtual machine أو الـ virtual network أو الـ storage account.",
+      "explanationEn": "An Azure resource is any manageable entity in Azure, such as a virtual machine, virtual network, or storage account (p. 24).",
       "pageRef": 24,
       "sourceFlag": "Student Guide"
     },
@@ -1538,6 +1605,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مجموعة الموارد (resource group) هي حاوية منطقية بتجمع الموارد مع بعض عشان تسهل إدارتها وأمانها ودورة حياتها.",
+      "explanationEn": "An Azure resource group is a logical container that groups related resources together for unified management, security, and lifecycle control (p. 24).",
       "pageRef": 24,
       "sourceFlag": "Student Guide"
     },
@@ -1557,6 +1625,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "اشتراك Azure هو حاوية منطقية بتجمع الـ resource groups والموارد اللي جواها (وبيقدر يحتوي لحد 980 resource group).",
+      "explanationEn": "An Azure subscription acts as a logical container holding resource groups (up to 980) and their resources, tied to billing and ARM controls (p. 24).",
       "pageRef": 24,
       "sourceFlag": "Student Guide"
     },
@@ -1576,6 +1645,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "ARM مش بيدير الموارد مباشرة، لكنه بيستقبل طلبات العملاء ويوصلها بمزود الموارد (resource provider) المناسب.",
+      "explanationEn": "Azure Resource Manager (ARM) does not manage resources directly; it routes client API requests to the appropriate resource provider (p. 24).",
       "pageRef": 24,
       "sourceFlag": "Student Guide"
     },
@@ -1595,6 +1665,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الـ Microsoft Entra tenant هو كيان منطقي يمثل نسخة آمنة ومخصصة من Microsoft Entra ID خاصة بمؤسسة معينة.",
+      "explanationEn": "A Microsoft Entra tenant is a logical construct representing a dedicated, secure instance of Microsoft Entra ID for a specific organization (p. 24).",
       "pageRef": 24,
       "sourceFlag": "Student Guide"
     },
@@ -1608,6 +1679,7 @@
       "promptArHint": "هل كل مورد في Azure لازم ينتمي لـ resource group؟",
       "correctAnswer": "True",
       "explanationAr": "صح، قاعدة أساسية في الكتاب: كل مورد في Azure لازم يكون جوه resource group.",
+      "explanationEn": "True: Every Azure resource must belong to a resource group so resources can be managed, secured, and deprecated cohesively (p. 24).",
       "pageRef": 24,
       "sourceFlag": "Student Guide"
     },
@@ -1621,6 +1693,7 @@
       "promptArHint": "هل ARM يقدر ينفذ طلبات من غير مصادقة (authentication)؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، أول ضابط عند ARM هو التأكد إن الطلب جاي من مستخدم مصادق عليه (validated user) عبر Microsoft Entra ID.",
+      "explanationEn": "False: ARM's first control requires every request to come from a validated, authenticated user via Microsoft Entra ID (p. 24).",
       "pageRef": 24,
       "sourceFlag": "Student Guide"
     },
@@ -1634,6 +1707,7 @@
       "promptArHint": "هل Azure RBAC بيستخدم لتعيين الصلاحيات للمستخدمين في Azure؟",
       "correctAnswer": "True",
       "explanationAr": "صح، Azure Role-Based Access Control (Azure RBAC) هو النظام المستخدم لتعيين الصلاحيات للمستخدمين حسب أدوارهم.",
+      "explanationEn": "True: Azure Role-Based Access Control (Azure RBAC) assigns specific permissions to users on Azure resources based on their roles (p. 24).",
       "pageRef": 24,
       "sourceFlag": "Student Guide"
     },
@@ -1647,6 +1721,7 @@
       "promptArHint": "هل اشتراكات Azure ملهاش حد أقصى لعدد الـ resource groups؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، كل اشتراك ليه حد أقصى 980 resource group، وأي طلب بعد كده بيتم رفضه.",
+      "explanationEn": "False: Azure subscriptions enforce quota limits—each subscription allows at most 980 resource groups, and requests beyond that limit are denied (p. 24).",
       "pageRef": 24,
       "sourceFlag": "Student Guide"
     },
@@ -1660,6 +1735,7 @@
       "promptArHint": "هل ARM مش بيتأكد من الالتزام المالي قبل نشر الموارد؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، الضابط الخامس والأخير لـ ARM هو التحقق من الالتزام المالي وتوفر بيانات دفع كافية في الاشتراك.",
+      "explanationEn": "False: ARM's fifth control verifies that the subscription has sufficient payment information and financial commitment before deploying resources (p. 24).",
       "pageRef": 24,
       "sourceFlag": "Student Guide"
     },
@@ -1677,6 +1753,7 @@
         "Azure resource group"
       ],
       "explanationAr": "الـ resource group هي الحاوية المنطقية اللي بتجمع الموارد مع بعض عشان تديرهم ككيان واحد.",
+      "explanationEn": "A resource group logically groups multiple Azure resources so they can be managed, secured, and controlled as one unit (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -1693,6 +1770,7 @@
         "resource provider"
       ],
       "explanationAr": "ARM بيوصل الطلب بالـ resource provider الخاص بنوع المورد زي Microsoft.Compute للـ VMs.",
+      "explanationEn": "ARM forwards each client management request to the specific resource provider responsible for that resource type, such as Microsoft.Compute for VMs (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -1711,6 +1789,7 @@
         "RBAC"
       ],
       "explanationAr": "نظام Azure RBAC هو المسؤول عن تعيين الصلاحيات للمستخدمين بناءً على أدوارهم.",
+      "explanationEn": "Azure role-based access control (Azure RBAC) enforces role-assigned permissions determining what actions users can perform on resources (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -1728,6 +1807,7 @@
         "account"
       ],
       "explanationAr": "لازم المستخدم يكون عنده حساب صالح (valid account) في الـ Microsoft Entra tenant المرتبط بالاشتراك.",
+      "explanationEn": "ARM's identity check confirms the requesting user holds a valid account in the Microsoft Entra tenant linked to the subscription (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -1745,6 +1825,7 @@
         "rejected"
       ],
       "explanationAr": "لما الاشتراك يوصل لحد 980 resource group، بيتم رفض (denied) أي طلب جديد لإنشاء مجموعة موارد.",
+      "explanationEn": "Once a subscription reaches its 980-resource-group quota, ARM enforces subscription limits and denies any request to create another one (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -1780,6 +1861,7 @@
       ],
       "correctAnswer": "ARM -> Connects client requests to resource providers; Resource Group -> Logical container; Microsoft Entra Tenant -> organization's Microsoft Entra ID instance; Azure RBAC -> Specifies permissions; Azure Subscription Limit -> Restricts resource groups per subscription",
       "explanationAr": "توصيل مباشر لمفاهيم الدرس التالت الأساسية في هيكل إدارة الموارد وضوابط ARM.",
+      "explanationEn": "Pairings: ARM routes requests to resource providers; Resource Group contains resources; Entra Tenant represents an org's Entra ID; RBAC sets permissions; Subscription Limit caps resource groups (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -1791,8 +1873,12 @@
       "type": "short",
       "promptEn": "Why must every Azure resource belong to a resource group?",
       "promptArHint": "ليه لازم كل مورد في Azure ينتمي لـ resource group؟",
-      "correctAnswer": "A resource group acts as a logical container that enables easier management, security, and lifecycle control of Azure resources.",
+      "correctAnswer": "It acts as a logical container for unified management, security, and lifecycle control.",
+      "acceptedAnswers": [
+        "A resource group acts as a logical container that enables easier management, security, and lifecycle control of Azure resources."
+      ],
       "explanationAr": "لأن الـ resource group بتشتغل كحاوية منطقية بتسهل إدارة الموارد وتأمينها والتحكم في دورة حياتها مع بعض.",
+      "explanationEn": "Grouping every Azure resource into a resource group lets related components be deployed, secured, managed, and deleted together (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -1804,8 +1890,12 @@
       "type": "short",
       "promptEn": "How does Azure Resource Manager process requests for different resource types?",
       "promptArHint": "إزاي ARM بيعالج الطلبات لأنواع الموارد المختلفة؟",
-      "correctAnswer": "It connects client requests to the appropriate resource provider, such as Microsoft.Compute for virtual machines.",
+      "correctAnswer": "It connects client requests to the right resource provider (e.g., Microsoft.Compute for VMs).",
+      "acceptedAnswers": [
+        "It connects client requests to the appropriate resource provider, such as Microsoft.Compute for virtual machines."
+      ],
       "explanationAr": "بيوصل طلبات العملاء بمزود الموارد (resource provider) المختص بنوع المورد، زي Microsoft.Compute للأجهزة الافتراضية.",
+      "explanationEn": "ARM acts as a front-end orchestrator that delegates each request to the matching resource provider rather than managing resources directly (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -1817,8 +1907,12 @@
       "type": "short",
       "promptEn": "What happens if a user tries to create a resource but does not have the necessary permissions?",
       "promptArHint": "إيه اللي بيحصل لو مستخدم حاول ينشئ مورد ومعندوش الصلاحيات اللازمة؟",
-      "correctAnswer": "The request is denied because Azure RBAC enforces role-based access permissions.",
+      "correctAnswer": "The request is denied by Azure RBAC, which enforces role-based permissions.",
+      "acceptedAnswers": [
+        "The request is denied because Azure RBAC enforces role-based access permissions."
+      ],
       "explanationAr": "بيتم رفض الطلب (denied) لأن نظام Azure RBAC بيطبق صلاحيات الوصول المبنية على الأدوار.",
+      "explanationEn": "During its second control check, ARM rejects any request when the user's Azure RBAC role lacks sufficient permissions for the action (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -1832,6 +1926,7 @@
       "promptArHint": "اذكر ضابطين بيتحقق منهم ARM قبل ما يعالج أي طلب.",
       "correctAnswer": "User authentication and Azure resource policy compliance.",
       "explanationAr": "من الضوابط الخمسة: مصادقة المستخدم (Microsoft Entra ID)، صلاحيات Azure RBAC، سياسات الموارد (Azure resource policy)، حدود الاشتراك، والالتزام المالي.",
+      "explanationEn": "ARM checks five controls before execution: Microsoft Entra ID authentication, Azure RBAC permissions, resource policies, subscription limits, and financial commitment (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -1843,8 +1938,12 @@
       "type": "short",
       "promptEn": "What is the purpose of Azure resource policies?",
       "promptArHint": "إيه الغرض من سياسات الموارد (Azure resource policies)؟",
-      "correctAnswer": "They define allowed actions on resources, such as restricting the types of virtual machines users can deploy.",
+      "correctAnswer": "They define allowed resource actions, such as restricting deployable VM types.",
+      "acceptedAnswers": [
+        "They define allowed actions on resources, such as restricting the types of virtual machines users can deploy."
+      ],
       "explanationAr": "بتحدد العمليات المسموحة على الموارد، زي إنها تحدد أنواع معينة بس من الـ VMs اللي مسموح للمستخدمين ينشروها.",
+      "explanationEn": "Azure resource policies enforce organizational rules specifying permitted operations on resources—for example, limiting allowed VM types (p. 25).",
       "pageRef": 25,
       "sourceFlag": "Student Guide"
     },
@@ -1864,6 +1963,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "Azure Monitor بيستخدم لتتبع وفهم صحة وأداء موارد Azure والموارد الهجينة.",
+      "explanationEn": "Azure Monitor's core role is tracking and helping administrators understand the health and performance of Azure and hybrid resources (p. 30).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -1883,6 +1983,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "Azure Monitor بيجمع بيانات تساعدك تقرر إمتى وإزاي تعمل scaling للموارد.",
+      "explanationEn": "Azure Monitor gathers performance data that helps teams decide accurately when and how to scale their cloud resources (p. 30).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -1902,6 +2003,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "في نشاط Data Collection، المراقبة بتجمع المقاييس (metrics) والسجلات (logs) لفهم أداء النظام.",
+      "explanationEn": "During Data Collection, Azure Monitor collects both metrics (numerical performance points) and logs to assess system performance (p. 30).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -1921,6 +2023,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "أنشطة المراقبة الـ 5 هي: Data Collection و Data Analysis و Alerts و Visualizations و Diagnostics & Troubleshooting؛ أما Virtual Machine Deployment مش منها.",
+      "explanationEn": "The five monitoring activities are Data Collection, Data Analysis, Alerts, Visualizations, and Diagnostics & Troubleshooting—not Virtual Machine Deployment (p. 30).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -1940,6 +2043,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "Azure Advisor بيراجع موارد Azure ويقدم توصيات لتحسين الموثوقية والأمان والأداء وتقليل التكاليف.",
+      "explanationEn": "Azure Advisor reviews deployed Azure resources and gives actionable recommendations to optimize reliability, security, performance, and cost (p. 30).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -1953,6 +2057,7 @@
       "promptArHint": "هل Azure Monitor بيشتغل مع موارد Azure بس ومش مع الـ hybrid resources؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، Azure Monitor بيدعم مراقبة موارد Azure وكمان الموارد الهجينة (hybrid resources).",
+      "explanationEn": "False: Azure Monitor tracks the health and performance of both Azure cloud resources and hybrid (on-premises) resources (p. 30).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -1966,6 +2071,7 @@
       "promptArHint": "هل من فوائد المراقبة إنها بتمنع المشاكل قبل ما تحصل؟",
       "correctAnswer": "True",
       "explanationAr": "صح، المراقبة بتساعد في تجنب أعطال النظام والتوقف (downtime) قبل ما تحصل.",
+      "explanationEn": "True: Proactive monitoring detects emerging issues early, helping prevent system failures and unplanned downtime before they occur (p. 30).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -1979,6 +2085,7 @@
       "promptArHint": "هل توصيات Azure Advisor بتتشاف بس في الـ Azure portal؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، تقدر تعرض توصيات Azure Advisor إما من الـ Azure portal أو من خلال الـ API.",
+      "explanationEn": "False: Azure Advisor recommendations can be accessed both in the Azure portal and programmatically through the API (p. 30).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -1992,6 +2099,7 @@
       "promptArHint": "هل مراقبة الأمان ميزة مهمة في Azure Monitor؟",
       "correctAnswer": "True",
       "explanationAr": "صح، المراقبة الأمنية بتكتشف التهديدات والهجمات عشان تحافظ على أمان النظام.",
+      "explanationEn": "True: Security monitoring is a core benefit that detects threats and attacks to keep IT systems protected (p. 30).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -2005,6 +2113,7 @@
       "promptArHint": "هل Azure Monitor مش بيوفر تنبيهات لمشاكل أداء النظام؟",
       "correctAnswer": "False",
       "explanationAr": "غلط، التنبيهات (Alerts) من الأنشطة الأساسية في Azure Monitor وبتحذرك من مشاكل زي high CPU usage و low disk space.",
+      "explanationEn": "False: Alerts are a primary Azure Monitor activity that warns administrators about performance issues like high CPU usage or low disk space (p. 30).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -2021,6 +2130,7 @@
         "health"
       ],
       "explanationAr": "Azure Monitor بيديك بيانات عن صحة (health) وأداء النظام بتاعك.",
+      "explanationEn": "Azure Monitor provides visibility into both the health and performance of IT systems across Azure and hybrid environments (p. 30).",
       "pageRef": 30,
       "sourceFlag": "Student Guide"
     },
@@ -2037,6 +2147,7 @@
         "metrics"
       ],
       "explanationAr": "نشاط جمع البيانات (Data Collection) بيجمع المقاييس (metrics) والسجلات (logs).",
+      "explanationEn": "Data Collection gathers metrics (such as CPU, disk, and network data) alongside logs to analyze system performance (p. 31).",
       "pageRef": 31,
       "sourceFlag": "Student Guide"
     },
@@ -2054,6 +2165,7 @@
         "alerts"
       ],
       "explanationAr": "التنبيهات (Alerts) هي اللي بتحذرك من مشاكل زي high CPU usage أو low disk space.",
+      "explanationEn": "Alerts notify administrators promptly when system thresholds are breached, such as high CPU usage or low disk space (p. 31).",
       "pageRef": 31,
       "sourceFlag": "Student Guide"
     },
@@ -2070,6 +2182,7 @@
         "recommendations"
       ],
       "explanationAr": "Azure Advisor بيراجع الموارد ويديك توصيات (recommendations) لتحسين الأداء والأمان والموثوقية وتقليل التكلفة.",
+      "explanationEn": "Azure Advisor analyzes your Azure resources and generates personalized recommendations for security, reliability, performance, and cost optimization (p. 31).",
       "pageRef": 31,
       "sourceFlag": "Student Guide"
     },
@@ -2087,6 +2200,7 @@
         "Compliance"
       ],
       "explanationAr": "الامتثال (Compliance) بيضمن إن النظام ملتزم بالقواعد والسياسات المطلوبة.",
+      "explanationEn": "Compliance ensures IT systems adhere to required organizational rules and policies, making it one of monitoring's six core benefits (p. 31).",
       "pageRef": 31,
       "sourceFlag": "Student Guide"
     },
@@ -2122,6 +2236,7 @@
       ],
       "correctAnswer": "Azure Monitor -> Tracks performance and health; Data Collection -> Gathers metrics and logs; Alerts -> Warns users about system issues; Azure Advisor -> Provides recommendations; Visualizations -> Displays data in dashboards and charts",
       "explanationAr": "توصيل مباشر لتعريف أدوات وأنشطة المراقبة في الدرس الرابع.",
+      "explanationEn": "Pairings: Azure Monitor tracks health/performance; Data Collection gathers metrics/logs; Alerts warn of issues; Azure Advisor gives recommendations; Visualizations show charts/dashboards (p. 31).",
       "pageRef": 31,
       "sourceFlag": "Student Guide"
     },
@@ -2133,8 +2248,12 @@
       "type": "short",
       "promptEn": "Why is monitoring important for cost savings?",
       "promptArHint": "ليه المراقبة مهمة لتوفير التكاليف؟",
-      "correctAnswer": "It helps identify inefficient resource usage, allowing businesses to optimize costs.",
+      "correctAnswer": "It identifies inefficient resource usage so businesses can optimize costs.",
+      "acceptedAnswers": [
+        "It helps identify inefficient resource usage, allowing businesses to optimize costs."
+      ],
       "explanationAr": "لأنها بتكشف الاستخدام غير الكفء أو الأجزاء البطيئة في الموارد، فبتخلي الشركات توفر وتقلل التكاليف.",
+      "explanationEn": "Monitoring exposes slow bottlenecks and wasted capacity, allowing organizations to tune resources and avoid unnecessary cloud spend (p. 31).",
       "pageRef": 31,
       "sourceFlag": "Student Guide"
     },
@@ -2148,6 +2267,7 @@
       "promptArHint": "اذكر طريقتين بيوصل بيهم Azure Advisor التوصيات.",
       "correctAnswer": "Through the Azure portal and the API.",
       "explanationAr": "تقدر تشوف توصيات Azure Advisor من خلال الـ Azure portal أو عبر الـ API.",
+      "explanationEn": "Users can view Azure Advisor recommendations via the Azure portal dashboard (with filters) or retrieve them programmatically through the API (p. 31).",
       "pageRef": 31,
       "sourceFlag": "Student Guide"
     },
@@ -2159,8 +2279,12 @@
       "type": "short",
       "promptEn": "How do visualizations in Azure Monitor help users?",
       "promptArHint": "إزاي العروض المرئية (Visualizations) في Azure Monitor بتساعد المستخدمين؟",
-      "correctAnswer": "They present data in easy-to-read charts and dashboards, making analysis simpler.",
+      "correctAnswer": "They display data in clear charts and dashboards to simplify analysis.",
+      "acceptedAnswers": [
+        "They present data in easy-to-read charts and dashboards, making analysis simpler."
+      ],
       "explanationAr": "بتعرض البيانات في رسوم بيانية (charts) ولوحات تحكم (dashboards) سهلة القراءة، فبتسهل التحليل.",
+      "explanationEn": "Visualizations transform raw metrics and logs into easy-to-read charts and dashboards so administrators can quickly interpret system behavior (p. 31).",
       "pageRef": 31,
       "sourceFlag": "Student Guide"
     },
@@ -2174,6 +2298,7 @@
       "promptArHint": "إيه الفائدة الأمنية الرئيسية للمراقبة؟",
       "correctAnswer": "It helps detect threats and attacks to protect the system.",
       "explanationAr": "بتساعد في اكتشاف التهديدات والهجمات (threats and attacks) عشان تحمي النظام.",
+      "explanationEn": "Security monitoring continuously watches system activity to spot threats and attacks early and safeguard IT assets (p. 31).",
       "pageRef": 31,
       "sourceFlag": "Student Guide"
     },
@@ -2187,6 +2312,7 @@
       "promptArHint": "اذكر نوعين من المشاكل اللي ممكن Azure Alerts تنبه المستخدمين عنها.",
       "correctAnswer": "High CPU usage and low disk space.",
       "explanationAr": "المثالين المذكورين في الكتاب هما ارتفاع استهلاك المعالج (high CPU usage) ونقص مساحة القرص (low disk space).",
+      "explanationEn": "The textbook highlights high CPU usage and low disk space as common system issues that trigger Azure Alerts (p. 31).",
       "pageRef": 31,
       "sourceFlag": "Student Guide"
     },
@@ -2206,6 +2332,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 1 #4، ص 7): الـ Pricing Calculator بتقدّر تكلفة موارد وأحمال عمل محددة في Azure.",
+      "explanationEn": "The Azure Pricing Calculator estimates the operational cost of specific Azure workloads by pricing selected products like VMs and databases (p. 7).",
       "pageRef": 7,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2225,6 +2352,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 1 #5، ص 6): اشتراك Pay-as-you-go بيحاسبك حسب الاستهلاك الفعلي للموارد.",
+      "explanationEn": "Pay-as-you-go subscriptions bill users strictly based on their actual consumption of Azure resources (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2238,6 +2366,7 @@
       "promptArHint": "هل Azure Pricing Calculator بتقدّر تكاليف مركز البيانات المحلي فقط؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (بنك أسئلة الوحدة 23 الرسمي Module 3 #9، ص 7): الـ Pricing Calculator بتقدّر تكلفة موارد Azure محددة؛ أما مقارنة تكاليف الـ on-premises زي الكهرباء والعمالة فهي وظيفة TCO Calculator.",
+      "explanationEn": "False: The Pricing Calculator estimates costs for specific Azure workloads, whereas comparing on-premises electricity and labor costs is the TCO Calculator's role (p. 7).",
       "pageRef": 7,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2257,6 +2386,7 @@
         "costs"
       ],
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 2 #19، ص 6): Azure Metering بيتتبع الاستهلاك (CPU, network, disk, IP) عشان يحدد الفاتورة (Billing).",
+      "explanationEn": "Azure Metering tracks resource usage—such as CPU time, network traffic, disk usage, and IP association—to determine billing (p. 6).",
       "pageRef": 6,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2270,6 +2400,7 @@
       "promptArHint": "إيه الأداة اللي تستخدمها لتقدير التوفير في التكلفة عند الانتقال من on-premises إلى Azure؟",
       "correctAnswer": "The Total Cost of Ownership (TCO) Calculator.",
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 3 #11، ص 6–7): الـ TCO Calculator بتقارن تكاليف التشغيل المحلي (on-premises) بتكلفة Azure لتقدير التوفير المحتمل.",
+      "explanationEn": "The Total Cost of Ownership (TCO) Calculator compares current on-premises costs with Azure operating costs to estimate migration savings (pp. 6–7).",
       "pageRef": 7,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2289,6 +2420,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 1 #3، ص 13): Azure Cloud Shell شغالة جوه المتصفح وتدعم الاتنين: Azure PowerShell و Azure CLI (Bash).",
+      "explanationEn": "Azure Cloud Shell runs directly inside a web browser and supports both Azure PowerShell and Azure CLI (Bash) (p. 13).",
       "pageRef": 13,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2308,6 +2440,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 2 #5، ص 11–12): Azure Portal هو أبسط وأفضل خيار لإدارة الموارد الفردية (Single resource management)، لكنه مش عملي لنشر 50 VM.",
+      "explanationEn": "The Azure Portal's graphical interface is best suited for single resource management, whereas deploying 50 VMs is better automated via scripts (pp. 11–12).",
       "pageRef": 12,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2321,6 +2454,7 @@
       "promptArHint": "هل Azure CLI مقتصرة على نظام Windows بس؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (بنك أسئلة الوحدة 23 الرسمي Module 2 #9، ص 12): Azure CLI بتشتغل عبر الأنظمة التلاتة Windows و Linux و Mac، وكمان جوه المتصفح عبر Cloud Shell.",
+      "explanationEn": "False: Azure CLI runs cross-platform on Windows, Linux, and Mac, and also runs inside a browser via Azure Cloud Shell (p. 12).",
       "pageRef": 12,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2334,6 +2468,7 @@
       "promptArHint": "هل Azure Cloud Shell بتحتاج تثبيت برامج محلياً على جهازك قبل الاستخدام؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (بنك أسئلة الوحدة 23 الرسمي Module 1 #9، ص 13): Azure Cloud Shell بتشتغل مباشرة من المتصفح من غير أي تثبيت أو إعداد محلي.",
+      "explanationEn": "False: Azure Cloud Shell operates directly inside a web browser with pre-installed tools and requires no local software installation (p. 13).",
       "pageRef": 13,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2352,6 +2487,7 @@
         "software installation"
       ],
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 1 #18، ص 13): Azure Cloud Shell بتشتغل جوه المتصفح بدون الحاجة لتثبيت محلي (Local installation).",
+      "explanationEn": "Azure Cloud Shell gives browser-based access to PowerShell and Azure CLI without needing any local installation or setup (p. 13).",
       "pageRef": 13,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2365,6 +2501,7 @@
       "promptArHint": "اذكر أداتين لإدارة Azure ينفع تستخدمهم مباشرة جوه المتصفح.",
       "correctAnswer": "Azure Portal and Azure Cloud Shell.",
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 3 #14 وبنك الأسئلة النهائي 2026، ص 12–13): Azure Portal و Azure Cloud Shell.",
+      "explanationEn": "Both the Azure Portal (web GUI) and Azure Cloud Shell (browser-based CLI/PowerShell) operate directly in a web browser (pp. 12–13).",
       "pageRef": 13,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2384,6 +2521,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 2 #2، ص 22): عند الوصول لحد الاشتراك (980 resource groups)، ARM بيرفض أي طلب جديد (Request is denied).",
+      "explanationEn": "When an Azure subscription hits its 980-resource-group limit, ARM enforces subscription limits and denies any new resource group deployment request (p. 22).",
       "pageRef": 22,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2403,6 +2541,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 4 #5، ص 22): Azure Resource Policy بتحدد العمليات المسموحة على الموارد (مثل تقييد أنواع الـ VMs).",
+      "explanationEn": "Azure Resource Policy verifies that management requests obey organizational rules on allowed resource operations, such as permitted VM types (p. 22).",
       "pageRef": 22,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2416,6 +2555,7 @@
       "promptArHint": "هل Microsoft Entra ID بيُستخدم بشكل أساسي لأغراض الفواتير (Billing)؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (بنك أسئلة الوحدة 23 الرسمي Module 1 #7، ص 20–21): Microsoft Entra ID بيُستخدم لإدارة الهوية ومصادقة المستخدمين (User identity & authentication) مش للفواتير.",
+      "explanationEn": "False: Microsoft Entra ID manages user identity and authentication—not billing—and verifies users before ARM processes requests (pp. 20–21).",
       "pageRef": 20,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2429,6 +2569,7 @@
       "promptArHint": "هل الـ Microsoft Entra Tenant يقدر يستضيف أكتر من Azure Subscription؟",
       "correctAnswer": "True",
       "explanationAr": "صح (بنك أسئلة الوحدة 23 الرسمي Module 4 #6 وبنك الأسئلة النهائي 2026، ص 21): كل اشتراك بيتربط بـ Microsoft Entra tenant، والـ tenant الواحد يقدر يضم عدة اشتراكات.",
+      "explanationEn": "True: Every Azure subscription links to a Microsoft Entra tenant, and a single tenant can host multiple Azure subscriptions (p. 21).",
       "pageRef": 21,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2446,6 +2587,7 @@
         "Billing"
       ],
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 2 #16، ص 17 و 31): اشتراك Azure حاوية منطقية لإدارة الموارد ومرتبط بالفوترة (Billing) والتحكم في الوصول.",
+      "explanationEn": "Azure subscriptions serve as logical containers for resource groups and resources, tied directly to billing and access control (pp. 17, 31).",
       "pageRef": 17,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2457,8 +2599,12 @@
       "tpkCode": "TPK26",
       "promptEn": "What does a valid user need in order to make a resource management request in an Azure subscription?",
       "promptArHint": "المستخدم محتاج إيه عشان يقدر يبعت طلب إدارة مورد في اشتراك Azure؟",
-      "correctAnswer": "An authenticated account in the associated Microsoft Entra tenant with sufficient permissions assigned via Azure RBAC.",
+      "correctAnswer": "An authenticated Microsoft Entra tenant account with sufficient Azure RBAC permissions.",
+      "acceptedAnswers": [
+        "An authenticated account in the associated Microsoft Entra tenant with sufficient permissions assigned via Azure RBAC."
+      ],
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 4 #14، ص 21–22): لازم يكون عنده حساب موثّق في الـ Microsoft Entra tenant المرتبط بالاشتراك ومعاه صلاحيات كافية عبر Azure RBAC.",
+      "explanationEn": "ARM verifies that a user has a valid account in the subscription's Microsoft Entra tenant and adequate permissions granted through Azure RBAC (pp. 21–22).",
       "pageRef": 21,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2478,6 +2624,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 4 #2، ص 28): Azure Advisor بيراجع مواردك ويقدم توصيات لتحسين التكلفة والأمان والأداء والموثوقية.",
+      "explanationEn": "Azure Advisor evaluates your Azure resources and provides recommendations to optimize spending, reliability, security, and performance (p. 28).",
       "pageRef": 28,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2491,6 +2638,7 @@
       "promptArHint": "هل Azure Advisor بيحذف الموارد غير المستخدمة تلقائياً من غير موافقة المستخدم؟",
       "correctAnswer": "False",
       "explanationAr": "غلط (بنك أسئلة الوحدة 23 الرسمي Module 1 #8، ص 28): Azure Advisor بيقدم توصيات (Recommendations) فقط، والمستخدم هو اللي يختار ينفذها (Act on) أو يأجلها (Postpone) أو يتجاهلها (Dismiss).",
+      "explanationEn": "False: Azure Advisor only provides recommendations; administrators choose whether to act on, postpone, or dismiss them (p. 28).",
       "pageRef": 28,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2504,6 +2652,7 @@
       "promptArHint": "هل الـ Visualizations في Azure Monitor بتخلّي بيانات المراقبة أسهل في القراءة عبر الرسوم واللوحات؟",
       "correctAnswer": "True",
       "explanationAr": "صح (بنك أسئلة الوحدة 23 الرسمي Module 4 #10، ص 27): الـ Visualizations بتعرض البيانات في Charts و Dashboards سهلة القراءة.",
+      "explanationEn": "True: Visualizations in Azure Monitor present collected metrics and logs in easy-to-read charts and dashboards (p. 27).",
       "pageRef": 27,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2521,6 +2670,7 @@
         "Reliability"
       ],
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 2 #18 و Module 4 #19، ص 28): من فوائد المراقبة رفع الموثوقية (Reliability) والأداء والامتثال.",
+      "explanationEn": "Monitoring boosts system reliability and performance by helping teams resolve issues rapidly so services stay running (p. 28).",
       "pageRef": 28,
       "sourceFlag": "Unit 23 QB"
     },
@@ -2534,6 +2684,7 @@
       "promptArHint": "إيه نوعين البيانات اللي بيجمعهم Azure Monitor لفهم أداء النظام؟",
       "correctAnswer": "Metrics and logs.",
       "explanationAr": "من بنك أسئلة الوحدة 23 الرسمي (Module 1 #12، ص 27): نشاط Data Collection في Azure Monitor بيجمع Metrics و Logs.",
+      "explanationEn": "Azure Monitor's Data Collection activity gathers both metrics and logs to give full visibility into system performance (p. 27).",
       "pageRef": 27,
       "sourceFlag": "Unit 23 QB"
     }

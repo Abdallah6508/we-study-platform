@@ -953,6 +953,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "من جدول مشتقات الدوال المثلثية (ص 3): d/dx(sec x) = sec x · tan x.",
+      "explanationEn": "From the table of trigonometric derivatives (p. 3), the first derivative of y = sec x is d/dx(sec x) = sec x · tan x.",
       "pageRef": 3
     },
     {
@@ -971,6 +972,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "مشتقة cot x هي -csc²x (خلي بالك الدوال اللي بتبدأ بـ co- فيها إشارة سالب، ص 3).",
+      "explanationEn": "From the trigonometric derivatives table (p. 3), d/dx(cot x) = -csc²x; recall that co-functions have a negative sign in their derivatives.",
       "pageRef": 3
     },
     {
@@ -989,6 +991,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "y' = -sin x، و y'' = -cos x = -y، إذن d²y/dx² + y = -y + y = 0 (مثال الكتاب ص 4–5).",
+      "explanationEn": "Differentiating twice gives y' = -sin x and y'' = -cos x = -y, so d²y/dx² + y = -y + y = 0 (textbook example, pp. 4–5).",
       "pageRef": 5
     },
     {
@@ -1007,6 +1010,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "f'(x) = 2 cos(2x) ← f''(x) = -4 sin(2x). عند x = π/4: f''(π/4) = -4 sin(π/2) = -4(1) = -4.",
+      "explanationEn": "Applying the chain rule twice gives f'(x) = 2 cos(2x) => f''(x) = -4 sin(2x). Evaluating at x = π/4 yields f''(π/4) = -4 sin(π/2) = -4(1) = -4.",
       "pageRef": 4
     },
     {
@@ -1025,6 +1029,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بما إن sin²x + cos²x = 1 (ثابت)، فمشتقته الأولى 0 ومشتقته التانية 0 عند أي قيمة لـ x.",
+      "explanationEn": "By the Pythagorean identity, f(x) = sin²x + cos²x = 1 is a constant function, so both its first and second derivatives equal 0 for all x, including x = -1.",
       "pageRef": 3
     },
     {
@@ -1043,6 +1048,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من ص 4: d/dx(csc u) = -(du/dx) csc u cot u = -2 csc(2x) cot(2x).",
+      "explanationEn": "Using the chain rule formula d/dx(csc u) = -(du/dx) csc u cot u (p. 4) with u = 2x gives dy/dx = -2 csc(2x) cot(2x).",
       "pageRef": 4
     },
     {
@@ -1061,6 +1067,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "لأن 2 cos²x - 1 = cos(2x)، إذن مشتقتها = -2 sin(2x).",
+      "explanationEn": "Using the double-angle identity 2 cos²x - 1 = cos(2x), differentiating by the chain rule gives d/dx(cos(2x)) = -2 sin(2x).",
       "pageRef": 3
     },
     {
@@ -1079,6 +1086,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "y' = 3 cos(3x - 2)، ثم y'' = -9 sin(3x - 2) (تمرين 9-1 رقم 5 ص 5 وبنك الأسئلة).",
+      "explanationEn": "Applying the chain rule twice gives y' = 3 cos(3x - 2) => d²y/dx² = -9 sin(3x - 2) (Exercise 9-1, No. 5, p. 5).",
       "pageRef": 5
     },
     {
@@ -1097,6 +1105,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "y' = 5x⁴ ← y'' = 20x³.",
+      "explanationEn": "Applying the power rule twice to y = x⁵ - 3 gives dy/dx = 5x⁴ => d²y/dx² = 20x³.",
       "pageRef": 4
     },
     {
@@ -1115,6 +1124,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "y' = 4 cos(4x)، y'' = -16 sin(4x)، y''' = -64 cos(4x).",
+      "explanationEn": "Differentiating sin(4x) three times by the chain rule gives y' = 4 cos(4x) => y'' = -16 sin(4x) => d³y/dx³ = -64 cos(4x).",
       "pageRef": 4
     },
     {
@@ -1133,6 +1143,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "y = x⁻² ← y' = -2x⁻³ ← y'' = (-2)(-3)x⁻⁴ = 6x⁻⁴.",
+      "explanationEn": "Rewriting y = 1/x² as y = x⁻² and applying the power rule twice gives y' = -2x⁻³ => y'' = (-2)(-3)x⁻⁴ = 6x⁻⁴.",
       "pageRef": 4
     },
     {
@@ -1151,6 +1162,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "y' = 3x² + 2x⁻²، y'' = 6x - 4x⁻³، y''' = 6 + 12x⁻⁴، y⁽⁴⁾ = -48x⁻⁵ (تمرين 9-1 رقم 3 ص 5).",
+      "explanationEn": "Rewriting y = x³ - 2x⁻¹ and differentiating four times gives y' = 3x² + 2x⁻², y'' = 6x - 4x⁻³, y''' = 6 + 12x⁻⁴, and d⁴y/dx⁴ = -48x⁻⁵ (p. 5).",
       "pageRef": 5
     },
     {
@@ -1169,6 +1181,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "f'(x) = 2x + 4 = 0 ⇐ 2x = -4 ⇐ x = -2.",
+      "explanationEn": "Differentiating f(x) = x² + 4x + 5 and setting f'(x) = 0 gives 2x + 4 = 0 => 2x = -4 => x = -2.",
       "pageRef": 7
     },
     {
@@ -1187,6 +1200,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "f'(x) = 3x² - 3 = 0 ⇐ x = 1 أو x = -1، والاثنين ينتموا للفترة [-2, 4] ⇐ نقطتين حرجتين (اختبار الوحدة ص 26).",
+      "explanationEn": "Setting f'(x) = 3x² - 3 = 0 gives x = 1 and x = -1. Both values belong to [-2, 4], so f has 2 critical points on the interval (unit test, p. 26).",
       "pageRef": 26
     },
     {
@@ -1205,6 +1219,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "f'(x) = 1 / [3·∛((x + 2)²)]، المشتقة غير معرّفة عند x = -2، وبالتعويض f(-2) = 0 ⇐ النقطة الحرجة (-2, 0).",
+      "explanationEn": "The derivative f'(x) = 1 / [3∛((x + 2)²)] is undefined at x = -2 while f is continuous there, and f(-2) = 0, giving the critical point (-2, 0).",
       "pageRef": 7
     },
     {
@@ -1223,6 +1238,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "g'(x) = [4(x²+1) - 4x(2x)] / (x²+1)² = (4 - 4x²) / (x²+1)² = 0 ⇐ x = ±1. عند x=1: g(1)=2، وعند x=-1: g(-1)=-2.",
+      "explanationEn": "By the quotient rule, g'(x) = [4(x² + 1) - 4x(2x)] / (x² + 1)² = (4 - 4x²) / (x² + 1)² = 0 => x = ±1. Since g(1) = 2 and g(-1) = -2, the critical points are (1, 2) and (-1, -2).",
       "pageRef": 7
     },
     {
@@ -1241,6 +1257,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "f'(x) = 3x² - 12 = 3(x - 2)(x + 2) < 0 عندما x ∈ ]-2, 2[ (فترة مفتوحة).",
+      "explanationEn": "Factoring the first derivative gives f'(x) = 3x² - 12 = 3(x - 2)(x + 2), which is negative (f decreasing) on the open interval ]-2, 2[.",
       "pageRef": 10
     },
     {
@@ -1259,6 +1276,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "لما إشارة f'(x) تتغير من موجب (+) إلى سالب (−) يعني الدالة طلعت ونزلت، فالنقطة دي عظمى محلية (Local maximum) (سؤال 51 بنك الأسئلة ورسمة ص 9).",
+      "explanationEn": "When f'(x) changes sign from positive (+) to negative (-) around a critical point, f rises then falls, so that point is a local maximum (p. 9).",
       "pageRef": 9
     },
     {
@@ -1277,6 +1295,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "f'(x) = 1 - a/x². عند x = -2: 1 - a/4 = 0 ⇐ a = 4.",
+      "explanationEn": "Differentiating gives f'(x) = 1 - a/x². For a local maximum at x = -2, we require f'(-2) = 0 => 1 - a/4 = 0 => a = 4.",
       "pageRef": 9
     },
     {
@@ -1295,6 +1314,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "f'(x) = 2x + 2 = 0 ⇐ x = -1. نحسب f(-1) = 1 - 2 - 4 = -5 و f(1) = 1 + 2 - 4 = -1. أصغر قيمة = -5 عند x = -1.",
+      "explanationEn": "Setting f'(x) = 2x + 2 = 0 gives x = -1. Comparing endpoint values f(-1) = 1 - 2 - 4 = -5 and f(1) = 1 + 2 - 4 = -1 shows the absolute minimum is -5 at x = -1.",
       "pageRef": 13
     },
     {
@@ -1313,6 +1333,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "f'(x) = 3x² - 12 = 0 ⇐ x = 2 ∈ [0, 4] (ونرفض -2). نقارن: f(0)=0، f(2)=8-24=-16، f(4)=64-48=16. إذن الصغرى المطلقة عند x = 2.",
+      "explanationEn": "Setting f'(x) = 3x² - 12 = 0 gives x = 2 ∈ [0, 4] (rejecting x = -2). Comparing f(0) = 0, f(2) = -16, and f(4) = 16 gives the absolute minimum at x = 2.",
       "pageRef": 14
     },
     {
@@ -1331,6 +1352,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من ص 15: يكون المنحنى محدباً لأعلى (Convex Upward) إذا كان f''(x) < 0 على الفترة.",
+      "explanationEn": "By the second-derivative convexity test (p. 15), the curve of f is convex upward on an interval when f''(x) < 0 throughout that interval.",
       "pageRef": 15
     },
     {
@@ -1349,6 +1371,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "المقدار (x - 3)(x + 2) سالب بين الجذرين -2 و 3، يعني f''(x) < 0 على ]-2, 3[ ⇐ Convex Upward.",
+      "explanationEn": "The quadratic f''(x) = (x - 3)(x + 2) is negative between its roots -2 and 3, so f''(x) < 0 and the curve is convex upward on ]-2, 3[.",
       "pageRef": 16
     },
     {
@@ -1367,6 +1390,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "f'(x) = 3x² + 2Kx ⇐ f''(x) = 6x + 2K. نعوّض بـ x = 2: 12 + 2K = 0 ⇐ K = -6 (اختبار الوحدة ص 26).",
+      "explanationEn": "Differentiating twice gives f'(x) = 3x² + 2Kx => f''(x) = 6x + 2K. For an inflection point at x = 2, f''(2) = 12 + 2K = 0 => K = -6 (unit test, p. 26).",
       "pageRef": 26
     },
     {
@@ -1385,6 +1409,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "f''(x) = 6x - 6 = 0 ⇐ x = 1، و f(1) = 1 - 3 + 4 = 2 ⇐ نقطة الانقلاب (1, 2) (مثال ص 20 وبنك الأسئلة 74).",
+      "explanationEn": "Setting f''(x) = 6x - 6 = 0 gives x = 1, where convexity changes and f(1) = 1 - 3 + 4 = 2, so the inflection point is (1, 2) (p. 20).",
       "pageRef": 20
     },
     {
@@ -1403,6 +1428,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "للدالة f(x) = x⁴ - 2x²: المشتقة f'(x) = 4x³ - 4x = 0 عند x = 0, ±1، والمشتقة التانية f''(0) = -4 < 0 ⇐ يوجد عظمى محلية عند x = 0.",
+      "explanationEn": "For f(x) = x⁴ - 2x², f'(x) = 4x³ - 4x = 0 at x = 0, ±1, and f''(0) = -4 < 0 confirms a local maximum at x = 0; the other three functions have no local maximum.",
       "pageRef": 26
     },
     {
@@ -1415,6 +1441,7 @@
       "promptArHint": "هل مشتقة حاصل الضرب بتساوي حاصل ضرب المشتقتين؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! حسب قاعدة الضرب (ص 3): y' = f(x)·g'(x) + g(x)·f'(x)، مش f'(x)·g'(x).",
+      "explanationEn": "False: by the product rule (p. 3), the derivative of f(x) · g(x) is y' = f(x) · g'(x) + g(x) · f'(x), not f'(x) · g'(x).",
       "pageRef": 3
     },
     {
@@ -1427,6 +1454,7 @@
       "promptArHint": "طبّق قاعدة الضرب مع قاعدة السلسلة على 4x · cos(3x).",
       "correctAnswer": "True",
       "explanationAr": "صح! الأولى (4x) × مشتقة التانية (-3 sin 3x) + التانية (cos 3x) × مشتقة الأولى (4) = -12x sin(3x) + 4 cos(3x).",
+      "explanationEn": "True: applying the product and chain rules gives f'(x) = (4x)(-3 sin(3x)) + (cos(3x))(4) = -12x sin(3x) + 4 cos(3x).",
       "pageRef": 3
     },
     {
@@ -1439,6 +1467,7 @@
       "promptArHint": "احسب f''(x) وشوف إمتى تكون سالبة.",
       "correctAnswer": "True",
       "explanationAr": "صح! f'(x) = -6x - 3x² ← f''(x) = -6 - 6x = -6(x + 1). عندما x > -1 يكون f''(x) < 0 ⇐ محدّب لأعلى على ]-1, ∞[.",
+      "explanationEn": "True: differentiating twice gives f'(x) = -6x - 3x² => f''(x) = -6 - 6x = -6(x + 1), which is negative for x > -1, so the curve is convex upward on ]-1, ∞[.",
       "pageRef": 16
     },
     {
@@ -1451,6 +1480,7 @@
       "promptArHint": "دي دالة خطية متناقصة على [-1, 2]، احسب f(-1) و f(2).",
       "correctAnswer": "True",
       "explanationAr": "صح! f'(x) = -2 < 0 (متناقصة دايماً)، f(-1) = 8 و f(2) = 2 ⇐ الصغرى المطلقة = 2 عند x = 2.",
+      "explanationEn": "True: f'(x) = -2 < 0 so f is strictly decreasing on [-1, 2], with f(-1) = 8 and f(2) = 2; thus the absolute minimum is 2 at x = 2.",
       "pageRef": 13
     },
     {
@@ -1468,6 +1498,7 @@
         "30*x"
       ],
       "explanationAr": "y' = 15x² + 4 ← y'' = 30x (بنك الأسئلة سؤال 34).",
+      "explanationEn": "Applying the power rule twice to y = 5x³ + 4x gives dy/dx = 15x² + 4 => d²y/dx² = 30x.",
       "pageRef": 4
     },
     {
@@ -1484,6 +1515,7 @@
         "zero"
       ],
       "explanationAr": "5π² قيمة ثابتة (Constant)، ومشتقة أي ثابت بتساوي 0 (بنك الأسئلة سؤال 33).",
+      "explanationEn": "Because 5π² is a constant expression independent of x, its derivative with respect to x equals 0.",
       "pageRef": 3
     },
     {
@@ -1501,6 +1533,7 @@
         "x=1"
       ],
       "explanationAr": "f(x) = x + 1/x ← f'(x) = 1 - 1/x² = 0 ⇐ x² = 1 ⇐ x = 1 (لأنه عدد موجب) (تمرين 9-6 رقم 3 ص 25 وبنك الأسئلة).",
+      "explanationEn": "For f(x) = x + 1/x (x > 0), setting f'(x) = 1 - 1/x² = 0 gives x² = 1 => x = 1, with f''(1) = 2 > 0 confirming a minimum (p. 25).",
       "pageRef": 25
     },
     {
@@ -1519,6 +1552,7 @@
         "900 square meters"
       ],
       "explanationAr": "A(x) = 60x - x² ← A'(x) = 60 - 2x = 0 ⇐ x = 30 m و y = 30 m ⇐ أكبر مساحة = 30 × 30 = 900 m² (تمرين 9-6 رقم 4 ص 25).",
+      "explanationEn": "With perimeter 2(x + y) = 120 => y = 60 - x, the area A(x) = 60x - x² satisfies A'(x) = 60 - 2x = 0 => x = 30 m and y = 30 m, giving maximum area 30 × 30 = 900 m² (p. 25).",
       "pageRef": 25
     },
     {
@@ -1549,6 +1583,7 @@
       ],
       "correctAnswer": "1->(3, 0), 2->(1, 0), 3->(3, -53), 4->(-1, 0)",
       "explanationAr": "في كل دالة بنساوي f''(x) = 0: (1) 6x-18=0 ⇐ x=3, y=0؛ (2) -6x+6=0 ⇐ x=1, y=0؛ (3) 6x-18=0 ⇐ x=3, y=27-81+1=-53؛ (4) -6x-6=0 ⇐ x=-1, y=2-3+1=0 (Group D بنك الأسئلة).",
+      "explanationEn": "Setting f''(x) = 0 for each cubic: (1) 6x - 18 = 0 => x = 3, f(3) = 0; (2) -6x + 6 = 0 => x = 1, f(1) = 0; (3) 6x - 18 = 0 => x = 3, f(3) = -53; (4) -6x - 6 = 0 => x = -1, f(-1) = 0.",
       "pageRef": 17
     },
     {
@@ -1561,6 +1596,7 @@
       "promptArHint": "افرض العددين x و (20 - x) واشتق حاصل الضرب.",
       "correctAnswer": "The two numbers are 10 and 10.",
       "explanationAr": "نفرض العددين x و (20 - x)، فحاصل الضرب P(x) = x(20 - x) = 20x - x². نشتق: P'(x) = 20 - 2x = 0 ⇐ x = 10، والمشتقة التانية P''(x) = -2 < 0 (عظمى). إذن العددان هما 10 و 10 (بنك الأسئلة سؤال 55).",
+      "explanationEn": "Let the numbers be x and 20 - x, so P(x) = 20x - x². Setting P'(x) = 20 - 2x = 0 gives x = 10, and P''(x) = -2 < 0 confirms a maximum; thus both numbers are 10.",
       "pageRef": 24
     },
     {
@@ -1573,6 +1609,7 @@
       "promptArHint": "هات f'(x) = 0 ثم استخدم f''(x) لتحديد العظمى والصغرى المحلية.",
       "correctAnswer": "Local maximum at (-2, 6) and local minimum at (0, 2).",
       "explanationAr": "f'(x) = 3x² + 6x = 3x(x + 2) = 0 ⇐ x = 0 (y = 2) و x = -2 (y = 6). نجيب f''(x) = 6x + 6: عند x=0 يكون f''(0)=6>0 ⇐ (0, 2) صغرى محلية؛ وعند x=-2 يكون f''(-2)=-6<0 ⇐ (-2, 6) عظمى محلية (بنك الأسئلة سؤال 57).",
+      "explanationEn": "Setting f'(x) = 3x² + 6x = 3x(x + 2) = 0 gives x = 0 (y = 2) and x = -2 (y = 6). Since f''(x) = 6x + 6, f''(-2) = -6 < 0 gives local max (-2, 6) and f''(0) = 6 > 0 gives local min (0, 2).",
       "pageRef": 10
     },
     {
@@ -1585,6 +1622,7 @@
       "promptArHint": "راجع إشارة البسط في قاعدة مشتقة خارج القسمة.",
       "correctAnswer": "False",
       "explanationAr": "غلط! حسب قاعدة القسمة (ص 3) الإشارة في البسط سالب مش موجب: y' = [g(x)·f'(x) - f(x)·g'(x)] / (g(x))² (بنك الأسئلة س 12).",
+      "explanationEn": "False: the quotient rule (p. 3) has a minus sign in the numerator, namely y' = [g(x) · f'(x) - f(x) · g'(x)] / (g(x))².",
       "pageRef": 3
     },
     {
@@ -1597,6 +1635,7 @@
       "promptArHint": "هل نسينا نضرب في مشتقة ما بداخل القوس حسب قاعدة السلسلة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! حسب قاعدة السلسلة (ص 3): df/dx = 7(x³ + 2)⁶ · (3x²) = 21x²(x³ + 2)⁶، لازم نضرب في مشتقة ما بداخل القوس (بنك الأسئلة س 14).",
+      "explanationEn": "False: by the chain rule (p. 3), we must multiply by the inner derivative 3x², giving df/dx = 7(x³ + 2)⁶ · (3x²) = 21x²(x³ + 2)⁶.",
       "pageRef": 3
     },
     {
@@ -1615,6 +1654,7 @@
         "sinx"
       ],
       "explanationAr": "y' = -sin x ← y'' = -cos x ← y''' = sin x (بنك الأسئلة س 35، ص 4).",
+      "explanationEn": "Differentiating y = cos x three times gives y' = -sin x => y'' = -cos x => d³y/dx³ = sin x (p. 4).",
       "pageRef": 4
     },
     {
@@ -1633,6 +1673,7 @@
         "2(x + 1)"
       ],
       "explanationAr": "فك القوسين: f(x) = x² + 2x - 3، إذن f'(x) = 2x + 2 (بنك الأسئلة س 32، ص 3).",
+      "explanationEn": "Expanding the product gives f(x) = x² + 2x - 3, and differentiating term by term yields f'(x) = 2x + 2 (p. 3).",
       "pageRef": 3
     },
     {
@@ -1667,6 +1708,7 @@
       ],
       "correctAnswer": "1->cos x, 2->-sin x, 3->sec²x, 4->-csc x · cot x, 5->-csc²x",
       "explanationAr": "من جدول مشتقات الدوال المثلثية (ص 3): مشتقة sin x هي cos x، ومشتقة cos x هي -sin x، ومشتقة tan x هي sec²x، ومشتقة csc x هي -csc x · cot x، ومشتقة cot x هي -csc²x.",
+      "explanationEn": "From the standard trigonometric derivatives table (p. 3): (sin x)' = cos x, (cos x)' = -sin x, (tan x)' = sec²x, (csc x)' = -csc x · cot x, and (cot x)' = -csc²x.",
       "pageRef": 3
     },
     {
@@ -1679,6 +1721,7 @@
       "promptArHint": "هات المشتقة الأولى والتانية والتالتة ثم اجمع 18 على المشتقة التالتة.",
       "correctAnswer": "dy/dx = 8x³ - 9x² + 2x; d²y/dx² = 24x² - 18x + 2; d³y/dx³ = 48x - 18. Therefore, (d³y/dx³) + 18 = (48x - 18) + 18 = 48x.",
       "explanationAr": "نشتق 3 مرات متتالية (ص 4، بنك الأسئلة س 39): y' = 8x³ - 9x² + 2x ← y'' = 24x² - 18x + 2 ← y''' = 48x - 18. إذن الطرف الأيسر = (48x - 18) + 18 = 48x = الطرف الأيمن.",
+      "explanationEn": "Differentiating three times gives y' = 8x³ - 9x² + 2x => y'' = 24x² - 18x + 2 => y''' = 48x - 18. Adding 18 yields (d³y/dx³) + 18 = (48x - 18) + 18 = 48x (p. 4).",
       "pageRef": 4
     },
     {
@@ -1691,6 +1734,7 @@
       "promptArHint": "اشتق الدالة ثلاث مرات متتالية باستخدام قاعدة القوة.",
       "correctAnswer": "dy/dx = (1/2)x⁶ - 30x² + 28; d²y/dx² = 3x⁵ - 60x; d³y/dx³ = 15x⁴ - 60.",
       "explanationAr": "تمرين (9-1) سؤال 4 (ص 5، بنك الأسئلة س 41): المشتقة الأولى (7/14)x⁶ - 30x² + 28 = ½x⁶ - 30x² + 28، المشتقة التانية 3x⁵ - 60x، المشتقة التالتة 15x⁴ - 60.",
+      "explanationEn": "Differentiating three times gives y' = (7/14)x⁶ - 30x² + 28 = (1/2)x⁶ - 30x² + 28 => y'' = 3x⁵ - 60x => d³y/dx³ = 15x⁴ - 60 (Exercise 9-1, No. 4, p. 5).",
       "pageRef": 5
     },
     {
@@ -1709,6 +1753,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "f'(x) = (2/3)(x + 3)^(-1/3) = 2 / [3∛(x + 3)] غير معرّفة عند x = -3، والدالة متصلة عندها، وعند x = -3 فإن f(-3) = 0 - 5 = -5. إذن النقطة الحرجة هي (-3, -5) (بنك الأسئلة س 19، ص 7).",
+      "explanationEn": "The derivative f'(x) = 2 / [3∛(x + 3)] is undefined at x = -3 while f is continuous there, and f(-3) = 0 - 5 = -5, so the critical point is (-3, -5) (p. 7).",
       "pageRef": 7
     },
     {
@@ -1727,6 +1772,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "g'(x) = 1 / [3∛((x - 1)²)] لا تساوي صفر أبداً لكنها غير معرّفة عند x = 1 (حيث g(1) = 0 متصلة)، إذن يوجد نقطة حرجة واحدة فقط هي (1, 0) (بنك الأسئلة س 18، ص 7).",
+      "explanationEn": "The derivative g'(x) = 1 / [3∛((x - 1)²)] is never zero, but is undefined at x = 1 where g(1) = 0 is continuous; thus g has exactly 1 critical point, (1, 0) (p. 7).",
       "pageRef": 7
     },
     {
@@ -1739,6 +1785,7 @@
       "promptArHint": "راجع تعريف النقطة الحرجة في ص 6 — هل فيه حالة تانية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! حسب تعريف النقطة الحرجة (ص 6): (c, f(c)) نقطة حرجة إذا كان f'(c) = 0 أو كانت f'(c) غير موجودة (غير معرّفة).",
+      "explanationEn": "False: by definition (p. 6), (c, f(c)) is a critical point of a continuous function whenever f'(c) = 0 OR f'(c) is undefined (does not exist).",
       "pageRef": 6
     },
     {
@@ -1751,6 +1798,7 @@
       "promptArHint": "ميل المماس يساوي f'(c)، فلما الميل = 0 بيكون المماس شكله إيه؟",
       "correctAnswer": "True",
       "explanationAr": "صح! لما f'(c) = 0 بيكون ميل المماس = 0، يعني المماس أفقي موازي لمحور x (ص 6).",
+      "explanationEn": "True: when f'(c) = 0, the slope of the tangent line at x = c is 0, meaning the tangent is horizontal and parallel to the x-axis (p. 6).",
       "pageRef": 6
     },
     {
@@ -1763,6 +1811,7 @@
       "promptArHint": "هات f'(x) وساويها بالصفر وحلّل.",
       "correctAnswer": "True",
       "explanationAr": "صح! f'(x) = 3x² - 12x - 15 = 3(x - 5)(x + 1) = 0، إذن x = 5 أو x = -1 (مثال محلول ص 7).",
+      "explanationEn": "True: factoring f'(x) = 3x² - 12x - 15 = 3(x - 5)(x + 1) = 0 yields the critical x-values x = 5 and x = -1 (worked example, p. 7).",
       "pageRef": 7
     },
     {
@@ -1780,6 +1829,7 @@
         "One"
       ],
       "explanationAr": "f'(x) = 2x + 4 = 0 ⇐ x = -2 فقط، إذن الدالة لها نقطة حرجة واحدة هي (-2, 1) (بنك الأسئلة س 17، ص 7).",
+      "explanationEn": "Setting f'(x) = 2x + 4 = 0 gives a single root x = -2, so the quadratic has exactly 1 critical point, namely (-2, 1) (p. 7).",
       "pageRef": 7
     },
     {
@@ -1797,6 +1847,7 @@
         "Three"
       ],
       "explanationAr": "من المثال المحلول (ص 7-8): f'(x) = (2x - 4) / [3∛((x² - 4x + 3)²)] تساوي صفر عند x = 2، وغير معرّفة عند x = 1 و x = 3. إذن عدد النقط الحرجة = 3 نقط هي (1, 0) و (2, -1) و (3, 0).",
+      "explanationEn": "From the worked example (pp. 7–8), f'(x) = (2x - 4) / [3∛((x² - 4x + 3)²)] equals 0 at x = 2 and is undefined at x = 1 and x = 3, giving 3 critical points: (1, 0), (2, -1), and (3, 0).",
       "pageRef": 8
     },
     {
@@ -1815,6 +1866,7 @@
         "Stationary"
       ],
       "explanationAr": "النقطة التي تفصل بين فترات التزايد والتناقص تُسمى النقطة الحرجة (critical point) (بنك الأسئلة س 63، ص 6).",
+      "explanationEn": "A point where a continuous curve transitions between increasing and decreasing intervals is called a critical point (p. 6).",
       "pageRef": 6
     },
     {
@@ -1845,6 +1897,7 @@
       ],
       "correctAnswer": "1->x = -2, 2->x = 1, 3->x = -1 and x = 1, 4->x = 1, x = 2, and x = 3",
       "explanationAr": "(1) 2x+4=0 ⇐ x=-2؛ (2) المشتقة غير معرّفة عند x=1؛ (3) 3x²-3=0 ⇐ x=±1؛ (4) البسط=0 عند x=2 والمقام=0 عند x=1, 3 (ص 7-8).",
+      "explanationEn": "Setting f' = 0 or undefined (pp. 7–8): (1) 2x + 4 = 0 => x = -2; (2) g' undefined at x = 1; (3) 3x² - 3 = 0 => x = ±1; (4) numerator 0 at x = 2, denominator 0 at x = 1, 3.",
       "pageRef": 7
     },
     {
@@ -1855,9 +1908,13 @@
       "type": "short",
       "promptEn": "Find the critical points of the function f(x) = x³ - 6x² - 15x + 1.",
       "promptArHint": "اشتق الدالة وساويها بالصفر ثم عوّض بقيم x في f(x).",
-      "correctAnswer": "f'(x) = 3x² - 12x - 15 = 3(x - 5)(x + 1) = 0, so x = 5 or x = -1. At x = 5, f(5) = 125 - 150 - 75 + 1 = -99. At x = -1, f(-1) = -1 - 6 + 15 + 1 = 9. The critical points are (5, -99) and (-1, 9).",
+      "correctAnswer": "f'(x) = 3x² - 12x - 15 = 3(x - 5)(x + 1) = 0 => x = 5, -1. Since f(5) = -99 and f(-1) = 9, the critical points are (5, -99) and (-1, 9).",
       "explanationAr": "نشتق (ص 7): f'(x) = 3x² - 12x - 15 = 3(x - 5)(x + 1) = 0 ⇐ x = 5 أو x = -1. بالتعويض في الدالة الأصلية: f(5) = -99 و f(-1) = 9، إذن النقطتان الحرجتان هما (5, -99) و (-1, 9).",
-      "pageRef": 7
+      "explanationEn": "Setting f'(x) = 3x² - 12x - 15 = 3(x - 5)(x + 1) = 0 gives x = 5 and x = -1. Substituting into f gives f(5) = -99 and f(-1) = 9, so the critical points are (5, -99) and (-1, 9) (p. 7).",
+      "pageRef": 7,
+      "acceptedAnswers": [
+        "f'(x) = 3x² - 12x - 15 = 3(x - 5)(x + 1) = 0, so x = 5 or x = -1. At x = 5, f(5) = 125 - 150 - 75 + 1 = -99. At x = -1, f(-1) = -1 - 6 + 15 + 1 = 9. The critical points are (5, -99) and (-1, 9)."
+      ]
     },
     {
       "id": "math_u09_q55",
@@ -1867,9 +1924,13 @@
       "type": "short",
       "promptEn": "Find all critical points of the function f(x) = ∛(x² - 4x + 3).",
       "promptArHint": "اكتبها بصورة أس نسبي 1/3 واشتق، ثم ابحث عن أصفار البسط وأصفار المقام.",
-      "correctAnswer": "f'(x) = (2x - 4) / [3∛((x² - 4x + 3)²)]. f'(x) = 0 at x = 2 giving f(2) = -1. f'(x) is undefined when x² - 4x + 3 = 0, i.e., x = 1 or x = 3, giving f(1) = 0 and f(3) = 0. The three critical points are (1, 0), (2, -1), and (3, 0).",
+      "correctAnswer": "f'(x) = (2x - 4)/[3∛((x² - 4x + 3)²)]: f' = 0 at x = 2 and undefined at x = 1, 3. Critical points: (1, 0), (2, -1), and (3, 0).",
       "explanationAr": "مثال محلول (ص 7-8): f'(x) = (2x - 4) / [3∛((x² - 4x + 3)²)]. المشتقة = 0 عند x = 2 ⇐ (2, -1)، وغير معرّفة عند x = 1, 3 ⇐ (1, 0) و (3, 0).",
-      "pageRef": 7
+      "explanationEn": "Differentiating gives f'(x) = (2x - 4) / [3∛((x² - 4x + 3)²)]. Setting numerator = 0 gives x = 2 (y = -1) and denominator = 0 gives x = 1, 3 (y = 0), yielding (1, 0), (2, -1), and (3, 0) (pp. 7–8).",
+      "pageRef": 7,
+      "acceptedAnswers": [
+        "f'(x) = (2x - 4) / [3∛((x² - 4x + 3)²)]. f'(x) = 0 at x = 2 giving f(2) = -1. f'(x) is undefined when x² - 4x + 3 = 0, i.e., x = 1 or x = 3, giving f(1) = 0 and f(3) = 0. The three critical points are (1, 0), (2, -1), and (3, 0)."
+      ]
     },
     {
       "id": "math_u09_q56",
@@ -1887,6 +1948,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "f'(x) = -2x > 0 لما x < 0، يعني الدالة متزايدة في الفترة ]-∞, 0[ (بنك الأسئلة س 45، ص 10).",
+      "explanationEn": "Since f'(x) = -2x, we have f'(x) > 0 when x < 0, so f(x) = -x² is increasing on the open interval ]-∞, 0[ (p. 10).",
       "pageRef": 10
     },
     {
@@ -1905,6 +1967,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "f'(x) = 2x سالبة قبل 0 وموجبة بعد 0 (تتغير من سالب لموجب)، إذن للدالة قيمة صغرى محلية عند x = 0 قيمتها 1 (بنك الأسئلة س 52، ص 9).",
+      "explanationEn": "Because f'(x) = 2x changes sign from negative (for x < 0) to positive (for x > 0) at x = 0, f has a local minimum value of 1 at x = 0 (p. 9).",
       "pageRef": 9
     },
     {
@@ -1923,6 +1986,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "إذا لم تتغير إشارة f'(x) قبل وبعد النقطة الحرجة c، فلا توجد عندها قيمة عظمى محلية ولا صغرى محلية (ص 10، بنك الأسئلة س 50).",
+      "explanationEn": "If f'(x) keeps the same sign on both sides of a critical point x = c (negative to negative), the point is neither a local maximum nor a local minimum (p. 10).",
       "pageRef": 10
     },
     {
@@ -1935,6 +1999,7 @@
       "promptArHint": "اشتق h(x) وادرس إشارتها قبل وبعد x = 0.",
       "correctAnswer": "True",
       "explanationAr": "صح! h'(x) = -2 / (3∛x) غير معرّفة عند x = 0، وهي موجبة لـ x < 0 وسالبة لـ x > 0، إذن (0, 3) نقطة عظمى محلية (بنك الأسئلة س 23، ص 9).",
+      "explanationEn": "True: h'(x) = -2 / (3∛x) is undefined at x = 0, positive for x < 0, and negative for x > 0, so (0, 3) is a local maximum point (p. 9).",
       "pageRef": 9
     },
     {
@@ -1947,6 +2012,7 @@
       "promptArHint": "راجع إشارة h'(x) = -2 / (3∛x) لما x تكون سالبة.",
       "correctAnswer": "False",
       "explanationAr": "غلط! لما x < 0 فإن ∛x < 0 وبالتالي h'(x) = -2/(3∛x) > 0 يعني الدالة متزايدة على ]-∞, 0[ ومتناقصة فقط على ]0, ∞[ (بنك الأسئلة س 24، ص 10).",
+      "explanationEn": "False: for x < 0, ∛x < 0 so h'(x) = -2 / (3∛x) > 0, meaning h is increasing on ]-∞, 0[ and decreasing only on ]0, ∞[ (p. 10).",
       "pageRef": 10
     },
     {
@@ -1959,6 +2025,7 @@
       "promptArHint": "ما معنى أن تكون المشتقة الأولى موجبة على فترة مفتوحة؟",
       "correctAnswer": "True",
       "explanationAr": "صح! حسب القاعدة في ص 10: إذا كانت f'(x) > 0 لكل x ∈ I فإن الدالة f متزايدة على I.",
+      "explanationEn": "True: by the first-derivative monotonicity rule (p. 10), if f'(x) > 0 for every x in an open interval I, then f is increasing over I.",
       "pageRef": 10
     },
     {
@@ -1976,6 +2043,7 @@
         "Zero"
       ],
       "explanationAr": "المشتقة الأولى للدالة الثابتة تساوي دائماً 0 (بنك الأسئلة س 46، ص 10).",
+      "explanationEn": "Because a constant function has zero rate of change everywhere, its first derivative is always 0 (p. 10).",
       "pageRef": 10
     },
     {
@@ -1992,6 +2060,7 @@
         "Decreasing"
       ],
       "explanationAr": "عندما تكون f'(x) < 0 على فترة مفتوحة I فإن الدالة f تكون متناقصة (decreasing) على I (ص 10، بنك الأسئلة س 66 و 73).",
+      "explanationEn": "By the monotonicity test (p. 10), whenever f'(x) < 0 throughout an open interval I, the function f is decreasing over I.",
       "pageRef": 10
     },
     {
@@ -2010,6 +2079,7 @@
         "Max"
       ],
       "explanationAr": "من المثال المحلول (ص 10-11): f'(x) = 3(x + 3)(x - 1)، إشارتها موجبة قبل -3 وسالبة بعد -3، إذن (-3, 20) نقطة عظمى محلية (local maximum).",
+      "explanationEn": "Factoring f'(x) = 3(x + 3)(x - 1) shows f'(x) changes from positive to negative at x = -3, so (-3, 20) is a local maximum point (pp. 10–11).",
       "pageRef": 11
     },
     {
@@ -2044,6 +2114,7 @@
       ],
       "correctAnswer": "1->f is increasing on I, 2->f is decreasing on I, 3->Local maximum at x = c, 4->Local minimum at x = c, 5->Neither local max nor local min",
       "explanationAr": "ملخص اختبار المشتقة الأولى (ص 9-10 وبنك الأسئلة س 50-51 و 65-68): f'>0 تزايد، f'<0 تناقص، تغيّر من + لـ - عظمى محلية، من - لـ + صغرى محلية، ثبات الإشارة لا عظمى ولا صغرى.",
+      "explanationEn": "By the first-derivative test (pp. 9–10): f' > 0 means increasing, f' < 0 means decreasing, + to - gives local max, - to + gives local min, and no sign change gives neither.",
       "pageRef": 10
     },
     {
@@ -2054,9 +2125,13 @@
       "type": "short",
       "promptEn": "Find the local maximum and local minimum points of f(x) = x³ + 3x² - 9x - 7.",
       "promptArHint": "هات f'(x) = 0 وادرس إشارتها حول النقطتين الحرجتين.",
-      "correctAnswer": "f'(x) = 3x² + 6x - 9 = 3(x + 3)(x - 1) = 0, giving x = -3 and x = 1. f'(-4) = 15 > 0, f'(0) = -9 < 0, f'(2) = 15 > 0. Thus (-3, 20) is a local maximum point and (1, -12) is a local minimum point.",
+      "correctAnswer": "f'(x) = 3(x + 3)(x - 1) = 0 => x = -3, 1. Sign of f' (+, -, +) gives local maximum (-3, 20) and local minimum (1, -12).",
       "explanationAr": "مثال محلول (ص 10-11): نساوي f'(x) = 3(x + 3)(x - 1) = 0 فنجد x = -3 (y = 20) و x = 1 (y = -12). الإشارة تتغير عند -3 من + إلى - (عظمى محلية (-3, 20)) وعند 1 من - إلى + (صغرى محلية (1, -12)).",
-      "pageRef": 10
+      "explanationEn": "Solving f'(x) = 3(x + 3)(x - 1) = 0 gives x = -3 (y = 20) and x = 1 (y = -12). Testing signs shows + to - at x = -3 (local max) and - to + at x = 1 (local min) (pp. 10–11).",
+      "pageRef": 10,
+      "acceptedAnswers": [
+        "f'(x) = 3x² + 6x - 9 = 3(x + 3)(x - 1) = 0, giving x = -3 and x = 1. f'(-4) = 15 > 0, f'(0) = -9 < 0, f'(2) = 15 > 0. Thus (-3, 20) is a local maximum point and (1, -12) is a local minimum point."
+      ]
     },
     {
       "id": "math_u09_q67",
@@ -2074,6 +2149,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "مثال محلول (ص 14): f'(x) = 3x² - 12 = 0 ⇐ x = ±2 ∈ [-3, 3]. القيم: f(-3) = 21، f(-2) = 28، f(2) = -4، f(3) = 3. إذن العظمى المطلقة = 28 عند x = -2.",
+      "explanationEn": "Setting f'(x) = 3x² - 12 = 0 gives x = ±2 ∈ [-3, 3]. Comparing f(-3) = 21, f(-2) = 28, f(2) = -4, and f(3) = 3 shows the absolute maximum is 28 at x = -2 (p. 14).",
       "pageRef": 14
     },
     {
@@ -2092,6 +2168,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "مثال محلول (ص 14): أصغر قيمة بين f(-3)=21، f(-2)=28، f(2)=-4، f(3)=3 هي -4 عند x = 2.",
+      "explanationEn": "Comparing the function values at the endpoints and critical points—f(-3) = 21, f(-2) = 28, f(2) = -4, f(3) = 3—shows the absolute minimum is -4 at x = 2 (p. 14).",
       "pageRef": 14
     },
     {
@@ -2110,6 +2187,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "حسب خطوات ص 13: نحسب f(a) و f(b) وقيمة الدالة عند كل نقطة حرجة داخل الفترة [a, b]، ثم نقارن بينها فالأكبر عظمى مطلقة والأصغر صغرى مطلقة.",
+      "explanationEn": "By the closed-interval method (p. 13), we evaluate f at both endpoints a, b and all critical points inside [a, b], then pick the largest and smallest values.",
       "pageRef": 13
     },
     {
@@ -2122,6 +2200,7 @@
       "promptArHint": "عوّض بـ x = -2 في الدالة x³ - 12x + 2 وتأكد من الناتج.",
       "correctAnswer": "False",
       "explanationAr": "غلط! f(-2) = (-2)³ - 12(-2) + 2 = -8 + 24 + 2 = 18 وليس 28 (بنك الأسئلة س 25 / Group E س 3، ص 14).",
+      "explanationEn": "False: evaluating f(x) = x³ - 12x + 2 at x = -2 gives f(-2) = (-2)³ - 12(-2) + 2 = -8 + 24 + 2 = 18, not 28 (p. 14).",
       "pageRef": 14
     },
     {
@@ -2134,6 +2213,7 @@
       "promptArHint": "الدالة كثيرة حدود ومتصلة على فترة مغلقة [1, 3] — احسب f(1), f(2), f(3).",
       "correctAnswer": "False",
       "explanationAr": "غلط! الدالة متصلة على الفترة المغلقة [1, 3]، وبحساب القيم: f(1) = 12، f(2) = 17، f(3) = 10، إذن لها قيمة صغرى مطلقة = 10 عند x = 3 (بنك الأسئلة س 28، ص 13).",
+      "explanationEn": "False: f is continuous on the closed interval [1, 3]; evaluating f(1) = 12, f(2) = 17, and f(3) = 10 shows it has an absolute minimum value of 10 at x = 3 (p. 13).",
       "pageRef": 13
     },
     {
@@ -2149,6 +2229,7 @@
         "17"
       ],
       "explanationAr": "f'(x) = 12 - 3x² = 0 ⇐ x = 2 ∈ [1, 3] (و -2 مرفوضة). إذن f(1)=12، f(2)=17، f(3)=10 ← العظمى المطلقة = 17 عند x = 2 (ص 13-14).",
+      "explanationEn": "Setting f'(x) = 12 - 3x² = 0 gives x = 2 ∈ [1, 3] (x = -2 rejected). Comparing f(1) = 12, f(2) = 17, and f(3) = 10 gives an absolute maximum of 17 at x = 2 (pp. 13–14).",
       "pageRef": 14
     },
     {
@@ -2164,6 +2245,7 @@
         "10"
       ],
       "explanationAr": "بالمقارنة بين f(1)=12 و f(2)=17 و f(3)=10، أصغر قيمة هي 10 عند x = 3 (ص 13-14).",
+      "explanationEn": "Among the candidate values f(1) = 12, f(2) = 17, and f(3) = 10 on [1, 3], the smallest value is 10 at x = 3 (pp. 13–14).",
       "pageRef": 14
     },
     {
@@ -2179,6 +2261,7 @@
         "8"
       ],
       "explanationAr": "f'(x) = -2 ≠ 0 (لا توجد نقط حرجة). نحسب عند الطرفين: f(-1) = 2(3 - (-1)) = 8 و f(2) = 2(3 - 2) = 2. إذن العظمى المطلقة = 8 (بنك الأسئلة س 27، ص 13).",
+      "explanationEn": "Since f'(x) = -2 ≠ 0, there are no critical points. Checking endpoints gives f(-1) = 2(3 - (-1)) = 8 and f(2) = 2(3 - 2) = 2, so the absolute maximum is 8 (p. 13).",
       "pageRef": 13
     },
     {
@@ -2209,6 +2292,7 @@
       ],
       "correctAnswer": "1->28 at x = -2, 2->-4 at x = 2, 3->8 at x = -1, 4->10 at x = 3",
       "explanationAr": "بالتعويض في كل دالة عند الطرفين والنقط الحرجة داخل الفترة المغلقة (ص 13-14 وبنك الأسئلة Group E).",
+      "explanationEn": "Evaluating each function at its endpoints and interior critical points (pp. 13–14) yields max 28 at x = -2 and min -4 at x = 2 for the first cubic, max 8 at x = -1 for the linear function, and min 10 at x = 3 for the last cubic.",
       "pageRef": 14
     },
     {
@@ -2219,9 +2303,13 @@
       "type": "short",
       "promptEn": "Find the absolute maximum and absolute minimum values of f(x) = x³ - 12x + 12 on [-3, 3].",
       "promptArHint": "هات النقط الحرجة داخل [-3, 3] ثم احسب f(-3), f(-2), f(2), f(3) وقارن.",
-      "correctAnswer": "f'(x) = 3x² - 12 = 0 gives x = -2 and x = 2, both in [-3, 3]. Evaluating: f(-3) = 21, f(-2) = 28, f(2) = -4, f(3) = 3. Absolute maximum is 28 at x = -2; absolute minimum is -4 at x = 2.",
+      "correctAnswer": "f'(x) = 3x² - 12 = 0 => x = ±2; f(-3)=21, f(-2)=28, f(2)=-4, f(3)=3. Absolute maximum is 28 at x = -2; absolute minimum is -4 at x = 2.",
       "explanationAr": "مثال محلول (ص 14): نجد x = ±2 ∈ [-3, 3]، ونحسب f(-3)=21، f(-2)=28، f(2)=-4، f(3)=3. إذن العظمى المطلقة 28 عند x = -2 والصغرى المطلقة -4 عند x = 2.",
-      "pageRef": 14
+      "explanationEn": "Setting f'(x) = 3x² - 12 = 0 gives x = ±2 ∈ [-3, 3]. Evaluating f(-3) = 21, f(-2) = 28, f(2) = -4, and f(3) = 3 identifies absolute maximum 28 at x = -2 and absolute minimum -4 at x = 2 (p. 14).",
+      "pageRef": 14,
+      "acceptedAnswers": [
+        "f'(x) = 3x² - 12 = 0 gives x = -2 and x = 2, both in [-3, 3]. Evaluating: f(-3) = 21, f(-2) = 28, f(2) = -4, f(3) = 3. Absolute maximum is 28 at x = -2; absolute minimum is -4 at x = 2."
+      ]
     },
     {
       "id": "math_u09_q77",
@@ -2231,9 +2319,13 @@
       "type": "short",
       "promptEn": "Find the absolute maximum and absolute minimum values of f(x) = 1 + 12x - x³ on [1, 3].",
       "promptArHint": "اشتق وساوي بالصفر وخذ فقط القيمة داخل [1, 3] ثم قارن مع f(1) و f(3).",
-      "correctAnswer": "f'(x) = 12 - 3x² = 0 gives x = 2 (in [1, 3]) and x = -2 (rejected). Evaluating: f(1) = 12, f(2) = 17, f(3) = 10. Absolute maximum is 17 at x = 2; absolute minimum is 10 at x = 3.",
+      "correctAnswer": "f'(x) = 12 - 3x² = 0 => x = 2 ∈ [1, 3]; f(1)=12, f(2)=17, f(3)=10. Absolute maximum is 17 at x = 2; absolute minimum is 10 at x = 3.",
       "explanationAr": "من بنك الأسئلة (Group E س 6، ص 13-14): f'(x)=12-3x²=0 ⇐ x=2 ∈ [1,3]. القيم: f(1)=12، f(2)=17، f(3)=10. العظمى المطلقة 17 عند x=2، والصغرى المطلقة 10 عند x=3.",
-      "pageRef": 13
+      "explanationEn": "Setting f'(x) = 12 - 3x² = 0 gives x = 2 ∈ [1, 3] (rejecting -2). Comparing f(1) = 12, f(2) = 17, and f(3) = 10 yields absolute maximum 17 at x = 2 and absolute minimum 10 at x = 3 (pp. 13–14).",
+      "pageRef": 13,
+      "acceptedAnswers": [
+        "f'(x) = 12 - 3x² = 0 gives x = 2 (in [1, 3]) and x = -2 (rejected). Evaluating: f(1) = 12, f(2) = 17, f(3) = 10. Absolute maximum is 17 at x = 2; absolute minimum is 10 at x = 3."
+      ]
     },
     {
       "id": "math_u09_q78",
@@ -2251,6 +2343,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "f'(x) = 4x³ - 36x ← f''(x) = 12x² - 36 = 0 ⇐ x² = 3 ⇐ x = ±√3. بالتعويض: f(±√3) = 9 - 54 + 5 = -40، إذن نقطتا الانقلاب هما (-√3, -40) و (√3, -40) (بنك الأسئلة س 30، ص 17).",
+      "explanationEn": "Differentiating twice gives f'(x) = 4x³ - 36x => f''(x) = 12x² - 36 = 0 => x = ±√3. Since f(±√3) = 9 - 54 + 5 = -40, the inflection points are (-√3, -40) and (√3, -40) (p. 17).",
       "pageRef": 17
     },
     {
@@ -2269,6 +2362,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "f''(x) = 6x + 2a؛ عند x = 3: 18 + 2a = 0 ⇐ a = -9. وبما أن (3, -9) على المنحنى: 27 - 81 + 3b = -9 ⇐ 3b = 45 ⇐ b = 15. إذن a/b = -9/15 = -3/5 (بنك الأسئلة س 32، ص 17).",
+      "explanationEn": "From f''(3) = 6(3) + 2a = 0 we get a = -9. Since (3, -9) lies on the curve, 27 - 81 + 3b = -9 => 3b = 45 => b = 15, so a/b = -9/15 = -3/5 (p. 17).",
       "pageRef": 17
     },
     {
@@ -2281,6 +2375,7 @@
       "promptArHint": "هات f''(x) وادرس إشارتها لما x < 0.",
       "correctAnswer": "True",
       "explanationAr": "صح! f'(x) = 1 - x⁻² ← f''(x) = 2x⁻³ = 2/x³، ولما x < 0 تكون f''(x) < 0 يعني محدب لأعلى (convex upward) على ]-∞, 0[ (بنك الأسئلة Group C س 5، ص 15).",
+      "explanationEn": "True: differentiating twice gives f'(x) = 1 - x⁻² => f''(x) = 2/x³. For x < 0, f''(x) < 0, so the curve is convex upward on ]-∞, 0[ (p. 15).",
       "pageRef": 15
     },
     {
@@ -2293,6 +2388,7 @@
       "promptArHint": "هات f''(x) = -6 - 6x وشوف متى تكون موجبة (> 0).",
       "correctAnswer": "True",
       "explanationAr": "صح! f''(x) = -6 - 6x > 0 ⇐ -6x > 6 ⇐ x < -1، إذن المنحنى محدب لأسفل على ]-∞, -1[ (بنك الأسئلة Group C س 2، ص 16).",
+      "explanationEn": "True: f''(x) = -6 - 6x > 0 => -6x > 6 => x < -1, so the curve is convex downward on ]-∞, -1[ (p. 16).",
       "pageRef": 16
     },
     {
@@ -2309,6 +2405,7 @@
         "Inflection"
       ],
       "explanationAr": "النقطة التي يتغير عندها التحدب بين أعلى وأسفل (مع وجود مماس) تُسمى نقطة الانقلاب (inflection point) (ص 17، بنك الأسئلة س 60).",
+      "explanationEn": "A point on a smooth curve where convexity changes between convex upward and convex downward (with a tangent present) is called an inflection point (p. 17).",
       "pageRef": 17
     },
     {
@@ -2328,6 +2425,7 @@
         "x < -1"
       ],
       "explanationAr": "مثال محلول (ص 16، بنك الأسئلة س 72): f''(x) = 6x + 6 < 0 عندما x < -1، إذن المنحنى محدب لأعلى على ]-∞, -1[.",
+      "explanationEn": "From the worked example (p. 16), f''(x) = 6x + 6 < 0 when x < -1, so the curve is convex upward on the open interval ]-∞, -1[.",
       "pageRef": 16
     },
     {
@@ -2344,6 +2442,7 @@
         "(0,-1)"
       ],
       "explanationAr": "f'(x) = 3x² - 3 ← f''(x) = 6x = 0 ⇐ x = 0، وعندها f(0) = -1 وتتغير إشارة f'' حول 0، إذن نقطة الانقلاب هي (0, -1) (بنك الأسئلة س 47، ص 17).",
+      "explanationEn": "Differentiating twice gives f'(x) = 3x² - 3 => f''(x) = 6x = 0 => x = 0, where f'' changes sign and f(0) = -1; thus the inflection point is (0, -1) (p. 17).",
       "pageRef": 17
     },
     {
@@ -2354,9 +2453,13 @@
       "type": "short",
       "promptEn": "Determine the intervals of convexity (upward and downward) and the inflection point of f(x) = x³ + 3x² - 9x + 2.",
       "promptArHint": "هات f''(x) وساويها بالصفر ثم ادرس الإشارة قبل وبعد نقطة الانقلاب.",
-      "correctAnswer": "f'(x) = 3x² + 6x - 9 and f''(x) = 6x + 6. Setting f''(x) = 0 gives x = -1 with f(-1) = 13. For x < -1, f''(x) < 0 so f is convex upward on ]-∞, -1[. For x > -1, f''(x) > 0 so f is convex downward on ]-1, ∞[. The inflection point is (-1, 13).",
+      "correctAnswer": "f''(x) = 6x + 6 = 0 => x = -1. Convex upward on ]-∞, -1[ (f'' < 0), convex downward on ]-1, ∞[ (f'' > 0); inflection point: (-1, 13).",
       "explanationAr": "مثال محلول (ص 16): f''(x) = 6x + 6 = 0 ⇐ x = -1 و f(-1) = 13. المنحنى محدب لأعلى على ]-∞, -1[ ومحدب لأسفل على ]-1, ∞[، ونقطة الانقلاب هي (-1, 13).",
-      "pageRef": 16
+      "explanationEn": "Solving f''(x) = 6x + 6 = 0 gives x = -1 with f(-1) = 13. Since f'' < 0 for x < -1 and f'' > 0 for x > -1, the curve is convex upward on ]-∞, -1[, convex downward on ]-1, ∞[, and inflects at (-1, 13) (p. 16).",
+      "pageRef": 16,
+      "acceptedAnswers": [
+        "f'(x) = 3x² + 6x - 9 and f''(x) = 6x + 6. Setting f''(x) = 0 gives x = -1 with f(-1) = 13. For x < -1, f''(x) < 0 so f is convex upward on ]-∞, -1[. For x > -1, f''(x) > 0 so f is convex downward on ]-1, ∞[. The inflection point is (-1, 13)."
+      ]
     },
     {
       "id": "math_u09_q86",
@@ -2366,9 +2469,13 @@
       "type": "short",
       "promptEn": "If (1, 12) is an inflection point of f(x) = ax³ + bx², find the values of a, b, and a + b.",
       "promptArHint": "استخدم f(1) = 12 و f''(1) = 0 لتكوين معادلتين في a و b.",
-      "correctAnswer": "Since (1, 12) lies on the curve, f(1) = a + b = 12. Also f''(x) = 6ax + 2b, and f''(1) = 0 gives 6a + 2b = 0, so b = -3a. Substituting: a - 3a = 12 => a = -6 and b = 18, with a + b = 12.",
+      "correctAnswer": "f(1) = a + b = 12 and f''(1) = 6a + 2b = 0 => b = -3a. Solving gives a = -6, b = 18, and a + b = 12.",
       "explanationAr": "من بنك الأسئلة (س 31، ص 17): النقطة (1, 12) تحقق الدالة إذن a + b = 12، وبما أنها نقطة انقلاب فـ f''(1) = 6a + 2b = 0 ⇐ b = -3a. بالتعويض: a = -6 و b = 18، و a + b = 12.",
-      "pageRef": 17
+      "explanationEn": "Because (1, 12) lies on the curve, f(1) = a + b = 12, and because it is an inflection point, f''(1) = 6a + 2b = 0 => b = -3a. Substituting gives a = -6, b = 18, and a + b = 12 (p. 17).",
+      "pageRef": 17,
+      "acceptedAnswers": [
+        "Since (1, 12) lies on the curve, f(1) = a + b = 12. Also f''(x) = 6ax + 2b, and f''(1) = 0 gives 6a + 2b = 0, so b = -3a. Substituting: a - 3a = 12 => a = -6 and b = 18, with a + b = 12."
+      ]
     },
     {
       "id": "math_u09_q87",
@@ -2386,6 +2493,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "حسب خطوات رسم المنحنيات (ص 19): إذا كانت الدالة زوجية (even) فإن منحناها متماثل حول محور الصادات (y-axis).",
+      "explanationEn": "By the curve-sketching rules (p. 19), an even function satisfies f(-x) = f(x), so its graph is symmetrical about the y-axis.",
       "pageRef": 19
     },
     {
@@ -2404,6 +2512,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "حسب خطوات رسم المنحنيات (ص 19): إذا كانت الدالة فردية (odd) فإن منحناها متماثل حول نقطة الأصل (origin point).",
+      "explanationEn": "By the curve-sketching rules (p. 19), an odd function satisfies f(-x) = -f(x), so its graph is symmetrical about the origin point.",
       "pageRef": 19
     },
     {
@@ -2422,6 +2531,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "مثال محلول (ص 19-20): f'(x) = 3x² - 6x = 0 ⇐ x = 0, 2. وبما أن f''(0) = -6 < 0 فإن (0, 4) نقطة عظمى محلية.",
+      "explanationEn": "Setting f'(x) = 3x² - 6x = 0 gives x = 0, 2. Since f''(0) = -6 < 0 and f(0) = 4, (0, 4) is the local maximum point (pp. 19–20).",
       "pageRef": 20
     },
     {
@@ -2440,6 +2550,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "مثال محلول (ص 20): عند x = 2 نجد f(2) = 8 - 12 + 4 = 0 و f''(2) = 6 > 0، إذن (2, 0) نقطة صغرى محلية.",
+      "explanationEn": "At the critical value x = 2, we have f(2) = 8 - 12 + 4 = 0 and f''(2) = 6 > 0, confirming that (2, 0) is the local minimum point (p. 20).",
       "pageRef": 20
     },
     {
@@ -2452,6 +2563,7 @@
       "promptArHint": "فرّق بين الدالة الزوجية والدالة الفردية في التماثل (ص 19).",
       "correctAnswer": "False",
       "explanationAr": "غلط! الدالة الزوجية متماثلة حول محور y (y-axis)، أما الدالة الفردية فهي المتماثلة حول نقطة الأصل (ص 19).",
+      "explanationEn": "False: an even function is symmetrical about the y-axis, whereas an odd function is symmetrical about the origin point (p. 19).",
       "pageRef": 19
     },
     {
@@ -2464,6 +2576,7 @@
       "promptArHint": "راجع اختبار المشتقة التانية المستخدم في المثال المحلول ص 20.",
       "correctAnswer": "True",
       "explanationAr": "صح! عندما f'(0) = 0 و f''(0) = -6 < 0 تكون النقطة (0, 4) نقطة عظمى محلية (ص 20).",
+      "explanationEn": "True: by the second-derivative test, f'(0) = 0 together with f''(0) = -6 < 0 confirms that (0, 4) is a local maximum (p. 20).",
       "pageRef": 20
     },
     {
@@ -2476,6 +2589,7 @@
       "promptArHint": "الدالة تتناقص قبل 2 وتتزايد بعد 2 ومشتقتها التانية موجبة دائماً.",
       "correctAnswer": "True",
       "explanationAr": "صح! تغيّر f'(x) من سالب لموجب عند x = 2 يعطي صغرى محلية، و f''(x) > 0 تعني تحدب لأسفل (تمرين 9-6 ثالثاً (a)، ص 22).",
+      "explanationEn": "True: f'(x) changing from negative to positive at x = 2 creates a local minimum, and f''(x) > 0 everywhere means the curve is convex downward (Exercise 9-6, p. 22).",
       "pageRef": 22
     },
     {
@@ -2492,6 +2606,7 @@
         "(0,4)"
       ],
       "explanationAr": "بوضع x = 0 نحصل على f(0) = 4، إذن نقطة التقاطع مع محور y هي (0, 4) (ص 19-20).",
+      "explanationEn": "Setting x = 0 in f(x) = x³ - 3x² + 4 yields f(0) = 4, so the y-intercept is the point (0, 4) (pp. 19–20).",
       "pageRef": 20
     },
     {
@@ -2509,6 +2624,7 @@
         "x=5"
       ],
       "explanationAr": "مثال محلول (ص 21): الدالة متزايدة على ]1, 5[ ومتناقصة على ]5, 7[ والمماس أفقي عند x = 5، إذن توجد عظمى محلية عند x = 5.",
+      "explanationEn": "Because the curve increases on ]1, 5[, decreases on ]5, 7[, and has a horizontal tangent at x = 5, it attains a local maximum at x = 5 (worked example, p. 21).",
       "pageRef": 21
     },
     {
@@ -2528,6 +2644,7 @@
         "x > 1"
       ],
       "explanationAr": "f''(x) = 6x - 6 > 0 عندما x > 1، إذن المنحنى محدب لأسفل على الفترة ]1, ∞[ (ص 20).",
+      "explanationEn": "From f''(x) = 6x - 6, we have f''(x) > 0 when x > 1, so the curve is convex downward on the interval ]1, ∞[ (p. 20).",
       "pageRef": 20
     },
     {
@@ -2562,6 +2679,7 @@
       ],
       "correctAnswer": "1->(0, 4), 2->(2, 0), 3->(1, 2), 4->(-1, 0), 5->(3, 4)",
       "explanationAr": "من المثال المحلول (ص 19-20): العظمى المحلية (0, 4)، الصغرى المحلية (2, 0)، نقطة الانقلاب (1, 2)، والنقط المساعدة (-1, 0) و (3, 4).",
+      "explanationEn": "From the worked curve-sketching example (pp. 19–20): local max is (0, 4), local min is (2, 0), inflection point is (1, 2), and helping points are (-1, 0) and (3, 4).",
       "pageRef": 20
     },
     {
@@ -2572,9 +2690,13 @@
       "type": "short",
       "promptEn": "Find the critical points, local extrema, inflection point, and helping points needed to sketch f(x) = x³ - 3x² + 4.",
       "promptArHint": "اتبع خطوات المثال المحلول في ص 19-20 لإيجاد النقط الحرجة ونقطة الانقلاب والنقط المساعدة.",
-      "correctAnswer": "f'(x) = 3x² - 6x = 0 => x = 0 (y = 4) and x = 2 (y = 0). f''(x) = 6x - 6: f''(0) = -6 < 0 gives local maximum (0, 4); f''(2) = 6 > 0 gives local minimum (2, 0). f''(x) = 0 => x = 1 gives inflection point (1, 2). Helping points: (-1, 0) and (3, 4).",
+      "correctAnswer": "f'=3x²-6x=0 => critical points (0, 4) (local max), (2, 0) (local min); f''=6x-6=0 => inflection (1, 2); helping points: (-1, 0), (3, 4).",
       "explanationAr": "مثال محلول (ص 19-20، بنك الأسئلة س 34): نجد f'(x)=0 عند x=0, 2 فالعظمى المحلية (0,4) والصغرى المحلية (2,0)، ونقطة الانقلاب من f''(x)=0 هي (1,2)، ونقط مساعدة (-1,0) و (3,4).",
-      "pageRef": 19
+      "explanationEn": "Solving f'(x) = 3x² - 6x = 0 gives local max (0, 4) and local min (2, 0), f''(x) = 6x - 6 = 0 gives inflection point (1, 2), and evaluating at x = -1, 3 gives helping points (-1, 0) and (3, 4) (pp. 19–20).",
+      "pageRef": 19,
+      "acceptedAnswers": [
+        "f'(x) = 3x² - 6x = 0 => x = 0 (y = 4) and x = 2 (y = 0). f''(x) = 6x - 6: f''(0) = -6 < 0 gives local maximum (0, 4); f''(2) = 6 > 0 gives local minimum (2, 0). f''(x) = 0 => x = 1 gives inflection point (1, 2). Helping points: (-1, 0) and (3, 4)."
+      ]
     },
     {
       "id": "math_u09_q99",
@@ -2584,9 +2706,13 @@
       "type": "short",
       "promptEn": "List the main steps used to sketch the curve of a polynomial function y = f(x) of degree 3 or less.",
       "promptArHint": "اذكر خطوات رسم منحنى دالة كثيرة حدود من الدرجة الثالثة أو أقل (ص 19).",
-      "correctAnswer": "1) Check symmetry (even -> y-axis, odd -> origin). 2) Find f'(x) and f''(x) to determine increasing/decreasing intervals, local extrema, convexity intervals, and inflection points. 3) Build the sign/behavior table. 4) Find intercepts with coordinate axes if possible. 5) Plot key and helping points and sketch the curve.",
+      "correctAnswer": "1) Check symmetry. 2) Use f', f'' for extrema, convexity, and inflection. 3) Make sign table. 4) Find intercepts. 5) Plot helping points and sketch.",
       "explanationAr": "خطوات رسم منحنيات كثيرات الحدود الخمسة من دليل الطالب (ص 19): التماثل، دراسة التغيرات (تزايد/تناقص/عظمى/صغرى/تحدب/انقلاب)، عمل جدول التغيرات، نقط التقاطع مع المحاور، ثم استخدام نقط مساعدة لرسم المنحنى.",
-      "pageRef": 19
+      "explanationEn": "The textbook's 5 curve-sketching steps (p. 19) are: check symmetry, analyze f' and f'' for extrema/convexity/inflection, build a sign table, find axis intercepts, and plot key/helping points.",
+      "pageRef": 19,
+      "acceptedAnswers": [
+        "1) Check symmetry (even -> y-axis, odd -> origin). 2) Find f'(x) and f''(x) to determine increasing/decreasing intervals, local extrema, convexity intervals, and inflection points. 3) Build the sign/behavior table. 4) Find intercepts with coordinate axes if possible. 5) Plot key and helping points and sketch the curve."
+      ]
     },
     {
       "id": "math_u09_q100",
@@ -2604,6 +2730,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تمرين (9-6) سؤال 1 (ص 24، بنك الأسئلة Group F س 5): P(x) = x(30 - x) = 30x - x² ← P'(x) = 30 - 2x = 0 ⇐ x = 15، والعدد الآخر 30 - 15 = 15.",
+      "explanationEn": "Setting P(x) = x(30 - x) = 30x - x² gives P'(x) = 30 - 2x = 0 => x = 15, so the two numbers are 15 and 30 - 15 = 15 (Exercise 9-6, No. 1, p. 24).",
       "pageRef": 24
     },
     {
@@ -2622,6 +2749,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تمرين (9-6) سؤال 5 (ص 25، بنك الأسئلة Group F س 4): l = 30 - 2r، المساحة A = ½r(30 - 2r) = 15r - r² ← A' = 15 - 2r = 0 ⇐ r = 7.5 cm.",
+      "explanationEn": "With perimeter 2r + l = 30 => l = 30 - 2r, the sector area A = (1/2)r(30 - 2r) = 15r - r² satisfies A' = 15 - 2r = 0 => r = 7.5 cm (Exercise 9-6, No. 5, p. 25).",
       "pageRef": 25
     },
     {
@@ -2640,6 +2768,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تمرين (9-6) سؤال 7 (ص 25، بنك الأسئلة Group F س 6): نُعظّم A² = ¼(100x² - x⁴) ← مشتقتها ¼(200x - 4x³) = 0 ⇐ x² = 50 ⇐ x = √50 = 5√2 cm لكل ضلع.",
+      "explanationEn": "With legs x and √(100 - x²), maximizing A² = (1/4)(100x² - x⁴) gives (1/4)(200x - 4x³) = 0 => x² = 50 => x = √50 = 5√2 cm for each leg (Exercise 9-6, No. 7, p. 25).",
       "pageRef": 25
     },
     {
@@ -2658,6 +2787,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "مثال محلول (ص 23-24): h = (108 - x²)/(4x) ← V = 27x - ¼x³ ← dV/dx = 27 - ¾x² = 0 ⇐ x² = 36 ⇐ x = 6 cm، ومنها h = (108 - 36)/24 = 3 cm.",
+      "explanationEn": "From x² + 4xh = 108 => h = (108 - x²)/(4x), the volume V = 27x - (1/4)x³ has dV/dx = 27 - (3/4)x² = 0 => x = 6 cm, giving h = (108 - 36)/24 = 3 cm (pp. 23–24).",
       "pageRef": 23
     },
     {
@@ -2676,6 +2806,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "تمرين (9-6) سؤال 2 (ص 25، بنك الأسئلة س 56): f(x) = x³ + 2(5 - x)² ← f'(x) = 3x² - 4(5 - x) = 3x² + 4x - 20 = (3x + 10)(x - 2) = 0 ⇐ x = 2 (و -10/3 مرفوض)، إذن العددان هما 2 و 3.",
+      "explanationEn": "Minimizing f(x) = x³ + 2(5 - x)² gives f'(x) = 3x² - 4(5 - x) = (3x + 10)(x - 2) = 0 => x = 2 (rejecting -10/3), so the two positive integers are 2 and 3 (p. 25).",
       "pageRef": 25
     },
     {
@@ -2688,6 +2819,7 @@
       "promptArHint": "مساحة القاعدة المربعة + مساحة 4 أوجه جانبية (بدون غطاء).",
       "correctAnswer": "True",
       "explanationAr": "صح! لأن الصندوق مفتوح من أعلى، مساحته السطحية = مساحة القاعدة (x²) + مساحة الجوانب الأربعة (4xh) (مثال محلول ص 23).",
+      "explanationEn": "True: an open square-based box has one square base of area x² and four rectangular sides of total area 4xh, giving S = x² + 4xh (worked example, p. 23).",
       "pageRef": 23
     },
     {
@@ -2700,6 +2832,7 @@
       "promptArHint": "مجموع الأحرف 8x + 4h = 240، عبّر عن الحجم V بدلالة x واشتق.",
       "correctAnswer": "True",
       "explanationAr": "صح! 8x + 4h = 240 ⇐ h = 60 - 2x، إذن V = x²(60 - 2x) = 60x² - 2x³ ← V' = 120x - 6x² = 0 ⇐ x = 20 cm و h = 20 cm (تمرين 9-6 سؤال 6، ص 25).",
+      "explanationEn": "True: 8x + 4h = 240 => h = 60 - 2x, so V = 60x² - 2x³ has V' = 120x - 6x² = 0 => x = 20 cm and h = 20 cm, giving 20 × 20 × 20 cm (Exercise 9-6, No. 6, p. 25).",
       "pageRef": 25
     },
     {
@@ -2712,6 +2845,7 @@
       "promptArHint": "الحجم πr²h = k والمساحة الكلية S = 2πr² + 2πrh، اشتق S بالنسبة لـ r.",
       "correctAnswer": "False",
       "explanationAr": "غلط! S = 2πr² + 2k/r ← dS/dr = 4πr - 2k/r² = 0 ⇐ k = 2πr³ ← وبما أن k = πr²h فإن h = 2r، يعني النسبة h : r = 2 : 1 وليس 1 : 2 (تمرين 9-6 سؤال 9، ص 25).",
+      "explanationEn": "False: minimizing S = 2πr² + 2k/r gives dS/dr = 4πr - 2k/r² = 0 => k = 2πr³. Since k = πr²h, we get h = 2r, so h : r = 2 : 1, not 1 : 2 (Exercise 9-6, No. 9, p. 25).",
       "pageRef": 25
     },
     {
@@ -2731,6 +2865,7 @@
         "sqrt(32)"
       ],
       "explanationAr": "مثال محلول (ص 24): من المشتقة نحصل على x = 2 و y = 4، إذن L² = (2 + 2)² + 4² = 32 ⇐ L = 4√2 متر.",
+      "explanationEn": "From the worked ladder example (p. 24), setting d(L²)/dx = 0 yields x = 2 m and y = 4 m, so L² = (2 + 2)² + 4² = 32 => L = 4√2 meters.",
       "pageRef": 24
     },
     {
@@ -2765,6 +2900,7 @@
       ],
       "correctAnswer": "1->15 and 15, 2->1, 3->900 m², 4->7.5 cm, 5->x = 6 cm, h = 3 cm",
       "explanationAr": "ملخص نتائج الأمثلة المحلولة وتمرين (9-6) وبنك الأسئلة Group F (ص 23-25).",
+      "explanationEn": "Each match pairs a classic optimization problem from the worked examples and Exercise 9-6 (pp. 23–25) with its optimal dimensions or value obtained by setting the first derivative to zero.",
       "pageRef": 25
     },
     {
@@ -2775,9 +2911,13 @@
       "type": "short",
       "promptEn": "An open rectangular field is bounded by a straight river on one side. Find the dimensions and maximum area enclosed on the other three sides by an 800-meter fence.",
       "promptArHint": "افرض العرض x والطول الموازي للنهر y بحيث 2x + y = 800 وعظّم المساحة A = xy.",
-      "correctAnswer": "Let the two sides perpendicular to the river be x and the parallel side be y. Then 2x + y = 800 => y = 800 - 2x. Area A(x) = x(800 - 2x) = 800x - 2x². A'(x) = 800 - 4x = 0 => x = 200 m (A'' = -4 < 0, max), and y = 400 m. Maximum area = 200 × 400 = 80,000 m².",
+      "correctAnswer": "2x + y = 800 => A(x) = 800x - 2x². A'(x) = 800 - 4x = 0 => x = 200 m, y = 400 m (A'' = -4 < 0). Maximum area = 80,000 m².",
       "explanationAr": "تمرين (9-6) سؤال 8 (ص 25): 2x + y = 800 ⇐ y = 800 - 2x. المساحة A = 800x - 2x² ← A' = 800 - 4x = 0 ⇐ x = 200 م و y = 400 م، والمساحة العظمى = 200 × 400 = 80,000 م².",
-      "pageRef": 25
+      "explanationEn": "Using 2x + y = 800 => y = 800 - 2x gives area A(x) = 800x - 2x². Setting A'(x) = 800 - 4x = 0 gives x = 200 m and y = 400 m, yielding maximum area 200 × 400 = 80,000 m² (p. 25).",
+      "pageRef": 25,
+      "acceptedAnswers": [
+        "Let the two sides perpendicular to the river be x and the parallel side be y. Then 2x + y = 800 => y = 800 - 2x. Area A(x) = x(800 - 2x) = 800x - 2x². A'(x) = 800 - 4x = 0 => x = 200 m (A'' = -4 < 0, max), and y = 400 m. Maximum area = 200 × 400 = 80,000 m²."
+      ]
     },
     {
       "id": "math_u09_q111",
@@ -2795,6 +2935,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "اختبار الوحدة 9 سؤال I-2 (ص 26): للدالة f(x) = x² - 1 المشتقة f'(x) = 2x = 0 عند x = 0 و f''(0) = 2 > 0، إذن لها صغرى محلية عند (0, -1). أما الدوال الأخرى فليس لها قيم قصوى محلية.",
+      "explanationEn": "For f(x) = x² - 1, f'(x) = 2x = 0 at x = 0 and f''(0) = 2 > 0, giving a local minimum at (0, -1); none of the other functions has a local extremum (unit test, p. 26).",
       "pageRef": 26
     },
     {
@@ -2813,6 +2954,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من بنك الأسئلة (س 70، ص 26): للدالة f(x) = 5 + x² نجد f''(x) = 2 > 0 دائماً لكل x ∈ R، إذن منحناها محدب لأسفل على R.",
+      "explanationEn": "For f(x) = 5 + x², the second derivative is f''(x) = 2 > 0 for all x ∈ R, so its curve is convex downward over all of R (p. 26).",
       "pageRef": 26
     },
     {
@@ -2831,6 +2973,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "بنك الأسئلة (س 23، ص 4): y' = -sin x ← y'' = -cos x ← y''' = sin x ← y⁽⁴⁾ = cos x = y.",
+      "explanationEn": "Differentiating y = cos x four times cycles back to the original function: y' = -sin x => y'' = -cos x => y''' = sin x => d⁴y/dx⁴ = cos x = y (p. 4).",
       "pageRef": 4
     },
     {
@@ -2849,6 +2992,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "بنك الأسئلة (س 11، ص 4): f'(x) = 3x² - 10x + 9 ← f''(x) = 6x - 10 ← f''(0) = -10.",
+      "explanationEn": "Differentiating twice gives f'(x) = 3x² - 10x + 9 => f''(x) = 6x - 10, so evaluating at x = 0 gives f''(0) = -10 (p. 4).",
       "pageRef": 4
     },
     {
@@ -2861,6 +3005,7 @@
       "promptArHint": "المشتقة التانية سالبة دائماً على R، فهل التحدب لأعلى؟",
       "correctAnswer": "True",
       "explanationAr": "صح! لأن f''(x) = -2 < 0 لكل x ∈ R، فالمنحنى محدب لأعلى على ]-∞, ∞[ (بنك الأسئلة س 69، ص 15).",
+      "explanationEn": "True: since f''(x) = -2 < 0 for every real x, the curve of f is convex upward on ]-∞, ∞[ (p. 15).",
       "pageRef": 15
     },
     {
@@ -2873,6 +3018,7 @@
       "promptArHint": "هل تتغير إشارة f'(x) = 3x² قبل وبعد الصفر؟",
       "correctAnswer": "False",
       "explanationAr": "غلط! f'(x) = 3x² ≥ 0 دائماً ولا تتغير إشارتها حول x = 0، إذن (0, 0) نقطة انقلاب وليست قيمة صغرى محلية (ص 26).",
+      "explanationEn": "False: f'(x) = 3x² ≥ 0 everywhere and never changes sign around x = 0, so (0, 0) is an inflection point rather than a local minimum (p. 26).",
       "pageRef": 26
     },
     {
@@ -2885,6 +3031,7 @@
       "promptArHint": "هات y' و y'' واجمع y'' + y.",
       "correctAnswer": "True",
       "explanationAr": "صح! y' = -cos x ← y'' = sin x، إذن y'' + y = sin x + (-sin x) = 0 (بنك الأسئلة س 13، ص 5).",
+      "explanationEn": "True: differentiating y = -sin x twice gives y' = -cos x => y'' = sin x, so d²y/dx² + y = sin x + (-sin x) = 0 (p. 5).",
       "pageRef": 5
     },
     {
@@ -2904,6 +3051,7 @@
         "360x(x - 1)"
       ],
       "explanationAr": "بنك الأسئلة (س 36، ص 4): المشتقة الرابعة لـ x⁶ هي 6×5×4×3 x² = 360x²، ولـ -3x⁵ هي -3×5×4×3×2 x = -360x، إذن الناتج 360x² - 360x.",
+      "explanationEn": "Taking the fourth derivative term by term gives d⁴/dx⁴(x⁶) = (6·5·4·3)x² = 360x² and d⁴/dx⁴(-3x⁵) = -3(5·4·3·2)x = -360x, so d⁴y/dx⁴ = 360x² - 360x (p. 4).",
       "pageRef": 4
     },
     {
@@ -2924,6 +3072,7 @@
         "2y(1 + y²)"
       ],
       "explanationAr": "بنك الأسئلة (س 38، وتمرين 9-1 س 8 ص 5): y' = sec²x ← y'' = 2 sec x · (sec x tan x) = 2 sec²x tan x.",
+      "explanationEn": "Since y' = sec²x, applying the chain rule gives d²y/dx² = 2 sec x · (sec x tan x) = 2 sec²x tan x (Exercise 9-1, No. 8, p. 5).",
       "pageRef": 5
     },
     {
@@ -2940,6 +3089,7 @@
         "zero"
       ],
       "explanationAr": "بنك الأسئلة (س 10، ص 4): f'(x) = 3ax² + 6x + 4 ← f''(x) = 6ax + 6 = 6 ⇐ 6ax = 0 لكل x ⇐ a = 0.",
+      "explanationEn": "Differentiating twice gives f'(x) = 3ax² + 6x + 4 => f''(x) = 6ax + 6. Setting 6ax + 6 = 6 for all x yields 6ax = 0 => a = 0 (p. 4).",
       "pageRef": 4
     },
     {
@@ -2974,6 +3124,7 @@
       ],
       "correctAnswer": "1->f'(c) = 0 or f'(c) is undefined, 2->f'(x) > 0 on I, 3->f''(x) > 0 on I, 4->f''(x) < 0 on I, 5->Convexity changes at c and a tangent exists",
       "explanationAr": "مراجعة شاملة لقواعد الوحدة التاسعة (ص 6-17): النقطة الحرجة، التزايد، التحدب لأسفل ولأعلى، ونقطة الانقلاب.",
+      "explanationEn": "This matches each Unit 9 calculus rule (pp. 6–17): critical point (f' = 0 or undefined), increasing (f' > 0), convex downward (f'' > 0), convex upward (f'' < 0), and inflection point (convexity changes with a tangent).",
       "pageRef": 26
     },
     {
@@ -2986,6 +3137,7 @@
       "promptArHint": "اكتب 2/x على صورة 2x⁻¹ واشتق أربع مرات متتالية ثم اضرب في x⁵.",
       "correctAnswer": "y = x³ - 2x⁻¹. dy/dx = 3x² + 2x⁻²; d²y/dx² = 6x - 4x⁻³; d³y/dx³ = 6 + 12x⁻⁴; d⁴y/dx⁴ = -48x⁻⁵ = -48/x⁵. Therefore, (d⁴y/dx⁴) · x⁵ = (-48/x⁵) · x⁵ = -48.",
       "explanationAr": "تمرين (9-1) سؤال 3 وبنك الأسئلة س 40 (ص 5): نشتق 4 مرات لنحصل على d⁴y/dx⁴ = -48/x⁵، وبالضرب في x⁵ ينتج -48 وهو المطلوب.",
+      "explanationEn": "Rewriting y = x³ - 2x⁻¹ and differentiating four times gives d⁴y/dx⁴ = -48x⁻⁵ = -48/x⁵; multiplying both sides by x⁵ yields (d⁴y/dx⁴) · x⁵ = -48 (Exercise 9-1, No. 3, p. 5).",
       "pageRef": 5
     },
     {
@@ -2996,9 +3148,13 @@
       "type": "short",
       "promptEn": "If f(x) = x³ + Kx² + 4 has an inflection point at x = 2, find K and determine the convexity intervals of f.",
       "promptArHint": "ساوي f''(2) = 0 لإيجاد K، ثم ادرس إشارة f''(x) قبل وبعد x = 2.",
-      "correctAnswer": "f'(x) = 3x² + 2Kx and f''(x) = 6x + 2K. Since x = 2 is an inflection point, f''(2) = 12 + 2K = 0 => K = -6. Thus f''(x) = 6x - 12: f is convex upward on ]-∞, 2[ (f'' < 0) and convex downward on ]2, ∞[ (f'' > 0).",
+      "correctAnswer": "f''(x) = 6x + 2K; f''(2) = 12 + 2K = 0 => K = -6. Thus f''(x) = 6x - 12: convex upward on ]-∞, 2[ and convex downward on ]2, ∞[.",
       "explanationAr": "اختبار الوحدة 9 سؤال I-4 (ص 26): f''(x) = 6x + 2K، وبالتعويض عن x = 2: 12 + 2K = 0 ⇐ K = -6. إذن f''(x) = 6x - 12، والمنحنى محدب لأعلى على ]-∞, 2[ ومحدب لأسفل على ]2, ∞[.",
-      "pageRef": 26
+      "explanationEn": "Setting f''(2) = 6(2) + 2K = 0 gives K = -6, so f''(x) = 6x - 12. Hence f''(x) < 0 (convex upward) on ]-∞, 2[ and f''(x) > 0 (convex downward) on ]2, ∞[ (unit test, p. 26).",
+      "pageRef": 26,
+      "acceptedAnswers": [
+        "f'(x) = 3x² + 2Kx and f''(x) = 6x + 2K. Since x = 2 is an inflection point, f''(2) = 12 + 2K = 0 => K = -6. Thus f''(x) = 6x - 12: f is convex upward on ]-∞, 2[ (f'' < 0) and convex downward on ]2, ∞[ (f'' > 0)."
+      ]
     }
   ]
 }

@@ -76,6 +76,7 @@ export interface QuestionItem {
   correctAnswer: string;
   acceptedAnswers?: string[];
   explanationAr: string;
+  explanationEn?: string;
   pageRef?: number;
   sourceFlag?: string;
 }

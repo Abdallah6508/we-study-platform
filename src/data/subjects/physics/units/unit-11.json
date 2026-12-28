@@ -849,6 +849,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الأشعة السينية (X-Rays) طولها الموجي أقصر من الأشعة فوق البنفسجية والضوء المرئي وتحت الحمراء (بنك الأسئلة ص 2).",
+      "explanationEn": "Across the electromagnetic spectrum, X-rays have a shorter wavelength (and higher frequency) than ultraviolet, visible light, and infrared radiation (p. 5).",
       "pageRef": 5
     },
     {
@@ -867,6 +868,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "E = hc/λ = (6.625 × 10⁻³⁴ × 3 × 10⁸) / (2.2 × 10⁻⁷) ≈ 9.03 × 10⁻¹⁹ J ≈ 9 × 10⁻¹⁹ J (بنك الأسئلة ص 2).",
+      "explanationEn": "Using E = hc / λ = (6.625 × 10⁻³⁴ × 3 × 10⁸) / (2.2 × 10⁻⁷) gives E ≈ 9.03 × 10⁻¹⁹ J, approximately 9 × 10⁻¹⁹ J (p. 7).",
       "pageRef": 7
     },
     {
@@ -885,6 +887,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "في منحنى بلانك عند الأطوال الموجية الصغيرة جداً (الترددات العالية جداً) تقترب شدة الإشعاع من الصفر (ص 7 وبنك الأسئلة ص 4).",
+      "explanationEn": "On Planck's black-body radiation curve, radiation intensity approaches zero at very short wavelengths (very high frequencies), resolving the classical ultraviolet catastrophe (p. 7).",
       "pageRef": 7
     },
     {
@@ -903,6 +906,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "من قانون فين λ₁ T₁ = λ₂ T₂ ⇒ λ × 3000 = 10λ × T ⇒ T = 3000 / 10 = 300 K (بنك الأسئلة ص 6).",
+      "explanationEn": "By Wien's law λ₁ T₁ = λ₂ T₂, substituting λ × 3000 = 10λ × T gives T = 3000 / 10 = 300 K (p. 8).",
       "pageRef": 8
     },
     {
@@ -921,6 +925,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "إشعاع الشمس: 40% ضوء مرئي و 50% حراري و 10% أخرى، وتقع القمة λ_max = 500 nm في منطقة الضوء المرئي (ص 7 وبنك الأسئلة ص 3 و 6).",
+      "explanationEn": "Solar radiation (T = 6000 K) consists of about 40% visible light, 50% infrared heat, and 10% other regions, with its peak λ_max = 500 nm lying in the visible spectrum (p. 7).",
       "pageRef": 7
     },
     {
@@ -933,6 +938,7 @@
       "promptArHint": "طبقاً لقانون فين، هل كلما قلّت درجة الحرارة يقلّ الطول الموجي عند القمة؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — العلاقة في قانون فين عكسية (λ_max ∝ 1/T)، يعني كلما قلّت درجة الحرارة **يزداد** الطول الموجي عند القمة (ص 8 وبنك الأسئلة ص 8).",
+      "explanationEn": "False: Wien's law states λ_max ∝ 1 / T (inverse relation), so lowering a black body's temperature shifts λ_max to a longer wavelength (p. 8).",
       "pageRef": 8
     },
     {
@@ -945,6 +951,7 @@
       "promptArHint": "جسم عند 1500 K قمته 20000 Å والشمس قمتها 5000 Å، احسب حرارة سطح الشمس.",
       "correctAnswer": "6000 K",
       "explanationAr": "من قانون فين λ₁ T₁ = λ₂ T₂ ⇒ 20000 × 1500 = 5000 × T_sun ⇒ T_sun = 6000 K (الكتاب ص 8 وبنك الأسئلة ص 12).",
+      "explanationEn": "Applying Wien's law λ₁ T₁ = λ₂ T₂ gives 20000 × 1500 = 5000 × T_sun, so T_sun = 30,000,000 / 5000 = 6000 K (p. 8).",
       "pageRef": 8
     },
     {
@@ -963,6 +970,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "زيادة الجهد السالب على الشبكة يصد عدداً أكبر من الإلكترونات، فتقل شدة الشعاع الإلكتروني وتقل شدة الإضاءة على الشاشة (بنك الأسئلة ص 14).",
+      "explanationEn": "Making the CRT control grid more negative (from −20 V to −50 V) repels more electrons, reducing beam current and decreasing screen illumination intensity (p. 11).",
       "pageRef": 11
     },
     {
@@ -981,6 +989,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الأنود (القطب الموجب) هو المسؤول عن تعجيل الإلكترونات المنبعثة من الكاثود نحو الشاشة (ص 11 وبنك الأسئلة ص 17).",
+      "explanationEn": "In a Cathode Ray Tube, the positively charged anode accelerates free electrons emitted by the cathode toward the fluorescent screen (p. 11).",
       "pageRef": 11
     },
     {
@@ -999,6 +1008,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "K.E. = e V = 1.6 × 10⁻¹⁹ × 1000 = 1.6 × 10⁻¹⁶ J (بنك الأسئلة ص 17).",
+      "explanationEn": "The kinetic energy gained by an electron across potential difference V is K.E. = eV = 1.6 × 10⁻¹⁹ × 1000 = 1.6 × 10⁻¹⁶ J (p. 11).",
       "pageRef": 11
     },
     {
@@ -1017,6 +1027,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الفتيلة هي اللي بتسخّن الكاثود لتحرير الإلكترونات؛ لو اتلفت لن تنبعث إلكترونات ولن تضيء الشاشة الفلورسنتية (بنك الأسئلة ص 15–16).",
+      "explanationEn": "The filament heats the cathode to enable thermionic emission; if it burns out, no electrons are emitted and the fluorescent screen does not illuminate (p. 11).",
       "pageRef": 11
     },
     {
@@ -1034,6 +1045,7 @@
         "surface potential barrier"
       ],
       "explanationAr": "ده تعريف حاجز جهد السطح (Surface potential barrier) (ص 10 وبنك الأسئلة ص 20).",
+      "explanationEn": "The surface potential barrier is the attractive force exerted by positive metal ions on free electrons that prevents them from escaping the surface spontaneously (p. 10).",
       "pageRef": 10
     },
     {
@@ -1052,6 +1064,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "تحرر الإلكترونات يتوقف على نوع مادة الكاثود (دالة الشغل Ew) وتردد الضوء الساقط (ν ≥ ν_c) (ص 13 وبنك الأسئلة ص 21).",
+      "explanationEn": "Photoelectron emission depends on the cathode material (which determines its work function Ew) and the frequency of the incident light (which must satisfy ν ≥ ν_c) (p. 13).",
       "pageRef": 13
     },
     {
@@ -1070,6 +1083,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "عندما يكون E > Ew، مضاعفة شدة الضوء بنفس التردد تضاعف عدد الفوتونات وبالتالي تضاعف شدة التيار الكهروضوئي فقط (ص 13 وبنك الأسئلة ص 22).",
+      "explanationEn": "When ν > ν_c at fixed wavelength, doubling light intensity doubles the number of incident photons per second, which doubles only the photocurrent (not photon energy or K.E._max) (p. 13).",
       "pageRef": 13
     },
     {
@@ -1088,6 +1102,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "دالة الشغل Ew خاصية مميزة لنوع المعدن فقط ولا تتغير بتغير تردد الضوء الساقط (ص 13 وبنك الأسئلة ص 22).",
+      "explanationEn": "The work function Ew is a characteristic property of the cathode metal itself and remains constant regardless of changes in incident light frequency (p. 13).",
       "pageRef": 13
     },
     {
@@ -1106,6 +1121,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "الأشعة فوق البنفسجية (UV) ترددها أعلى من الضوء الأزرق، بينما الأحمر وتحت الحمراء والراديو ترددها أقل من الأزرق (بنك الأسئلة ص 23).",
+      "explanationEn": "Photoemission requires ν ≥ ν_c; ultraviolet rays have a higher frequency than blue light, whereas red light, infrared, and radio waves have lower frequencies (p. 13).",
       "pageRef": 13
     },
     {
@@ -1124,6 +1140,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "ν_c = Ew / h = (3.3125 × 10⁻¹⁹) / (6.625 × 10⁻³⁴) = 5 × 10¹⁴ Hz (بنك الأسئلة ص 23).",
+      "explanationEn": "From Ew = h ν_c, the critical frequency is ν_c = Ew / h = (3.3125 × 10⁻¹⁹) / (6.625 × 10⁻³⁴) = 5 × 10¹⁴ Hz (p. 13).",
       "pageRef": 13
     },
     {
@@ -1136,6 +1153,7 @@
       "promptArHint": "هل زيادة شدة/سطوع الضوء تزيد من أقصى سرعة للإلكترونات الكهروضوئية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — زيادة شدة الضوء تزيد **عدد** الإلكترونات (شدة التيار) فقط؛ أما السرعة وطاقة الحركة فتتوقفان على تردد الضوء (ص 13 وبنك الأسئلة ص 24).",
+      "explanationEn": "False: increasing light intensity increases only the number of emitted photoelectrons (photocurrent), whereas their maximum speed and kinetic energy depend on light frequency (p. 13).",
       "pageRef": 13
     },
     {
@@ -1148,6 +1166,7 @@
       "promptArHint": "احسب K.E._max باستخدام K.E._max = hν - Ew.",
       "correctAnswer": "5.25 × 10⁻¹⁹ J",
       "explanationAr": "E = hν = 6.625 × 10⁻³⁴ × 2 × 10¹⁵ = 13.25 × 10⁻¹⁹ J. إذن K.E._max = 13.25 × 10⁻¹⁹ - 8 × 10⁻¹⁹ = 5.25 × 10⁻¹⁹ J (الكتاب ص 14 وبنك الأسئلة ص 25).",
+      "explanationEn": "First calculate photon energy E = hν = 6.625 × 10⁻³⁴ × 2 × 10¹⁵ = 13.25 × 10⁻¹⁹ J. By Einstein's equation, K.E._max = E − Ew = 13.25 × 10⁻¹⁹ − 8 × 10⁻¹⁹ = 5.25 × 10⁻¹⁹ J (p. 14).",
       "pageRef": 14
     },
     {
@@ -1166,6 +1185,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "ظاهرة كومتون أثبتت الطبيعة الجسيمية للفوتون (للضوء) وأن له كمية تحرك خطية (ص 15 وبنك الأسئلة ص 28).",
+      "explanationEn": "The Compton effect demonstrates the particle nature of light by showing that photons undergo elastic collisions with electrons and carry linear momentum (p. 15).",
       "pageRef": 15
     },
     {
@@ -1184,6 +1204,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الفوتون بيفقد جزء من طاقته وتردده وكمية تحركه لصالح الإلكترون، وبالتالي **يزداد طوله الموجي** (λ_scattered > λ_incident) (ص 15 وبنك الأسئلة ص 28).",
+      "explanationEn": "During Compton scattering, the photon transfers part of its energy and momentum to the electron, so its frequency decreases and its wavelength increases (λ' > λ) (p. 15).",
       "pageRef": 15
     },
     {
@@ -1202,6 +1223,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "سرعة الفوتون قبل التصادم وبعده ثابتة وتساوي سرعة الضوء c، إذن النسبة = 1 (ص 15 وبنك الأسئلة ص 27).",
+      "explanationEn": "A photon always travels in vacuum at the constant speed of light c = 3 × 10⁸ m/s before and after collision, so the speed ratio equals 1 (p. 15).",
       "pageRef": 15
     },
     {
@@ -1220,6 +1242,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "من خصائص الفوتون: كمية التحرك الخطية P_L = E / c = h / λ (ص 16 وبنك الأسئلة ص 27).",
+      "explanationEn": "A photon's linear momentum is defined as P_L = E / c = h / λ, which is the ratio of photon energy to the speed of light (p. 16).",
       "pageRef": 16
     },
     {
@@ -1238,6 +1261,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "لأن P_L = h / λ، فالعلاقة عكسية بين كمية التحرك والطول الموجي؛ إذن λ_X = 2 λ_Y (بنك الأسئلة ص 29).",
+      "explanationEn": "Because photon momentum P_L = h / λ is inversely proportional to wavelength λ, having P_Y = 2 P_X means λ_X = 2 λ_Y (p. 16).",
       "pageRef": 16
     },
     {
@@ -1250,6 +1274,7 @@
       "promptArHint": "هل الفوتونات متعادلة كهربياً ولا تنحرف بالمجال الكهربي أو المغناطيسي؟",
       "correctAnswer": "True",
       "explanationAr": "صح — من خصائص الفوتون إنه غير مشحون (متعادل كهربياً) وبالتالي لا يتأثر بالمجالات الكهربية أو المغناطيسية (ص 16 وبنك الأسئلة ص 30).",
+      "explanationEn": "True: photons carry no electric charge (electrically neutral), so neither electric nor magnetic fields can deflect them (p. 16).",
       "pageRef": 16
     },
     {
@@ -1268,6 +1293,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الطول الموجي للأشعة السينية من 10⁻³ Å إلى 100 Å (أي 10² Å)، وهي تعادل 10⁻¹³ m إلى 10⁻⁸ m (ص 17 وبنك الأسئلة ص 32).",
+      "explanationEn": "X-rays span wavelengths from 10⁻³ Å to 10² Å (100 Å), equivalent to 10⁻¹³ m to 10⁻⁸ m (p. 17).",
       "pageRef": 17
     },
     {
@@ -1286,6 +1312,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "Bremsstrahlung كلمة ألمانية تعني أشعة الفرملة (Braking radiation) الناتجة عن تباطؤ الإلكترونات (ص 19 وبنك الأسئلة ص 33).",
+      "explanationEn": "Continuous (soft) X-rays are produced as fast electrons decelerate near target nuclei and are named bremsstrahlung, German for braking radiation (p. 19).",
       "pageRef": 19
     },
     {
@@ -1304,6 +1331,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "تُنتج الأشعة السينية بواسطة أنبوبة كولدج (Coolidge tube) (ص 17 وبنك الأسئلة ص 33).",
+      "explanationEn": "X-rays are produced inside an evacuated Coolidge tube by accelerating electrons through a high DC voltage onto a heavy metal target (p. 17).",
       "pageRef": 17
     },
     {
@@ -1322,6 +1350,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "الإشعاع المميز يعتمد على نوع عنصر الهدف (عدده الذري) فقط، بينما المستمر يعتمد على فرق الجهد (ص 18 وبنك الأسئلة ص 34).",
+      "explanationEn": "Characteristic (line) X-ray wavelengths are determined solely by the target element's atomic number (inner-shell energy levels), whereas continuous λ_min depends on voltage (p. 18).",
       "pageRef": 18
     },
     {
@@ -1334,6 +1363,7 @@
       "promptArHint": "هل كلما زاد العدد الذري لمادة الهدف يقل الطول الموجي للأشعة السينية المميزة؟",
       "correctAnswer": "True",
       "explanationAr": "صح — بزيادة العدد الذري لمادة الهدف يزداد فرق الطاقة بين مستويات الذرة فيقل الطول الموجي للأشعة المميزة (ص 18 وبنك الأسئلة ص 35).",
+      "explanationEn": "True: a higher atomic number produces larger energy gaps between inner atomic shells, emitting higher-energy, shorter-wavelength characteristic X-rays (p. 18).",
       "pageRef": 18
     },
     {
@@ -1346,6 +1376,7 @@
       "promptArHint": "أنبوبة كولدج تعمل على 20 kV، احسب أقصى طاقة لفوتونات الأشعة السينية E_max = eV.",
       "correctAnswer": "3.2 × 10⁻¹⁵ J",
       "explanationAr": "E_max = e V = 1.6 × 10⁻¹⁹ × (20 × 10³) = 3.2 × 10⁻¹⁵ J (بنك الأسئلة ص 36).",
+      "explanationEn": "Using E_max = eV with V = 20 kV = 20 × 10³ V gives E_max = 1.6 × 10⁻¹⁹ × 20 × 10³ = 3.2 × 10⁻¹⁵ J (p. 19).",
       "pageRef": 19
     },
     {
@@ -1364,6 +1395,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "الليزر يعتمد على الانبعاث المستحث للإشعاع (Stimulated emission) (ص 20–21 وبنك الأسئلة ص 36).",
+      "explanationEn": "Laser action relies on stimulated emission of radiation, where an incident photon induces an excited atom to emit an identical coherent photon (pp. 20–21).",
       "pageRef": 20
     },
     {
@@ -1382,6 +1414,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "لأن أشعة الليزر متوازية ولا تنفرج (Non-divergence / collimation) فتظل شدته ثابتة لمسافات طويلة (ص 21–22 وبنك الأسئلة ص 37).",
+      "explanationEn": "Because a laser beam consists of parallel, non-diverging (collimated) rays, its cross-section barely spreads and it does not obey the inverse square law (pp. 21–22).",
       "pageRef": 21
     },
     {
@@ -1400,6 +1433,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "الليزر لا يخضع لقانون التربيع العكسي فتظل شدته ثابتة (I) مع زيادة المسافة (ص 22 وبنك الأسئلة ص 37).",
+      "explanationEn": "Since a collimated laser beam does not obey the inverse square law, its intensity remains essentially constant (I) at 20 cm as at 10 cm (p. 22).",
       "pageRef": 22
     },
     {
@@ -1418,6 +1452,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "كلاهما موجات كهرومغناطيسية تسير في الفراغ بنفس سرعة الضوء c = 3 × 10⁸ m/s (بنك الأسئلة ص 37).",
+      "explanationEn": "Both laser light and X-rays are electromagnetic waves, so both travel at the same speed c = 3 × 10⁸ m/s in vacuum (p. 5).",
       "pageRef": 5
     },
     {
@@ -1436,6 +1471,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الإسكان المعكوس يعني أن عدد الذرات في مستوى الإثارة الأعلى أكبر من عددها في المستوى الأدنى (ص 23 وبنك الأسئلة ص 38).",
+      "explanationEn": "Population inversion is the non-equilibrium state of an active medium in which more atoms occupy an upper excited level than a lower energy level (p. 23).",
       "pageRef": 23
     },
     {
@@ -1454,6 +1490,7 @@
         "Meta-stable excited level"
       ],
       "explanationAr": "ده مستوى الإثارة شبه المستقر (Metastable excited level) الضروري لحدوث الإسكان المعكوس (ص 24 وبنك الأسئلة ص 39).",
+      "explanationEn": "A metastable excited level has a relatively long lifetime (~10⁻³ s compared to ~10⁻⁸ s), allowing excited atoms to accumulate and achieve population inversion (p. 24).",
       "pageRef": 24
     },
     {
@@ -1466,6 +1503,7 @@
       "promptArHint": "حوّل 3 eV إلى جول ثم احسب λ = hc / ΔE وحوّلها للنانومتر.",
       "correctAnswer": "414 nm",
       "explanationAr": "ΔE = 3 × 1.6 × 10⁻¹⁹ = 4.8 × 10⁻¹⁹ J. إذن λ = (6.625 × 10⁻³⁴ × 3 × 10⁸) / (4.8 × 10⁻¹⁹) = 4.14 × 10⁻⁷ m = 414 nm (بنك الأسئلة ص 39).",
+      "explanationEn": "Converting ΔE = 3 × 1.6 × 10⁻¹⁹ = 4.8 × 10⁻¹⁹ J gives λ = hc / ΔE = (6.625 × 10⁻³⁴ × 3 × 10⁸) / (4.8 × 10⁻¹⁹) = 4.14 × 10⁻⁷ m = 414 nm (p. 20).",
       "pageRef": 20
     },
     {
@@ -1496,6 +1534,7 @@
         }
       ],
       "explanationAr": "ملخص أجهزة الوحدة الحادية عشرة: CRT (انبعاث حراري)، الخلية الكهروضوئية (تأثير كهروضوئي)، أنبوبة كولدج (أشعة X)، والتجويف الرنيني (تضخيم الليزر) (ص 10–24).",
+      "explanationEn": "CRTs use thermionic emission, photocells use the photoelectric effect, Coolidge tubes generate continuous and characteristic X-rays, and resonant cavities amplify laser light between two mirrors (pp. 10–24).",
       "pageRef": 23
     },
     {
@@ -1514,6 +1553,7 @@
       ],
       "correctAnswer": "D",
       "explanationAr": "أشعة جاما (Gamma rays) لها أعلى تردد وأكبر طاقة وأقصر طول موجي في الطيف الكهرومغناطيسي، بينما موجات الراديو لها أقل تردد وأطول طول موجي (بنك أسئلة الوحدة 11، ص 5).",
+      "explanationEn": "Gamma rays occupy the extreme high-frequency, high-energy, shortest-wavelength end of the electromagnetic spectrum, opposite to radio waves (p. 5).",
       "pageRef": 5
     },
     {
@@ -1532,6 +1572,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "في إشعاع المصباح الكهربي (T ≈ 3000 K) يكون 20% ضوء مرئي و 80% إشعاع حراري (تحت حمراء)، بخلاف الشمس (40% مرئي و 50% حراري و 10% باقي الطيف) (بنك أسئلة الوحدة 11، ص 7).",
+      "explanationEn": "An incandescent lamp (T ≈ 3000 K) radiates roughly 20% visible light and 80% infrared heat, unlike the hotter Sun (40% visible, 50% infrared) (p. 7).",
       "pageRef": 7
     },
     {
@@ -1544,6 +1585,7 @@
       "promptArHint": "هل تنص ازدواجية الموجة والجسيم على أن الموجة تسلك سلوك الموجات فقط ولا تسلك سلوك الجسيمات؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — ازدواجية الموجة والجسيم (Wave-particle duality) معناها إن الإشعاع والمادة لهما طبيعة مزدوجة (موجية وجسيمية) (بنك أسئلة الوحدة 11، ص 5).",
+      "explanationEn": "False: wave-particle duality means both electromagnetic radiation and matter exhibit dual wave and particle properties depending on the phenomenon (p. 5).",
       "pageRef": 5
     },
     {
@@ -1556,6 +1598,7 @@
       "promptArHint": "هل الجسم الأسود المثالي يمتص 100% من الإشعاع الساقط عليه ويعيد إشعاعه كاملاً؟",
       "correctAnswer": "True",
       "explanationAr": "صح — الجسم الأسود المثالي ممتص مثالي (Perfect absorber) وباعث مثالي (Perfect emitter) (بنك أسئلة الوحدة 11، ص 7).",
+      "explanationEn": "True: by definition, an ideal black body is both a perfect absorber (absorbing 100% of incident radiation) and a perfect emitter (p. 7).",
       "pageRef": 7
     },
     {
@@ -1573,6 +1616,7 @@
         "Wien law"
       ],
       "explanationAr": "ده قانون فين (Wien's Law): λ_max ∝ 1/T أو λ₁T₁ = λ₂T₂ (بنك أسئلة الوحدة 11، ص 8).",
+      "explanationEn": "Wien's law states that the peak emission wavelength λ_max of a hot black body is inversely proportional to its Kelvin temperature: λ_max ∝ 1 / T (λ₁T₁ = λ₂T₂) (p. 8).",
       "pageRef": 8
     },
     {
@@ -1591,6 +1635,7 @@
         "Blackbody"
       ],
       "explanationAr": "ده تعريف الجسم الأسود (Black Body) (بنك أسئلة الوحدة 11، ص 7).",
+      "explanationEn": "A black body is an idealized system that absorbs all incident radiation completely and re-emits it as a perfect thermal emitter (p. 7).",
       "pageRef": 7
     },
     {
@@ -1609,6 +1654,7 @@
         "Planck curve"
       ],
       "explanationAr": "ده توزيع أو منحنى بلانك (Planck's Distribution / Curve) (بنك أسئلة الوحدة 11، ص 7).",
+      "explanationEn": "Planck's distribution (or Planck's curve) graphs the radiation intensity emitted by a hot black body as a function of wavelength at a given temperature (p. 7).",
       "pageRef": 7
     },
     {
@@ -1639,6 +1685,7 @@
         }
       ],
       "explanationAr": "مقارنة سريعة بين الفيزياء الكلاسيكية والحديثة وقانوني بلانك وفين (ص 5–9).",
+      "explanationEn": "Classical physics handles macroscopic phenomena, quantum physics handles atomic systems, Planck quantized radiation energy as E = nhν, and Wien's law states λ_max ∝ 1/T (pp. 5–9).",
       "pageRef": 8
     },
     {
@@ -1649,8 +1696,12 @@
       "type": "short",
       "promptEn": "If the wavelength corresponding to maximum radiation intensity from the Sun (T = 6000 K) is 0.5 μm, calculate the wavelength of maximum radiation intensity emitted by Earth (T = 300 K).",
       "promptArHint": "إذا كان الطول الموجي لأقصى شدة إشعاع من الشمس (6000 K) هو 0.5 μm، احسبه للأرض عند 300 K.",
-      "correctAnswer": "10 μm (λ₁ T₁ = λ₂ T₂ ⇒ 0.5 × 6000 = λ₂ × 300 ⇒ λ₂ = 3000 / 300 = 10 μm, in the infrared region).",
+      "correctAnswer": "10 μm",
+      "acceptedAnswers": [
+        "10 μm (λ₁ T₁ = λ₂ T₂ ⇒ 0.5 × 6000 = λ₂ × 300 ⇒ λ₂ = 3000 / 300 = 10 μm, in the infrared region)."
+      ],
       "explanationAr": "بتطبيق قانون فين λ₁T₁ = λ₂T₂: 0.5 × 6000 = λ₂ × 300، إذن λ₂ = 10 μm (في منطقة الأشعة تحت الحمراء) (بنك أسئلة الوحدة 11، ص 8).",
+      "explanationEn": "Using Wien's law λ₁ T₁ = λ₂ T₂ gives 0.5 × 6000 = λ₂ × 300, so λ₂ = 3000 / 300 = 10 μm, which lies in the infrared region (p. 8).",
       "pageRef": 8
     },
     {
@@ -1661,8 +1712,12 @@
       "type": "short",
       "promptEn": "Calculate the energy of a photon of frequency 3.0 × 10¹⁴ Hz (h = 6.625 × 10⁻³⁴ J·s).",
       "promptArHint": "احسب طاقة فوتون تردده 3.0 × 10¹⁴ Hz.",
-      "correctAnswer": "1.9875 × 10⁻¹⁹ J (E = h ν = 6.625 × 10⁻³⁴ × 3.0 × 10¹⁴ = 1.9875 × 10⁻¹⁹ J).",
+      "correctAnswer": "1.9875 × 10⁻¹⁹ J",
+      "acceptedAnswers": [
+        "1.9875 × 10⁻¹⁹ J (E = h ν = 6.625 × 10⁻³⁴ × 3.0 × 10¹⁴ = 1.9875 × 10⁻¹⁹ J)."
+      ],
       "explanationAr": "نستخدم قانون بلانك E = h ν = 6.625 × 10⁻³⁴ × 3 × 10¹⁴ = 1.9875 × 10⁻¹⁹ J (بنك أسئلة الوحدة 11، ص 9).",
+      "explanationEn": "Applying Planck's relation E = hν gives E = 6.625 × 10⁻³⁴ × 3.0 × 10¹⁴ = 1.9875 × 10⁻¹⁹ J (p. 9).",
       "pageRef": 9
     },
     {
@@ -1681,6 +1736,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "أشعة الكاثود هي حزمة من الإلكترونات السالبة (Charged particles) المتحررة من سطح الكاثود بالتسخين (بنك أسئلة الوحدة 11، ص 10).",
+      "explanationEn": "Cathode rays inside a CRT are a stream of negatively charged free electrons liberated from the heated cathode surface (p. 10).",
       "pageRef": 10
     },
     {
@@ -1699,6 +1755,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "لأن K.E. = ½ m v² = e V، فتتوقف طاقة حركة الإلكترون مباشرة على فرق الجهد (V) بين الكاثود والأنود (بنك أسئلة الوحدة 11، ص 11).",
+      "explanationEn": "Since K.E. = ½ m_e v² = eV, the kinetic energy an electron gains on reaching the CRT anode depends directly on the cathode-anode potential difference V (p. 11).",
       "pageRef": 11
     },
     {
@@ -1711,6 +1768,7 @@
       "promptArHint": "هل أنبوبة أشعة الكاثود (CRT) تطبيق عملي على الانبعاث الحراري الأيوني وتُستخدم في شاشات التلفاز والكمبيوتر؟",
       "correctAnswer": "True",
       "explanationAr": "صح — أنبوبة CRT تعتمد على الانبعاث الحراري للإلكترونات وتُستخدم في شاشات التلفاز والكمبيوتر (بنك أسئلة الوحدة 11، ص 10).",
+      "explanationEn": "True: the Cathode Ray Tube applies thermionic emission to generate and steer an electron beam across a fluorescent display screen (p. 10).",
       "pageRef": 10
     },
     {
@@ -1723,6 +1781,7 @@
       "promptArHint": "هل الشبكة في CRT تُسرّع الإلكترونات والأنود يسخّن الكاثود؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — الفتيلة (Filament) تسخّن الكاثود، والشبكة (Grid) تتحكم في شدة شعاع الإلكترونات (عددها)، والأنود (Anode) يُسرّع الإلكترونات نحو الشاشة (بنك أسئلة الوحدة 11، ص 11).",
+      "explanationEn": "False: the filament heats the cathode, the control grid regulates electron beam intensity, and the anode accelerates the electrons toward the screen (p. 11).",
       "pageRef": 11
     },
     {
@@ -1735,6 +1794,7 @@
       "promptArHint": "هل يستخدم نظام التوجيه (الانحراف) في CRT مجالات كهربية أو مغناطيسية لمسح الشاشة الفلوريسية؟",
       "correctAnswer": "True",
       "explanationAr": "صح — ألواح التوجيه الرأسية والأفقية (مجالات كهربية أو مغناطيسية) تحرك شعاع الإلكترونات لمسح كامل الشاشة الفلوريسية نقطة بنقطة (ص 11).",
+      "explanationEn": "True: horizontal and vertical electric or magnetic deflection systems steer the electron beam so it scans every point of the fluorescent screen (p. 11).",
       "pageRef": 11
     },
     {
@@ -1753,6 +1813,7 @@
         "thermionic emission"
       ],
       "explanationAr": "ده تعريف الانبعاث الحراري الأيوني (Thermionic emission) (بنك أسئلة الوحدة 11، ص 10).",
+      "explanationEn": "Thermionic emission is the liberation of free electrons from a metal surface when supplied with sufficient thermal energy (p. 10).",
       "pageRef": 10
     },
     {
@@ -1771,6 +1832,7 @@
         "control grid"
       ],
       "explanationAr": "الشبكة (Grid) تتحكم في عدد الإلكترونات المارة وبالتالي شدة إضاءة الشاشة الفلوريسية (بنك أسئلة الوحدة 11، ص 11).",
+      "explanationEn": "The control grid in a CRT adjusts the number of electrons passing through the beam, thereby controlling screen brightness (p. 11).",
       "pageRef": 11
     },
     {
@@ -1805,6 +1867,7 @@
         }
       ],
       "explanationAr": "مراجعة كاملة لمكونات أنبوبة أشعة الكاثود (CRT) ووظيفة كل جزء فيها (ص 11).",
+      "explanationEn": "In a CRT, the filament heats the cathode, the cathode emits electrons, the grid controls beam intensity, the anode accelerates electrons, and the fluorescent screen glows upon impact (p. 11).",
       "pageRef": 11
     },
     {
@@ -1815,8 +1878,12 @@
       "type": "short",
       "promptEn": "Calculate the maximum speed of an electron accelerated from rest through a potential difference of 1000 V in a CRT (e = 1.6 × 10⁻¹⁹ C, m_e = 9.1 × 10⁻³¹ kg).",
       "promptArHint": "احسب أقصى سرعة لإلكترون تم تعجيله بفرق جهد 1000 V داخل أنبوبة CRT.",
-      "correctAnswer": "1.88 × 10⁷ m/s (½ m_e v² = e V ⇒ v = √(2 e V / m_e) = √(2 × 1.6×10⁻¹⁹ × 1000 / 9.1×10⁻³¹) ≈ 1.88 × 10⁷ m/s).",
+      "correctAnswer": "1.88 × 10⁷ m/s",
+      "acceptedAnswers": [
+        "1.88 × 10⁷ m/s (½ m_e v² = e V ⇒ v = √(2 e V / m_e) = √(2 × 1.6×10⁻¹⁹ × 1000 / 9.1×10⁻³¹) ≈ 1.88 × 10⁷ m/s)."
+      ],
       "explanationAr": "من علاقة الطاقة ½ m_e v² = e V نجد K.E. = 1.6 × 10⁻¹⁶ J، ثم v = √(3.2×10⁻¹⁶ / 9.1×10⁻³¹) ≈ 1.875 × 10⁷ ≈ 1.88 × 10⁷ m/s (بنك أسئلة الوحدة 11، ص 11).",
+      "explanationEn": "From ½ m_e v² = eV, v = √(2eV / m_e) = √(2 × 1.6 × 10⁻¹⁹ × 1000 / (9.1 × 10⁻³¹)) ≈ 1.875 × 10⁷ ≈ 1.88 × 10⁷ m/s (p. 11).",
       "pageRef": 11
     },
     {
@@ -1827,8 +1894,12 @@
       "type": "short",
       "promptEn": "Explain why free electrons cannot escape a metal surface at room temperature, and name the two ways to liberate them.",
       "promptArHint": "لماذا لا تغادر الإلكترونات الحرة سطح المعدن تلقائياً؟ وما هما الطريقتان لتحريرها؟",
-      "correctAnswer": "Free electrons are held inside the metal by the surface potential barrier (the attractive force between positive ions and free electrons). They can be liberated either by heat (thermionic emission) or by light of sufficient frequency (photoelectric effect).",
+      "correctAnswer": "Held by the surface potential barrier (positive-ion attraction); liberated by heat (thermionic emission) or light (photoelectric effect).",
+      "acceptedAnswers": [
+        "Free electrons are held inside the metal by the surface potential barrier (the attractive force between positive ions and free electrons). They can be liberated either by heat (thermionic emission) or by light of sufficient frequency (photoelectric effect)."
+      ],
       "explanationAr": "يمنع حاجز جهد السطح (قوى التجاذب من الأيونات الموجبة) هروب الإلكترونات، ويمكن تحريرها بالتسخين (الانبعاث الحراري) أو بالضوء (التأثير الكهروضوئي) (ص 10).",
+      "explanationEn": "At room temperature, the surface potential barrier (attraction from positive ions) confines free electrons; supplying energy via heat (thermionic emission) or light (photoelectric effect) frees them (p. 10).",
       "pageRef": 10
     },
     {
@@ -1847,6 +1918,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "طالما تردد الضوء الساقط أكبر من التردد الحرج (E > Ew) فإن شدة التيار الكهروضوئي تتناسب طردياً مع شدة الإضاءة (لزيادة عدد الفوتونات الساقطة وبالتالي عدد الإلكترونات المتحررة) (بنك أسئلة الوحدة 11، ص 13).",
+      "explanationEn": "When incident frequency exceeds ν_c (E > Ew), increasing light intensity supplies more photons per second, liberating more photoelectrons and increasing photocurrent (p. 13).",
       "pageRef": 13
     },
     {
@@ -1865,6 +1937,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "طاقة الفوتون E = hc/λ = (6.625×10⁻³⁴ × 3×10⁸) / (3100×10⁻¹⁰) = 6.41×10⁻¹⁹ J ≈ 4.0 eV. إذن دالة الشغل Ew = E − K.E. = 4.0 − 2.5 = 1.5 eV (بنك أسئلة الوحدة 11، ص 14).",
+      "explanationEn": "Photon energy is E = hc / λ = (6.625 × 10⁻³⁴ × 3 × 10⁸) / (3100 × 10⁻¹⁰) = 6.41 × 10⁻¹⁹ J ≈ 4.0 eV; thus Ew = E − K.E._max = 4.0 − 2.5 = 1.5 eV (p. 14).",
       "pageRef": 14
     },
     {
@@ -1877,6 +1950,7 @@
       "promptArHint": "هل تحوّل الخلية الكهروضوئية الطاقة الكهربية إلى طاقة ضوئية؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — الخلية الكهروضوئية تحوّل الطاقة الضوئية (Light energy) إلى طاقة كهربية (Electrical energy) (بنك أسئلة الوحدة 11، ص 12).",
+      "explanationEn": "False: a photoelectric cell converts light energy into electrical energy by using incident photons to liberate electrons (p. 12).",
       "pageRef": 12
     },
     {
@@ -1889,6 +1963,7 @@
       "promptArHint": "هل طاقة الحركة العظمى للإلكترونات الكهروضوئية لا تعتمد على شدة الضوء وتزداد بزيادة تردد الضوء؟",
       "correctAnswer": "True",
       "explanationAr": "صح — حسب معادلة أينشتاين K.E._max = hν − Ew، تتوقف طاقة الحركة على تردد الضوء ودالة الشغل فقط ولا تتأثر بشدة الضوء (بنك أسئلة الوحدة 11، ص 13).",
+      "explanationEn": "True: by Einstein's equation K.E._max = hν − Ew, maximum photoelectron kinetic energy depends only on incident frequency and work function, not on light intensity (p. 13).",
       "pageRef": 13
     },
     {
@@ -1907,6 +1982,7 @@
         "Ew"
       ],
       "explanationAr": "ده تعريف دالة الشغل للمعدن (Work function Ew = h νc) وهي خاصية مميزة لنوع المعدن (بنك أسئلة الوحدة 11، ص 12).",
+      "explanationEn": "The work function (Ew = h ν_c) is the minimum energy required to free an electron from a metal surface with zero kinetic energy (p. 12).",
       "pageRef": 12
     },
     {
@@ -1925,6 +2001,7 @@
         "νc"
       ],
       "explanationAr": "ده تعريف التردد الحرج للمعدن (Critical frequency νc = Ew / h) (ص 13).",
+      "explanationEn": "The critical (threshold) frequency (ν_c = Ew / h) is the lowest incident light frequency capable of ejecting photoelectrons from a given metal (p. 13).",
       "pageRef": 13
     },
     {
@@ -1943,6 +2020,7 @@
         "photoelectrons"
       ],
       "explanationAr": "الإلكترون المتحرر بفعل الضوء يُسمى إلكتروناً ضوئياً (Photoelectron) (بنك أسئلة الوحدة 11، ص 12).",
+      "explanationEn": "A photoelectron is an electron ejected from a metallic surface when struck by light of sufficient frequency via the photoelectric effect (p. 12).",
       "pageRef": 12
     },
     {
@@ -1973,6 +2051,7 @@
         }
       ],
       "explanationAr": "مراجعة حالات الطاقة والتردد وشدة الإضاءة في التأثير الكهروضوئي حسب تفسير أينشتاين (ص 12–13).",
+      "explanationEn": "In Einstein's photoelectric model, E < Ew emits no electrons, E = Ew frees electrons with zero K.E., E > Ew gives K.E._max = hν − Ew, and higher intensity raises photocurrent when E > Ew (pp. 12–13).",
       "pageRef": 13
     },
     {
@@ -1983,8 +2062,12 @@
       "type": "short",
       "promptEn": "A photon of wavelength 4 × 10⁻⁷ m falls on a metal surface whose work function is 2.3 × 10⁻¹⁹ J. Calculate the maximum kinetic energy of the emitted photoelectrons (h = 6.625 × 10⁻³⁴ J·s, c = 3 × 10⁸ m/s).",
       "promptArHint": "فوتون طوله الموجي 4×10⁻⁷ m يسقط على معدن دالة شغله 2.3×10⁻¹⁹ J، احسب أقصى طاقة حركة للإلكترونات.",
-      "correctAnswer": "2.67 × 10⁻¹⁹ J (E = hc/λ = 4.96875 × 10⁻¹⁹ J; K.E._max = E − Ew = 4.96875 × 10⁻¹⁹ − 2.3 × 10⁻¹⁹ = 2.66875 × 10⁻¹⁹ J ≈ 2.67 × 10⁻¹⁹ J).",
+      "correctAnswer": "2.67 × 10⁻¹⁹ J",
+      "acceptedAnswers": [
+        "2.67 × 10⁻¹⁹ J (E = hc/λ = 4.96875 × 10⁻¹⁹ J; K.E._max = E − Ew = 4.96875 × 10⁻¹⁹ − 2.3 × 10⁻¹⁹ = 2.66875 × 10⁻¹⁹ J ≈ 2.67 × 10⁻¹⁹ J)."
+      ],
       "explanationAr": "نحسب طاقة الفوتون E = (6.625×10⁻³⁴ × 3×10⁸) / (4×10⁻⁷) = 4.96875 × 10⁻¹⁹ J، ثم K.E._max = E − Ew = 2.67 × 10⁻¹⁹ J (بنك أسئلة الوحدة 11، ص 14).",
+      "explanationEn": "Photon energy is E = hc / λ = (6.625 × 10⁻³⁴ × 3 × 10⁸) / (4 × 10⁻⁷) = 4.96875 × 10⁻¹⁹ J, so K.E._max = E − Ew = 4.96875 × 10⁻¹⁹ − 2.3 × 10⁻¹⁹ = 2.67 × 10⁻¹⁹ J (p. 14).",
       "pageRef": 14
     },
     {
@@ -1995,8 +2078,12 @@
       "type": "short",
       "promptEn": "Write Einstein's photoelectric equation and state the two factors affecting the maximum kinetic energy of emitted photoelectrons.",
       "promptArHint": "اكتب معادلة أينشتاين للتأثير الكهروضوئي واذكر العاملين المؤثرين في طاقة حركة الإلكترونات المتحررة.",
-      "correctAnswer": "Einstein's equation: K.E._max = hν − Ew. Factors: 1) Frequency (or wavelength) of the incident light, 2) Work function (type of cathode metal).",
+      "correctAnswer": "K.E._max = hν − Ew. Factors: 1) Incident light frequency (or wavelength); 2) Metal work function Ew (cathode material).",
+      "acceptedAnswers": [
+        "Einstein's equation: K.E._max = hν − Ew. Factors: 1) Frequency (or wavelength) of the incident light, 2) Work function (type of cathode metal)."
+      ],
       "explanationAr": "معادلة أينشتاين: K.E._max = hν − Ew، وتتوقف طاقة الحركة العظمى على تردد الضوء الساقط ونوع سطح المعدن (دالة الشغل) فقط (ص 12–13).",
+      "explanationEn": "Einstein's photoelectric equation K.E._max = hν − Ew shows that maximum photoelectron kinetic energy depends solely on incident light frequency (or wavelength) and the cathode's work function Ew (pp. 12–13).",
       "pageRef": 13
     },
     {
@@ -2015,6 +2102,7 @@
       ],
       "correctAnswer": "C",
       "explanationAr": "أثناء تصادم الفوتون مع الإلكترون يفقد الفوتون جزءاً من طاقته لصالح الإلكترون، فتكون طاقته بعد التصادم أقل من طاقته قبل التصادم (النسبة أقل من 1) (بنك أسئلة الوحدة 11، ص 15).",
+      "explanationEn": "Because the colliding photon transfers part of its energy to the free electron, the scattered photon has lower energy than before collision, so E_after / E_before < 1 (p. 15).",
       "pageRef": 15
     },
     {
@@ -2027,6 +2115,7 @@
       "promptArHint": "هل يقل الطول الموجي للفوتون المشتت بعد تصادمه بالإلكترون في ظاهرة كومبتون؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — بعد التصادم تقل طاقة الفوتون وتردده، وبما إن λ = c/ν فإن طوله الموجي يزداد (Increases) (بنك أسئلة الوحدة 11، ص 15).",
+      "explanationEn": "False: losing energy lowers the scattered photon's frequency, and since λ = c / ν, its wavelength increases after collision (p. 15).",
       "pageRef": 15
     },
     {
@@ -2039,6 +2128,7 @@
       "promptArHint": "هل مجموع طاقتي الفوتون والإلكترون قبل التصادم يساوي مجموعهما بعد التصادم في ظاهرة كومبتون؟",
       "correctAnswer": "True",
       "explanationAr": "صح — ينطبق قانون بقاء الطاقة (وقانون بقاء كمية التحرك الخطي) على مجموع الفوتون والإلكترون معاً قبل وبعد التصادم (بنك أسئلة الوحدة 11، ص 15).",
+      "explanationEn": "True: Compton scattering is an elastic collision obeying both conservation of energy and conservation of linear momentum for the photon-electron system (p. 15).",
       "pageRef": 15
     },
     {
@@ -2057,6 +2147,7 @@
         "compton effect"
       ],
       "explanationAr": "دي ظاهرة أو تأثير كومبتون (Compton effect) التي تثبت الطبيعة الجسيمية للفوتون (بنك أسئلة الوحدة 11، ص 15).",
+      "explanationEn": "The Compton effect is the collision of a high-frequency photon (X-ray or gamma ray) with a free electron, lowering photon frequency and accelerating the electron (p. 15).",
       "pageRef": 15
     },
     {
@@ -2074,6 +2165,7 @@
         "photon"
       ],
       "explanationAr": "ده تعريف الفوتون (Photon) وخصائصه الأساسية (ص 16).",
+      "explanationEn": "A photon is an electrically neutral discrete quantum of electromagnetic energy (E = hν) traveling in vacuum at speed c (p. 16).",
       "pageRef": 16
     },
     {
@@ -2092,6 +2184,7 @@
         "Law of conservation of momentum"
       ],
       "explanationAr": "ده قانون بقاء كمية التحرك الخطي (Conservation of linear momentum) المطبق في تصادم كومبتون (بنك أسئلة الوحدة 11، ص 15).",
+      "explanationEn": "The law of conservation of linear momentum states that the total vector momentum of the photon and electron before Compton collision equals their total momentum afterward (p. 15).",
       "pageRef": 15
     },
     {
@@ -2122,6 +2215,7 @@
         }
       ],
       "explanationAr": "ملخص تغيرات الفوتون في ظاهرة كومبتون وقانون كمية تحركه (ص 15–16).",
+      "explanationEn": "After Compton scattering, photon frequency decreases, wavelength increases, speed remains constant at c = 3 × 10⁸ m/s, and photon momentum obeys P_L = E / c = h / λ (pp. 15–16).",
       "pageRef": 15
     },
     {
@@ -2132,8 +2226,12 @@
       "type": "short",
       "promptEn": "An X-ray photon of wavelength 3 Å collides with a stationary free electron. If the electron gains a kinetic energy of 1.1 × 10⁻¹⁶ J, calculate the wavelength of the scattered photon in Angstroms (h = 6.625 × 10⁻³⁴ J·s, c = 3 × 10⁸ m/s).",
       "promptArHint": "فوتون أشعة سينية طوله الموجي 3 Å تصادم بإلكترون ساكن فاكتسب الإلكترون طاقة 1.1×10⁻¹⁶ J، احسب الطول الموجي للفوتون المشتت بالآنجستروم.",
-      "correctAnswer": "3.60 Å (E₁ = hc/λ₁ = 6.625 × 10⁻¹⁶ J; E₂ = E₁ − K.E._e = 5.525 × 10⁻¹⁶ J; λ₂ = hc/E₂ ≈ 3.597 × 10⁻¹⁰ m ≈ 3.60 Å).",
+      "correctAnswer": "3.60 Å",
+      "acceptedAnswers": [
+        "3.60 Å (E₁ = hc/λ₁ = 6.625 × 10⁻¹⁶ J; E₂ = E₁ − K.E._e = 5.525 × 10⁻¹⁶ J; λ₂ = hc/E₂ ≈ 3.597 × 10⁻¹⁰ m ≈ 3.60 Å)."
+      ],
       "explanationAr": "طاقة الفوتون قبل التصادم E₁ = (6.625×10⁻³⁴ × 3×10⁸) / (3×10⁻¹⁰) = 6.625 × 10⁻¹⁶ J، وبعد التصادم E₂ = 6.625×10⁻¹⁶ − 1.1×10⁻¹⁶ = 5.525 × 10⁻¹⁶ J، إذن λ₂ = hc/E₂ ≈ 3.60 Å (بنك أسئلة الوحدة 11، ص 15).",
+      "explanationEn": "Initial photon energy E₁ = hc / λ₁ = (6.625 × 10⁻³⁴ × 3 × 10⁸) / (3 × 10⁻¹⁰) = 6.625 × 10⁻¹⁶ J; after losing 1.1 × 10⁻¹⁶ J, E₂ = 5.525 × 10⁻¹⁶ J, giving λ₂ = hc / E₂ ≈ 3.60 × 10⁻¹⁰ m = 3.60 Å (p. 15).",
       "pageRef": 15
     },
     {
@@ -2144,8 +2242,12 @@
       "type": "short",
       "promptEn": "A photon has an energy of 3.3125 × 10⁻¹⁹ J. Calculate its frequency (ν) and linear momentum (P_L) (h = 6.625 × 10⁻³⁴ J·s, c = 3 × 10⁸ m/s).",
       "promptArHint": "فوتون طاقته 3.3125 × 10⁻¹⁹ J، احسب تردده وكمية تحركه الخطية.",
-      "correctAnswer": "ν = 5 × 10¹⁴ Hz; P_L = 1.104 × 10⁻²⁷ kg·m/s (ν = E/h = 5 × 10¹⁴ Hz; P_L = E/c ≈ 1.104 × 10⁻²⁷ kg·m/s).",
+      "correctAnswer": "ν = 5 × 10¹⁴ Hz; P_L = 1.104 × 10⁻²⁷ kg·m/s",
+      "acceptedAnswers": [
+        "ν = 5 × 10¹⁴ Hz; P_L = 1.104 × 10⁻²⁷ kg·m/s (ν = E/h = 5 × 10¹⁴ Hz; P_L = E/c ≈ 1.104 × 10⁻²⁷ kg·m/s)."
+      ],
       "explanationAr": "التردد ν = E/h = 3.3125×10⁻¹⁹ / 6.625×10⁻³⁴ = 5 × 10¹⁴ Hz، وكمية التحرك P_L = E/c = 3.3125×10⁻¹⁹ / 3×10⁸ ≈ 1.104 × 10⁻²⁷ kg·m/s (بنك أسئلة الوحدة 11، ص 16).",
+      "explanationEn": "Using ν = E / h = (3.3125 × 10⁻¹⁹) / (6.625 × 10⁻³⁴) = 5 × 10¹⁴ Hz, and P_L = E / c = (3.3125 × 10⁻¹⁹) / (3 × 10⁸) ≈ 1.104 × 10⁻²⁷ kg·m/s (p. 16).",
       "pageRef": 16
     },
     {
@@ -2164,6 +2266,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "ريش التبريد (Cooling fins) تعمل على تبديد الحرارة العالية الناتجة عن تصادم الإلكترونات بمادة الهدف في أنبوبة كولدج (بنك أسئلة الوحدة 11، ص 17).",
+      "explanationEn": "Cooling fins attached to the copper anode stem of a Coolidge tube dissipate intense heat generated when high-speed electrons strike the target (p. 17).",
       "pageRef": 17
     },
     {
@@ -2182,6 +2285,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "من العلاقة eV = hc/λ_min يتوقف الطول الموجي الأدنى للطيف المستمر على فرق الجهد (V) بين الفتيلة والهدف فقط، ولا يتوقف على نوع مادة الهدف (بنك أسئلة الوحدة 11، ص 18).",
+      "explanationEn": "From eV = hc / λ_min, the minimum wavelength of continuous (bremsstrahlung) X-rays depends only on the accelerating potential difference V, not the target material (p. 18).",
       "pageRef": 18
     },
     {
@@ -2194,6 +2298,7 @@
       "promptArHint": "هل يشمل الطيف المستمر للأشعة السينية كل الأطوال الموجية بدءاً من λ_min بغض النظر عن نوع مادة الهدف؟",
       "correctAnswer": "True",
       "explanationAr": "صح — الطيف المستمر (أشعة الفرملة) ناتج عن تباطؤ الإلكترونات السريعة ويشمل كل الأطوال الموجية فوق λ_min ولا يتوقف على نوع مادة الهدف (بنك أسئلة الوحدة 11، ص 18).",
+      "explanationEn": "True: continuous X-rays result from electron deceleration and cover all wavelengths above λ_min independent of the target element (p. 18).",
       "pageRef": 18
     },
     {
@@ -2206,6 +2311,7 @@
       "promptArHint": "هل يتوقف الطول الموجي للطيف الخطي المميز للأشعة السينية على فرق الجهد في أنبوبة كولدج؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — الطول الموجي للطيف الخطي المميز يتوقف فقط على العدد الذري (نوع مادة الهدف) ولا يتوقف على فرق الجهد (بنك أسئلة الوحدة 11، ص 18).",
+      "explanationEn": "False: characteristic (line) X-ray wavelengths depend only on the atomic number of the target element and are independent of the tube voltage (p. 18).",
       "pageRef": 18
     },
     {
@@ -2225,6 +2331,7 @@
         "Continuous X-rays"
       ],
       "explanationAr": "الإشعاع المستمر يُعرف باسم Bremsstrahlung وهي كلمة ألمانية تعني أشعة الفرملة (Braking radiation) (بنك أسئلة الوحدة 11، ص 18–19).",
+      "explanationEn": "Bremsstrahlung (German for braking radiation) refers to continuous soft X-rays emitted as fast electrons decelerate near target atoms (pp. 18–19).",
       "pageRef": 19
     },
     {
@@ -2243,6 +2350,7 @@
         "Wilhelm Röntgen"
       ],
       "explanationAr": "اكتشف العالم رونتجن (Roentgen) الأشعة السينية سنة 1895 (ص 17).",
+      "explanationEn": "Wilhelm Roentgen discovered X-rays in 1895 while experimenting with cathode-ray discharge tubes (p. 17).",
       "pageRef": 17
     },
     {
@@ -2261,6 +2369,7 @@
         "characteristic radiation"
       ],
       "explanationAr": "يتكون طيف الأشعة السينية من الطيف المستمر (Continuous) والطيف الخطي المميز (Characteristic) لمادة الهدف (ص 18).",
+      "explanationEn": "The X-ray spectrum combines a broad continuous (bremsstrahlung) background with sharp characteristic line peaks unique to the target material (p. 18).",
       "pageRef": 18
     },
     {
@@ -2291,6 +2400,7 @@
         }
       ],
       "explanationAr": "ملخص أنبوبة كولدج والفرق بين الطيف المستمر والطيف المميز للأشعة السينية (ص 17–19).",
+      "explanationEn": "A Coolidge tube generates X-rays, cooling fins remove target heat, continuous X-rays depend on voltage via eV = hc/λ_min, and characteristic X-rays depend solely on target atomic number (pp. 17–19).",
       "pageRef": 18
     },
     {
@@ -2301,8 +2411,12 @@
       "type": "short",
       "promptEn": "Calculate the maximum frequency (ν_max) of X-rays generated from a Coolidge tube operating at a potential difference of 10,000 V (e = 1.6 × 10⁻¹⁹ C, h = 6.625 × 10⁻³⁴ J·s).",
       "promptArHint": "احسب أقصى تردد للأشعة السينية المتولدة من أنبوبة كولدج تعمل على فرق جهد 10,000 V.",
-      "correctAnswer": "2.42 × 10¹⁸ Hz (e V = h ν_max ⇒ ν_max = (1.6 × 10⁻¹⁹ × 10,000) / (6.625 × 10⁻³⁴) ≈ 2.415 × 10¹⁸ Hz).",
+      "correctAnswer": "2.42 × 10¹⁸ Hz",
+      "acceptedAnswers": [
+        "2.42 × 10¹⁸ Hz (e V = h ν_max ⇒ ν_max = (1.6 × 10⁻¹⁹ × 10,000) / (6.625 × 10⁻³⁴) ≈ 2.415 × 10¹⁸ Hz)."
+      ],
       "explanationAr": "من علاقة الطاقة العظمى eV = h ν_max نجد ν_max = (1.6×10⁻¹⁹ × 10⁴) / (6.625×10⁻³⁴) ≈ 2.42 × 10¹⁸ Hz (بنك أسئلة الوحدة 11، ص 19).",
+      "explanationEn": "From eV = h ν_max, substituting V = 10,000 V gives ν_max = (1.6 × 10⁻¹⁹ × 10,000) / (6.625 × 10⁻³⁴) ≈ 2.415 × 10¹⁸ ≈ 2.42 × 10¹⁸ Hz (p. 19).",
       "pageRef": 19
     },
     {
@@ -2313,8 +2427,12 @@
       "type": "short",
       "promptEn": "State four main properties of X-rays.",
       "promptArHint": "اذكر أربع خصائص أساسية للأشعة السينية.",
-      "correctAnswer": "1) High ability to penetrate media, 2) Ability to ionize gases, 3) Ability to diffract in crystals, 4) Affect photographic plates (invisible EM waves with λ = 10⁻³ to 100 Å).",
+      "correctAnswer": "1) High penetration ability, 2) Ionize gases, 3) Diffract in crystals, 4) Affect photographic plates.",
+      "acceptedAnswers": [
+        "1) High ability to penetrate media, 2) Ability to ionize gases, 3) Ability to diffract in crystals, 4) Affect photographic plates (invisible EM waves with λ = 10⁻³ to 100 Å)."
+      ],
       "explanationAr": "أهم خصائص الأشعة السينية في الكتاب: النفاذية العالية للأوساط، تأيين الغازات، الحيود في البلورات، والتأثير على الألواح الفوتوغرافية (بنك أسئلة الوحدة 11، ص 17).",
+      "explanationEn": "X-rays are invisible short-wavelength EM waves (10⁻³ to 100 Å) noted for high penetration power, gas ionization, crystal diffraction, and affecting photographic plates (p. 17).",
       "pageRef": 17
     },
     {
@@ -2333,6 +2451,7 @@
       ],
       "correctAnswer": "A",
       "explanationAr": "النقاء الطيفي (Monochromaticity) معناه إن شعاع الليزر يتركز في مدى ضيق جداً من الأطوال الموجية (طول موجي واحد تقريباً) (بنك أسئلة الوحدة 11، ص 21).",
+      "explanationEn": "Monochromaticity means laser energy is concentrated in an extremely narrow band of wavelengths—essentially a single pure color (p. 21).",
       "pageRef": 21
     },
     {
@@ -2351,6 +2470,7 @@
       ],
       "correctAnswer": "B",
       "explanationAr": "الترابط (Coherence) يعني إن فوتونات الليزر تنطلق متفقة في الطور (فرق طور ثابت) زمانياً ومكانياً وفي نفس الاتجاه (بنك أسئلة الوحدة 11، ص 21).",
+      "explanationEn": "Coherence means laser photons are emitted in step with a constant phase difference in both time and space, traveling in the same direction (p. 21).",
       "pageRef": 21
     },
     {
@@ -2363,6 +2483,7 @@
       "promptArHint": "هل يخضع شعاع الليزر لقانون التربيع العكسي مثل الضوء العادي؟",
       "correctAnswer": "False",
       "explanationAr": "غلط — شعاع الليزر لا يخضع لقانون التربيع العكسي لأنه متوازٍ (قليل الانفراج) ويحافظ على شدته وقطره لمسافات طويلة (بنك أسئلة الوحدة 11، ص 21–22).",
+      "explanationEn": "False: unlike ordinary diverging light, a laser beam is highly collimated (parallel), so it maintains its intensity over long distances and does not obey the inverse square law (pp. 21–22).",
       "pageRef": 21
     },
     {
@@ -2375,6 +2496,7 @@
       "promptArHint": "هل سرعة شعاع الليزر في الفراغ تساوي سرعة الضوء العادي؟",
       "correctAnswer": "True",
       "explanationAr": "صح — كل الموجات الكهرومغناطيسية (الليزر والضوء العادي والأشعة السينية) تتحرك بنفس السرعة الثابتة في الفراغ c = 3 × 10⁸ m/s (بنك أسئلة الوحدة 11، ص 20).",
+      "explanationEn": "True: all electromagnetic waves—including laser light, ordinary light, and X-rays—travel in vacuum at the same speed c = 3 × 10⁸ m/s (p. 20).",
       "pageRef": 20
     },
     {
@@ -2387,6 +2509,7 @@
       "promptArHint": "هل فترة العمر في مستوى الإثارة العادي (~10⁻⁸ s) أقصر بكثير من فترة العمر في المستوى شبه المستقر (~10⁻³ s)؟",
       "correctAnswer": "True",
       "explanationAr": "صح — فترة العمر في المستوى العادي نحو 10⁻⁸ ثانية، بينما في المستوى شبه المستقر (Metastable) تصل إلى 10⁻³ ثانية مما يسمح بتحقيق الإسكان المعكوس (ص 20، 24).",
+      "explanationEn": "True: an atom stays ~10⁻⁸ s in a normal excited state versus ~10⁻³ s in a metastable level, making population inversion possible (pp. 20, 24).",
       "pageRef": 24
     },
     {
@@ -2403,6 +2526,7 @@
         "light amplification by stimulated emission of radiation"
       ],
       "explanationAr": "كلمة LASER هي اختصار لـ Light Amplification by Stimulated Emission of Radiation أي تضخيم الضوء بالانبعاث المستحث للإشعاع (بنك أسئلة الوحدة 11، ص 20).",
+      "explanationEn": "LASER is an acronym for Light Amplification by Stimulated Emission of Radiation (p. 20).",
       "pageRef": 20
     },
     {
@@ -2420,6 +2544,7 @@
         "The population inversion"
       ],
       "explanationAr": "ده تعريف وضع الإسكان المعكوس (Population Inversion) وهو الشرط الأساسي لعمل الليزر (بنك أسئلة الوحدة 11، ص 23).",
+      "explanationEn": "Population inversion is the essential laser condition in which more active-medium atoms occupy an upper excited state than a lower state (p. 23).",
       "pageRef": 23
     },
     {
@@ -2430,8 +2555,12 @@
       "type": "short",
       "promptEn": "State the three main components of any laser system and the role of each.",
       "promptArHint": "اذكر المكونات الثلاثة الأساسية لأي جهاز ليزر ودور كل مكوّن.",
-      "correctAnswer": "1) Active medium: the effective material that produces laser photons. 2) Energy (pumping) source: excites the active medium atoms to achieve population inversion. 3) Resonant cavity (two mirrors): container and catalyst for photon amplification via multiple reflections.",
+      "correctAnswer": "1) Active medium: emits laser photons; 2) Energy source: pumps atoms to population inversion; 3) Resonant cavity: mirrors amplify light.",
+      "acceptedAnswers": [
+        "1) Active medium: the effective material that produces laser photons. 2) Energy (pumping) source: excites the active medium atoms to achieve population inversion. 3) Resonant cavity (two mirrors): container and catalyst for photon amplification via multiple reflections."
+      ],
       "explanationAr": "أي ليزر يتكون من 3 عناصر أساسية: الوسط الفعال (Active medium)، مصدر الطاقة/الضخ (Energy source)، والتجويف الرنيني (Resonant cavity) (بنك أسئلة الوحدة 11، ص 23).",
+      "explanationEn": "Every laser requires an active medium to produce photons, an energy (pumping) source to achieve population inversion, and a resonant cavity of two mirrors to amplify the beam (p. 23).",
       "pageRef": 23
     },
     {
@@ -2442,8 +2571,12 @@
       "type": "short",
       "promptEn": "Distinguish between spontaneous emission and stimulated emission.",
       "promptArHint": "فرّق بين الانبعاث التلقائي (Spontaneous emission) والانبعاث المستحث (Stimulated emission).",
-      "correctAnswer": "Spontaneous emission occurs when an excited atom relaxes on its own after its lifetime (~10⁻⁸ s) ends, emitting a photon of random phase and direction (ordinary light). Stimulated emission occurs when an external photon of energy E₂ − E₁ triggers an excited atom to relax before its lifetime ends, emitting an identical coherent photon (laser).",
+      "correctAnswer": "Spontaneous: atom relaxes after lifetime ends, emitting random-phase photons. Stimulated: a photon (E₂−E₁) triggers early relaxation, emitting identical coherent photons.",
+      "acceptedAnswers": [
+        "Spontaneous emission occurs when an excited atom relaxes on its own after its lifetime (~10⁻⁸ s) ends, emitting a photon of random phase and direction (ordinary light). Stimulated emission occurs when an external photon of energy E₂ − E₁ triggers an excited atom to relax before its lifetime ends, emitting an identical coherent photon (laser)."
+      ],
       "explanationAr": "الانبعاث التلقائي يحدث بعد انتهاء فترة العمر تلقائياً (ضوء عادي غير مترابط)، أما المستحث فيحدث بتأثير فوتون خارجي قبل انتهاء فترة العمر فينتج فوتونان مترابطان لهما نفس الطور والاتجاه والتردد (ص 20).",
+      "explanationEn": "In spontaneous emission, an excited atom decays on its own after ~10⁻⁸ s producing random-phase light; in stimulated emission, an incident photon of energy E₂ − E₁ triggers early decay, producing coherent laser photons (p. 20).",
       "pageRef": 20
     }
   ]

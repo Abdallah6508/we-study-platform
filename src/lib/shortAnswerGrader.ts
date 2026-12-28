@@ -55,7 +55,7 @@ const SYNONYM_GROUPS: string[][] = [
   ["confidential", "secret", "secrecy", "private", "privacy", "hidden", "سر", "سريه", "خصوصيه"],
   ["integrit", "accurat", "accurac", "unmodif", "unalter", "intact", "tamper", "سلامه", "دقه"],
   ["availab", "accessib", "access", "reachab", "uptime", "توافر", "اتاحه", "وصول"],
-  ["protect", "secur", "safeguard", "defend", "shield", "guard", "حمايه", "تامين", "حفظ"],
+  ["protect", "secur", "safeguard", "safe", "safety", "defend", "shield", "guard", "حمايه", "تامين", "حفظ"],
   ["handl", "respond", "respons", "manag", "deal", "address", "تعامل", "استجابه", "اداره"],
   ["recover", "restor", "repair", "تعافي", "استعاده"],
   ["unauthoriz", "illeg", "unapprov", "forbidd", "unlaw", "غير مصرح", "غير قانوني"],
@@ -71,7 +71,17 @@ const SYNONYM_GROUPS: string[][] = [
   ["fail", "failur", "فشل", "اخفاق"],
   ["profit", "gain", "revenu", "ربح", "مكسب", "عائد"],
   ["loss", "lose", "خسار", "فقدان"],
-  ["encrypt", "cipher", "تشفير"],
+  ["encrypt", "cipher", "ciphertext", "تشفير"],
+  ["plaintext", "cleartext", "unencrypt"],
+  ["prevent", "stop", "block", "deny"],
+  ["detect", "identif", "spot", "alert", "notif"],
+  ["connect", "link", "join"],
+  ["forward", "route", "routing", "direct"],
+  ["malici", "harmful", "unsafe", "danger"],
+  ["isolat", "separat", "segregat"],
+  ["store", "storag", "save", "keep", "hold"],
+  ["send", "transmit", "transfer", "deliver"],
+  ["hide", "mask", "conceal", "anonym"],
   ["authent", "verif", "identit", "مصادقه", "تحقق"],
   ["monitor", "watch", "track", "observ", "مراقبه", "متابعه"],
   ["competit", "rival", "منافسه", "تنافس"],
@@ -292,7 +302,16 @@ function extractMeaningfulNumbers(text: string): string[] {
   return Array.from(new Set(matches.map((n) => String(Number(n)))));
 }
 
-function tokensMatch(a: TokenInfo, b: TokenInfo): boolean {
+function isArabicDominantText(text: string): boolean {
+  const ar = (text.match(/[\u0600-\u06FF]/g) || []).length;
+  const en = (text.match(/[a-zA-Z]/g) || []).length;
+  return ar > en;
+}
+
+function tokensMatch(a: TokenInfo, b: TokenInfo, sameScriptOnly = false): boolean {
+  if (sameScriptOnly && isArabicWord(a.stem) !== isArabicWord(b.stem)) {
+    return false;
+  }
   if (a.stem === b.stem || a.norm === b.norm) return true;
   if (a.group !== -1 && a.group === b.group) return true;
 
@@ -314,7 +333,8 @@ function tokensMatch(a: TokenInfo, b: TokenInfo): boolean {
 
 function detectPolarityContradiction(
   userTokens: TokenInfo[],
-  modelTokens: TokenInfo[]
+  modelTokens: TokenInfo[],
+  promptTokens: TokenInfo[] = []
 ): boolean {
   const hasWord = (list: TokenInfo[], target: string) =>
     list.some(
@@ -327,10 +347,15 @@ function detectPolarityContradiction(
   for (const [a, b] of OPPOSITE_PAIRS) {
     const modelHasA = hasWord(modelTokens, a) && !hasWord(modelTokens, b);
     const modelHasB = hasWord(modelTokens, b) && !hasWord(modelTokens, a);
-    const userHasA = hasWord(userTokens, a) && !hasWord(userTokens, b);
-    const userHasB = hasWord(userTokens, b) && !hasWord(userTokens, a);
+    const userHasA = hasWord(userTokens, a);
+    const userHasB = hasWord(userTokens, b);
+    const promptHasA = hasWord(promptTokens, a);
+    const promptHasB = hasWord(promptTokens, b);
 
-    if ((modelHasA && userHasB) || (modelHasB && userHasA)) {
+    if (modelHasA && userHasB && (!userHasA || !promptHasB)) {
+      return true;
+    }
+    if (modelHasB && userHasA && (!userHasB || !promptHasA)) {
       return true;
     }
   }
@@ -398,6 +423,24 @@ export function gradeShortAnswer(
     };
   }
 
+  // Enforce English-only answers for English-curriculum essay questions
+  const modelIsEnglish =
+    Boolean(modelAnswerRaw && modelAnswerRaw.trim()) &&
+    !isArabicDominantText(modelAnswerRaw) &&
+    !isArabicDominantText(questionPromptRaw || modelAnswerRaw);
+
+  if (modelIsEnglish && /[\u0600-\u06FF]/.test(trimmed)) {
+    return {
+      isCorrect: false,
+      score: 0,
+      tier: "wrong",
+      matchedKeywords: [],
+      missingKeywords: [],
+      feedbackAr:
+        "في المواد الإنجليزية لازم تكتب الإجابة المقالية بالإنجليزي بس (بدون عربي) — اكتب إجابة مختصرة وصحيحة بالإنجليزي.",
+    };
+  }
+
   const candidateModels = [modelAnswerRaw, ...acceptedAnswers].filter(
     (s) => Boolean(s && s.trim())
   );
@@ -405,7 +448,13 @@ export function gradeShortAnswer(
   let bestResult: ShortAnswerGradeResult | null = null;
 
   for (const modelText of candidateModels) {
-    const res = gradeAgainstSingleModel(trimmed, normUser, modelText, questionPromptRaw);
+    const res = gradeAgainstSingleModel(
+      trimmed,
+      normUser,
+      modelText,
+      questionPromptRaw,
+      modelIsEnglish
+    );
     if (!bestResult || res.score > bestResult.score) {
       bestResult = res;
     }
@@ -428,7 +477,8 @@ function gradeAgainstSingleModel(
   userRaw: string,
   normUser: string,
   modelRaw: string,
-  promptRaw: string
+  promptRaw: string,
+  englishOnly = false
 ): ShortAnswerGradeResult {
   const normModel = normalizeText(modelRaw);
 
@@ -509,7 +559,7 @@ function gradeAgainstSingleModel(
     const weight = isCore ? 1.0 : 0.15;
     totalWeight += weight;
 
-    const hit = userTokens.some((uTok) => tokensMatch(mTok, uTok));
+    const hit = userTokens.some((uTok) => tokensMatch(mTok, uTok, englishOnly));
     if (hit) {
       matchedWeight += weight;
       if (isCore) matchedCore.push(mTok.raw);
@@ -553,8 +603,8 @@ function gradeAgainstSingleModel(
   let userRelevantCount = 0;
   for (const uTok of userTokens) {
     if (
-      modelTokens.some((mTok) => tokensMatch(uTok, mTok)) ||
-      promptTokens.some((pTok) => tokensMatch(uTok, pTok))
+      modelTokens.some((mTok) => tokensMatch(uTok, mTok, englishOnly)) ||
+      promptTokens.some((pTok) => tokensMatch(uTok, pTok, englishOnly))
     ) {
       userRelevantCount++;
     }
@@ -565,7 +615,7 @@ function gradeAgainstSingleModel(
   }
 
   // Polarity contradiction check (e.g., answering "decreases" when model says "increases")
-  const contradicted = detectPolarityContradiction(userTokens, modelTokens);
+  const contradicted = detectPolarityContradiction(userTokens, modelTokens, promptTokens);
   if (contradicted) {
     recall *= 0.35;
   }
