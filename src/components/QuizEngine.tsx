@@ -1689,6 +1689,23 @@ export function QuizEngine({
                             التطابق: {grade.score}%
                           </span>
                         )}
+                        {!isCorrect && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setChecked((prev) => {
+                                const next = { ...prev };
+                                delete next[currentQ.id];
+                                return next;
+                              });
+                            }}
+                            className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--bg-accent-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)]"
+                            title="تعديل إجابتك لو عندك غلطة إملائية وإعادة التصحيح"
+                          >
+                            <RotateCcw className="h-3 w-3" />
+                            <span>تعديل والمحاولة تاني</span>
+                          </button>
+                        )}
                         {scope === "mistakes" && isCorrect && (
                           <button
                             type="button"
@@ -1776,6 +1793,23 @@ export function QuizEngine({
                     </>
                   )}
                 </span>
+                {!isCorrect && currentQ.type === "complete" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setChecked((prev) => {
+                        const next = { ...prev };
+                        delete next[currentQ.id];
+                        return next;
+                      });
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--bg-accent-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)]"
+                    title="تعديل إجابتك وإعادة التصحيح"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    <span>تعديل والمحاولة تاني</span>
+                  </button>
+                )}
                 {scope === "mistakes" && isCorrect && (
                   <button
                     type="button"
