@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Maximize2, Network, Table2, X } from "lucide-react";
+import { BidiText } from "@/components/BidiText";
 import type {
   AddressingRow,
   TopologyDeviceKind,
@@ -513,7 +514,7 @@ export function TopologyDiagram({
           <Network className="h-4 w-4 shrink-0 text-[var(--accent)]" />
           <div className="min-w-0">
             <h4 className="truncate text-xs font-bold text-[var(--text-primary)] sm:text-sm">
-              {topology.titleAr}
+              <BidiText text={topology.titleAr} />
             </h4>
             {topology.titleEn && !compact && (
               <p dir="ltr" className="truncate text-left text-[11px] text-[var(--text-muted)]">
@@ -531,7 +532,15 @@ export function TopologyDiagram({
               className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <Table2 className="h-3.5 w-3.5" />
-              <span>{showTable ? "إخفاء جدول الـ IPs" : `جدول الـ IPs (${addressingTable.length})`}</span>
+              <span>
+                <BidiText
+                  text={
+                    showTable
+                      ? "إخفاء جدول الـ IPs"
+                      : `جدول الـ IPs (${addressingTable.length})`
+                  }
+                />
+              </span>
             </button>
           )}
           <button
@@ -558,7 +567,9 @@ export function TopologyDiagram({
             {topology.legendAr.map((item, i) => (
               <li key={i} className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                <span>{item}</span>
+                <span>
+                  <BidiText text={item} />
+                </span>
               </li>
             ))}
           </ul>
@@ -569,10 +580,10 @@ export function TopologyDiagram({
       {showTable && addressingTable && addressingTable.length > 0 && (
         <div className="border-t border-[var(--border-soft)]">
           <div className="bg-[var(--bg-subtle)]/40 px-3.5 py-2 text-[11px] font-bold text-[var(--text-primary)]">
-            📋 جدول العناوين (IP Addressing Table)
+            <BidiText text="📋 جدول العناوين (IP Addressing Table)" />
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-right text-xs" dir="ltr">
+            <table className="w-full text-left text-xs" dir="ltr">
               <thead>
                 <tr className="border-y border-[var(--border-soft)] bg-[var(--bg-subtle)]/50 text-left text-[11px] font-bold text-[var(--text-secondary)]">
                   <th className="px-3 py-2">Device</th>
@@ -589,7 +600,9 @@ export function TopologyDiagram({
                     <td className="px-3 py-2 font-mono text-[11px] text-[var(--text-secondary)]">{row.iface}</td>
                     <td className="px-3 py-2 font-mono text-[11px] font-bold text-[var(--accent)]">{row.ipAddress}</td>
                     <td className="px-3 py-2 font-mono text-[11px] text-[var(--text-secondary)]">{row.subnetMask}</td>
-                    <td className="px-3 py-2 text-[11px] text-[var(--text-secondary)]">{row.gatewayOrRole}</td>
+                    <td className="px-3 py-2 text-[11px] text-[var(--text-secondary)]">
+                      <BidiText text={row.gatewayOrRole} dir="ltr" />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -611,7 +624,7 @@ export function TopologyDiagram({
             <div className="mb-3 flex items-center justify-between border-b border-[var(--border-soft)] pb-3">
               <div>
                 <h3 className="text-base font-bold text-[var(--text-primary)]">
-                  {topology.titleAr}
+                  <BidiText text={topology.titleAr} />
                 </h3>
                 {topology.titleEn && (
                   <p dir="ltr" className="text-left text-xs text-[var(--text-muted)]">

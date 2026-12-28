@@ -21,6 +21,8 @@ import {
 import type { QuestionItem, QuestionType, UnitData } from "@/types/curriculum";
 import { useStudyProgress } from "@/lib/progress";
 import { useAppShell } from "@/components/AppShell";
+import { BidiText } from "@/components/BidiText";
+import { detectParagraphDir, wrapBidiUnicode } from "@/lib/bidi";
 import {
   gradeShortAnswer,
   type ShortAnswerGradeResult,
@@ -377,7 +379,7 @@ export function QuizEngine({
               مركز الاختبارات وبنوك الأسئلة
             </h1>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              كل أسئلة بنوك مدارس WE بجميع أنواعها (MCQ، صح وغلط، أكمل، توصيل، مقالي) مع شرح الإجابة من الكتاب.
+              <BidiText text="كل أسئلة بنوك مدارس WE بجميع أنواعها (MCQ، صح وغلط، أكمل، توصيل، مقالي) مع شرح الإجابة من الكتاب." />
             </p>
           </div>
           <div className="calm-pill rounded-xl px-3.5 py-2 text-xs font-medium">
@@ -434,7 +436,7 @@ export function QuizEngine({
                 <option value="">أو اختار وحدة محددة...</option>
                 {units.map((u) => (
                   <option key={u.id} value={`unit:${u.unitNumber}`}>
-                    Unit {u.unitNumber}: {u.titleAr} ({u.questions.length} سؤال)
+                    {wrapBidiUnicode(`Unit ${u.unitNumber}: ${u.titleAr} (${u.questions.length} سؤال)`)}
                   </option>
                 ))}
               </select>
@@ -445,10 +447,12 @@ export function QuizEngine({
                   onChange={(e) => setSelectedLesson(e.target.value)}
                   className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-page)] px-3.5 py-2.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
                 >
-                  <option value="all">كل دروس Unit {selectedUnitObj.unitNumber}</option>
+                  <option value="all">
+                    {wrapBidiUnicode(`كل دروس Unit ${selectedUnitObj.unitNumber}`)}
+                  </option>
                   {selectedUnitObj.lessons.map((l) => (
                     <option key={l.id} value={l.id}>
-                      الدرس {l.lessonNumber}: {l.titleAr}
+                      {wrapBidiUnicode(`الدرس ${l.lessonNumber}: ${l.titleAr}`)}
                     </option>
                   ))}
                 </select>
@@ -460,7 +464,7 @@ export function QuizEngine({
           {availableTpks.length > 1 && (
             <div>
               <label className="mb-2 block text-xs font-bold text-[var(--text-primary)]">
-                فلتر حسب كود المعرفة (TPK)
+                <BidiText text="فلتر حسب كود المعرفة (TPK)" />
               </label>
               <div className="flex flex-wrap gap-2">
                 <button
@@ -472,7 +476,7 @@ export function QuizEngine({
                       : "border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--text-secondary)]"
                   }`}
                 >
-                  كل الـ TPKs ({scopePool.length})
+                  <BidiText text={`كل الـ TPKs (${scopePool.length})`} />
                 </button>
                 {availableTpks.map((tpk) => {
                   const cnt = scopePool.filter((q) => q.tpkCode === tpk).length;
@@ -481,7 +485,8 @@ export function QuizEngine({
                       key={tpk}
                       type="button"
                       onClick={() => setTpkFilter(tpk)}
-                      className={`rounded-xl border px-3 py-1.5 font-mono text-xs font-medium transition ${
+                      dir="ltr"
+                      className={`bidi-ltr rounded-xl border px-3 py-1.5 font-mono text-xs font-medium transition ${
                         tpkFilter === tpk
                           ? "border-[var(--accent)] bg-[var(--bg-accent-soft)] text-[var(--accent)]"
                           : "border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--text-secondary)]"
@@ -512,7 +517,7 @@ export function QuizEngine({
                       : "border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--text-secondary)]"
                   }`}
                 >
-                  {TYPE_LABELS[t]}
+                  <BidiText text={TYPE_LABELS[t]} />
                 </button>
               ))}
             </div>
@@ -630,7 +635,15 @@ export function QuizEngine({
             <Trophy className="h-7 w-7" />
           </div>
           <h2 className="text-2xl font-bold text-[var(--text-primary)]">
-            نتيجتك: {correctCount} / {total} ({pct}%)
+            نتيجتك:{" "}
+            <bdi dir="ltr" className="bidi-ltr">
+              {correctCount} / {total}
+            </bdi>{" "}
+            (
+            <bdi dir="ltr" className="bidi-ltr">
+              {pct}%
+            </bdi>
+            )
           </h2>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
             {pct >= 85
@@ -670,7 +683,9 @@ export function QuizEngine({
               <div key={q.id} className="calm-card p-5">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[var(--text-muted)]">
-                    سؤال {idx + 1} • Unit {q.unit} • {TYPE_LABELS[q.type]}
+                    <BidiText
+                      text={`سؤال ${idx + 1} • Unit ${q.unit} • ${TYPE_LABELS[q.type]}`}
+                    />
                   </span>
                   {ok ? (
                     <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--success-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--success)]">
@@ -686,7 +701,7 @@ export function QuizEngine({
                   dir={rRtl ? "rtl" : "ltr"}
                   className={`${rRtl ? "text-right" : "text-left"} text-sm font-semibold text-[var(--text-primary)]`}
                 >
-                  {q.promptEn}
+                  <BidiText text={q.promptEn} dir={rRtl ? "rtl" : "ltr"} />
                 </p>
                 {q.type === "short" && (
                   <div className="mt-2 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-page)] px-3 py-2 text-xs">
@@ -702,7 +717,10 @@ export function QuizEngine({
                               : "bg-[var(--danger-soft)] text-[var(--danger)]"
                           }`}
                         >
-                          نسبة التطابق: {shortGrades[q.id].score}%
+                          نسبة التطابق:{" "}
+                          <bdi dir="ltr" className="bidi-ltr">
+                            {shortGrades[q.id].score}%
+                          </bdi>
                         </span>
                       )}
                     </div>
@@ -710,28 +728,45 @@ export function QuizEngine({
                       dir={rRtl ? "rtl" : "ltr"}
                       className={`mt-1 ${rRtl ? "text-right" : "text-left"} text-[var(--text-primary)]`}
                     >
-                      {(answers[q.id] || "").trim() || "لم تُكتب إجابة"}
+                      {(answers[q.id] || "").trim() ? (
+                        <BidiText
+                          text={(answers[q.id] || "").trim()}
+                          dir={rRtl ? "rtl" : "ltr"}
+                        />
+                      ) : (
+                        "لم تُكتب إجابة"
+                      )}
                     </p>
                     {shortGrades[q.id] && (
                       <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-                        {shortGrades[q.id].feedbackAr}
+                        <BidiText text={shortGrades[q.id].feedbackAr} />
                       </p>
                     )}
                   </div>
                 )}
-                <p className="mt-2 text-xs text-[var(--success)]">
-                  <strong>الإجابة الصحيحة:</strong>{" "}
-                  <span dir={rRtl ? "rtl" : "ltr"} className="inline-block font-semibold">
-                    {q.type === "mcq" && q.options
+                {(() => {
+                  const ansDisplay =
+                    q.type === "mcq" && q.options
                       ? formatMcqCorrectDisplay(q)
-                      : q.correctAnswer}
-                  </span>
-                </p>
+                      : q.correctAnswer;
+                  const ansDir = detectParagraphDir(ansDisplay, rRtl ? "rtl" : "ltr");
+                  return (
+                    <p className="mt-2 text-xs text-[var(--success)]">
+                      <strong>الإجابة الصحيحة:</strong>{" "}
+                      <bdi
+                        dir={ansDir}
+                        className={`${ansDir === "rtl" ? "bidi-rtl" : "bidi-ltr"} font-semibold`}
+                      >
+                        <BidiText text={ansDisplay} dir={ansDir} />
+                      </bdi>
+                    </p>
+                  );
+                })()}
                 <div className="mt-2 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-accent-soft)]/50 px-3 py-2 text-xs leading-6 text-[var(--text-secondary)]">
                   <strong className="text-[var(--text-primary)]">
                     💡 ليه الإجابة كده؟ (الشرح من الكتاب):{" "}
                   </strong>
-                  {q.explanationAr}
+                  <BidiText text={q.explanationAr} />
                 </div>
                 <div className="mt-2 flex flex-wrap items-center justify-end gap-3">
                   <button
@@ -771,14 +806,14 @@ export function QuizEngine({
           <span className="rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-1 font-bold text-[var(--accent)]">
             سؤال {currentIndex + 1} من {activeQuestions.length}
           </span>
-          <span className="calm-pill rounded-lg px-2.5 py-1">
+          <span dir="ltr" className="bidi-ltr calm-pill rounded-lg px-2.5 py-1">
             Unit {currentQ.unit}
           </span>
           <span className="calm-pill rounded-lg px-2.5 py-1">
-            {TYPE_LABELS[currentQ.type]}
+            <BidiText text={TYPE_LABELS[currentQ.type]} />
           </span>
           {currentQ.tpkCode && (
-            <span className="calm-pill rounded-lg px-2 py-1 font-mono text-[11px]">
+            <span dir="ltr" className="bidi-ltr calm-pill rounded-lg px-2 py-1 font-mono text-[11px]">
               {currentQ.tpkCode}
             </span>
           )}
@@ -833,7 +868,7 @@ export function QuizEngine({
               qRtl ? "text-right" : "text-left"
             } text-base font-semibold leading-relaxed text-[var(--text-primary)]`}
           >
-            {currentQ.promptEn}
+            <BidiText text={currentQ.promptEn} dir={qRtl ? "rtl" : "ltr"} />
           </p>
           {currentQ.promptArHint && (
             <button
@@ -851,7 +886,7 @@ export function QuizEngine({
 
         {showHint[currentQ.id] && currentQ.promptArHint && (
           <div className="mb-4 rounded-xl bg-[var(--bg-subtle)] px-4 py-2.5 text-xs text-[var(--text-secondary)]">
-            {currentQ.promptArHint}
+            <BidiText text={currentQ.promptArHint} />
           </div>
         )}
 
@@ -917,7 +952,9 @@ export function QuizEngine({
                     >
                       {letter}
                     </span>
-                    <span className="text-[var(--text-primary)]">{opt}</span>
+                    <span className="text-[var(--text-primary)]">
+                      <BidiText text={opt} dir={qRtl ? "rtl" : "ltr"} />
+                    </span>
                   </button>
                 );
               })}
@@ -946,7 +983,10 @@ export function QuizEngine({
                   onClick={() => setAnswers((prev) => ({ ...prev, [currentQ.id]: val }))}
                   className={`rounded-xl border py-3.5 text-center text-sm font-semibold text-[var(--text-primary)] transition ${cls}`}
                 >
-                  {val === "True" ? "True (صح)" : "False (غلط)"}
+                  <BidiText
+                    text={val === "True" ? "True (صح)" : "False (غلط)"}
+                    dir="ltr"
+                  />
                 </button>
               );
             })}
@@ -980,9 +1020,13 @@ export function QuizEngine({
         {currentQ.type === "match" && currentQ.matchPairs && (
           <div className="space-y-3">
             <p className="text-xs text-[var(--text-muted)]">
-              {qRtl
-                ? "اضغط على عنصر من العمود الأول (أ) ثم اضغط على ما يناسبه من العمود الثاني (ب):"
-                : "اضغط على عنصر من العمود الأيسر (Column A) وبعدين اضغط على اللي يناسبه من العمود الأيمن (Column B):"}
+              <BidiText
+                text={
+                  qRtl
+                    ? "اضغط على عنصر من العمود الأول (أ) ثم اضغط على ما يناسبه من العمود الثاني (ب):"
+                    : "اضغط على عنصر من العمود الأيسر (Column A) وبعدين اضغط على اللي يناسبه من العمود الأيمن (Column B):"
+                }
+              />
             </p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" dir={qRtl ? "rtl" : "ltr"}>
               <div className="space-y-2">
@@ -1011,13 +1055,15 @@ export function QuizEngine({
                     >
                       <span className="font-bold text-[var(--accent)]">{idx + 1}. </span>
                       <span className="font-medium text-[var(--text-primary)]">
-                        {pair.left}
+                        <BidiText text={pair.left} dir={qRtl ? "rtl" : "ltr"} />
                       </span>
                       {chosenRight && (
                         <span className="mt-1 block text-[11px] text-[var(--text-muted)]">
                           {qRtl ? "← " : "→ "}
-                          {chosenRight.slice(0, 55)}
-                          {chosenRight.length > 55 ? "..." : ""}
+                          <BidiText
+                            text={`${chosenRight.slice(0, 55)}${chosenRight.length > 55 ? "..." : ""}`}
+                            dir={qRtl ? "rtl" : "ltr"}
+                          />
                         </span>
                       )}
                     </button>
@@ -1057,7 +1103,9 @@ export function QuizEngine({
                       <span className="font-bold text-[var(--text-muted)]">
                         {String.fromCharCode(65 + idx)}.{" "}
                       </span>
-                      <span className="text-[var(--text-primary)]">{rightText}</span>
+                      <span className="text-[var(--text-primary)]">
+                        <BidiText text={rightText} dir={qRtl ? "rtl" : "ltr"} />
+                      </span>
                     </button>
                   );
                 })}
@@ -1157,7 +1205,7 @@ export function QuizEngine({
 
                     {grade && (
                       <p className="text-xs text-[var(--text-secondary)]">
-                        {grade.feedbackAr}
+                        <BidiText text={grade.feedbackAr} />
                       </p>
                     )}
 
@@ -1170,7 +1218,7 @@ export function QuizEngine({
                               key={`m_${i}`}
                               className="rounded-md bg-[var(--success-soft)] px-2 py-0.5 font-medium text-[var(--success)]"
                             >
-                              ✓ {kw}
+                              ✓ <BidiText text={kw} />
                             </span>
                           ))}
                           {!isCorrect &&
@@ -1179,7 +1227,7 @@ export function QuizEngine({
                                 key={`x_${i}`}
                                 className="rounded-md bg-[var(--warn-soft)] px-2 py-0.5 font-medium text-[var(--warn)]"
                               >
-                                ناقص: {kw}
+                                ناقص: <BidiText text={kw} />
                               </span>
                             ))}
                         </div>
@@ -1195,7 +1243,10 @@ export function QuizEngine({
                           qRtl ? "text-right" : "text-left"
                         } text-sm font-medium text-[var(--text-primary)]`}
                       >
-                        {currentQ.correctAnswer}
+                        <BidiText
+                          text={currentQ.correctAnswer}
+                          dir={qRtl ? "rtl" : "ltr"}
+                        />
                       </p>
                     </div>
                   </div>
@@ -1230,19 +1281,24 @@ export function QuizEngine({
               </div>
             )}
 
-            {currentQ.type !== "short" && (
-              <div className="text-xs text-[var(--text-primary)]">
-                <strong>الإجابة الصحيحة: </strong>
-                <span
-                  dir={qRtl ? "rtl" : "ltr"}
-                  className="inline-block font-semibold text-[var(--success)]"
-                >
-                  {currentQ.type === "mcq" && currentQ.options
-                    ? formatMcqCorrectDisplay(currentQ)
-                    : currentQ.correctAnswer}
-                </span>
-              </div>
-            )}
+            {currentQ.type !== "short" && (() => {
+              const ansDisplay =
+                currentQ.type === "mcq" && currentQ.options
+                  ? formatMcqCorrectDisplay(currentQ)
+                  : currentQ.correctAnswer;
+              const ansDir = detectParagraphDir(ansDisplay, qRtl ? "rtl" : "ltr");
+              return (
+                <div className="text-xs text-[var(--text-primary)]">
+                  <strong>الإجابة الصحيحة: </strong>
+                  <bdi
+                    dir={ansDir}
+                    className={`${ansDir === "rtl" ? "bidi-rtl" : "bidi-ltr"} font-semibold text-[var(--success)]`}
+                  >
+                    <BidiText text={ansDisplay} dir={ansDir} />
+                  </bdi>
+                </div>
+              );
+            })()}
 
             <div className="rounded-xl border border-[var(--accent)]/25 bg-[var(--bg-accent-soft)]/60 p-3.5 text-sm leading-7 text-[var(--text-primary)]">
               <div className="flex items-start gap-2">
@@ -1252,7 +1308,7 @@ export function QuizEngine({
                     💡 ليه الإجابة كده؟ (الشرح من الكتاب):
                   </p>
                   <p className="text-[13.5px] leading-7 text-[var(--text-primary)]">
-                    {currentQ.explanationAr}
+                    <BidiText text={currentQ.explanationAr} />
                   </p>
                 </div>
               </div>
@@ -1261,7 +1317,9 @@ export function QuizEngine({
             {currentQ.sourceFlag && (
               <div className="flex items-start gap-2 rounded-lg bg-[var(--warn-soft)] px-3 py-2 text-xs text-[var(--warn)]">
                 <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{currentQ.sourceFlag}</span>
+                <span>
+                  <BidiText text={currentQ.sourceFlag} />
+                </span>
               </div>
             )}
 
@@ -1285,15 +1343,21 @@ export function QuizEngine({
               </button>
 
               <Link
-                href={`/subjects/${subjectId}/units/unit-${currentQ.unit}/lessons/${currentQ.lessonId}${
+                href={`/subjects/${subjectId}/units/${
+                  units.find((u) => u.unitNumber === currentQ.unit)?.id ||
+                  `unit-${currentQ.unit}`
+                }/lessons/${currentQ.lessonId}${
                   currentQ.pageRef ? `?pdf=1&page=${currentQ.pageRef}` : ""
                 }`}
                 className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>
-                  افتح الشرح وصفحة الكتاب (Unit {currentQ.unit}
-                  {currentQ.pageRef ? ` • ص ${currentQ.pageRef}` : ""})
+                  <BidiText
+                    text={`افتح الشرح وصفحة الكتاب (Unit ${currentQ.unit}${
+                      currentQ.pageRef ? ` • ص ${currentQ.pageRef}` : ""
+                    })`}
+                  />
                 </span>
               </Link>
             </div>

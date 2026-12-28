@@ -32,6 +32,7 @@ import {
   useSelectedTrack,
 } from "@/lib/tracks";
 import { useAppShell } from "@/components/AppShell";
+import { BidiText } from "@/components/BidiText";
 
 function SubjectIcon({ icon, className }: { icon: string; className?: string }) {
   switch (icon) {
@@ -87,7 +88,7 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
             <GraduationCap className="h-7 w-7" />
           </div>
           <span className="inline-block rounded-lg bg-[var(--bg-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
-            مدارس WE للتكنولوجيا التطبيقية • الصف الثالث
+            <BidiText text="مدارس WE للتكنولوجيا التطبيقية • الصف الثالث" />
           </span>
           <h1 className="mt-3 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
             أهلاً بيك! اختار قسمك عشان نجهّزلك موادك
@@ -135,7 +136,7 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
                   </p>
 
                   <p className="mt-3 text-xs leading-6 text-[var(--text-secondary)]">
-                    {t.descriptionAr}
+                    <BidiText text={t.descriptionAr} />
                   </p>
 
                   {readyUnits > 0 && (
@@ -227,7 +228,7 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
           </div>
 
           <p className="mt-3 text-xs leading-6 text-[var(--text-secondary)]">
-            {sub.descriptionAr}
+            <BidiText text={sub.descriptionAr} />
           </p>
 
           {hasContent && (
@@ -290,7 +291,9 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
               href={`/subjects/${sub.id}`}
               className="btn-secondary inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium"
             >
-              <span>جاري استخراج وتجهيز كتب المادة من Drive...</span>
+              <span>
+                <BidiText text="جاري استخراج وتجهيز كتب المادة من Drive..." />
+              </span>
             </Link>
           )}
         </div>
@@ -385,7 +388,9 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
                 <PlayCircle className="h-4 w-4 shrink-0 text-[var(--accent)]" />
                 <span className="text-[var(--text-secondary)]">آخر درس كنت بتذاكره:</span>
                 <strong className="text-[var(--text-primary)]">
-                  {progress.lastVisited.unitTitleAr} — {progress.lastVisited.lessonTitleAr}
+                  <BidiText
+                    text={`${progress.lastVisited.unitTitleAr} — ${progress.lastVisited.lessonTitleAr}`}
+                  />
                 </strong>
               </div>
               <Link

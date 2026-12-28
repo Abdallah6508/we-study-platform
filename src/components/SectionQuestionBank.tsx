@@ -2,6 +2,7 @@
 
 import React from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
+import { BidiText } from "@/components/BidiText";
 import type { LessonSection, QuestionItem, QuestionType } from "@/types/curriculum";
 
 const STOP_WORDS = new Set([
@@ -280,7 +281,12 @@ export function SectionQuestionBank({
                     <span className="me-2 inline-block align-middle rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-bold text-[var(--text-secondary)]">
                       {getTypeLabel(q.type, isArabic)}
                     </span>
-                    <span>{q.promptEn}</span>
+                    <span>
+                      <BidiText
+                        text={q.promptEn}
+                        dir={isArabic ? "rtl" : "ltr"}
+                      />
+                    </span>
                   </div>
 
                   {/* Answer Line(s) directly below the Question */}
@@ -292,13 +298,19 @@ export function SectionQuestionBank({
                           className="flex flex-wrap items-baseline gap-1.5"
                         >
                           <span className="font-bold text-[var(--text-primary)]">
-                            {pair.left}
+                            <BidiText
+                              text={pair.left}
+                              dir={isArabic ? "rtl" : "ltr"}
+                            />
                           </span>
                           <span className="font-bold text-[var(--accent)]">
                             {arrow}
                           </span>
                           <span className="font-medium text-[var(--success)]">
-                            {pair.right}
+                            <BidiText
+                              text={pair.right}
+                              dir={isArabic ? "rtl" : "ltr"}
+                            />
                           </span>
                         </li>
                       ))}
@@ -331,7 +343,10 @@ export function SectionQuestionBank({
                           {isArabic ? "الإجابة:" : "Answer:"}
                         </span>
                         <span className="font-bold text-[var(--success)]">
-                          {answerText}
+                          <BidiText
+                            text={answerText}
+                            dir={isArabic ? "rtl" : "ltr"}
+                          />
                         </span>
                       </div>
                     </div>

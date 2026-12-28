@@ -30,6 +30,8 @@ import {
   generatePracticalExam,
 } from "@/lib/practicalExamGenerator";
 import { TopologyDiagram } from "@/components/TopologyDiagram";
+import { BidiBlock, BidiText } from "@/components/BidiText";
+import { hasArabicText } from "@/lib/bidi";
 import { useAppShell } from "@/components/AppShell";
 import type { PracticalExamScope } from "@/types/practical";
 
@@ -238,7 +240,7 @@ export function PracticalStudio({
               <span>المعمل العملي والامتحانات العملية — {subjectNameAr}</span>
             </h1>
             <p className="mt-1.5 max-w-3xl text-sm text-[var(--text-secondary)]">
-              شرح عملي كامل لكل لابات المنهج بالرسم التوبولوجي وجدول الـ IPs + امتحانات عملي تفاعلية (ترم أول، ترم تاني، وكل وحدة) بتصحيح ذكي + دليل كل الكوماندات + توليد امتحانات جديدة من البوت.
+              <BidiText text="شرح عملي كامل لكل لابات المنهج بالرسم التوبولوجي وجدول الـ IPs + امتحانات عملي تفاعلية (ترم أول، ترم تاني، وكل وحدة) بتصحيح ذكي + دليل كل الكوماندات + توليد امتحانات جديدة من البوت." />
             </p>
           </div>
 
@@ -332,7 +334,7 @@ export function PracticalStudio({
                     : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent)]"
                 }`}
               >
-                {f.label}
+                <BidiText text={f.label} />
               </button>
             ))}
           </div>
@@ -354,13 +356,13 @@ export function PracticalStudio({
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="rounded-md bg-[var(--bg-surface)] px-2 py-0.5 font-bold text-[var(--accent)]">
+                      <span dir="ltr" className="bidi-ltr rounded-md bg-[var(--bg-surface)] px-2 py-0.5 font-bold text-[var(--accent)]">
                         Lab {idx + 1} • Unit {lab.unitNumber}
                       </span>
                       <span className="text-[var(--text-muted)]">{lab.difficulty}</span>
                     </div>
                     <h3 className="mt-2 text-sm font-bold leading-snug text-[var(--text-primary)]">
-                      {lab.titleAr}
+                      <BidiText text={lab.titleAr} />
                     </h3>
                     <p dir="ltr" className="mt-0.5 text-left text-[11px] text-[var(--text-muted)]">
                       {lab.titleEn}
@@ -377,17 +379,17 @@ export function PracticalStudio({
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <span className="rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-0.5 font-bold text-[var(--accent)]">
-                        Unit {activeLab.unitNumber} • {activeLab.term === 1 ? "الترم الأول" : "الترم الثاني"}
+                        <BidiText text={`Unit ${activeLab.unitNumber} • ${activeLab.term === 1 ? "الترم الأول" : "الترم الثاني"}`} />
                       </span>
                       <span className="calm-pill rounded-lg px-2 py-0.5 text-[11px]">
-                        {activeLab.pageRefs}
+                        <BidiText text={activeLab.pageRefs} />
                       </span>
                       <span className="calm-pill rounded-lg px-2 py-0.5 text-[11px]">
                         المستوى: {activeLab.difficulty}
                       </span>
                     </div>
                     <h2 className="mt-2 text-xl font-extrabold text-[var(--text-primary)]">
-                      {activeLab.titleAr}
+                      <BidiText text={activeLab.titleAr} />
                     </h2>
                     <p dir="ltr" className="text-left text-xs text-[var(--text-muted)]">
                       {activeLab.titleEn}
@@ -417,13 +419,15 @@ export function PracticalStudio({
                       className="btn-primary inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold"
                     >
                       <ClipboardCheck className="h-4 w-4" />
-                      <span>امتحن عملي Unit {activeLab.unitNumber}</span>
+                      <span>
+                        <BidiText text={`امتحن عملي Unit ${activeLab.unitNumber}`} />
+                      </span>
                     </button>
                   </div>
                 </div>
 
                 <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {activeLab.summaryAr}
+                  <BidiText text={activeLab.summaryAr} />
                 </p>
 
                 {/* Skills Covered */}
@@ -433,8 +437,10 @@ export function PracticalStudio({
                       key={i}
                       className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-page)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]"
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[var(--success)]" />
-                      {sk}
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--success)]" />
+                      <span>
+                        <BidiText text={sk} />
+                      </span>
                     </span>
                   ))}
                 </div>
@@ -456,14 +462,14 @@ export function PracticalStudio({
                   <div key={idx} className="calm-card space-y-3 p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h4 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
-                        {st.titleAr}
+                        <BidiText text={st.titleAr} />
                       </h4>
-                      <span className="rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--accent)]">
+                      <span dir="ltr" className="bidi-ltr rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--accent)]">
                         {st.device}
                       </span>
                     </div>
                     <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {st.explanationAr}
+                      <BidiText text={st.explanationAr} />
                     </p>
                     <CopyCodeBlock
                       code={st.commands}
@@ -479,7 +485,9 @@ export function PracticalStudio({
                     {st.warningAr && (
                       <div className="flex items-start gap-2 rounded-xl border border-[var(--warn)]/30 bg-[var(--warn-soft)]/70 p-3 text-xs font-medium text-[var(--warn)]">
                         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                        <span>{st.warningAr}</span>
+                        <span>
+                          <BidiText text={st.warningAr} />
+                        </span>
                       </div>
                     )}
                   </div>
@@ -494,25 +502,35 @@ export function PracticalStudio({
                     <span>أشهر أعطال اللاب في الامتحان وإزاي تحلّها بسرعة:</span>
                   </h3>
                   <div className="space-y-3">
-                    {activeLab.troubleshootingAr.map((tr, idx) => (
-                      <div
-                        key={idx}
-                        className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-page)] p-3.5 text-xs"
-                      >
-                        <p className="font-bold text-[var(--danger)]">
-                          ❌ المشكلة: {tr.problemAr}
-                        </p>
-                        <p className="mt-1 text-[var(--text-secondary)]">
-                          🔍 <strong>السبب:</strong> {tr.causeAr}
-                        </p>
-                        <p className="mt-1 font-semibold text-[var(--success)]">
-                          ✅ الحل:{" "}
-                          <code dir="ltr" className="font-mono">
-                            {tr.fixCommand}
-                          </code>
-                        </p>
-                      </div>
-                    ))}
+                    {activeLab.troubleshootingAr.map((tr, idx) => {
+                      const fixHasArabic = hasArabicText(tr.fixCommand);
+                      return (
+                        <div
+                          key={idx}
+                          className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-page)] p-3.5 text-xs leading-relaxed"
+                        >
+                          <p className="font-bold text-[var(--danger)]">
+                            ❌ المشكلة: <BidiText text={tr.problemAr} />
+                          </p>
+                          <p className="mt-1 text-[var(--text-secondary)]">
+                            🔍 <strong>السبب:</strong> <BidiText text={tr.causeAr} />
+                          </p>
+                          <p className="mt-1 font-semibold text-[var(--success)]">
+                            ✅ الحل:{" "}
+                            {fixHasArabic ? (
+                              <BidiText text={tr.fixCommand} />
+                            ) : (
+                              <code
+                                dir="ltr"
+                                className="bidi-ltr inline rounded bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[11px]"
+                              >
+                                {tr.fixCommand}
+                              </code>
+                            )}
+                          </p>
+                        </div>
+                      );
+                    })}
                   </div>
                 </section>
               )}
@@ -545,13 +563,13 @@ export function PracticalStudio({
                   }`}
                 >
                   <span className="inline-block rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent)]">
-                    {item.termLabel}
+                    <BidiText text={item.termLabel} />
                   </span>
                   <p className="mt-1.5 text-xs font-bold text-[var(--text-primary)] sm:text-sm">
-                    {item.labelAr}
+                    <BidiText text={item.labelAr} />
                   </p>
                   <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                    {item.subAr}
+                    <BidiText text={item.subAr} />
                   </p>
                 </button>
               );
@@ -572,15 +590,15 @@ export function PracticalStudio({
                   {activeExam.isGenerated && (
                     <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--success-soft)] px-2.5 py-0.5 font-bold text-[var(--success)]">
                       <Sparkles className="h-3.5 w-3.5" />
-                      نسخة متولدة جديدة بـ IPs مختلفة!
+                      <BidiText text="نسخة متولدة جديدة بـ IPs مختلفة!" />
                     </span>
                   )}
                 </div>
                 <h2 className="mt-2 text-xl font-extrabold text-[var(--text-primary)]">
-                  {activeExam.titleAr}
+                  <BidiText text={activeExam.titleAr} />
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {activeExam.scenarioAr}
+                  <BidiText text={activeExam.scenarioAr} />
                 </p>
               </div>
 
@@ -589,9 +607,9 @@ export function PracticalStudio({
                   <span className="block text-[10px] font-medium text-[var(--text-muted)]">
                     درجتك الحالية
                   </span>
-                  <span className="text-lg font-extrabold text-[var(--accent)]">
+                  <bdi dir="ltr" className="bidi-ltr text-lg font-extrabold text-[var(--accent)]">
                     {earnedExamPoints} / {activeExam.totalPoints}
-                  </span>
+                  </bdi>
                 </div>
 
                 <button
@@ -601,7 +619,9 @@ export function PracticalStudio({
                   title="ولّد امتحان عملي جديد بنفس نطاق المنهج لكن بـ IPs وسيناريو مختلف تماماً"
                 >
                   <RefreshCw className="h-4 w-4" />
-                  <span>ولّد نموذج تاني بـ IPs جديدة</span>
+                  <span>
+                    <BidiText text="ولّد نموذج تاني بـ IPs جديدة" />
+                  </span>
                 </button>
 
                 <button
@@ -655,29 +675,35 @@ export function PracticalStudio({
                         {task.number}
                       </span>
                       <h3 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
-                        {task.titleAr}
+                        <BidiText text={task.titleAr} />
                       </h3>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                      <span className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono font-bold text-[var(--accent)]">
+                      <span dir="ltr" className="bidi-ltr rounded-lg border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono font-bold text-[var(--accent)]">
                         {task.device}
                       </span>
                       <span className="rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-0.5 font-bold text-[var(--accent)]">
-                        {grade ? `${grade.earnedPoints} / ${task.points}` : `${task.points} درجة`}
+                        {grade ? (
+                          <bdi dir="ltr" className="bidi-ltr">
+                            {grade.earnedPoints} / {task.points}
+                          </bdi>
+                        ) : (
+                          `${task.points} درجة`
+                        )}
                       </span>
                     </div>
                   </div>
 
                   <div className="space-y-4 p-5">
-                    <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--text-primary)]">
-                      {task.promptAr}
-                    </p>
+                    <div className="text-sm leading-relaxed text-[var(--text-primary)]">
+                      <BidiBlock text={task.promptAr} baseDir="rtl" />
+                    </div>
 
                     {/* CLI Submission Box */}
                     <div>
                       <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
-                        اكتب أوامر الحل هنا (بيقبل اختصارات سيسكو القياسية زي conf t و int و wr):
+                        <BidiText text="اكتب أوامر الحل هنا (بيقبل اختصارات سيسكو القياسية زي conf t و int و wr):" />
                       </label>
                       <textarea
                         dir="ltr"
@@ -689,8 +715,8 @@ export function PracticalStudio({
                             [task.id]: e.target.value,
                           }))
                         }
-                        placeholder={`! اكتب أوامر ${task.device} هنا سطر تحت سطر...\n`}
-                        className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] p-3.5 font-mono text-xs leading-relaxed text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
+                        placeholder={`! Type ${task.device} commands here (one per line)...\n`}
+                        className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] p-3.5 text-left font-mono text-xs leading-relaxed text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
                       />
                     </div>
 
@@ -758,7 +784,7 @@ export function PracticalStudio({
                     {/* Optional Hint */}
                     {isHintShown && (
                       <div className="rounded-xl border border-[var(--warn)]/30 bg-[var(--warn-soft)]/70 p-3 text-xs font-medium text-[var(--warn)]">
-                        💡 تلميح: {task.hintAr}
+                        💡 تلميح: <BidiText text={task.hintAr} />
                       </div>
                     )}
 
@@ -774,9 +800,9 @@ export function PracticalStudio({
                         <p className="mb-2 text-sm font-bold text-[var(--text-primary)]">
                           {grade.passed ? "🎉 ممتاز! " : "📝 محتاج تكمّل بعض الأوامر: "}
                           درجتك في التاسك ده:{" "}
-                          <span className="text-[var(--accent)]">
+                          <bdi dir="ltr" className="bidi-ltr text-[var(--accent)]">
                             {grade.earnedPoints} / {grade.totalPoints}
-                          </span>
+                          </bdi>
                         </p>
                         <ul className="space-y-1.5">
                           {grade.checks.map((ch, i) => (
@@ -793,7 +819,7 @@ export function PracticalStudio({
                                     : "text-[var(--text-primary)]"
                                 }
                               >
-                                {ch.labelAr}
+                                <BidiText text={ch.labelAr} />
                               </span>
                             </li>
                           ))}
@@ -809,7 +835,7 @@ export function PracticalStudio({
                           title={`Model Solution — ${task.device}`}
                         />
                         <p className="text-xs leading-relaxed text-[var(--text-primary)]">
-                          💡 <strong>الشرح:</strong> {task.explanationAr}
+                          💡 <strong>الشرح:</strong> <BidiText text={task.explanationAr} />
                         </p>
                       </div>
                     )}
@@ -831,6 +857,7 @@ export function PracticalStudio({
               <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="text"
+                dir="auto"
                 value={cmdSearch}
                 onChange={(e) => setCmdSearch(e.target.value)}
                 placeholder="ابحث عن أي أمر (مثلاً: sticky, dhcp snooping, overload, ipsec, nmap, netmiko)..."
@@ -850,7 +877,7 @@ export function PracticalStudio({
                       : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
                   }`}
                 >
-                  {u === 0 ? `الكل (${NETWORKS_LESSON_COMMANDS.length})` : `Unit ${u}`}
+                  {u === 0 ? `الكل (${NETWORKS_LESSON_COMMANDS.length})` : <bdi dir="ltr" className="bidi-ltr">Unit {u}</bdi>}
                 </button>
               ))}
             </div>
@@ -863,16 +890,16 @@ export function PracticalStudio({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <code
                       dir="ltr"
-                      className="rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-1 font-mono text-xs font-bold text-[var(--accent)]"
+                      className="bidi-ltr rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-1 font-mono text-xs font-bold text-[var(--accent)]"
                     >
                       {cmd.command}
                     </code>
-                    <span className="text-[11px] font-medium text-[var(--text-muted)]">
+                    <span dir="ltr" className="bidi-ltr text-[11px] font-medium text-[var(--text-muted)]">
                       Unit {cmd.unitNumber} • {cmd.mode}
                     </span>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[var(--text-primary)]">
-                    {cmd.explanationAr}
+                    <BidiText text={cmd.explanationAr} />
                   </p>
                 </div>
 

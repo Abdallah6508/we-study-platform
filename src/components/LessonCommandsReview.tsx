@@ -18,6 +18,7 @@ import {
   getCommandsForLesson,
   gradeSingleCommandInput,
 } from "@/lib/lessonCommands";
+import { BidiText } from "@/components/BidiText";
 import { useAppShell } from "@/components/AppShell";
 
 export function LessonCommandsReview({
@@ -118,7 +119,11 @@ export function LessonCommandsReview({
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
               }`}
             >
-              اختبر حفظك للأوامر ({masteredIds.length}/{commands.length})
+              اختبر حفظك للأوامر (
+              <bdi dir="ltr" className="bidi-ltr">
+                {masteredIds.length}/{commands.length}
+              </bdi>
+              )
             </button>
           </div>
 
@@ -127,7 +132,9 @@ export function LessonCommandsReview({
             className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold"
           >
             <FlaskConical className="h-3.5 w-3.5 text-[var(--accent)]" />
-            <span>لابات وامتحان Unit {unitNumber}</span>
+            <span>
+              <BidiText text={`لابات وامتحان Unit ${unitNumber}`} />
+            </span>
           </Link>
         </div>
       </div>
@@ -147,11 +154,11 @@ export function LessonCommandsReview({
                   </span>
                   <code
                     dir="ltr"
-                    className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-xs font-bold text-[var(--accent)] sm:text-sm"
+                    className="bidi-ltr rounded-lg border border-[var(--border-soft)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-xs font-bold text-[var(--accent)] sm:text-sm"
                   >
                     {cmd.command}
                   </code>
-                  <span className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+                  <span dir="ltr" className="bidi-ltr rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
                     {cmd.mode}
                   </span>
                 </div>
@@ -203,7 +210,7 @@ export function LessonCommandsReview({
               </div>
 
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-primary)]">
-                {cmd.explanationAr}
+                <BidiText text={cmd.explanationAr} />
               </p>
 
               {/* Syntax & Textbook Example */}
@@ -231,7 +238,7 @@ export function LessonCommandsReview({
 
               {cmd.examTipAr && (
                 <p className="mt-2 rounded-lg bg-[var(--warn-soft)]/70 px-3 py-1.5 text-xs font-medium text-[var(--warn)]">
-                  ⚡ تركاية امتحان: {cmd.examTipAr}
+                  ⚡ تركاية امتحان: <BidiText text={cmd.examTipAr} />
                 </p>
               )}
             </div>
@@ -245,11 +252,13 @@ export function LessonCommandsReview({
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
             <span>
               الأمر{" "}
-              <strong className="text-[var(--text-primary)]">
+              <bdi dir="ltr" className="bidi-ltr font-bold text-[var(--text-primary)]">
                 {(drillIdx % commands.length) + 1} / {commands.length}
-              </strong>{" "}
+              </bdi>{" "}
               • الوضع:{" "}
-              <strong className="text-[var(--accent)]">{activeCmd.mode}</strong>
+              <bdi dir="ltr" className="bidi-ltr font-bold text-[var(--accent)]">
+                {activeCmd.mode}
+              </bdi>
             </span>
             <span className="font-semibold text-[var(--success)]">
               أنجزت {masteredIds.length} من {commands.length} أمر ✓
@@ -261,11 +270,11 @@ export function LessonCommandsReview({
               اكتب الأمر اللي بيقوم بالوظيفة دي:
             </p>
             <p className="mt-2 text-base font-bold leading-relaxed text-[var(--text-primary)]">
-              {activeCmd.explanationAr}
+              <BidiText text={activeCmd.explanationAr} />
             </p>
             {activeCmd.examTipAr && (
               <p className="mt-2 text-xs text-[var(--text-secondary)]">
-                💡 تلميح: {activeCmd.examTipAr}
+                💡 تلميح: <BidiText text={activeCmd.examTipAr} />
               </p>
             )}
 
@@ -275,8 +284,8 @@ export function LessonCommandsReview({
                 dir="ltr"
                 value={drillInput}
                 onChange={(e) => setDrillInput(e.target.value)}
-                placeholder="اكتب الأمر هنا (مثلاً: switchport port-security mac-address sticky)..."
-                className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-3 font-mono text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
+                placeholder="Type the command here (e.g. switchport port-security mac-address sticky)..."
+                className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-3 text-left font-mono text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
               />
 
               <div className="flex flex-wrap items-center gap-2">
@@ -319,19 +328,24 @@ export function LessonCommandsReview({
                 ) : (
                   <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 )}
-                <span>{drillResult.feedbackAr}</span>
+                <span>
+                  <BidiText text={drillResult.feedbackAr} />
+                </span>
               </div>
             )}
 
             {(showHint || (drillResult && !drillResult.correct)) && (
-              <div
-                dir="ltr"
-                className="mt-3 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] p-3 text-left"
-              >
-                <span className="block text-[10px] font-bold uppercase text-[var(--accent)]">
+              <div className="mt-3 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] p-3">
+                <span
+                  dir="rtl"
+                  className="block text-right text-[11px] font-bold text-[var(--accent)]"
+                >
                   الصيغة والمثال من الكتاب (ص {activeCmd.pageRef || "—"})
                 </span>
-                <pre className="mt-1 overflow-x-auto whitespace-pre-wrap font-mono text-xs text-[var(--text-primary)]">
+                <pre
+                  dir="ltr"
+                  className="mt-1.5 overflow-x-auto whitespace-pre-wrap text-left font-mono text-xs text-[var(--text-primary)]"
+                >
                   {activeCmd.syntax}
                   {"\n\n"}
                   {activeCmd.example}

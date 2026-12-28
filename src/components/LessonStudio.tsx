@@ -23,6 +23,7 @@ import {
   assignLessonQuestionsToSections,
 } from "@/components/SectionQuestionBank";
 import { LessonCommandsReview } from "@/components/LessonCommandsReview";
+import { BidiText } from "@/components/BidiText";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
@@ -239,7 +240,7 @@ export function LessonStudio({
             href={`/subjects/${subjectId}#unit-${unit.unitNumber}`}
             className="hover:text-[var(--accent)]"
           >
-            Unit {unit.unitNumber}: {unit.titleAr}
+            <BidiText text={`Unit ${unit.unitNumber}: ${unit.titleAr}`} />
           </Link>
           <span>/</span>
           <span className="font-medium text-[var(--text-primary)]">
@@ -403,9 +404,16 @@ export function LessonStudio({
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>
-                  {isEnglishSubject
-                    ? `Pages ${lesson.startPage}–${lesson.endPage}`
-                    : `ص ${lesson.startPage}–${lesson.endPage}`}
+                  {isEnglishSubject ? (
+                    `Pages ${lesson.startPage}–${lesson.endPage}`
+                  ) : (
+                    <>
+                      ص{" "}
+                      <bdi dir="ltr" className="bidi-ltr">
+                        {lesson.startPage}–{lesson.endPage}
+                      </bdi>
+                    </>
+                  )}
                 </span>
               </button>
             </header>
@@ -432,7 +440,11 @@ export function LessonStudio({
 
                     <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
                       <h2 className="text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-                        {idx + 1}. {heading}
+                        {idx + 1}.{" "}
+                        <BidiText
+                          text={heading}
+                          dir={isEnglishSubject ? "ltr" : "rtl"}
+                        />
                       </h2>
 
                       <button
@@ -485,10 +497,15 @@ export function LessonStudio({
                 href={`/subjects/${subjectId}/units/${unit.id}/lessons/${prevLesson.id}`}
                 className="inline-flex items-center gap-1.5 font-medium text-[var(--text-secondary)] hover:text-[var(--accent)]"
               >
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 shrink-0" />
                 <span>
                   الدرس السابق:{" "}
-                  {isEnglishSubject ? prevLesson.titleEn : prevLesson.titleAr}
+                  <bdi
+                    dir={isEnglishSubject ? "ltr" : "rtl"}
+                    className={isEnglishSubject ? "bidi-ltr" : "bidi-rtl"}
+                  >
+                    {isEnglishSubject ? prevLesson.titleEn : prevLesson.titleAr}
+                  </bdi>
                 </span>
               </Link>
             ) : (
@@ -510,9 +527,14 @@ export function LessonStudio({
               >
                 <span>
                   الدرس التالي:{" "}
-                  {isEnglishSubject ? nextLesson.titleEn : nextLesson.titleAr}
+                  <bdi
+                    dir={isEnglishSubject ? "ltr" : "rtl"}
+                    className={isEnglishSubject ? "bidi-ltr" : "bidi-rtl"}
+                  >
+                    {isEnglishSubject ? nextLesson.titleEn : nextLesson.titleAr}
+                  </bdi>
                 </span>
-                <ArrowLeft className="h-4 w-4" />
+                <ArrowLeft className="h-4 w-4 shrink-0" />
               </Link>
             ) : (
               <div className="flex flex-wrap items-center gap-2">

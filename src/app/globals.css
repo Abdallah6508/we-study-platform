@@ -56,6 +56,28 @@ code, pre, .font-mono {
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+code {
+  unicode-bidi: isolate;
+}
+
+bdi {
+  unicode-bidi: isolate;
+}
+
+.bidi-isolate {
+  unicode-bidi: isolate;
+}
+
+.bidi-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.bidi-rtl {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
 .calm-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-soft);

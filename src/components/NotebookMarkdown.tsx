@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { Check, Copy, Terminal } from "lucide-react";
+import { renderBidiNodes } from "@/components/BidiText";
+import type { TextDirection } from "@/lib/bidi";
 
 type ListItemNode = {
   text: string;
@@ -330,13 +332,16 @@ function renderMathInline(latex: string, keyPrefix: string): React.ReactNode {
   }
 
   return (
-    <span key={keyPrefix} dir="ltr" className="inline-block font-medium">
+    <bdi key={keyPrefix} dir="ltr" className="bidi-ltr inline-block font-medium">
       {nodes}
-    </span>
+    </bdi>
   );
 }
 
-function renderInline(text: string): React.ReactNode[] {
+function renderInline(
+  text: string,
+  baseDir: TextDirection = "ltr"
+): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
   // Handle <br> / <br/> splits first
   const segments = text.split(/<br\s*\/?>/gi);
@@ -355,7 +360,11 @@ function renderInline(text: string): React.ReactNode[] {
 
     while ((match = pattern.exec(seg)) !== null) {
       if (match.index > lastIndex) {
-        parts.push(seg.slice(lastIndex, match.index));
+        parts.push(
+          <React.Fragment key={`p_${segIdx}_${tokIdx++}`}>
+            {renderBidiNodes(seg.slice(lastIndex, match.index), baseDir, `p_${segIdx}_${tokIdx}`)}
+          </React.Fragment>
+        );
       }
       const token = match[0];
       const key = `t_${segIdx}_${tokIdx++}`;
@@ -365,7 +374,7 @@ function renderInline(text: string): React.ReactNode[] {
           <code
             key={key}
             dir="ltr"
-            className="mx-0.5 inline-block rounded-md border border-[var(--border-soft)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[0.88em] font-medium text-[var(--accent)]"
+            className="bidi-ltr mx-0.5 inline rounded-md border border-[var(--border-soft)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[0.88em] font-medium text-[var(--accent)] break-words [box-decoration-break:clone]"
           >
             {token.slice(1, -1)}
           </code>
@@ -375,19 +384,19 @@ function renderInline(text: string): React.ReactNode[] {
       } else if (token.startsWith("***") && token.endsWith("***")) {
         parts.push(
           <strong key={key} className="font-bold italic text-[var(--text-primary)]">
-            {token.slice(3, -3)}
+            {renderInline(token.slice(3, -3), baseDir)}
           </strong>
         );
       } else if (token.startsWith("**") && token.endsWith("**")) {
         parts.push(
           <strong key={key} className="font-bold text-[var(--text-primary)]">
-            {renderInline(token.slice(2, -2))}
+            {renderInline(token.slice(2, -2), baseDir)}
           </strong>
         );
       } else if (token.startsWith("*") && token.endsWith("*")) {
         parts.push(
           <em key={key} className="italic text-[var(--text-secondary)]">
-            {renderInline(token.slice(1, -1))}
+            {renderInline(token.slice(1, -1), baseDir)}
           </em>
         );
       }
@@ -396,7 +405,11 @@ function renderInline(text: string): React.ReactNode[] {
     }
 
     if (lastIndex < seg.length) {
-      parts.push(seg.slice(lastIndex));
+      parts.push(
+        <React.Fragment key={`tail_${segIdx}`}>
+          {renderBidiNodes(seg.slice(lastIndex), baseDir, `tail_${segIdx}`)}
+        </React.Fragment>
+      );
     }
   });
 
@@ -414,6 +427,7 @@ export function NotebookMarkdown({
 }) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const blocks = parseBlocks(content);
+  const baseDir: TextDirection = isArabic ? "rtl" : "ltr";
 
   const bodySizeClass = isArabic
     ? "text-[18.5px] sm:text-[19.5px] leading-[2.0]"
@@ -426,7 +440,7 @@ export function NotebookMarkdown({
   }
 
   return (
-    <div className={`space-y-4 text-[var(--text-primary)] ${bodySizeClass}`}>
+    <div dir={baseDir} className={`space-y-4 text-[var(--text-primary)] ${bodySizeClass}`}>
       {blocks.map((block, bIdx) => {
         const key = `b_${bIdx}`;
 
@@ -445,7 +459,7 @@ export function NotebookMarkdown({
               key={key}
               className="mt-7 mb-3.5 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl"
             >
-              {renderInline(block.text)}
+              {renderInline(block.text, baseDir)}
             </h3>
           );
         }
@@ -456,7 +470,7 @@ export function NotebookMarkdown({
               key={key}
               className="mt-5 mb-2.5 text-lg font-bold text-[var(--text-primary)] sm:text-xl"
             >
-              {renderInline(block.text)}
+              {renderInline(block.text, baseDir)}
             </h4>
           );
         }
@@ -464,7 +478,7 @@ export function NotebookMarkdown({
         if (block.type === "p") {
           return (
             <p key={key} className="text-[var(--text-primary)]">
-              {renderInline(block.text)}
+              {renderInline(block.text, baseDir)}
             </p>
           );
         }
@@ -476,7 +490,7 @@ export function NotebookMarkdown({
               key={key}
               className="my-4 rounded-xl border-s-4 border-[var(--accent)] bg-[var(--bg-accent-soft)]/70 px-4 py-3.5 text-[var(--text-primary)]"
             >
-              {renderInline(block.text)}
+              {renderInline(block.text, baseDir)}
             </div>
           );
         }
@@ -544,7 +558,7 @@ export function NotebookMarkdown({
                         key={hIdx}
                         className="border-b border-[var(--border-soft)] px-4 py-3 font-bold text-[var(--text-primary)]"
                       >
-                        {renderInline(h)}
+                        {renderInline(h, baseDir)}
                       </th>
                     ))}
                   </tr>
@@ -560,7 +574,7 @@ export function NotebookMarkdown({
                           key={cIdx}
                           className="px-4 py-3 align-top text-[var(--text-primary)]"
                         >
-                          {renderInline(cell)}
+                          {renderInline(cell, baseDir)}
                         </td>
                       ))}
                     </tr>
@@ -581,7 +595,7 @@ export function NotebookMarkdown({
             <ListTag key={key} className={listStyle}>
               {block.items.map((item, iIdx) => (
                 <li key={iIdx} className="marker:text-[var(--accent)]">
-                  <div>{renderInline(item.text)}</div>
+                  <div>{renderInline(item.text, baseDir)}</div>
                   {item.children.length > 0 && (
                     <ul
                       className={
@@ -592,7 +606,7 @@ export function NotebookMarkdown({
                     >
                       {item.children.map((child, cIdx) => (
                         <li key={cIdx} className="marker:text-[var(--text-muted)]">
-                          {renderInline(child.text)}
+                          {renderInline(child.text, baseDir)}
                         </li>
                       ))}
                     </ul>

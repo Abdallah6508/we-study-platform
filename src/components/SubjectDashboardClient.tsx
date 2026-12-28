@@ -18,6 +18,7 @@ import type { SubjectMeta, UnitData } from "@/types/curriculum";
 import { useStudyProgress } from "@/lib/progress";
 import { useAppShell } from "@/components/AppShell";
 import { PdfBookReader } from "@/components/PdfBookReader";
+import { BidiText } from "@/components/BidiText";
 
 interface ActiveBookModal {
   url: string;
@@ -69,13 +70,19 @@ export function SubjectDashboardClient({
               ← كل المواد
             </Link>
             <h1 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
-              {subject.nameAr}
+              <BidiText text={subject.nameAr} />
             </h1>
-            <p dir="ltr" className="text-left text-xs text-[var(--text-muted)]">
-              {subject.nameEn} • {subject.schoolAr}
+            <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-muted)]">
+              <bdi dir="ltr" className="bidi-ltr font-medium">
+                {subject.nameEn}
+              </bdi>
+              <span>•</span>
+              <span>
+                <BidiText text={subject.schoolAr} />
+              </span>
             </p>
             <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
-              {subject.descriptionAr}
+              <BidiText text={subject.descriptionAr} />
             </p>
           </div>
 
@@ -157,7 +164,7 @@ export function SubjectDashboardClient({
             جاري استخراج وتجهيز كتب {subject.nameAr}
           </h2>
           <p className="mx-auto mt-1.5 max-w-md text-xs leading-6 text-[var(--text-secondary)]">
-            أول ما نخلص قراءة وتلخيص ملفات المادة من Google Drive هتظهر هنا كل الوحدات والدروس والكتب المقسومة والاختبارات تلقائياً.
+            <BidiText text="أول ما نخلص قراءة وتلخيص ملفات المادة من Google Drive هتظهر هنا كل الوحدات والدروس والكتب المقسومة والاختبارات تلقائياً." />
           </p>
           <Link
             href="/"
@@ -190,7 +197,7 @@ export function SubjectDashboardClient({
                 <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent)]">
+                      <span dir="ltr" className="bidi-ltr rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent)]">
                         Unit {unit.unitNumber}
                       </span>
                       <span className="calm-pill rounded-lg px-2 py-0.5 text-[11px]">
@@ -201,13 +208,13 @@ export function SubjectDashboardClient({
                       </span>
                     </div>
                     <h2 className="mt-2 text-lg font-bold text-[var(--text-primary)]">
-                      {unit.titleAr}
+                      <BidiText text={unit.titleAr} />
                     </h2>
                     <p dir="ltr" className="text-left text-xs text-[var(--text-muted)]">
                       {unit.titleEn}
                     </p>
                     <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
-                      {unit.descriptionAr}
+                      <BidiText text={unit.descriptionAr} />
                     </p>
                   </div>
 
@@ -221,7 +228,9 @@ export function SubjectDashboardClient({
                           title="افتح اللابات والامتحان العملي للوحدة دي"
                         >
                           <FlaskConical className="h-3.5 w-3.5" />
-                          <span>عملي Unit {unit.unitNumber}</span>
+                          <span>
+                            <BidiText text={`عملي Unit ${unit.unitNumber}`} />
+                          </span>
                         </Link>
                       )}
                     <Link
@@ -325,7 +334,7 @@ export function SubjectDashboardClient({
                         </div>
                         <div>
                           <p className="text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent)]">
-                            {lesson.titleAr}
+                            <BidiText text={lesson.titleAr} />
                           </p>
                           <p
                             dir="ltr"
@@ -335,7 +344,10 @@ export function SubjectDashboardClient({
                           </p>
                           <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-muted)]">
                             <span className="inline-flex items-center gap-1">
-                              <BookOpen className="h-3 w-3" />ص {lesson.startPage}–{lesson.endPage}
+                              <BookOpen className="h-3 w-3" />ص{" "}
+                              <bdi dir="ltr" className="bidi-ltr">
+                                {lesson.startPage}–{lesson.endPage}
+                              </bdi>
                             </span>
                             {lesson.hasVideo && (
                               <span className="inline-flex items-center gap-1 rounded bg-[var(--success-soft)] px-1.5 py-0.5 font-medium text-[var(--success)]">
@@ -397,7 +409,9 @@ export function SubjectDashboardClient({
                           <ClipboardCheck className="h-4 w-4" />
                         </span>
                         <h3 className="text-sm font-bold text-[var(--text-primary)]">
-                          بنك أسئلة Unit {unit.unitNumber} التفاعلي ({unit.questions.length} سؤال)
+                          <BidiText
+                            text={`بنك أسئلة Unit ${unit.unitNumber} التفاعلي (${unit.questions.length} سؤال)`}
+                          />
                         </h3>
                       </div>
                       <p className="text-xs text-[var(--text-secondary)]">

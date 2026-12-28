@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   Bot,
   BookOpen,
+  Copy,
   FlaskConical,
   KeyRound,
   Loader2,
@@ -22,6 +23,8 @@ import {
   runClientTutorQuery,
 } from "@/lib/clientRag";
 import { TopologyDiagram } from "@/components/TopologyDiagram";
+import { BidiBlock, BidiText, renderBidiNodes } from "@/components/BidiText";
+import { detectParagraphDir, type TextDirection } from "@/lib/bidi";
 import type { TrackId } from "@/types/curriculum";
 import type {
   AddressingRow,
@@ -139,22 +142,68 @@ function getSuggestedQuestions(subjectId?: string, hasCurrentLesson?: boolean): 
   return SUBJECT_SUGGESTED_QUESTIONS["networks-cybersecurity"];
 }
 
-function renderInlineTokens(line: string) {
+function TutorCodeBlock({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false);
+
+  return (
+    <div
+      dir="ltr"
+      className="my-2 overflow-hidden rounded-xl border border-[var(--border-soft)] bg-[var(--bg-page)] text-left"
+    >
+      <div className="flex items-center justify-between border-b border-[var(--border-soft)] bg-[var(--bg-subtle)]/75 px-3 py-1">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
+          CLI / Code
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            navigator.clipboard?.writeText(code).catch(() => {});
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1400);
+          }}
+          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--accent)]"
+        >
+          {copied ? (
+            <>
+              <Check className="h-3 w-3 text-[var(--success)]" />
+              <span>Copied</span>
+            </>
+          ) : (
+            <>
+              <Copy className="h-3 w-3" />
+              <span>Copy</span>
+            </>
+          )}
+        </button>
+      </div>
+      <pre className="overflow-x-auto p-3 font-mono text-[12px] leading-relaxed text-[var(--text-primary)]">
+        <code>{code}</code>
+      </pre>
+    </div>
+  );
+}
+
+function renderInlineTokens(
+  line: string,
+  baseDir: TextDirection = "rtl",
+  keyPrefix = "it"
+): React.ReactNode[] {
   const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g);
   return parts.map((part, j) => {
+    const key = `${keyPrefix}_${j}`;
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={j} className="font-bold text-[var(--text-primary)]">
-          {part.slice(2, -2)}
+        <strong key={key} className="font-bold text-[var(--text-primary)]">
+          {renderInlineTokens(part.slice(2, -2), baseDir, `${key}_b`)}
         </strong>
       );
     }
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
         <code
-          key={j}
+          key={key}
           dir="ltr"
-          className="mx-0.5 inline-block rounded-md border border-[var(--border-soft)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[12px] font-medium text-[var(--accent)]"
+          className="bidi-ltr mx-0.5 inline rounded-md border border-[var(--border-soft)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[12px] font-medium text-[var(--accent)] break-words [box-decoration-break:clone]"
         >
           {part.slice(1, -1)}
         </code>
@@ -162,46 +211,144 @@ function renderInlineTokens(line: string) {
     }
     if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
       return (
-        <em key={j} className="text-xs not-italic text-[var(--text-muted)]">
-          {part.slice(1, -1)}
+        <em key={key} className="text-xs not-italic text-[var(--text-muted)]">
+          {renderInlineTokens(part.slice(1, -1), baseDir, `${key}_i`)}
         </em>
       );
     }
-    return <React.Fragment key={j}>{part}</React.Fragment>;
+    return (
+      <React.Fragment key={key}>
+        {renderBidiNodes(part, baseDir, `${key}_t`)}
+      </React.Fragment>
+    );
   });
 }
 
-function renderFormattedText(text: string) {
-  return prettifyMathText(text).split("\n").map((line, i) => {
-    const trimmed = line.trim();
-    if (!trimmed) return <div key={i} className="h-1.5" />;
+function isStandaloneCliLine(trimmed: string): string | null {
+  // Single backtick-wrapped CLI/code line e.g. `R1(config)# hostname R1`
+  if (/^`[^`]+`$/.test(trimmed)) {
+    return trimmed.slice(1, -1);
+  }
+  return null;
+}
 
+function isCliCommentLine(trimmed: string): string | null {
+  // Italicized CLI/Python comment emitted by lab/exam formatters: *! Modulus: 2048* or *# comment*
+  if (/^\*[!#][^*]+\*$/.test(trimmed)) {
+    return trimmed.slice(1, -1);
+  }
+  return null;
+}
+
+function renderFormattedText(text: string) {
+  const lines = prettifyMathText(text).split("\n");
+  const nodes: React.ReactNode[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const trimmed = lines[i].trim();
+
+    if (!trimmed) {
+      nodes.push(<div key={`sp_${i}`} className="h-1.5" />);
+      i++;
+      continue;
+    }
+
+    // Fenced code blocks ```...```
+    if (trimmed.startsWith("```")) {
+      const codeLines: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) {
+        codeLines.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      nodes.push(<TutorCodeBlock key={`fc_${i}`} code={codeLines.join("\n")} />);
+      continue;
+    }
+
+    // Group consecutive standalone CLI lines (`cmd`) & CLI comment lines (*! ...* / *# ...*)
+    const firstCli = isStandaloneCliLine(trimmed);
+    const firstComment = isCliCommentLine(trimmed);
+    if (firstCli !== null || firstComment !== null) {
+      const codeLines: string[] = [];
+      const startIdx = i;
+      while (i < lines.length) {
+        const t = lines[i].trim();
+        const cli = isStandaloneCliLine(t);
+        const cmt = isCliCommentLine(t);
+        if (cli !== null) {
+          codeLines.push(cli);
+          i++;
+        } else if (cmt !== null) {
+          codeLines.push(cmt);
+          i++;
+        } else {
+          break;
+        }
+      }
+      nodes.push(
+        <TutorCodeBlock key={`cli_${startIdx}`} code={codeLines.join("\n")} />
+      );
+      continue;
+    }
+
+    // Blockquote lines (> ...)
     if (trimmed.startsWith(">")) {
-      return (
+      const inner = trimmed.replace(/^>\s*/, "");
+      const dir = detectParagraphDir(inner, "rtl");
+      nodes.push(
         <p
-          key={i}
-          className="my-1.5 rounded-lg border-r-2 border-[var(--accent)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs leading-relaxed text-[var(--text-secondary)]"
+          key={`bq_${i}`}
+          dir={dir}
+          className={`my-1.5 rounded-lg border-s-2 border-[var(--accent)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs leading-relaxed text-[var(--text-secondary)] ${
+            dir === "ltr" ? "text-left" : "text-right"
+          }`}
         >
-          {renderInlineTokens(trimmed.replace(/^>\s*/, ""))}
+          {renderInlineTokens(inner, dir, `bq_${i}`)}
         </p>
       );
+      i++;
+      continue;
     }
 
+    // Bullet lines (• ... or - ...)
     if (trimmed.startsWith("• ") || trimmed.startsWith("- ")) {
-      return (
-        <div key={i} className="flex items-start gap-2 ps-1 leading-relaxed">
-          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-          <p className="flex-1">{renderInlineTokens(trimmed.slice(2))}</p>
+      const inner = trimmed.slice(2);
+      const dir = detectParagraphDir(inner, "rtl");
+      nodes.push(
+        <div
+          key={`li_${i}`}
+          dir={dir}
+          className={`flex items-start gap-2 ps-1 leading-relaxed ${
+            dir === "ltr" ? "text-left" : "text-right"
+          }`}
+        >
+          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+          <p className="min-w-0 flex-1">
+            {renderInlineTokens(inner, dir, `li_${i}`)}
+          </p>
         </div>
       );
+      i++;
+      continue;
     }
 
-    return (
-      <p key={i} className="leading-relaxed">
-        {renderInlineTokens(trimmed)}
+    // Regular paragraph line
+    const dir = detectParagraphDir(trimmed, "rtl");
+    nodes.push(
+      <p
+        key={`p_${i}`}
+        dir={dir}
+        className={`leading-relaxed ${dir === "ltr" ? "text-left" : "text-right"}`}
+      >
+        {renderInlineTokens(trimmed, dir, `p_${i}`)}
       </p>
     );
-  });
+    i++;
+  }
+
+  return nodes;
 }
 
 const FOLLOW_UP_CHIPS = [
@@ -386,9 +533,13 @@ export function TutorChatPanel({
             }}
           />
           <span>
-            {apiKey
-              ? "وضع Gemini API المجاني مفعّل (ملتزم بالكتاب)"
-              : "وضع البحث المجاني الأوفلاين في الكتب (بدون API Key)"}
+            <BidiText
+              text={
+                apiKey
+                  ? "وضع Gemini API المجاني مفعّل (ملتزم بالكتاب)"
+                  : "وضع البحث المجاني الأوفلاين في الكتب (بدون API Key)"
+              }
+            />
           </span>
         </div>
         <button
@@ -398,7 +549,9 @@ export function TutorChatPanel({
           title="إعدادات مفتاح Gemini المجاني"
         >
           <Settings className="h-3.5 w-3.5" />
-          <span>إعدادات AI</span>
+          <span>
+            <BidiText text="إعدادات AI" />
+          </span>
         </button>
       </div>
 
@@ -411,7 +564,7 @@ export function TutorChatPanel({
           <div className="mb-2 flex items-center justify-between">
             <span className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
               <KeyRound className="h-3.5 w-3.5 text-[var(--accent)]" />
-              مفتاح Gemini API المجاني (اختياري)
+              <BidiText text="مفتاح Gemini API المجاني (اختياري)" />
             </span>
             <a
               href="https://aistudio.google.com/apikey"
@@ -419,12 +572,12 @@ export function TutorChatPanel({
               rel="noreferrer"
               className="inline-flex items-center gap-1 text-[var(--accent)] underline"
             >
-              احصل عليه مجاناً من Google AI Studio
+              <BidiText text="احصل عليه مجاناً من Google AI Studio" />
               <ExternalLink className="h-3 w-3" />
             </a>
           </div>
           <p className="mb-2.5 text-[var(--text-secondary)]">
-            البوت شغال مجاناً أوفلاين من غير مفتاح. لو حابب يشرحلك بأسلوب محادثة أذكى من الكتاب، اعمل مفتاح مجاني من Google AI Studio وحطه هنا (بيتحفظ على جهازك بس):
+            <BidiText text="البوت شغال مجاناً أوفلاين من غير مفتاح. لو حابب يشرحلك بأسلوب محادثة أذكى من الكتاب، اعمل مفتاح مجاني من Google AI Studio وحطه هنا (بيتحفظ على جهازك بس):" />
           </p>
           <div className="flex gap-2">
             <input
@@ -469,10 +622,16 @@ export function TutorChatPanel({
             >
               {m.warning && (
                 <div className="mb-2 rounded-lg bg-[var(--warn-soft)] px-2.5 py-1.5 text-xs text-[var(--warn)]">
-                  {m.warning}
+                  <BidiText text={m.warning} />
                 </div>
               )}
-              <div className="space-y-1.5">{renderFormattedText(m.content)}</div>
+              <div className="space-y-1.5">
+                {m.role === "user" ? (
+                  <BidiBlock text={m.content} baseDir="auto" className="leading-relaxed" />
+                ) : (
+                  renderFormattedText(m.content)
+                )}
+              </div>
 
               {m.topology && (
                 <div className="mt-3">
@@ -531,8 +690,9 @@ export function TutorChatPanel({
                         >
                           <BookOpen className="h-3 w-3" />
                           <span>
-                            Unit {s.unitNumber}
-                            {s.page ? ` • ص ${s.page}` : ""}
+                            <BidiText
+                              text={`Unit ${s.unitNumber}${s.page ? ` • ص ${s.page}` : ""}`}
+                            />
                           </span>
                         </Link>
                       );
@@ -571,7 +731,7 @@ export function TutorChatPanel({
                     onClick={() => ask(sq)}
                     className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] px-3 py-1.5 text-right text-xs text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   >
-                    {sq}
+                    <BidiText text={sq} />
                   </button>
                 ))}
             </div>
@@ -591,6 +751,7 @@ export function TutorChatPanel({
         <div className="flex items-center gap-2">
           <input
             type="text"
+            dir="auto"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="اسأل عن أي تعريف أو أمر أو درس في الكتاب..."

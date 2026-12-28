@@ -25,6 +25,7 @@ import {
 import { TRACKS, useSelectedTrack } from "@/lib/tracks";
 import type { TrackId } from "@/types/curriculum";
 import { TutorDrawer } from "@/components/TutorDrawer";
+import { BidiText } from "@/components/BidiText";
 import { prefetchSubjectIndex } from "@/lib/clientRag";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -146,7 +147,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     منصة المذاكرة
                   </span>
                   <span className="block text-[11px] text-[var(--text-muted)]">
-                    مدارس WE للتكنولوجيا التطبيقية
+                    <BidiText text="مدارس WE للتكنولوجيا التطبيقية" />
                   </span>
                 </div>
               </Link>
@@ -272,7 +273,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[var(--text-muted)] sm:px-6">
             <div className="flex items-center gap-2">
               <BookOpen className="h-3.5 w-3.5 text-[var(--accent)]" />
-              <span>جميع الشروحات والأسئلة مستخرجة 100% من الكتب الرسمية للمنهج</span>
+              <span>
+                <BidiText text="جميع الشروحات والأسئلة مستخرجة 100% من الكتب الرسمية للمنهج" />
+              </span>
             </div>
             <span>يدعم شعب: شبكات وأمن معلومات • برمجة • اتصالات</span>
           </div>
@@ -330,7 +333,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         )}
                       </div>
                       <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                        {t.descriptionAr}
+                        <BidiText text={t.descriptionAr} />
                       </p>
                     </div>
                   </button>

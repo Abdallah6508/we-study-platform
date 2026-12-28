@@ -22,6 +22,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import { BidiText } from "@/components/BidiText";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -803,7 +804,7 @@ export function PdfBookReader({
             <BookOpen className="h-4 w-4" />
           </div>
           <span className="truncate font-bold text-[var(--text-primary)]">
-            {title}
+            <BidiText text={title} />
           </span>
         </div>
 
@@ -1010,6 +1011,7 @@ export function PdfBookReader({
             <span>صفحة</span>
             <input
               type="text"
+              dir="ltr"
               inputMode="numeric"
               value={pageInput}
               onChange={(e) => setPageInput(e.target.value.replace(/[^\d]/g, ""))}
@@ -1017,9 +1019,9 @@ export function PdfBookReader({
               aria-label="رقم الصفحة"
               className="w-11 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-center font-mono text-xs font-bold text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
             />
-            <span className="font-mono text-xs text-[var(--text-muted)]">
+            <bdi dir="ltr" className="bidi-ltr font-mono text-xs text-[var(--text-muted)]">
               / {numPages}
-            </span>
+            </bdi>
           </form>
         </div>
       </div>
