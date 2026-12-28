@@ -104,7 +104,7 @@ const SYNONYM_GROUPS: string[][] = [
   ["goal", "purpos", "aim", "objectiv", "هدف"],
   ["softwar", "program", "applicat", "app", "برنامج", "تطبيق"],
   ["data", "inform", "messag", "text", "content", "record", "بيانات", "معلومات", "رساله"],
-  ["scienc", "art", "method", "techniqu", "process", "practic", "field", "study", "علم", "فن", "طريقه", "عمليه"],
+  ["algorithm", "scienc", "art", "method", "techniqu", "process", "practic", "field", "study", "علم", "فن", "طريقه", "عمليه", "خوارزميه"],
   ["convert", "transform", "turn", "encod", "تحويل"],
   ["authent", "verif", "identit", "مصادقه", "تحقق"],
   ["monitor", "watch", "track", "observ", "مراقبه", "متابعه"],
@@ -658,7 +658,8 @@ export function gradeShortAnswer(
   userAnswerRaw: string,
   modelAnswerRaw: string,
   questionPromptRaw = "",
-  acceptedAnswers: string[] = []
+  acceptedAnswers: string[] = [],
+  explanationFallback = ""
 ): ShortAnswerGradeResult {
   const trimmed = (userAnswerRaw || "").trim();
   const normUser = normalizeText(trimmed);
@@ -723,6 +724,48 @@ export function gradeShortAnswer(
     if (res.isCorrect && res.score >= 95) break;
   }
 
+  // If the concise model used different wording from a valid textbook paraphrase
+  // (e.g. student wrote "method that convert plaintext to ciphertext" matching explanationEn),
+  // check explanationFallback under a strict high-precision paraphrase guard (non-numeric, non-contradicted only).
+  const primaryContradicted = detectPolarityContradiction(
+    extractContentTokens(trimmed),
+    extractContentTokens(modelAnswerRaw),
+    extractContentTokens(questionPromptRaw)
+  );
+  if (
+    (!bestResult || !bestResult.isCorrect) &&
+    !primaryContradicted &&
+    explanationFallback &&
+    explanationFallback.trim()
+  ) {
+    const promptNumsCheck = new Set(extractMeaningfulNumbers(questionPromptRaw));
+    const modelNumsCheck = extractMeaningfulNumbers(modelAnswerRaw).filter(
+      (n) => !promptNumsCheck.has(n)
+    );
+    const modelToksCheck = extractContentTokens(modelAnswerRaw);
+    const modelIsNumeric = modelNumsCheck.length > 0 && modelToksCheck.length <= 4;
+
+    if (!modelIsNumeric) {
+      const cleanedExp = explanationFallback
+        .replace(/\(\s*pp?\.\s*\d+(?:\s*[–\-]\s*\d+)?\s*\)/gi, "")
+        .replace(/^(?:true|false)[\.\:\-—\s]+/i, "")
+        .trim();
+      if (cleanedExp.length >= 25) {
+        const expRes = gradeAgainstSingleModel(
+          trimmed,
+          normUser,
+          cleanedExp,
+          questionPromptRaw,
+          modelIsEnglish,
+          true
+        );
+        if (expRes.isCorrect) {
+          return expRes;
+        }
+      }
+    }
+  }
+
   return (
     bestResult || {
       isCorrect: false,
@@ -740,7 +783,8 @@ function gradeAgainstSingleModel(
   normUser: string,
   modelRaw: string,
   promptRaw: string,
-  englishOnly = false
+  englishOnly = false,
+  strictParaphraseMode = false
 ): ShortAnswerGradeResult {
   const normModel = normalizeText(modelRaw);
 
@@ -979,10 +1023,13 @@ function gradeAgainstSingleModel(
     precision >= 0.55 &&
     recall >= 0.28;
 
-  const isCorrect =
-    !contradicted &&
-    ((recall >= requiredRecall && matchedCore.length >= minCoreHits) ||
-      conciseCoreHit);
+  const isCorrect = strictParaphraseMode
+    ? !contradicted &&
+      precision >= 0.65 &&
+      (matchedCore.length >= 4 || (matchedCore.length >= 3 && recall >= 0.36))
+    : !contradicted &&
+      ((recall >= requiredRecall && matchedCore.length >= minCoreHits) ||
+        conciseCoreHit);
 
   if (isCorrect) {
     return {

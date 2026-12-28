@@ -626,7 +626,8 @@ export function QuizEngine({
         answers[q.id] || "",
         q.correctAnswer,
         q.promptEn,
-        q.acceptedAnswers || []
+        q.acceptedAnswers || [],
+        q.explanationEn || ""
       ).isCorrect;
     }
     return false;
@@ -638,7 +639,8 @@ export function QuizEngine({
         answers[q.id] || "",
         q.correctAnswer,
         q.promptEn,
-        q.acceptedAnswers || []
+        q.acceptedAnswers || [],
+        q.explanationEn || ""
       );
       setShortGrades((prev) => ({ ...prev, [q.id]: grade }));
       setChecked((prev) => ({ ...prev, [q.id]: true }));
@@ -666,7 +668,8 @@ export function QuizEngine({
             answers[q.id] || "",
             q.correctAnswer,
             q.promptEn,
-            q.acceptedAnswers || []
+            q.acceptedAnswers || [],
+            q.explanationEn || ""
           );
           nextShortGrades[q.id] = grade;
           nextResults[q.id] = grade.isCorrect;
