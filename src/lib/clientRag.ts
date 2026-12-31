@@ -69,6 +69,7 @@ export interface ClientSearchDoc {
   qAnswer?: string;
   qType?: string;
   tpkCode?: string;
+  acceptedAnswers?: string[];
   excerptAr?: string;
   excerptEn?: string;
   keyPoints?: string[];
@@ -349,37 +350,73 @@ const BILINGUAL_EXPANSIONS: [string, string[]][] = [
   ["حمورابي", ["hammurabi", "babylon", "civilizations"]],
   ["عداله مناخيه", ["climate", "justice", "meteorologist"]],
 
-  // === Arabic / Economics / Social Studies / Religion Concept Synonyms ===
-  ["راسمال", ["النظام الرأسمالي", "رأسمالي", "الراسمالي"]],
-  ["اشتراك", ["النظام الاشتراكي", "اشتراكي", "الاشتراكي"]],
-  ["فرصه بديله", ["تكلفة الفرصة البديلة", "الندرة"]],
+  // === Arabic / Economics / Social Studies / Religion Concept Synonyms (incl. Term 1 2026–2027) ===
+  ["طلعت حرب", ["بنك مصر", "مصر للطيران", "استوديو مصر", "الغزل والنسيج", "شركات", "اقتصاد وطني"]],
+  ["بنك مصر", ["طلعت حرب", "شركات", "1920", "اقتصاد وطني"]],
+  ["المواطنه", ["الانتماء", "الولاء", "الوطن", "الحقوق", "الواجبات"]],
+  ["طاقه نوويه", ["الضبعه", "سلاح ذو حدين", "توليد الكهرباء", "تحليه المياه", "اشعاع"]],
+  ["احترام المراه", ["الاسلام", "المساواه", "الكرامه", "المراه"]],
+  ["جيش مصر", ["الجيش", "التضحيه", "الوطن", "الكرامه"]],
+  ["المساء", ["خليل مطران", "الرومانسيه", "الصخره", "الموج", "العذاب"]],
+  ["تعبير وظيفي", ["البرقيه", "اللافته", "التقرير", "التلخيص", "الرساله", "الدعوه"]],
+  ["تعبير ابداعي", ["المقال", "القصه", "افكار", "عناصر"]],
+  ["تجربه شعريه", ["الوجدان", "الفكر", "الصور التعبيريه", "عناصر"]],
+  ["راسمال", ["النظام الرأسمالي", "رأسمالي", "الراسمالي", "ملكية خاصة"]],
+  ["اشتراك", ["النظام الاشتراكي", "اشتراكي", "الاشتراكي", "ملكية عامة", "الدولة"]],
+  ["مشكله اقتصاديه", ["الندرة", "الاختيار", "التضحية", "الفرصة البديلة", "الموارد"]],
+  ["فرصه بديله", ["تكلفة الفرصة البديلة", "الندرة", "أفضل بديل"]],
+  ["عناصر الانتاج", ["الأرض", "العمل", "رأس المال", "التنظيم"]],
+  ["مرونه سعريه", ["مرن", "غير مرن", "متكافئ المرونة", "عديم المرونة", "لانهائي المرونة", "المرونة"]],
+  ["سعر توازني", ["التوازن", "العرض", "الطلب", "فائض", "عجز"]],
+  ["سيد السوق", ["المستهلك", "الطلب", "عناصر الطلب"]],
+  ["بيروقراطي", ["الهيكل البيروقراطي", "الابداع", "الابتكار", "سلطة القرار"]],
   ["جدوي", ["دراسة الجدوى", "التسويقية", "الفنية", "التمويلية"]],
-  ["احتكار", ["المنافسة الكاملة", "الاحتكار"]],
+  ["احتكار", ["المنافسة الكاملة", "المنافسة الاحتكارية", "الاحتكار", "المحتكر"]],
   ["قروض", ["الاقتراض", "القروض", "البنوك"]],
   ["نفقات", ["النفقات العامة", "المالية العامة"]],
   ["ايرادات", ["الإيرادات العامة", "الضرائب", "الرسوم"]],
   ["بدل", ["البدل", "مطابق", "بعض من كل", "اشتمال"]],
   ["نعت", ["النعت", "مفرد", "جملة", "شبه جملة"]],
-  ["توكيد", ["التوكيد", "اللفظي", "المعنوي"]],
-  ["عطف", ["العطف", "حروف العطف"]],
+  ["توكيد", ["التوكيد", "اللفظي", "المعنوي", "كلا", "كلتا"]],
+  ["عطف", ["العطف", "حروف العطف", "الفاء", "ثم", "الواو"]],
   ["نداء", ["النداء", "المنادى", "مضاف", "شبيه بالمضاف", "نكرة"]],
   ["اختصاص", ["الاختصاص", "المختص"]],
   ["تعجب", ["التعجب", "ما أفعله", "أفعل به"]],
   ["مدح وذم", ["نعم", "بئس", "حبذا", "لا حبذا"]],
-  ["همزه قطع", ["همزة القطع", "ألف الوصل"]],
+  ["همزه قطع", ["همزة القطع", "ألف الوصل", "تنطق"]],
+  ["همزه متوسطه", ["الهمزة المتوسطة", "السطر", "ألف مد"]],
   ["بلاغه", ["التشبيه", "الاستعارة", "الكناية", "المجاز", "الطباق", "المقابلة"]],
   ["كلاسيكيه", ["المدرسة الكلاسيكية", "الإحياء والبعث", "البارودي", "شوقي"]],
   ["ديوان", ["مدرسة الديوان", "العقاد", "المازني", "شكري"]],
   ["ابولو", ["مدرسة أبولو", "أحمد زكي أبو شادي", "إبراهيم ناجي"]],
   ["مهاجر", ["مدرسة المهاجر", "إيليا أبو ماضي", "جبران"]],
   ["واقعيه", ["المدرسة الواقعية", "فاروق جويدة"]],
-  ["سويس", ["قناة السويس", "الملاحة", "التجارة"]],
-  ["بطاله", ["البطالة", "مقنعة", "هيكلية", "موسمية", "احتكاكية"]],
+  ["حديد", ["الواحات البحرية", "الحديد", "أسوان", "التعدين"]],
+  ["فوسفات", ["أبو طرطور", "السباعية", "سفاجا", "الفوسفات"]],
+  ["منجنيز", ["أم بجمة", "سيناء", "المنجنيز"]],
+  ["ذهب", ["السكري", "الصحراء الشرقية", "الذهب"]],
+  ["بترول", ["خليج السويس", "الصحراء الغربية", "مرجان", "بلاعيم", "البترول"]],
+  ["غاز طبيعي", ["أبو ماضي", "أبو قير", "ظهر", "الغاز الطبيعي"]],
+  ["منخفض القطاره", ["القطارة", "الكهرباء", "قناة", "الطاقة"]],
+  ["طاقه شمسيه", ["بنبان", "الطاقة الشمسية", "متجددة"]],
+  ["طاقه الرياح", ["الزعفرانة", "جبل الزيت", "طاقة الرياح"]],
+  ["سكك حديديه", ["الشكل الطولي", "الشكل الشبكي", "الوادي", "الدلتا"]],
+  ["ميناء الاسكندريه", ["الإسكندرية", "دمياط", "سفاجا", "الميناء الأول"]],
+  ["سويس", ["قناة السويس", "الملاحة", "التجارة", "خليج السويس"]],
+  ["بطاله", ["البطالة", "العاطل", "أسباب البطالة", "حلول البطالة", "المشروعات القومية"]],
   ["تلوث", ["التلوث", "الهواء", "الماء", "التربة", "الضوضائي"]],
-  ["زكاه", ["الزكاة", "المصارف", "النصاب"]],
+  ["زكاه", ["الزكاة", "المصارف", "النصاب", "الفقراء", "المساكين", "الغارمين"]],
   ["ميراث", ["الميراث", "التكافل", "التركة"]],
   ["بخاري", ["الإمام البخاري", "صحيح البخاري", "الحديث"]],
   ["اساليب الدعوه", ["الحكمة", "الموعظة", "الحسنة", "الدعوة", "أساليب", "الرسول"]],
+  ["motives", ["continuity", "ransom", "revenge", "chaos", "financial", "reputation", "دوافع"]],
+  ["دوافع الهجمات", ["motives", "continuity", "ransom", "revenge", "chaos", "financial"]],
+  ["incident response", ["plans", "handle", "recover", "الاستجابة للحوادث"]],
+  ["violation modes", ["protect", "restrict", "shutdown", "port-security"]],
+  ["blog post", ["title", "introduction", "body", "conclusion", "blog"]],
+  ["hanging out", ["schedules", "teens", "technology", "friends"]],
+  ["cramer", ["determinant", "determinants", "كرامر", "محدد"]],
+  ["middle term", ["الحد الأوسط", "binomial", "expansion"]],
 ];
 
 const ENGLISH_IRREGULAR_STEMS: Record<string, string> = {
@@ -775,13 +812,14 @@ function buildSearchableStrings(doc: ClientSearchDoc): {
     };
   }
 
-  // question
+  // question (include bilingual explanationEn & acceptedAnswers so essay questions & new Term 1 questions match accurately!)
   const titleText = `${doc.qPrompt || ""}`;
-  const searchable = `${doc.qPrompt || ""} ${doc.qAnswer || ""} ${doc.excerptAr || ""} ${doc.tpkCode || ""}`;
+  const accText = (doc.acceptedAnswers || []).join(" ");
+  const searchable = `${doc.qPrompt || ""} ${doc.qPrompt || ""} ${doc.qAnswer || ""} ${accText} ${doc.excerptAr || ""} ${doc.excerptEn || ""} ${doc.tpkCode || ""}`;
   return {
     searchable,
     titleText,
-    haystack: `${doc.qPrompt || ""} ${doc.qAnswer || ""} ${doc.excerptAr || ""}`,
+    haystack: `${doc.qPrompt || ""} ${doc.qAnswer || ""} ${doc.excerptAr || ""} ${doc.excerptEn || ""}`,
   };
 }
 
@@ -1008,6 +1046,8 @@ interface ParsedUserQuery {
   cleanQuery: string;
   intent: TutorIntent;
   isListQuestion: boolean;
+  listHeadWords: string[];
+  isEssayStylePrompt: boolean;
   isFactoidQuestion: boolean;
   isUnitMeasureQuestion: boolean;
   isPortQuestion: boolean;
@@ -1068,8 +1108,15 @@ function parseUserQuery(
       norm
     );
 
+  const listHeadMatches = norm.match(
+    /(?:انواع|اقسام|خصائص|مميزات|عيوب|شروط|اسباب|نتائج|مناطق|مراحل|خطوات|اهداف|اهميه|مكونات|طرق|اساليب|وسائل|مبادئ|سمات|صفات|فوائد|اضرار|ادله|دلائل|استخدامات|تطبيقات|عوامل|اركان|اداب|صور|حالات|انظمه|عناصر|حلول|جهود|مظاهر|types|kinds|features|steps|advantages|disadvantages|causes|results|motives|reasons|elements|parts|challenges)/g
+  );
+  const listHeadWords = Array.from(new Set(listHeadMatches || []));
   const isListQuestion =
-    /(انواع|اقسام|خصائص|مميزات|عيوب|شروط|اسباب|نتائج|مناطق|مراحل|خطوات|اهداف|اهميه|مكونات|طرق|اساليب|وسائل|مبادئ|سمات|صفات|فوائد|اضرار|ادله|دلائل|استخدامات|تطبيقات|عوامل|اركان|اداب|صور|حالات|انظمه|اذكر|عدد|types\s+of|kinds\s+of|features|steps|advantages|disadvantages|causes|results)/.test(
+    listHeadWords.length > 0 || /(اذكر|عدد)/.test(norm);
+
+  const isEssayStylePrompt =
+    /^(?:discuss|give\s+reasons|explain\s+why|explain\s+how|state|list|mention|describe|why\s+(?:is|are|do|does)|what\s+(?:is|are)\s+the\s+(?:difference|motives|reasons|types|parts|challenges|purpose|importance)|how\s+do|بم\s+تفسر|ما\s+النتائج|علل|دلل|وضح|اذكر|عدد|اشرح\s+سبب)/i.test(
       norm
     );
 
@@ -1095,6 +1142,8 @@ function parseUserQuery(
     );
 
   const baseFlags = {
+    listHeadWords,
+    isEssayStylePrompt,
     isUnitMeasureQuestion,
     isPortQuestion,
     isUsageQuestion,
@@ -1424,6 +1473,7 @@ function searchTiered(
     currentUnitId?: string;
     intent: TutorIntent;
     isFactoid?: boolean;
+    listHeadWords?: string[];
     onlyTypes?: SearchDocType[];
   }
 ): TieredSearchResults {
@@ -1564,6 +1614,14 @@ function searchTiered(
     }
     if (ownTitleHits > 0 || inheritedTitleHits > 0) {
       score *= 1 + 0.62 * ownTitleHits + 0.22 * inheritedTitleHits;
+    }
+
+    // List-question structural title alignment: when student asks "ما هي أنواع البطالة؟" or "عناصر الطلب",
+    // strongly prefer a doc whose own title explicitly names BOTH the topic AND that structural head word ("أنواع البطالة")!
+    if (opts.listHeadWords && opts.listHeadWords.length > 0 && ownTitleHits >= 1) {
+      if (opts.listHeadWords.some((hw) => item.ownTitleNorm.includes(hw))) {
+        score *= 1.95;
+      }
     }
 
     if (normQ.length >= 4 && normQ.length <= 80 && item.haystackNorm.includes(normQ)) {
@@ -2301,6 +2359,100 @@ function buildFullLessonWalkthrough(
   };
 }
 
+function findDirectQuestionMatch(
+  questions: ClientSearchDoc[],
+  rawQuery: string,
+  isEssayStyle: boolean,
+  listHeadWords: string[] = []
+): { doc: ClientSearchDoc; overlap: number; matchedCount: number } | null {
+  const rawNorm = normalizeText(rawQuery);
+  const normQ = rawNorm
+    .replace(/^(?:بم\s+تفسر|ما\s+النتائج(?:\s+المترتبه\s+علي)?|علل|اذكر|وضح|اشرح|قارن\s+بين|discuss|give\s+reasons(?:\s+why)?|explain(?:\s+why)?|state|list|mention|what\s+(?:is|are))\s*[:؟?]*\s*/i, "")
+    .trim();
+  const qToks = Array.from(new Set(tokenize(normQ || rawQuery, false))).filter(
+    (t) => t.length >= 2 && !GENERIC_FRAMING_TOKENS.has(t)
+  );
+  if (qToks.length < 2) return null;
+
+  // Never hijack "الفرق بين ال 3 ..." / multi-way compare questions with a single fill-in-the-blank/MCQ!
+  const asksComparison = /(?:الفرق|قارن|مقارن|compare|difference|vs\.?)/i.test(rawNorm);
+
+  let best: { doc: ClientSearchDoc; overlap: number; matchedCount: number; score: number } | null = null;
+  for (const q of questions.slice(0, 6)) {
+    if (q.qType === "match" || !q.qPrompt || !q.qAnswer) continue;
+    const pNorm = normalizeText(q.qPrompt);
+    const pToks = Array.from(new Set(tokenize(q.qPrompt, false))).filter(
+      (t) => t.length >= 2 && !GENERIC_FRAMING_TOKENS.has(t)
+    );
+    if (pToks.length === 0) continue;
+    const pTokSet = new Set(pToks);
+
+    // Fill-in-the-blank (complete) & T/F questions should ONLY trigger if user actually pasted a near-full prompt sentence!
+    if ((q.qType === "complete" || q.qType === "tf") && qToks.length < 5) {
+      continue;
+    }
+
+    // If student asked a specific list aspect (e.g. "أنواع البطالة") or comparison ("الفرق بين..."),
+    // reject any question whose prompt doesn't also ask for that same aspect!
+    if (asksComparison && !/(?:الفرق|قارن|مقارن|compare|difference|vs\.?|distinguish)/i.test(pNorm)) {
+      continue;
+    }
+    if (listHeadWords.length > 0 && !listHeadWords.some((hw) => pNorm.includes(hw))) {
+      // Allow English/Arabic equivalents (e.g. "motives" <-> "reasons" <-> "why")
+      const hasListCue =
+        /(?:انواع|اقسام|عناصر|خصائص|مميزات|عيوب|شروط|اسباب|نتائج|مراحل|خطوات|اهداف|اهميه|مكونات|طرق|types|kinds|elements|parts|features|steps|reasons|motives|causes|challenges|list|mention|discuss)/i.test(
+          pNorm
+        );
+      if (!hasListCue) continue;
+    }
+
+    let matched = 0;
+    for (const qt of qToks) {
+      if (pTokSet.has(qt) || (qt.length >= 4 && pNorm.includes(qt))) {
+        matched++;
+      }
+    }
+    const overlap = matched / qToks.length;
+    const promptCoverage = matched / Math.min(pToks.length, 10);
+    const exactSubstring =
+      normQ.length >= 16 && (pNorm.includes(normQ) || normQ.includes(pNorm.slice(0, Math.min(pNorm.length, 45))));
+    const essayBonus = q.qType === "short" ? 0.14 : 0;
+    const effScore = overlap + promptCoverage * 0.4 + (exactSubstring ? 0.35 : 0) + essayBonus;
+
+    const minOverlap = isEssayStyle ? 0.58 : 0.72;
+    const minMatched = Math.min(qToks.length, isEssayStyle ? 2 : 3);
+    if (
+      ((overlap >= minOverlap && matched >= minMatched && promptCoverage >= 0.34) || exactSubstring)
+    ) {
+      if (!best || effScore > best.score) {
+        best = { doc: q, overlap, matchedCount: matched, score: effScore };
+      }
+    }
+  }
+  return best ? { doc: best.doc, overlap: best.overlap, matchedCount: best.matchedCount } : null;
+}
+
+function extractEssayExamKeywords(answerText: string, promptText: string): string[] {
+  const promptSet = new Set(tokenize(promptText, false));
+  const cleanAns = answerText.replace(/\([^()]{12,}\)/g, " ");
+  const toks = tokenize(cleanAns, false).filter(
+    (t) =>
+      t.length >= 3 &&
+      !promptSet.has(t) &&
+      !GENERIC_FRAMING_TOKENS.has(t) &&
+      !WEAK_TITLE_TOKENS.has(t)
+  );
+  const unique: string[] = [];
+  const seen = new Set<string>();
+  for (const t of toks) {
+    if (seen.has(t)) continue;
+    seen.add(t);
+    unique.push(t);
+    if (unique.length >= 7) break;
+  }
+  return unique;
+}
+
 function synthesizeOfflineTutorAnswer(
   parsed: ParsedUserQuery,
   index: LoadedCurriculumIndex,
@@ -2338,6 +2490,7 @@ function synthesizeOfflineTutorAnswer(
     currentUnitId: effUnitId,
     intent: parsed.intent,
     isFactoid: parsed.isFactoidQuestion,
+    listHeadWords: parsed.listHeadWords,
   });
 
   // ==================== INTENT 1: EXPLAIN UNIT ====================
@@ -2524,55 +2677,80 @@ function synthesizeOfflineTutorAnswer(
 
   // ==================== INTENT 6: WHY QUESTION ====================
   if (parsed.intent === "why_question") {
-    const matchedQ = topQuestions[0];
+    const directQHit = findDirectQuestionMatch(topQuestions, parsed.raw, true, parsed.listHeadWords);
+    const matchedQ = directQHit?.doc || (parsed.extractedQuestion ? topQuestions[0] : undefined);
     const mainConcept = topConcepts[0];
     const mainSec =
+      (matchedQ?.lessonId
+        ? (index.sectionsByLesson.get(`${matchedQ.subjectId}::${matchedQ.lessonId}`) || [])[0]
+        : undefined) ||
       (mainConcept?.sectionId ? index.sectionById.get(mainConcept.sectionId) : undefined) ||
       topSections[0];
 
-    const strongQuestionMatch =
-      matchedQ &&
-      (Boolean(parsed.extractedQuestion) ||
-        (tiered.questions[0]?.score || 0) >= Math.max(tiered.concepts[0]?.score || 0, tiered.sections[0]?.score || 0) * 0.7);
+    const strongQuestionMatch = Boolean(matchedQ);
 
     if (strongQuestionMatch && matchedQ) {
-      lines.push("🎯 **ليه الإجابة دي هي الصح؟ (الشرح من الكتاب):**");
-      lines.push(matchedQ.excerptAr || "");
-      lines.push("");
+      lines.push("🎯 **ليه الإجابة دي هي الصح؟ (الشرح من الكتاب وبنك الأسئلة):**");
       if (matchedQ.qAnswer) {
-        lines.push(`✅ **الإجابة المعتمدة:** ${matchedQ.qAnswer}`);
+        lines.push(`✅ **الإجابة النموذجية المختصرة:** ${matchedQ.qAnswer}`);
         lines.push("");
       }
+      if (matchedQ.excerptAr) {
+        lines.push(`💡 **الشرح ببساطة:** ${matchedQ.excerptAr}`);
+        deduper.remember(matchedQ.excerptAr);
+      }
+      if (matchedQ.excerptEn && matchedQ.subjectLang !== "arabic") {
+        lines.push(`> EN: ${matchedQ.excerptEn}`);
+      }
+      if (matchedQ.qType === "short" && matchedQ.qAnswer) {
+        const kwHints = extractEssayExamKeywords(matchedQ.qAnswer, matchedQ.qPrompt || parsed.raw);
+        if (kwHints.length >= 2) {
+          lines.push(`🔑 **أهم الكلمات المفتاحية للدرجة النهائية:** \`${kwHints.join("` • `")}\``);
+        }
+      }
+      lines.push("");
     } else if (parsed.extractedAnswer) {
       lines.push(`✅ **الإجابة الصحيحة:** ${parsed.extractedAnswer}`);
       lines.push("");
     }
 
     if (mainSec) {
-      lines.push(
-        `📖 **الشرح والتعليل من الدرس (${mainSec.lessonTitleAr || mainSec.title} — Unit ${mainSec.unitNumber}${mainSec.page ? ` • ص ${mainSec.page}` : ""}):**`
-      );
-      for (const s of pickRelevantSentences(mainSec.excerptAr, qTokens, strongQuestionMatch ? 2 : 3)) {
-        lines.push(s);
-      }
-
+      const secSents = pickRelevantSentences(
+        mainSec.excerptAr,
+        qTokens,
+        strongQuestionMatch ? 2 : 3,
+        tokenWeights,
+        true
+      ).filter((s) => !deduper.isDuplicate(s, 0.55));
       const conceptBullets = mainConcept
-        ? pickRelevantItems(mainConcept.bullets, qTokens, 4)
+        ? pickRelevantItems(mainConcept.bullets, qTokens, 4, tokenWeights, true).filter(
+            (b) => !deduper.isDuplicate(b, 0.55)
+          )
         : [];
       const pts =
         conceptBullets.length > 0
           ? conceptBullets
-          : pickRelevantItems(mainSec.keyPoints, qTokens, 4);
-      if (pts.length > 0) {
-        lines.push("");
-        lines.push("🔑 **نقاط تثبّت بيها الفكرة من الدرس:**");
-        for (const p of pts) lines.push(`• ${p}`);
+          : pickRelevantItems(mainSec.keyPoints, qTokens, 4, tokenWeights, true).filter(
+              (p) => !deduper.isDuplicate(p, 0.55)
+            );
+
+      if (secSents.length > 0 || pts.length > 0) {
+        lines.push(
+          `📖 **الشرح والتعليل من الدرس (${mainSec.lessonTitleAr || mainSec.title} — Unit ${mainSec.unitNumber}${mainSec.page ? ` • ص ${mainSec.page}` : ""}):**`
+        );
+        for (const s of secSents) lines.push(s);
+        if (pts.length > 0) {
+          lines.push("");
+          lines.push("🔑 **نقاط تثبّت بيها الفكرة من الدرس:**");
+          for (const p of pts) lines.push(`• ${p}`);
+        }
       }
 
       const cmdLines = formatCommandsSection(
         [mainSec, ...(mainConcept ? [mainConcept] : [])],
         qTokens,
-        2
+        2,
+        tokenWeights
       );
       if (cmdLines.length > 0) {
         lines.push("");
@@ -3192,6 +3370,75 @@ function synthesizeOfflineTutorAnswer(
             lines.push("");
             lines.push(`💡 **الشرح ببساطة (${mainSec.lessonTitleAr} — ص ${mainSec.page}):**`);
             for (const s of extraSents) lines.push(s);
+          }
+        }
+      }
+    }
+
+    // --- PRECISION FAST-PATH D: DIRECT ESSAY / QUESTION-BANK PROMPT MATCH! ---
+    // When student pastes or asks a real essay or bank question (e.g. "Discuss the motives behind information security attacks.",
+    // "Give reasons why incident response is important.", "اذكر عناصر الطلب الخمسة", etc.), give the exact textbook essay answer + keywords!
+    if (lines.length === 0) {
+      const directQ = findDirectQuestionMatch(
+        topQuestions,
+        parsed.raw,
+        parsed.isEssayStylePrompt,
+        parsed.listHeadWords
+      );
+      if (
+        directQ &&
+        (directQ.doc.qType === "short" || parsed.isEssayStylePrompt || directQ.overlap >= 0.78)
+      ) {
+        const dq = directQ.doc;
+        lines.push(
+          dq.qType === "short"
+            ? "✅ **الإجابة النموذجية المختصرة للمقالي (من بنك الأسئلة والكتاب):**"
+            : "✅ **الإجابة النموذجية (من بنك الأسئلة):**"
+        );
+        lines.push(dq.qAnswer || "");
+        deduper.remember(dq.qAnswer || "");
+        lines.push("");
+
+        if (dq.excerptAr && !deduper.isDuplicate(dq.excerptAr, 0.72)) {
+          lines.push("💡 **الشرح ببساطة من الكتاب:**");
+          lines.push(dq.excerptAr);
+          deduper.remember(dq.excerptAr);
+          if (dq.excerptEn && dq.subjectLang !== "arabic" && !deduper.isDuplicate(dq.excerptEn, 0.72)) {
+            lines.push(`> EN: ${dq.excerptEn}`);
+          }
+          lines.push("");
+        }
+
+        if (dq.qType === "short" && dq.qAnswer) {
+          const kwHints = extractEssayExamKeywords(dq.qAnswer, dq.qPrompt || parsed.raw);
+          if (kwHints.length >= 2) {
+            lines.push(`🔑 **الكلمات المفتاحية اللي لازم تكتبها للدرجة النهائية:** \`${kwHints.join("` • `")}\``);
+            lines.push("");
+          }
+        }
+
+        // Attach concise non-redundant lesson support from the question's own lesson
+        const parentSecs = dq.lessonId
+          ? index.sectionsByLesson.get(`${dq.subjectId}::${dq.lessonId}`) || []
+          : [];
+        const bestParentSec =
+          parentSecs.find((s) => !dq.page || s.page === dq.page) ||
+          parentSecs[0] ||
+          topSections[0];
+        if (bestParentSec) {
+          compareSourceDocs.push(bestParentSec);
+          const extraPts = pickRelevantItems(
+            bestParentSec.keyPoints,
+            qTokens,
+            2,
+            tokenWeights,
+            true
+          ).filter((p) => !deduper.isDuplicate(p, 0.52));
+          if (extraPts.length > 0) {
+            lines.push(
+              `📖 **تثبيت إضافي من الدرس (${bestParentSec.lessonTitleAr || bestParentSec.title} — ص ${dq.page || bestParentSec.page || ""}):**`
+            );
+            for (const ep of extraPts) lines.push(`• ${ep}`);
           }
         }
       }

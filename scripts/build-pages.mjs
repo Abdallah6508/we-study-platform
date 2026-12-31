@@ -679,13 +679,22 @@ function buildSearchIndex() {
         });
       }
 
-      // 6. All Question Bank items with exact answers & Arabic "why" explanations
+      // 6. All Question Bank items with exact answers, bilingual explanations, accepted essay phrasings & mined synonyms
       for (const q of unit.questions || []) {
         const lObj = lessonMap.get(q.lessonId);
         const ansDisplay = resolveMcqAnswerText(q);
         const explAr = (q.explanationAr || "").trim();
+        const explEn = (q.explanationEn || "").trim();
         const promptClean = (q.promptEn || "").trim();
         if (!promptClean || !explAr) continue;
+
+        mineSynonymsFromText(`${promptClean} ${ansDisplay} ${explAr}`, synMap);
+        const acc = Array.isArray(q.acceptedAnswers)
+          ? q.acceptedAnswers
+              .map((a) => String(a).trim())
+              .filter((a) => a.length >= 4 && a !== ansDisplay)
+              .slice(0, 3)
+          : [];
 
         docs.push({
           id: `q_${subjectId}_${q.id}`,
@@ -702,6 +711,8 @@ function buildSearchIndex() {
           qType: q.type,
           ...(q.tpkCode ? { tpkCode: q.tpkCode } : {}),
           excerptAr: explAr,
+          ...(explEn ? { excerptEn: explEn } : {}),
+          ...(acc.length > 0 ? { acceptedAnswers: acc } : {}),
         });
         counts.question++;
       }

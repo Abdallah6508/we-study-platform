@@ -361,8 +361,16 @@ function getServerCurriculumIndex() {
       for (const q of unit.questions || []) {
         const lObj = lessonMap.get(q.lessonId);
         const explAr = (q.explanationAr || "").trim();
+        const explEn = (q.explanationEn || "").trim();
         const promptClean = (q.promptEn || "").trim();
         if (!promptClean || !explAr) continue;
+        const ansDisplay = resolveMcqAnswerText(q);
+        const acc = Array.isArray(q.acceptedAnswers)
+          ? q.acceptedAnswers
+              .map((a) => String(a).trim())
+              .filter((a) => a.length >= 4 && a !== ansDisplay)
+              .slice(0, 3)
+          : [];
         docs.push({
           id: `q_${subjectId}_${q.id}`,
           subjectId,
@@ -374,10 +382,12 @@ function getServerCurriculumIndex() {
           page: q.pageRef || lObj?.startPage,
           sourceType: "question",
           qPrompt: promptClean,
-          qAnswer: resolveMcqAnswerText(q),
+          qAnswer: ansDisplay,
           qType: q.type,
           tpkCode: q.tpkCode,
           excerptAr: explAr,
+          ...(explEn ? { excerptEn: explEn } : {}),
+          ...(acc.length > 0 ? { acceptedAnswers: acc } : {}),
         });
       }
     }

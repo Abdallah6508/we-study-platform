@@ -18,17 +18,23 @@ const EN_STOP_WORDS = new Set([
   "can", "could", "will", "would", "shall", "should", "may", "might", "must",
   "do", "does", "did", "have", "has", "had", "also", "very", "just", "only",
   "such", "more", "most", "other", "some", "any", "each", "every", "both",
-  "all", "many", "much", "than", "so", "too", "often", "use", "uses", "used", "using",
-  "called", "known", "means", "mean", "refers", "refer", "stands", "stand",
-  "because", "since", "therefore", "thus", "hence", "example", "like", "etc",
-  "one", "else", "someone", "anyone", "everyone", "something", "anything",
-  "keep", "keeps", "kept", "make", "makes", "made", "help", "helps", "helped",
+  "all", "many", "much", "than", "so", "too", "often", "always", "usually", "sometimes",
+  "mostly", "mainly", "especially", "basically", "simply", "actually", "really",
+  "use", "uses", "used", "using", "able", "exist", "exists", "existing", "existed",
+  "called", "known", "know", "means", "mean", "refers", "refer", "stands", "stand",
+  "because", "since", "therefore", "thus", "hence", "example", "examples", "like", "etc",
+  "one", "else", "someone", "anyone", "everyone", "something", "anything", "people", "person",
+  "keep", "keeps", "kept", "make", "makes", "made", "making", "help", "helps", "helped",
   "ensure", "ensures", "ensuring", "allow", "allows", "allowing",
   "provide", "provides", "providing", "stay", "stays", "become", "becomes",
   "give", "gives", "given", "take", "takes", "get", "gets", "need", "needs",
-  "needed", "want", "wants", "wanted", "special", "role", "important", "different", "various", "main",
-  "certain", "good", "right", "proper", "properly", "well", "way", "ways",
-  "thing", "things", "part", "parts",
+  "needed", "want", "wants", "wanted", "cause", "causes", "caused", "causing",
+  "show", "shows", "shown", "involve", "involves", "involving", "include", "includes", "including",
+  "contain", "contains", "consist", "consists",
+  "special", "role", "important", "different", "various", "several", "main", "general",
+  "certain", "good", "better", "best", "right", "proper", "properly", "well", "way", "ways",
+  "thing", "things", "item", "items", "part", "parts", "kind", "kinds", "type", "types",
+  "form", "forms", "area", "areas", "case", "cases", "level", "levels",
 ]);
 
 const AR_STOP_WORDS = new Set([
@@ -63,17 +69,20 @@ const SYNONYM_GROUPS: string[][] = [
   ["confidential", "secret", "secrecy", "private", "privacy", "hidden", "سر", "سريه", "خصوصيه", "خاصه"],
   ["integrit", "accurat", "accurac", "unmodif", "unalter", "intact", "سلامه", "دقه"],
   ["availab", "accessib", "access", "reachab", "uptime", "توافر", "اتاحه", "وصول"],
-  ["protect", "secur", "safeguard", "safe", "safety", "defend", "shield", "guard", "حمايه", "تامين", "حفظ"],
-  ["handl", "respond", "respons", "manag", "deal", "address", "تعامل", "استجابه", "اداره"],
-  ["recover", "restor", "repair", "تعافي", "استعاده"],
-  ["unauthoriz", "illeg", "unapprov", "forbidd", "unlaw", "غير مصرح", "غير قانوني"],
-  ["attack", "threat", "breach", "intrus", "hack", "هجوم", "تهديد", "اختراق"],
+  ["protect", "secur", "safeguard", "safe", "safety", "defend", "shield", "guard", "prevent", "stop", "block", "حمايه", "تامين", "حفظ", "منع", "وقف"],
+  ["handl", "respond", "respons", "manag", "deal", "address", "plan", "procedur", "step", "action", "تعامل", "استجابه", "اداره", "خطه", "اجراء"],
+  ["recover", "restor", "repair", "fix", "patch", "remediat", "solv", "resolv", "تعافي", "استعاده", "اصلاح", "معالجه"],
+  ["unauthoriz", "illeg", "unapprov", "forbidd", "unlaw", "criminal", "malici", "harm", "damag", "exploit", "غير مصرح", "غير قانوني", "ضار", "تدمير"],
+  ["attack", "threat", "breach", "intrus", "hack", "incid", "exploit", "هجوم", "تهديد", "اختراق", "حادث", "استغلال"],
   ["vulnerab", "weakness", "flaw", "bug", "loophol", "ثغره", "ضعف"],
   ["educat", "train", "aware", "teach", "تدريب", "توعيه", "تعليم"],
   ["employe", "staff", "worker", "personnel", "موظف", "عامل"],
   ["organ", "compan", "busi", "enterpris", "firm", "شركه", "مؤسسه", "منظمه"],
-  ["increas", "rise", "grow", "higher", "larger", "greater", "يزداد", "زياده", "ارتفاع", "يرتفع", "اكبر"],
-  ["decreas", "drop", "lower", "reduc", "smaller", "less", "يقل", "انخفاض", "ينخفض", "تقل", "اصغر"],
+  ["operat", "work", "funct", "perform", "run", "عمل", "تشغيل", "اداء"],
+  ["success", "improv", "develop", "grow", "growth", "progress", "advanc", "نجاح", "تطوير", "تحسين", "نمو"],
+  ["devic", "machin", "comput", "host", "endpoint", "hardware", "جهاز", "حاسب", "كمبيوتر"],
+  ["increas", "rise", "grow", "higher", "larger", "greater", "يزداد", "زياده", "ارتفاع", "يرتفع", "اكبر", "تزايد", "توسع"],
+  ["decreas", "drop", "lower", "reduc", "smaller", "less", "يقل", "انخفاض", "ينخفض", "تقل", "اصغر", "تراجع", "نقص", "هبوط"],
   ["orbit", "orbital", "revolut", "مداري", "يدور"],
   ["spin", "rotat", "محور", "مغزلي"],
   ["fail", "failur", "فشل", "اخفاق"],
@@ -81,8 +90,8 @@ const SYNONYM_GROUPS: string[][] = [
   ["loss", "lose", "خسار", "فقدان"],
   ["encrypt", "cipher", "ciphertext", "تشفير"],
   ["plaintext", "cleartext", "unencrypt"],
-  ["prevent", "stop", "block", "deny"],
-  ["detect", "identif", "spot", "alert", "notif", "discover", "find", "uncover"],
+  ["prevent", "stop", "block", "deny", "منع", "ايقاف"],
+  ["detect", "identif", "spot", "alert", "notif", "discover", "find", "uncover", "locat", "اكتشاف", "كشف", "تحديد"],
   ["permiss", "approv", "authoriz", "legal", "consent", "اذن", "موافقه", "قانوني"],
   ["connect", "link", "join"],
   ["forward", "route", "routing", "direct"],
@@ -94,7 +103,7 @@ const SYNONYM_GROUPS: string[][] = [
   ["ddos", "dos"],
   ["alter", "change", "modif", "edit", "tamper", "manipulat", "تعديل", "تغيير"],
   ["interfer", "disrupt", "interrupt", "stop", "damag", "harm", "destroy", "corrupt", "تعطيل", "تدمير"],
-  ["break", "breach", "compromis", "infiltrat", "penetrat", "اختراق"],
+  ["break", "breach", "compromis", "infiltrat", "penetrat", "exploit", "اختراق"],
   ["communicat", "interact", "اتصال", "تفاعل"],
   ["steal", "theft", "captur", "intercept", "eavesdrop", "sniff", "spy", "سرقه", "تنصت"],
   ["fake", "spoof", "forg", "impersonat", "deceiv", "trick", "خداع", "انتحال"],
@@ -103,7 +112,7 @@ const SYNONYM_GROUPS: string[][] = [
   ["check", "inspect", "examin", "scan", "analyz", "فحص"],
   ["goal", "purpos", "aim", "objectiv", "هدف"],
   ["softwar", "program", "applicat", "app", "برنامج", "تطبيق"],
-  ["data", "inform", "messag", "text", "content", "record", "بيانات", "معلومات", "رساله"],
+  ["data", "inform", "information", "messag", "text", "content", "record", "بيانات", "معلومات", "رساله"],
   ["algorithm", "scienc", "art", "method", "techniqu", "process", "practic", "field", "study", "علم", "فن", "طريقه", "عمليه", "خوارزميه"],
   ["convert", "transform", "turn", "encod", "تحويل"],
   ["authent", "verif", "identit", "مصادقه", "تحقق"],
@@ -120,6 +129,16 @@ const SYNONYM_GROUPS: string[][] = [
   ["zaka", "charit", "زكاه", "صدقه"],
   ["shirk", "polytheis", "شرك", "اشراك"],
   ["injustic", "oppress", "ظلم"],
+  ["توليد", "انتاج", "توفير"],
+  ["مواطن", "انتماء", "ولاء", "وطن"],
+  ["مرن", "مرون", "استجاب"],
+  ["محتكر", "احتكار", "منفرد"],
+  ["توازن", "تعادل", "استقرار"],
+  ["استثمار", "تنمي", "تطوير", "نهض"],
+  ["تصدير", "صادرات"],
+  ["استيراد", "واردات"],
+  ["طول", "امتداد", "شريط"],
+  ["شبك", "متشعب", "متفرع"],
 ];
 
 // Direct antonym pairs that flip meaning if user writes the opposite of the model answer
@@ -242,20 +261,51 @@ function stemWord(word: string): string {
   return stemEnglish(word);
 }
 
-// Map any stem/prefix to ALL matching canonical synonym cluster IDs
-function getCanonicalGroups(stem: string): number[] {
+// Pre-stemmed synonym lookup table for ultra-fast exact, prefix, and typo-tolerant cluster resolution
+const PRECOMPUTED_SYNONYM_STEMS: string[][] = SYNONYM_GROUPS.map((group) =>
+  group.map((term) => stemWord(normalizeText(term)))
+);
+
+// Map any stem/prefix (including minor typos on >= 5-char words like "ingfotrmation" -> "inform" -> data!)
+// to ALL matching canonical synonym cluster IDs
+function getCanonicalGroups(stem: string, rawNorm = ""): number[] {
   const matched: number[] = [];
-  for (let i = 0; i < SYNONYM_GROUPS.length; i++) {
-    for (const term of SYNONYM_GROUPS[i]) {
-      const tStem = stemWord(normalizeText(term));
+  const stemIsAr = isArabicWord(stem);
+  for (let i = 0; i < PRECOMPUTED_SYNONYM_STEMS.length; i++) {
+    let hit = false;
+    for (const tStem of PRECOMPUTED_SYNONYM_STEMS[i]) {
+      if (isArabicWord(tStem) !== stemIsAr) continue;
       if (
         stem === tStem ||
         (stem.length >= 4 && tStem.length >= 4 && (stem.startsWith(tStem) || tStem.startsWith(stem)))
       ) {
-        matched.push(i);
+        hit = true;
         break;
       }
+      // Typo-into-synonym recovery (e.g. "ingfotrmation" -> "inform", "devolop" -> "develop", "descover" -> "discover")
+      const minLen = Math.min(stem.length, tStem.length);
+      if (minLen >= 5 && damerauLevenshtein(stem, tStem) <= 1) {
+        hit = true;
+        break;
+      }
+      if (minLen >= 7 && damerauLevenshtein(stem, tStem) <= 2) {
+        hit = true;
+        break;
+      }
+      // Also check against full raw synonym term for long stemmed words like "ingfotrmation" vs "information"
+      if (rawNorm.length >= 7 && !stemIsAr) {
+        for (const orig of SYNONYM_GROUPS[i]) {
+          if (orig.length >= 6 && !isArabicWord(orig) && Math.abs(rawNorm.length - orig.length) <= 2) {
+            if (damerauLevenshtein(rawNorm, orig) <= 2) {
+              hit = true;
+              break;
+            }
+          }
+        }
+        if (hit) break;
+      }
     }
+    if (hit) matched.push(i);
   }
   return matched;
 }
@@ -325,9 +375,14 @@ function foldEnglishNegations(text: string): string {
 }
 
 function extractContentTokens(text: string): TokenInfo[] {
-  // Strip list numbering like "1)" or "(1)" and fold English negations ("cant read" -> "unreadable")
+  // Strip list numbering like "1)" or "(1)", split common dropped-space clitics ("fixit" -> "fix it"),
+  // and fold English negations ("cant read" -> "unreadable")
+  const splitClitics = text.replace(
+    /\b(fix|stop|use|make|do|find|hack|steal|protect|check|keep|save|send|read|hide|open|lock|run|get|block)it\b/gi,
+    "$1 it"
+  );
   const cleaned = foldEnglishNegations(
-    text.replace(/(?:^|\s)\(?\d{1,2}\)\s*/g, " ")
+    splitClitics.replace(/(?:^|\s)\(?\d{1,2}\)\s*/g, " ")
   );
   const norm = normalizeText(cleaned);
   const rawWords = norm.match(/[a-z\u0621-\u064a]+/g) || [];
@@ -353,7 +408,7 @@ function extractContentTokens(text: string): TokenInfo[] {
       raw: w,
       norm: w,
       stem,
-      groups: getCanonicalGroups(stem),
+      groups: getCanonicalGroups(stem, w),
     });
   }
 
@@ -393,8 +448,12 @@ function tokensMatch(a: TokenInfo, b: TokenInfo, sameScriptOnly = false): boolea
 
   // Typo tolerance via Damerau-Levenshtein edit distance (same script only; keeps short acronyms <= 4 strict)
   if (isArabicWord(a.stem) === isArabicWord(b.stem)) {
+    const maxLen = Math.max(a.stem.length, b.stem.length);
     if (minLen >= 5 && damerauLevenshtein(a.stem, b.stem) <= 1) return true;
+    // Allow 4-vs-5 char missing-letter typo like "ownr" <-> "owner" or "befr" <-> "befor"
+    if (minLen === 4 && maxLen === 5 && damerauLevenshtein(a.stem, b.stem) <= 1) return true;
     if (minLen >= 7 && damerauLevenshtein(a.stem, b.stem) <= 2) return true;
+    if (Math.min(a.norm.length, b.norm.length) >= 7 && damerauLevenshtein(a.norm, b.norm) <= 2) return true;
   }
 
   return false;
@@ -886,17 +945,45 @@ function gradeAgainstSingleModel(
     for (const et of g.expansionTokens) groupedStems.add(et.stem);
   }
 
+  // Strip optional parenthetical example lists from required core tokens (e.g. "(business records, credit cards, email passwords)"
+  // or "(e.g., ...)" or "(مثل: ...)") so students are NEVER penalized for omitting illustrative examples,
+  // while STILL giving credit if they mention those examples!
+  const optionalExampleStems = new Set<string>();
+  const parenRegex = /\(([^()]{6,220})\)/g;
+  let pMatch: RegExpExecArray | null;
+  while ((pMatch = parenRegex.exec(modelRaw)) !== null) {
+    const inner = pMatch[1].trim();
+    // Skip short acronyms or 1-word glosses (handled by extractAcronymGroups)
+    const wordCount = inner.split(/\s+/).filter(Boolean).length;
+    const isExampleList =
+      /[,،؛]/.test(inner) ||
+      /^(?:e\.?g\.?|such as|like|for example|مثل|مثلاً|مثلا|أي|اي|كـ)\b/i.test(inner) ||
+      wordCount >= 4;
+    if (isExampleList && !/^\s*\d+\s*$/.test(inner)) {
+      for (const t of extractContentTokens(inner)) {
+        optionalExampleStems.add(t.stem);
+      }
+    }
+  }
+
   const ungroupedModelTokens = modelTokens.filter(
     (t) => !groupedStems.has(t.stem)
   );
-  const coreUngroupedTokens = ungroupedModelTokens.filter(
+  // Keep optional example tokens out of required core units (unless the ENTIRE model answer was inside parentheses!)
+  const nonExampleUngrouped = ungroupedModelTokens.filter(
+    (t) => !optionalExampleStems.has(t.stem)
+  );
+  const effectiveUngrouped =
+    nonExampleUngrouped.length >= 2 ? nonExampleUngrouped : ungroupedModelTokens;
+
+  const coreUngroupedTokens = effectiveUngrouped.filter(
     (t) => !isPromptToken(t)
   );
   const totalCoreUnits =
     acronymGroups.length +
     (coreUngroupedTokens.length >= 1
       ? coreUngroupedTokens.length
-      : ungroupedModelTokens.length);
+      : effectiveUngrouped.length);
 
   // Allow adjacent compound words in user text to match a single joined model token
   // (e.g. user wrote "plain text" or "cipher text" or "fire wall" vs model "plaintext" / "ciphertext" / "firewall")
@@ -948,18 +1035,21 @@ function gradeAgainstSingleModel(
     }
   }
 
-  // Match remaining ungrouped model tokens
+  // Match remaining ungrouped model tokens (optional parenthetical example tokens give bonus credit if matched, never penalize!)
   for (const mTok of ungroupedModelTokens) {
+    const isOptionalExample =
+      nonExampleUngrouped.length >= 2 && optionalExampleStems.has(mTok.stem);
     const isCore =
-      (coreUngroupedTokens.length === 0 && acronymGroups.length === 0) ||
-      !isPromptToken(mTok);
-    const weight = isCore ? 1.0 : 0.15;
+      !isOptionalExample &&
+      ((coreUngroupedTokens.length === 0 && acronymGroups.length === 0) ||
+        !isPromptToken(mTok));
+    const weight = isOptionalExample ? 0 : isCore ? 1.0 : 0.15;
     totalWeight += weight;
 
     const hit = allUserTokens.some((uTok) => tokensMatch(mTok, uTok, englishOnly));
     if (hit) {
-      matchedWeight += weight;
-      if (isCore) matchedCore.push(mTok.raw);
+      matchedWeight += isOptionalExample ? 0.45 : weight;
+      if (isCore || isOptionalExample) matchedCore.push(mTok.raw);
     } else if (isCore) {
       missingCore.push(mTok.raw);
     }
