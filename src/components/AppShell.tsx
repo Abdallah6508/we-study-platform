@@ -2,21 +2,17 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import {
   AlertCircle,
   BookOpen,
   Bot,
-  ClipboardCheck,
-  Code2,
   FlaskConical,
   GraduationCap,
   Layers,
   Moon,
-  Radio,
-  Shield,
   Sun,
-  X,
 } from "lucide-react";
 import {
   getStoredTheme,
@@ -25,12 +21,14 @@ import {
 } from "@/lib/progress";
 import { TRACKS, useSelectedTrack } from "@/lib/tracks";
 import type { TrackId } from "@/types/curriculum";
-import { TutorDrawer } from "@/components/TutorDrawer";
 import { BidiText } from "@/components/BidiText";
-import { prefetchSubjectIndex } from "@/lib/clientRag";
+import { MobileNavBar } from "@/components/MobileNavBar";
+import { TrackSwitcherModal } from "@/components/TrackSwitcherModal";
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
+const TutorDrawer = dynamic(
+  () => import("@/components/TutorDrawer").then((m) => m.TutorDrawer),
+  { ssr: false }
+);
 
 interface ShellContextValue {
   openTutor: (subjectId?: string, initialQuestion?: string) => void;
@@ -50,16 +48,11 @@ export function useAppShell() {
   return useContext(ShellContext);
 }
 
-function TrackIcon({ id, className }: { id: TrackId; className?: string }) {
-  if (id === "networks") return <Shield className={className} />;
-  if (id === "programming") return <Code2 className={className} />;
-  return <Radio className={className} />;
-}
-
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [tutorMounted, setTutorMounted] = useState(false);
   const [tutorOpen, setTutorOpen] = useState(false);
   const [tutorSubject, setTutorSubject] = useState<string | undefined>(undefined);
   const [tutorPrompt, setTutorPrompt] = useState<string | undefined>(undefined);
@@ -74,15 +67,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.toggle("dark", t === "dark");
   }, []);
 
-  useEffect(() => {
-    if (!switcherOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSwitcherOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [switcherOpen]);
-
   const toggleTheme = () => {
     setTheme((prev) => {
       const next = prev === "light" ? "dark" : "light";
@@ -93,6 +77,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   const openTutor = (sid?: string, initialQuestion?: string) => {
+    setTutorMounted(true);
     setTutorSubject(sid);
     if (initialQuestion) {
       setTutorPrompt(initialQuestion);
@@ -115,14 +100,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const showLabsLink =
     activeSubjectId === "networks-cybersecurity" ||
     trackInfo?.specialtySubjectId === "networks-cybersecurity";
-
-  useEffect(() => {
-    if (!IS_STATIC || !activeSubjectId) return;
-    const timer = window.setTimeout(() => {
-      prefetchSubjectIndex(BASE_PATH, activeSubjectId);
-    }, 350);
-    return () => window.clearTimeout(timer);
-  }, [activeSubjectId]);
 
   function handleSelectTrack(next: TrackId) {
     setTrack(next);
@@ -249,9 +226,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
               <button
                 type="button"
-                onMouseEnter={() => {
-                  if (IS_STATIC) prefetchSubjectIndex(BASE_PATH, activeSubjectId);
-                }}
                 onClick={() => openTutor(subjectMatch?.[1])}
                 className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium sm:text-sm"
                 aria-label="افتح بوت المنهج"
@@ -276,68 +250,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          {/* Mobile Compact Nav Strip (prevents dead navigation on 375px viewports) */}
-          <nav
-            aria-label="التنقل على الموبايل"
-            className="flex items-center gap-1 overflow-x-auto border-t border-[var(--border-soft)] bg-[var(--bg-page)]/80 px-3 py-1.5 text-xs md:hidden"
-          >
-            <Link
-              href="/"
-              className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
-                pathname === "/"
-                  ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
-                  : "text-[var(--text-secondary)]"
-              }`}
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-              <span>المواد</span>
-            </Link>
-            <Link
-              href={`/subjects/${activeSubjectId}`}
-              className={`shrink-0 rounded-md px-2.5 py-1 font-medium ${
-                pathname === `/subjects/${activeSubjectId}`
-                  ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
-                  : "text-[var(--text-secondary)]"
-              }`}
-            >
-              التخصص
-            </Link>
-            <Link
-              href={`/subjects/${activeSubjectId}/quiz`}
-              className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
-                pathname?.includes("/quiz")
-                  ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
-                  : "text-[var(--text-secondary)]"
-              }`}
-            >
-              <ClipboardCheck className="h-3.5 w-3.5" />
-              <span>الاختبارات</span>
-            </Link>
-            {showLabsLink && (
-              <Link
-                href="/subjects/networks-cybersecurity/labs"
-                className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
-                  pathname?.includes("/labs")
-                    ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
-                    : "text-[var(--text-secondary)]"
-                }`}
-              >
-                <FlaskConical className="h-3.5 w-3.5" />
-                <span>العملي</span>
-              </Link>
-            )}
-            <Link
-              href={`/subjects/${activeSubjectId}/tutor`}
-              className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
-                pathname?.includes("/tutor")
-                  ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
-                  : "text-[var(--text-secondary)]"
-              }`}
-            >
-              <Bot className="h-3.5 w-3.5" />
-              <span>البوت</span>
-            </Link>
-          </nav>
+          <MobileNavBar
+            pathname={pathname}
+            activeSubjectId={activeSubjectId}
+            showLabsLink={showLabsLink}
+          />
         </header>
 
         <main className="flex-1">{children}</main>
@@ -355,93 +272,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </footer>
       </div>
 
-      {/* Track Switcher Dialog */}
-      {switcherOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="track-switcher-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-        >
-          <button
-            type="button"
-            aria-label="إغلاق نافذة تغيير القسم"
-            onClick={() => setSwitcherOpen(false)}
-            className="fixed inset-0 bg-black/40"
-          />
-          <div className="calm-card relative z-10 w-full max-w-lg p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between">
-              <div>
-                <h2
-                  id="track-switcher-title"
-                  className="text-base font-bold text-[var(--text-primary)]"
-                >
-                  تغيير القسم أو الشعبة
-                </h2>
-                <p className="text-xs text-[var(--text-muted)]">
-                  كل قسم يعرض المواد المشتركة السبع بالإضافة إلى مادة تخصصه فقط
-                </p>
-              </div>
-              <button
-                type="button"
-                aria-label="إغلاق"
-                onClick={() => setSwitcherOpen(false)}
-                className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="space-y-2.5">
-              {TRACKS.map((t) => {
-                const active = track === t.id;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => handleSelectTrack(t.id)}
-                    className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-start transition ${
-                      active
-                        ? "border-[var(--accent)] bg-[var(--bg-accent-soft)]"
-                        : "border-[var(--border-soft)] bg-[var(--bg-page)] hover:border-[var(--accent)]"
-                    }`}
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-surface)] text-[var(--accent)]">
-                      <TrackIcon id={t.id} className="h-5 w-5" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-bold text-[var(--text-primary)]">
-                          {t.nameAr}
-                        </span>
-                        {active && (
-                          <span className="rounded-md bg-[var(--accent)] px-2 py-0.5 text-[10px] font-semibold text-white">
-                            الحالي
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                        <BidiText text={t.descriptionAr} />
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-
-      <TutorDrawer
-        open={tutorOpen}
-        onClose={() => setTutorOpen(false)}
-        subjectId={tutorSubject ?? subjectMatch?.[1]}
-        track={track}
-        currentUnitId={currentUnitId}
-        currentLessonId={currentLessonId}
-        initialQuestion={tutorPrompt}
-        promptNonce={tutorPromptNonce}
+      <TrackSwitcherModal
+        open={switcherOpen}
+        activeTrack={track}
+        onSelect={handleSelectTrack}
+        onClose={() => setSwitcherOpen(false)}
       />
+
+      {tutorMounted && (
+        <TutorDrawer
+          open={tutorOpen}
+          onClose={() => setTutorOpen(false)}
+          subjectId={tutorSubject ?? subjectMatch?.[1]}
+          track={track}
+          currentUnitId={currentUnitId}
+          currentLessonId={currentLessonId}
+          initialQuestion={tutorPrompt}
+          promptNonce={tutorPromptNonce}
+        />
+      )}
     </ShellContext.Provider>
   );
 }

@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
@@ -17,13 +18,24 @@ import {
 import type { LessonData, UnitData } from "@/types/curriculum";
 import { useStudyProgress } from "@/lib/progress";
 import { NotebookMarkdown } from "@/components/NotebookMarkdown";
-import { PdfBookReader } from "@/components/PdfBookReader";
 import {
   SectionQuestionBank,
   assignLessonQuestionsToSections,
 } from "@/components/SectionQuestionBank";
 import { LessonCommandsReview } from "@/components/LessonCommandsReview";
 import { BidiText } from "@/components/BidiText";
+
+const PdfBookReader = dynamic(
+  () => import("@/components/PdfBookReader").then((m) => m.PdfBookReader),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full min-h-[360px] items-center justify-center p-6 text-xs text-[var(--text-muted)]">
+        جاري تحميل قارئ الكتاب...
+      </div>
+    ),
+  }
+);
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";

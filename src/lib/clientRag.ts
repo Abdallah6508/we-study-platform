@@ -8,6 +8,7 @@ import {
   getAllPracticalIndexDocs,
   tryHandlePracticalTutorQuery,
 } from "@/lib/practicalTutor";
+import { fetchWithRetry, fetchWithTimeout } from "@/lib/fetchWithTimeout";
 
 export interface IndexedCommand {
   label: string;
@@ -987,7 +988,11 @@ async function loadSubjectShard(
 
   const promise = (async () => {
     try {
-      const res = await fetch(`${basePath}/search-index/${subjectId}.json`);
+      const res = await fetchWithRetry(
+        `${basePath}/search-index/${subjectId}.json`,
+        {},
+        { timeoutMs: 12_000, maxRetries: 2, baseDelayMs: 300 }
+      );
       if (!res.ok) return null;
       const parsed = (await res.json()) as
         | ClientSearchDoc[]
@@ -3961,7 +3966,7 @@ export async function runClientTutorQuery({
         })
         .join("\n\n---\n\n");
 
-      const resp = await fetch(
+      const resp = await fetchWithTimeout(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
           apiKey.trim()
         )}`,
@@ -3987,7 +3992,8 @@ export async function runClientTutorQuery({
               },
             ],
           }),
-        }
+        },
+        20_000
       );
 
       if (resp.ok) {

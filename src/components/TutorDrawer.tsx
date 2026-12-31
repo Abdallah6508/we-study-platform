@@ -22,6 +22,7 @@ import {
   prettifyMathText,
   runClientTutorQuery,
 } from "@/lib/clientRag";
+import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
 import { TopologyDiagram } from "@/components/TopologyDiagram";
 import { BidiBlock, BidiText, renderBidiNodes } from "@/components/BidiText";
 import { detectParagraphDir, type TextDirection } from "@/lib/bidi";
@@ -400,6 +401,16 @@ export function TutorChatPanel({
   const lastTopicRef = useRef<string>("");
   const activeExamRef = useRef<PracticalExam | null>(null);
   const examVariantNonceRef = useRef<number>(0);
+  const inflightAbortRef = useRef<AbortController | null>(null);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      inflightAbortRef.current?.abort();
+    };
+  }, []);
 
   useEffect(() => {
     setApiKey(getStoredGeminiKey());
@@ -437,11 +448,14 @@ export function TutorChatPanel({
     setInput("");
     setLoading(true);
 
+    inflightAbortRef.current?.abort();
+    const abortCtrl = new AbortController();
+    inflightAbortRef.current = abortCtrl;
+
     try {
       const isShortFollowUp = FOLLOW_UP_CHIPS.includes(q) || q.length <= 24;
       const previousTopic = isShortFollowUp ? lastTopicRef.current : undefined;
       if (!isShortFollowUp) {
-        // Store substantive topic for smart follow-up questions
         const qLine = q.match(/السؤال:\s*([^\n]+)/);
         lastTopicRef.current = qLine ? qLine[1].trim() : q;
       }
@@ -459,21 +473,27 @@ export function TutorChatPanel({
             activeExam: activeExamRef.current,
             examVariantNonce: examVariantNonceRef.current,
           })
-        : await fetch("/api/tutor", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              question: q,
-              previousTopic,
-              subjectId: subjectId || undefined,
-              track: track || undefined,
-              currentLessonId,
-              currentUnitId,
-              activeExam: activeExamRef.current,
-              examVariantNonce: examVariantNonceRef.current,
-              apiKey: apiKey.trim() || undefined,
-            }),
-          }).then((r) => r.json());
+        : await fetchWithTimeout(
+            "/api/tutor",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: abortCtrl.signal,
+              body: JSON.stringify({
+                question: q,
+                previousTopic,
+                subjectId: subjectId || undefined,
+                track: track || undefined,
+                currentLessonId,
+                currentUnitId,
+                activeExam: activeExamRef.current,
+                examVariantNonce: examVariantNonceRef.current,
+                apiKey: apiKey.trim() || undefined,
+              }),
+            },
+            25_000
+          ).then((r) => r.json());
+      if (!mountedRef.current || abortCtrl.signal.aborted) return;
       if (data.resolvedTopic) {
         lastTopicRef.current = String(data.resolvedTopic);
       }
@@ -498,16 +518,17 @@ export function TutorChatPanel({
         },
       ]);
     } catch {
+      if (!mountedRef.current || abortCtrl.signal.aborted) return;
       setMessages((prev) => [
         ...prev,
         {
           id: `err_${Date.now()}`,
           role: "assistant",
-          content: "تعذر الاتصال بمحرك البحث حالياً. تأكد إن السيرفر شغال وجرّب تاني.",
+          content: "تعذر الاتصال بمحرك البحث حالياً. تأكد من الاتصال وجرّب تاني.",
         },
       ]);
     } finally {
-      setLoading(false);
+      if (mountedRef.current) setLoading(false);
     }
   }
 
@@ -729,7 +750,7 @@ export function TutorChatPanel({
                     key={sq}
                     type="button"
                     onClick={() => ask(sq)}
-                    className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] px-3 py-1.5 text-right text-xs text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] px-3 py-1.5 text-start text-xs text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   >
                     <BidiText text={sq} />
                   </button>
@@ -790,11 +811,31 @@ export function TutorDrawer({
   initialQuestion?: string;
   promptNonce?: number;
 }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/25 backdrop-blur-[1px]">
-      <div className="flex h-full w-full max-w-xl flex-col border-r border-[var(--border-soft)] bg-[var(--bg-page)] shadow-xl">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="بوت المنهج"
+      className="fixed inset-0 z-50 flex justify-end"
+    >
+      <button
+        type="button"
+        aria-label="إغلاق نافذة بوت المنهج"
+        onClick={onClose}
+        className="fixed inset-0 bg-black/30"
+      />
+      <div className="relative z-10 flex h-full w-full max-w-xl flex-col border-e border-[var(--border-soft)] bg-[var(--bg-page)] shadow-xl">
         <div className="flex items-center justify-between border-b border-[var(--border-soft)] bg-[var(--bg-surface)] px-4 py-3.5">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--bg-accent-soft)] text-[var(--accent)]">

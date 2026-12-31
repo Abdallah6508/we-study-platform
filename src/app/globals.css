@@ -47,10 +47,17 @@ html {
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 code,
