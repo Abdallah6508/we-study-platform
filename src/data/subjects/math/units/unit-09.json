@@ -162,7 +162,7 @@
           "heading": "المشتقات العليا وأمثلة محلولة (Higher-Order Derivatives)",
           "headingEn": "Higher-Order Derivatives",
           "pageRef": 4,
-          "explanationAr": "لما نشتق الدالة y = f(x) أول مرة بنحصل على المشتقة الأولى (1st derivative) ونرمز لها بـ dy/dx أو y' أو f'(x). ولو اشتقينا المشتقة الأولى تاني بالنسبة لـ x نحصل على المشتقة التانية (2nd derivative) ونرمز لها بـ d²y/dx² أو y'' أو f''(x). وبنفس الطريقة نجيب المشتقة التالتة d³y/dx³، وهكذا لحد المشتقة النونية d^n y / dx^n = y^(n) = f^(n)(x).\n\nشوف مثالين الكتاب في ص 4 و ص 5:\n• مثال 1: لو y = sin(2x) ← نشتق 4 مرات متتالية، في كل مرة بيطلع معامل الزاوية (2) برّه بالضرب حسب قاعدة السلسلة، ففي المشتقة الرابعة نلاقي d⁴y/dx⁴ = 16 sin(2x) = 16y.\n• مثال 2: لو y = cos x ← المشتقة الأولى -sin x، والتانية -cos x = -y، وبالتالي نثبت إن d²y/dx² + y = 0.",
+          "explanationAr": "لما نشتق الدالة y = f(x) أول مرة بنحصل على المشتقة الأولى (1st derivative) ونرمز لها بـ dy/dx أو y' أو f'(x). ولو اشتقينا المشتقة الأولى تاني بالنسبة لـ x نحصل على المشتقة التانية (2nd derivative) ونرمز لها بـ d²y/dx² أو y'' أو f''(x). وبنفس الطريقة نجيب المشتقة التالتة d³y/dx³، وهكذا لحد المشتقة النونية d^n y / dx^n = y^(n) = f^(n)(x).\n\nشوف مثالين الكتاب في ص 4 و ص 5:\n• مثال 1: لو y = sin(2x) ← نشتق 4 مرات متتالية، في كل مرة بيطلع معامل الزاوية (2) برّه بالضرب حسب قاعدة السلسلة، ففي المشتقة الرابعة نلاقي d⁴y/dx⁴ = 16 sin(2x) = 16y.\n• مثال 2: لو y = cos x ← المشتقة الأولى -sin x، والتانية -cos x = -y، وبالتالي نثبت إن d²y/dx² + y = 0.\n\nنصائح الفصل وأمثلة إضافية محلولة (ترم أول):\n• اختصر المتطابقات المثلثية قبل الاشتقاق دائماً: مثلاً في Activity 1 للدالة f(x) = x · cos x · sec x، بما إن cos x · sec x = 1 فالدالة هي f(x) = x ⇐ f'(x) = 1 و f''(x) = 0 فوراً!\n• النمط الدوري للدوال المثلثية: للدالة y = sin(2x) كل اشتقاق يضرب في 2، فتصل المشتقة الرابعة إلى y^(4) = 16 sin(2x) = 16y.\n• الاشتقاق الضمني العالي: في x² + y² = 9، الاشتقاق الأول يعطي x + y y' = 0، وبالاشتقاق الثاني بقاعدة الضرب نثبت أن y y'' + (y')² + 1 = 0.",
           "englishSummary": "Higher-order derivatives are obtained by differentiating repeatedly: y' = dy/dx, y'' = d²y/dx², y''' = d³y/dx³, up to the nth derivative y^(n) = d^n y/dx^n.",
           "keyPoints": [
             "المشتقة التانية هي مشتقة المشتقة الأولى: y'' = d/dx(y').",
@@ -178,7 +178,7 @@
               "noteEn": "Note: In textbook Example 1 (p. 4), d²y/dx² is -4 sin(2x) (the printed guide omitted '4 sin' by typo, while the 3rd and 4th derivatives are printed correctly)."
             }
           ],
-          "explanationEn": "Given y = f(x), differentiating repeatedly produces higher-order derivatives (pp. 4–5):\n• 1st derivative: dy/dx = y' = f'(x) = d/dx(y)\n• 2nd derivative: d²y/dx² = y'' = f''(x) = d/dx(y')\n• 3rd derivative: d³y/dx³ = y''' = f'''(x) = d/dx(y'')\n• nth derivative: d^n y/dx^n = y^(n) = f^(n)(x) = d/dx(y^(n-1))\nKey textbook patterns:\n1. For y = sin(ax + b), each differentiation multiplies by a: y' = a cos(ax+b), y'' = -a² sin(ax+b) = -a²y, y''' = -a³ cos(ax+b), y^(4) = a⁴ sin(ax+b) = a⁴y. Example 1 (p. 4): y = sin(2x) gives d⁴y/dx⁴ = 16 sin(2x) = 16y.\n2. For y = cos x (Example 2, pp. 4–5): y' = -sin x, y'' = -cos x = -y, so d²y/dx² + y = 0; continuing gives y''' = sin x and y^(4) = cos x = y. The same identity y'' + y = 0 also holds for y = sin x and y = -sin x.\n3. For negative powers like y = 1/x² = x⁻² or y = x³ - 2x⁻¹, apply the power rule repeatedly while carefully tracking signs: d²/dx²(x⁻²) = 6x⁻⁴, and d⁴/dx⁴(x³ - 2/x) = -48x⁻⁵.",
+          "explanationEn": "Given y = f(x), differentiating repeatedly produces higher-order derivatives (pp. 4–5):\n• 1st derivative: dy/dx = y' = f'(x) = d/dx(y)\n• 2nd derivative: d²y/dx² = y'' = f''(x) = d/dx(y')\n• 3rd derivative: d³y/dx³ = y''' = f'''(x) = d/dx(y'')\n• nth derivative: d^n y/dx^n = y^(n) = f^(n)(x) = d/dx(y^(n-1))\nKey textbook patterns:\n1. For y = sin(ax + b), each differentiation multiplies by a: y' = a cos(ax+b), y'' = -a² sin(ax+b) = -a²y, y''' = -a³ cos(ax+b), y^(4) = a⁴ sin(ax+b) = a⁴y. Example 1 (p. 4): y = sin(2x) gives d⁴y/dx⁴ = 16 sin(2x) = 16y.\n2. For y = cos x (Example 2, pp. 4–5): y' = -sin x, y'' = -cos x = -y, so d²y/dx² + y = 0; continuing gives y''' = sin x and y^(4) = cos x = y. The same identity y'' + y = 0 also holds for y = sin x and y = -sin x.\n3. For negative powers like y = 1/x² = x⁻² or y = x³ - 2x⁻¹, apply the power rule repeatedly while carefully tracking signs: d²/dx²(x⁻²) = 6x⁻⁴, and d⁴/dx⁴(x³ - 2/x) = -48x⁻⁵.\n\nClassroom Tips & Additional Worked Examples (Term 1):\n• Always simplify algebraic/trigonometric identities BEFORE differentiating: e.g., for f(x) = x · cos x · sec x (Activity 1), since cos x · sec x = 1, f(x) = x, so f'(x) = 1 and f''(x) = 0 immediately!\n• Cyclic trigonometric derivatives: for y = sin(2x), each derivative multiplies by 2 and cycles sin → cos → -sin → -cos → sin, so y' = 2 cos(2x), y'' = -4 sin(2x), y''' = -8 cos(2x), and y^(4) = 16 sin(2x) = 16y.\n• Implicit higher-order proof: for x² + y² = 9, differentiating once gives 2x + 2y y' = 0 => x + y y' = 0; differentiating a second time via the product rule yields 1 + (y')² + y y'' = 0.\n• Product-rule higher-order proof: for y = x sin x, y' = sin x + x cos x, y'' = 2 cos x - x sin x, and y''' = -3 sin x - x cos x, which directly satisfies x y''' + x y' + 2y = 0.",
           "keyPointsEn": [
             "Each higher-order derivative is the derivative of the preceding order: y^(n) = d/dx(y^(n-1)).",
             "For y = sin(ax + b): y'' = -a² sin(ax + b), y''' = -a³ cos(ax + b), and y^(4) = a⁴ sin(ax + b) = a⁴y.",
@@ -186,7 +186,7 @@
             "Any polynomial of degree k has all derivatives of order greater than k equal to 0 (e.g., d⁴/dx⁴(x³) = 0).",
             "Negative powers never vanish under differentiation: y = x³ - 2x⁻¹ gives y^(4) = -48x⁻⁵, so x⁵·y^(4) = -48."
           ],
-          "notebookMarkdownEn": "#### A. Concept & Notation of Higher-Order Derivatives (pp. 4–5)\n* **Higher-Order Derivatives:** Successive derivatives of a function `y = f(x)` obtained by differentiating repeatedly:\n  * **1st Derivative:** `dy/dx = y' = f'(x) = d/dx (y)`\n  * **2nd Derivative:** `d²y/dx² = y'' = f''(x) = d/dx (y')`\n  * **3rd Derivative:** `d³y/dx³ = y''' = f'''(x) = d/dx (y'')`\n  * **nth Derivative:** **`d^n y/dx^n = y^(n) = f^(n)(x) = d/dx (y^(n-1))`**\n\n#### B. Key Textbook Patterns & Worked Proofs\n1. **Linear-Angle Sine Cycle (`y = sin(ax + b)`):** Each differentiation pulls out another factor of `a`:\n   * `y' = a cos(ax + b)`, **`y'' = -a² sin(ax + b) = -a²y`**, **`y''' = -a³ cos(ax + b)`**, and **`y^(4) = a⁴ sin(ax + b) = a⁴y`**.\n   * **Example 1 (p. 4):** For `y = sin(2x)`, `d⁴y/dx⁴ = 16 sin(2x) = 16y`. At `x = π/4`, `f''(π/4) = -4 sin(π/2) = -4`.\n2. **Cosine & Sine Differential Identity (Example 2, pp. 4–5):**\n   * For `y = cos x`: `y' = -sin x`, **`y'' = -cos x = -y`** (proving **`d²y/dx² + y = 0`**), **`y''' = sin x`**, and **`y^(4) = cos x = y`**.\n   * The exact same identity `y'' + y = 0` also holds for `y = sin x` and `y = -sin x`.\n3. **Polynomials vs. Negative Powers:**\n   * **Polynomial Vanishing:** Any polynomial of degree `k` has all derivatives of order greater than `k` equal to **`0`** (for example, `d⁴/dx⁴ (x³) = 0`).\n   * **Negative Powers Never Vanish:** Rewrite `y = 1/x² = x⁻² => y' = -2x⁻³ => y'' = 6x⁻⁴` (not `(6x)⁻⁴`!), and `y = x³ - 2/x = x³ - 2x⁻¹ => y^(4) = -48x⁻⁵` (so `x⁵ · y^(4) = -48`).\n\n#### C. Notation & Textbook Worked Examples (pp. 4–5)\n```math\n1st derivative:  dy/dx     = y'     = f'(x)\n2nd derivative:  d²y/dx²   = y''    = f''(x)  = d/dx(y')\n3rd derivative:  d³y/dx³   = y'''   = f'''(x) = d/dx(y'')\nnth derivative:  d^n y/dx^n = y^(n) = f^(n)(x) = d/dx(y^(n-1))\n\n--- Example 1 (p. 4): If y = sin(2x), find d⁴y/dx⁴ ---\ndy/dx   =  2 cos(2x)\nd²y/dx² = -4 sin(2x)\nd³y/dx³ = -8 cos(2x)\nd⁴y/dx⁴ = 16 sin(2x) = 16y\n\n--- Example 2 (pp. 4-5): If y = cos x, prove d²y/dx² + y = 0 ---\ndy/dx   = -sin x\nd²y/dx² = -cos x = -y\n∴ d²y/dx² + y = 0\n```\n* **Textbook Erratum Note (p. 4 Example 1):** The exact second derivative of `y = sin(2x)` is **`-4 sin(2x)`** (the printed guide omitted `4 sin` by typo while printing the 3rd and 4th derivatives correctly).\n\n* 🎯 **Question Bank Focus:** Tests `y = cos x => d²y/dx² + y = 0` and `d³y/dx³ = sin x`; linear-angle trig derivatives (`f(x) = sin(2x) => f''(π/4) = -4`, `y = sin(3x - 2) => y'' = -9 sin(3x - 2)`, `y = sin(4x) => y''' = -64 cos(4x)`); polynomial and negative-power higher derivatives (`y = x⁵ - 3 => y'' = 20x³`, `y = 5x³ + 4x => y'' = 30x`, `y = 1/x² => y'' = 6x⁻⁴`, `y = x³ - 2/x => y^(4) = -48x⁻⁵`); and short-answer proofs (`y = 2x⁴ - 3x³ + x² - 1 => y''' + 18 = 48x` and `y = (1/14)x⁷ - 10x³ + 28x - 3 => y''' = 15x⁴ - 60`)."
+          "notebookMarkdownEn": "#### A. Concept & Notation of Higher-Order Derivatives (pp. 4–5)\n* **Higher-Order Derivatives:** Successive derivatives of a function `y = f(x)` obtained by differentiating repeatedly:\n  * **1st Derivative:** `dy/dx = y' = f'(x) = d/dx (y)`\n  * **2nd Derivative:** `d²y/dx² = y'' = f''(x) = d/dx (y')`\n  * **3rd Derivative:** `d³y/dx³ = y''' = f'''(x) = d/dx (y'')`\n  * **nth Derivative:** **`d^n y/dx^n = y^(n) = f^(n)(x) = d/dx (y^(n-1))`**\n\n#### B. Key Textbook Patterns & Worked Proofs\n1. **Linear-Angle Sine Cycle (`y = sin(ax + b)`):** Each differentiation pulls out another factor of `a`:\n   * `y' = a cos(ax + b)`, **`y'' = -a² sin(ax + b) = -a²y`**, **`y''' = -a³ cos(ax + b)`**, and **`y^(4) = a⁴ sin(ax + b) = a⁴y`**.\n   * **Example 1 (p. 4):** For `y = sin(2x)`, `d⁴y/dx⁴ = 16 sin(2x) = 16y`. At `x = π/4`, `f''(π/4) = -4 sin(π/2) = -4`.\n2. **Cosine & Sine Differential Identity (Example 2, pp. 4–5):**\n   * For `y = cos x`: `y' = -sin x`, **`y'' = -cos x = -y`** (proving **`d²y/dx² + y = 0`**), **`y''' = sin x`**, and **`y^(4) = cos x = y`**.\n   * The exact same identity `y'' + y = 0` also holds for `y = sin x` and `y = -sin x`.\n3. **Polynomials vs. Negative Powers:**\n   * **Polynomial Vanishing:** Any polynomial of degree `k` has all derivatives of order greater than `k` equal to **`0`** (for example, `d⁴/dx⁴ (x³) = 0`).\n   * **Negative Powers Never Vanish:** Rewrite `y = 1/x² = x⁻² => y' = -2x⁻³ => y'' = 6x⁻⁴` (not `(6x)⁻⁴`!), and `y = x³ - 2/x = x³ - 2x⁻¹ => y^(4) = -48x⁻⁵` (so `x⁵ · y^(4) = -48`).\n\n#### C. Notation & Textbook Worked Examples (pp. 4–5)\n```math\n1st derivative:  dy/dx     = y'     = f'(x)\n2nd derivative:  d²y/dx²   = y''    = f''(x)  = d/dx(y')\n3rd derivative:  d³y/dx³   = y'''   = f'''(x) = d/dx(y'')\nnth derivative:  d^n y/dx^n = y^(n) = f^(n)(x) = d/dx(y^(n-1))\n\n--- Example 1 (p. 4): If y = sin(2x), find d⁴y/dx⁴ ---\ndy/dx   =  2 cos(2x)\nd²y/dx² = -4 sin(2x)\nd³y/dx³ = -8 cos(2x)\nd⁴y/dx⁴ = 16 sin(2x) = 16y\n\n--- Example 2 (pp. 4-5): If y = cos x, prove d²y/dx² + y = 0 ---\ndy/dx   = -sin x\nd²y/dx² = -cos x = -y\n∴ d²y/dx² + y = 0\n```\n* **Textbook Erratum Note (p. 4 Example 1):** The exact second derivative of `y = sin(2x)` is **`-4 sin(2x)`** (the printed guide omitted `4 sin` by typo while printing the 3rd and 4th derivatives correctly).\n\n* 🎯 **Question Bank Focus:** Tests `y = cos x => d²y/dx² + y = 0` and `d³y/dx³ = sin x`; linear-angle trig derivatives (`f(x) = sin(2x) => f''(π/4) = -4`, `y = sin(3x - 2) => y'' = -9 sin(3x - 2)`, `y = sin(4x) => y''' = -64 cos(4x)`); polynomial and negative-power higher derivatives (`y = x⁵ - 3 => y'' = 20x³`, `y = 5x³ + 4x => y'' = 30x`, `y = 1/x² => y'' = 6x⁻⁴`, `y = x³ - 2/x => y^(4) = -48x⁻⁵`); and short-answer proofs (`y = 2x⁴ - 3x³ + x² - 1 => y''' + 18 = 48x` and `y = (1/14)x⁷ - 10x³ + 28x - 3 => y''' = 15x⁴ - 60`).\n\n#### D. Classroom Tips & Extra Worked Proofs (Term 1)\n* **Identity-First Shortcut (Activity 1):** Simplify before differentiating — `f(x) = x · cos x · sec x = x` (`cos x · sec x = 1`), giving **`f'(x) = 1`** and **`f''(x) = 0`**.\n* **Cyclic 4th Derivative:** `y = sin(2x)` ⇒ `y' = 2 cos(2x)` ⇒ `y'' = -4 sin(2x)` ⇒ `y''' = -8 cos(2x)` ⇒ **`y^(4) = 16 sin(2x) = 16y`**.\n* **Implicit 2nd-Derivative Proof:** From `x² + y² = 9`, differentiate twice:\n  1. `2x + 2y y' = 0  ==>  x + y y' = 0`\n  2. `1 + (y')² + y y'' = 0`.\n* **Product-Rule Proof (`y = x sin x`):** `y' = sin x + x cos x`, `y'' = 2 cos x - x sin x`, `y''' = -3 sin x - x cos x` ⇒ **`x y''' + x y' + 2y = 0`**."
         }
       ],
       "keyTerms": [
@@ -269,7 +269,7 @@
           "heading": "أمثلة محلولة على إيجاد النقط الحرجة (Worked Examples)",
           "headingEn": "Worked Examples on Critical Points",
           "pageRef": 7,
-          "explanationAr": "الكتاب بيدّينا نوعين مهمين من الأمثلة في ص 7 و ص 8:\n• النوع الأول (كثيرة حدود - Polynomial): f(x) = x³ - 6x² - 15x + 1. دي معرّفة وقابلة للاشتقاق على كل R، فمفيش نقط غير معرّفة. نجيب f'(x) = 3x² - 12x - 15 ونساويها بالصفر ← 3(x - 5)(x + 1) = 0 ← إذن x = 5 أو x = -1. وبالتعويض في الدالة الأصلية f(x) نجيب y لكل قيمة.\n• النوع التاني (دالة جذر تكعيبي - Cube Root): f(x) = ∛(x² - 4x + 3) = (x² - 4x + 3)^(1/3). مجالها R كلها. لما نشتقها بقاعدة السلسلة بنلاقي كسر: البسط (2x - 4) والمقام 3·∛((x² - 4x + 3)²). هنا بنطلع النقط الحرجة من الحالتين: البسط = 0 يطلع x = 2، والمقام = 0 يطلع x² - 4x + 3 = 0 يعني x = 1 و x = 3. يبقى عندنا 3 نقط حرجة: (1, 0)، (2, -1)، (3, 0)!",
+          "explanationAr": "الكتاب بيدّينا نوعين مهمين من الأمثلة في ص 7 و ص 8:\n• النوع الأول (كثيرة حدود - Polynomial): f(x) = x³ - 6x² - 15x + 1. دي معرّفة وقابلة للاشتقاق على كل R، فمفيش نقط غير معرّفة. نجيب f'(x) = 3x² - 12x - 15 ونساويها بالصفر ← 3(x - 5)(x + 1) = 0 ← إذن x = 5 أو x = -1. وبالتعويض في الدالة الأصلية f(x) نجيب y لكل قيمة.\n• النوع التاني (دالة جذر تكعيبي - Cube Root): f(x) = ∛(x² - 4x + 3) = (x² - 4x + 3)^(1/3). مجالها R كلها. لما نشتقها بقاعدة السلسلة بنلاقي كسر: البسط (2x - 4) والمقام 3·∛((x² - 4x + 3)²). هنا بنطلع النقط الحرجة من الحالتين: البسط = 0 يطلع x = 2، والمقام = 0 يطلع x² - 4x + 3 = 0 يعني x = 1 و x = 3. يبقى عندنا 3 نقط حرجة: (1, 0)، (2, -1)، (3, 0)!\n\nأمثلة فصل إضافية وتنبيه مهم للإشارات:\n• مثال التحقق من الإشارات: للدالة f(x) = x³ + 6x² - 15x + 1، نجد f'(x) = 3(x + 5)(x - 1) = 0 ⇐ x = -5 أو x = 1، وبالتعويض الدقيق في الدالة الأصلية تكون النقط الحرجة هي (-5, 101) و (1, -7) (انتبه دائماً لإشارات التعويض ولا تعتمد على أي طباعة خاطئة!).\n• تدريبات سريعة: للدالة f(x) = x³ - 3x + 6 النقط الحرجة هي (1, 4) و (-1, 8)، وللدالة f(x) = x² + 6x - 3 النقطة الحرجة هي (-3, -12).",
           "englishSummary": "Example 1 finds critical points of a cubic polynomial where f'(x) = 0. Example 2 finds critical points of f(x) = ∛(x² - 4x + 3) from both f'(x) = 0 (x = 2) and f'(x) undefined (x = 1, 3).",
           "keyPoints": [
             "في كثيرات الحدود: f'(x) معرّفة دايماً فبنحل f'(x) = 0 بس.",
@@ -285,7 +285,7 @@
               "noteEn": "Example 2 produces three critical points: one where f'(x) = 0 and two where f'(x) is undefined."
             }
           ],
-          "explanationEn": "Apply the four-step procedure across the three function types tested in the textbook (pp. 7–8) and question bank:\n1. Polynomials (differentiable everywhere on R, so check only f'(x) = 0):\n   • Example 1 (p. 7): f(x) = x³ - 6x² - 15x + 1 => f'(x) = 3x² - 12x - 15 = 3(x - 5)(x + 1) = 0 => x = 5 or x = -1. Substituting into f(x) gives (5, -99) and (-1, 9).\n   • Quadratic f(x) = x² + 4x + 5 => f'(x) = 2x + 4 = 0 => 1 critical point at x = -2.\n   • Cubic f(x) = x³ - 3x on [-2, 4] => f'(x) = 3x² - 3 = 0 => 2 critical points at x = -1 and x = 1.\n2. Cube-root / fractional-power functions (check BOTH numerator = 0 and denominator = 0 of f'(x)):\n   • Example 2 (pp. 7–8): f(x) = ∛(x² - 4x + 3) = (x² - 4x + 3)^(1/3) has domain R and f'(x) = (2x - 4) / [3∛((x² - 4x + 3)²)]. Numerator = 0 gives x = 2 => (2, -1); denominator = 0 gives x² - 4x + 3 = 0 => x = 1, 3 => (1, 0) and (3, 0). Total: 3 critical points.\n   • Similarly, f(x) = ∛(x + 2) has 1 critical point at (-2, 0), g(x) = ∛(x - 1) has 1 at (1, 0), and f(x) = (x + 3)^(2/3) - 5 has 1 at (-3, -5) — all where f'(x) is undefined.\n3. Rational functions: g(x) = 4x / (x² + 1) has domain R (denominator never 0) and g'(x) = 4(1 - x²) / (x² + 1)² = 0 => x = ±1, giving critical points (1, 2) and (-1, -2).",
+          "explanationEn": "Apply the four-step procedure across the three function types tested in the textbook (pp. 7–8) and question bank:\n1. Polynomials (differentiable everywhere on R, so check only f'(x) = 0):\n   • Example 1 (p. 7): f(x) = x³ - 6x² - 15x + 1 => f'(x) = 3x² - 12x - 15 = 3(x - 5)(x + 1) = 0 => x = 5 or x = -1. Substituting into f(x) gives (5, -99) and (-1, 9).\n   • Quadratic f(x) = x² + 4x + 5 => f'(x) = 2x + 4 = 0 => 1 critical point at x = -2.\n   • Cubic f(x) = x³ - 3x on [-2, 4] => f'(x) = 3x² - 3 = 0 => 2 critical points at x = -1 and x = 1.\n2. Cube-root / fractional-power functions (check BOTH numerator = 0 and denominator = 0 of f'(x)):\n   • Example 2 (pp. 7–8): f(x) = ∛(x² - 4x + 3) = (x² - 4x + 3)^(1/3) has domain R and f'(x) = (2x - 4) / [3∛((x² - 4x + 3)²)]. Numerator = 0 gives x = 2 => (2, -1); denominator = 0 gives x² - 4x + 3 = 0 => x = 1, 3 => (1, 0) and (3, 0). Total: 3 critical points.\n   • Similarly, f(x) = ∛(x + 2) has 1 critical point at (-2, 0), g(x) = ∛(x - 1) has 1 at (1, 0), and f(x) = (x + 3)^(2/3) - 5 has 1 at (-3, -5) — all where f'(x) is undefined.\n3. Rational functions: g(x) = 4x / (x² + 1) has domain R (denominator never 0) and g'(x) = 4(1 - x²) / (x² + 1)² = 0 => x = ±1, giving critical points (1, 2) and (-1, -2).\n\nClassroom Worked Examples & Sign-Check Tip:\n• Sign-Verification Example: For f(x) = x³ + 6x² - 15x + 1, f'(x) = 3x² + 12x - 15 = 3(x + 5)(x - 1) = 0 => x = -5 or x = 1. Substituting carefully gives f(-5) = -125 + 150 + 75 + 1 = 101 and f(1) = 1 + 6 - 15 + 1 = -7, so the critical points are (-5, 101) and (1, -7) (watch out for sign typos in printed summaries — always re-substitute into the original f(x)!).\n• Quick polynomial drills: f(x) = x³ - 3x + 6 => f'(x) = 3x² - 3 = 0 => x = ±1 => critical points (1, 4) and (-1, 8); f(x) = x² + 6x - 3 => f'(x) = 2x + 6 = 0 => (-3, -12).",
           "keyPointsEn": [
             "Polynomials are differentiable everywhere, so critical values come solely from solving f'(x) = 0.",
             "For f(x) = ∛(u(x)) or [u(x)]^(2/3), domain is R, so u(x) = 0 makes f'(x) undefined and yields valid critical points!",
@@ -293,7 +293,7 @@
             "Rational function example: g(x) = 4x/(x² + 1) has g'(x) = 4(1 - x²)/(x² + 1)² = 0 => critical points (1, 2) and (-1, -2).",
             "Textbook correction (p. 7 Example 1): for f(x) = x³ - 6x² - 15x + 1, the exact y-values are f(5) = -99 and f(-1) = 9 (the printed book mistakenly flipped -6x² to +6x² when substituting)."
           ],
-          "notebookMarkdownEn": "#### A. Three Core Function Types Tested (pp. 7–8)\n1. **Polynomials (Differentiable Everywhere on `R` — Solve `f'(x) = 0` Only):**\n   * **Example 1 (p. 7):** `f(x) = x³ - 6x² - 15x + 1 => f'(x) = 3x² - 12x - 15 = 3(x - 5)(x + 1) = 0 => x = 5` or `x = -1`, giving critical points **`(5, -99)`** and **`(-1, 9)`**.\n   * **Textbook Correction (p. 7):** The exact `y`-values are `f(5) = -99` and `f(-1) = 9` (the printed guide mistakenly changed `-6x²` to `+6x²` during substitution).\n   * **Quadratic & Cubic Benchmarks:** `f(x) = x² + 4x + 5` has `f'(x) = 2x + 4 = 0 =>` **1 critical point** at `x = -2`; `f(x) = x³ - 3x` on `[-2, 4]` has `f'(x) = 3x² - 3 = 0 =>` **2 critical points** at `x = -1` and `x = 1`.\n2. **Cube-Root & Fractional-Power Functions (Check Both `f' = 0` and `f'` Undefined):**\n   * **Example 2 (pp. 7–8):** `f(x) = ∛(x² - 4x + 3) = (x² - 4x + 3)^(1/3)` has domain `R` and `f'(x) = (2x - 4) / [3∛((x² - 4x + 3)²)]`. Numerator `= 0` gives `x = 2 => (2, -1)`; denominator `= 0` gives `(x - 1)(x - 3) = 0 => x = 1, 3 => (1, 0)` and `(3, 0)` — **3 critical points** in total.\n   * **Single-Cusp Benchmarks:** `f(x) = ∛(x + 2)` has **1 critical point** at **`(-2, 0)`**; `g(x) = ∛(x - 1)` has **1 critical point** at **`(1, 0)`**; `f(x) = (x + 3)^(2/3) - 5` has **1 critical point** at **`(-3, -5)`** (all where `f'(x)` is undefined).\n3. **Rational Functions (Domain `R` When Denominator Never Vanishes):**\n   * `g(x) = 4x / (x² + 1)` has `g'(x) = 4(1 - x²) / (x² + 1)² = 0 => x = ±1`, yielding critical points **`(1, 2)`** and **`(-1, -2)`**.\n\n#### B. Worked Examples Box (pp. 7–8)\n```math\n--- Example 1 (p. 7) ---\nf(x)  = x³ - 6x² - 15x + 1\nf'(x) = 3x² - 12x - 15 = 0\n3(x - 5)(x + 1) = 0  ==>  x = 5  or  x = -1\nAt x = 5:  f(5)  = 5³ - 6(5)² - 15(5) + 1 = -99\nAt x = -1: f(-1) = (-1)³ - 6(-1)² - 15(-1) + 1 = 9\nCritical points: (5, -99) and (-1, 9)\n\n--- Example 2 (pp. 7-8) ---\nf(x)  = (x² - 4x + 3)^(1/3)\nf'(x) = (2x - 4) / [3 · ∛((x² - 4x + 3)²)]\n1) f'(x) = 0       ==> 2x - 4 = 0        ==> x = 2 ==> f(2) = -1\n2) f'(x) undefined ==> x² - 4x + 3 = 0   ==> (x-1)(x-3)=0 ==> x = 1, 3\n   f(1) = 0,  f(3) = 0\nCritical points: (1, 0), (2, -1), (3, 0)\n```\n* **Key Insight:** Example 2 demonstrates why checking `f'(x)` undefined is essential — it produces **three** critical points: one where `f'(x) = 0` and two where `f'(x)` is undefined.\n\n* 🎯 **Question Bank Focus:** Tests finding critical `x`-values, exact counts, and ordered pairs (never confuse ordered pair `(c, f(c))` with interval notation `]c, f(c)[`!): `x² + 4x + 5` (`x = -2`, count `1`), `x³ - 3x` on `[-2, 4]` (count `2`: `x = ±1`), `∛(x + 2) => (-2, 0)`, `∛(x - 1)` (count `1`, `x = 1`), `(x + 3)^(2/3) - 5 => (-3, -5)`, `4x/(x² + 1) => (1, 2)` and `(-1, -2)`, `x³ - 6x² - 15x + 1` (`x = 5, -1` is **True**; full short-answer solution `(5, -99)` and `(-1, 9)`), and `∛(x² - 4x + 3)` (count `3`: `(1, 0), (2, -1), (3, 0)`)."
+          "notebookMarkdownEn": "#### A. Three Core Function Types Tested (pp. 7–8)\n1. **Polynomials (Differentiable Everywhere on `R` — Solve `f'(x) = 0` Only):**\n   * **Example 1 (p. 7):** `f(x) = x³ - 6x² - 15x + 1 => f'(x) = 3x² - 12x - 15 = 3(x - 5)(x + 1) = 0 => x = 5` or `x = -1`, giving critical points **`(5, -99)`** and **`(-1, 9)`**.\n   * **Textbook Correction (p. 7):** The exact `y`-values are `f(5) = -99` and `f(-1) = 9` (the printed guide mistakenly changed `-6x²` to `+6x²` during substitution).\n   * **Quadratic & Cubic Benchmarks:** `f(x) = x² + 4x + 5` has `f'(x) = 2x + 4 = 0 =>` **1 critical point** at `x = -2`; `f(x) = x³ - 3x` on `[-2, 4]` has `f'(x) = 3x² - 3 = 0 =>` **2 critical points** at `x = -1` and `x = 1`.\n2. **Cube-Root & Fractional-Power Functions (Check Both `f' = 0` and `f'` Undefined):**\n   * **Example 2 (pp. 7–8):** `f(x) = ∛(x² - 4x + 3) = (x² - 4x + 3)^(1/3)` has domain `R` and `f'(x) = (2x - 4) / [3∛((x² - 4x + 3)²)]`. Numerator `= 0` gives `x = 2 => (2, -1)`; denominator `= 0` gives `(x - 1)(x - 3) = 0 => x = 1, 3 => (1, 0)` and `(3, 0)` — **3 critical points** in total.\n   * **Single-Cusp Benchmarks:** `f(x) = ∛(x + 2)` has **1 critical point** at **`(-2, 0)`**; `g(x) = ∛(x - 1)` has **1 critical point** at **`(1, 0)`**; `f(x) = (x + 3)^(2/3) - 5` has **1 critical point** at **`(-3, -5)`** (all where `f'(x)` is undefined).\n3. **Rational Functions (Domain `R` When Denominator Never Vanishes):**\n   * `g(x) = 4x / (x² + 1)` has `g'(x) = 4(1 - x²) / (x² + 1)² = 0 => x = ±1`, yielding critical points **`(1, 2)`** and **`(-1, -2)`**.\n\n#### B. Worked Examples Box (pp. 7–8)\n```math\n--- Example 1 (p. 7) ---\nf(x)  = x³ - 6x² - 15x + 1\nf'(x) = 3x² - 12x - 15 = 0\n3(x - 5)(x + 1) = 0  ==>  x = 5  or  x = -1\nAt x = 5:  f(5)  = 5³ - 6(5)² - 15(5) + 1 = -99\nAt x = -1: f(-1) = (-1)³ - 6(-1)² - 15(-1) + 1 = 9\nCritical points: (5, -99) and (-1, 9)\n\n--- Example 2 (pp. 7-8) ---\nf(x)  = (x² - 4x + 3)^(1/3)\nf'(x) = (2x - 4) / [3 · ∛((x² - 4x + 3)²)]\n1) f'(x) = 0       ==> 2x - 4 = 0        ==> x = 2 ==> f(2) = -1\n2) f'(x) undefined ==> x² - 4x + 3 = 0   ==> (x-1)(x-3)=0 ==> x = 1, 3\n   f(1) = 0,  f(3) = 0\nCritical points: (1, 0), (2, -1), (3, 0)\n```\n* **Key Insight:** Example 2 demonstrates why checking `f'(x)` undefined is essential — it produces **three** critical points: one where `f'(x) = 0` and two where `f'(x)` is undefined.\n\n* 🎯 **Question Bank Focus:** Tests finding critical `x`-values, exact counts, and ordered pairs (never confuse ordered pair `(c, f(c))` with interval notation `]c, f(c)[`!): `x² + 4x + 5` (`x = -2`, count `1`), `x³ - 3x` on `[-2, 4]` (count `2`: `x = ±1`), `∛(x + 2) => (-2, 0)`, `∛(x - 1)` (count `1`, `x = 1`), `(x + 3)^(2/3) - 5 => (-3, -5)`, `4x/(x² + 1) => (1, 2)` and `(-1, -2)`, `x³ - 6x² - 15x + 1` (`x = 5, -1` is **True**; full short-answer solution `(5, -99)` and `(-1, 9)`), and `∛(x² - 4x + 3)` (count `3`: `(1, 0), (2, -1), (3, 0)`).\n\n#### D. Additional Classroom Critical-Point Drills\n* **Sign-Check Alert (`f(x) = x³ + 6x² - 15x + 1`):** `f'(x) = 3(x + 5)(x - 1) = 0` ⇒ `x = -5, 1` ⇒ critical points **`(-5, 101)`** and **`(1, -7)`** (always re-substitute into `f(x)` to avoid sign errors).\n* **Cubic & Quadratic Drills:**\n  * `f(x) = x³ - 3x + 6` ⇒ `f'(x) = 3(x² - 1) = 0` ⇒ **`(1, 4)`** and **`(-1, 8)`**.\n  * `f(x) = x² + 6x - 3` ⇒ `f'(x) = 2x + 6 = 0` ⇒ **`(-3, -12)`**."
         }
       ],
       "keyTerms": [
@@ -419,7 +419,7 @@
           "heading": "أمثلة الكتاب المحلولة على القيم المحلية (Worked Examples)",
           "headingEn": "Worked Examples on Local Extrema",
           "pageRef": 10,
-          "explanationAr": "خطوات الحل الثابتة في أي مسألة (زي أمثلة ص 10-12):\n1) نجيب f'(x) ونطلع النقط الحرجة (f'(x) = 0 أو غير معرّفة).\n2) نحط قيم x الحرجة على خط الأعداد ونختبر إشارة f'(x) في كل فترة بتعويض رقم سهل جوا الفترة.\n3) نحدد القيمة العظمى المحلية والصغرى المحلية حسب تغيّر الإشارة.\n\nفي المثال الأول (ص 10-11): f(x) = x³ + 3x² - 9x - 7.\nجبنا f'(x) = 3(x + 3)(x - 1) = 0 ← نقطتين حرجتين عند x = -3 و x = 1.\nعوضنا بـ -4 و 0 و 2 في f'(x) فطلعت الإشارات: (+) على ]-∞, -3[، ثم (−) على ]-3, 1[، ثم (+) على ]1, ∞[.\nإذن عند x = -3 الإشارة اتغيرت من (+) إلى (−) ← عظمى محلية (-3, 20)، وعند x = 1 اتغيرت من (−) إلى (+) ← صغرى محلية (1, -12).",
+          "explanationAr": "خطوات الحل الثابتة في أي مسألة (زي أمثلة ص 10-12):\n1) نجيب f'(x) ونطلع النقط الحرجة (f'(x) = 0 أو غير معرّفة).\n2) نحط قيم x الحرجة على خط الأعداد ونختبر إشارة f'(x) في كل فترة بتعويض رقم سهل جوا الفترة.\n3) نحدد القيمة العظمى المحلية والصغرى المحلية حسب تغيّر الإشارة.\n\nفي المثال الأول (ص 10-11): f(x) = x³ + 3x² - 9x - 7.\nجبنا f'(x) = 3(x + 3)(x - 1) = 0 ← نقطتين حرجتين عند x = -3 و x = 1.\nعوضنا بـ -4 و 0 و 2 في f'(x) فطلعت الإشارات: (+) على ]-∞, -3[، ثم (−) على ]-3, 1[، ثم (+) على ]1, ∞[.\nإذن عند x = -3 الإشارة اتغيرت من (+) إلى (−) ← عظمى محلية (-3, 20)، وعند x = 1 اتغيرت من (−) إلى (+) ← صغرى محلية (1, -12).\n\nأمثلة الفصل على الدوال الكسرية وتنبيه قاعدة الإشارة:\n• تنبيه مهم: القاعدة الصحيحة دائماً هي تغيّر إشارة f'(x) من (+) إلى (−) يعطي قيمة عظمى محلية (Local Maximum)، ومن (−) إلى (+) يعطي قيمة صغرى محلية (Local Minimum).\n• مثال كسري 1: للدالة f(x) = x + 4/x² (المجال R - {0})، المشتقة f'(x) = 1 - 8/x³ = 0 ⇐ x = 2 (والصفر خارج المجال فلا يُعد نقطة حرجة). إشارة f' تتغير حول x = 2 من (−) إلى (+) ⇐ قيمة صغرى محلية تساوي 3 عند x = 2 ولا توجد عظمى محلية.\n• مثال كسري 2: للدالة f(x) = 4 / (x² + 1)، المشتقة f'(x) = -8x / (x² + 1)² = 0 ⇐ x = 0، وتتغير الإشارة من (+) إلى (−) ⇐ قيمة عظمى محلية تساوي 4 عند x = 0.",
           "englishSummary": "To find local extrema: compute critical points, test the sign of f'(x) on each subinterval using test points, and classify each critical point by the sign change.",
           "keyPoints": [
             "في المثال 1 (ص 10-11): f(-3) = 20 عظمى محلية، و f(1) = -12 صغرى محلية.",
@@ -435,7 +435,7 @@
               "noteEn": "Notice that f(-3) = 20 > f(1) = -12, confirming (-3, 20) is the local maximum and (1, -12) is the local minimum."
             }
           ],
-          "explanationEn": "Standard 3-step method to find local extrema (pp. 10–12): (1) compute f'(x) and find all critical points (f' = 0 or f' undefined in domain); (2) plot the critical x-values on a number line and test a sample x in each subinterval to determine the sign of f'(x); (3) classify each critical point by the sign change and compute y = f(c).\n• Example 1 (pp. 10–11): f(x) = x³ + 3x² - 9x - 7 => f'(x) = 3(x + 3)(x - 1) = 0 => x = -3, 1. Testing x = -4, 0, 2 gives signs (+), (−), (+). Hence (-3, 20) is a local maximum (+ to −) and (1, -12) is a local minimum (− to +).\n• Example 2 (pp. 11–12): f(x) = x^(2/3)(2x - 5) => f'(x) = (10x - 10) / (3∛x). Critical values: x = 1 (f' = 0) and x = 0 (f' undefined). Signs on ]-∞, 0[, ]0, 1[, ]1, ∞[ are (+), (−), (+), giving local maximum (0, 0) and local minimum (1, -3).\n• Key exam patterns: (a) Parameter problem — if f(x) = x + a/x has a local extremum at x = -2, set f'(-2) = 1 - a/(-2)² = 0 => a = 4. (b) Radical peak — h(x) = 3 - x^(2/3) has h'(x) = -2/(3∛x), which is (+) on ]-∞, 0[ (increasing) and (−) on ]0, ∞[ (decreasing), giving a local maximum at (0, 3). (c) Simple quadratics — f(x) = -x² increases on ]-∞, 0[; f(x) = x² + 1 has a local minimum at x = 0.",
+          "explanationEn": "Standard 3-step method to find local extrema (pp. 10–12): (1) compute f'(x) and find all critical points (f' = 0 or f' undefined in domain); (2) plot the critical x-values on a number line and test a sample x in each subinterval to determine the sign of f'(x); (3) classify each critical point by the sign change and compute y = f(c).\n• Example 1 (pp. 10–11): f(x) = x³ + 3x² - 9x - 7 => f'(x) = 3(x + 3)(x - 1) = 0 => x = -3, 1. Testing x = -4, 0, 2 gives signs (+), (−), (+). Hence (-3, 20) is a local maximum (+ to −) and (1, -12) is a local minimum (− to +).\n• Example 2 (pp. 11–12): f(x) = x^(2/3)(2x - 5) => f'(x) = (10x - 10) / (3∛x). Critical values: x = 1 (f' = 0) and x = 0 (f' undefined). Signs on ]-∞, 0[, ]0, 1[, ]1, ∞[ are (+), (−), (+), giving local maximum (0, 0) and local minimum (1, -3).\n• Key exam patterns: (a) Parameter problem — if f(x) = x + a/x has a local extremum at x = -2, set f'(-2) = 1 - a/(-2)² = 0 => a = 4. (b) Radical peak — h(x) = 3 - x^(2/3) has h'(x) = -2/(3∛x), which is (+) on ]-∞, 0[ (increasing) and (−) on ]0, ∞[ (decreasing), giving a local maximum at (0, 3). (c) Simple quadratics — f(x) = -x² increases on ]-∞, 0[; f(x) = x² + 1 has a local minimum at x = 0.\n\nClassroom Rational-Function Examples & Sign-Rule Reminder:\n• Rule Verification Warning: Always trust the true First Derivative Test — f' changing from + to − gives a LOCAL MAXIMUM, and f' changing from − to + gives a LOCAL MINIMUM (watch out for any reversed wording in printed summaries).\n• Rational Example 1: f(x) = x + 4/x² (Domain: R - {0}). f'(x) = 1 - 8/x³ = 0 => x³ = 8 => x = 2, f(2) = 3. Note that x = 0 is NOT in the domain, so it is NOT a critical point, though you still mark it on the sign line: f' is (+) on ]-∞, 0[, (−) on ]0, 2[, and (+) on ]2, ∞[. Thus (2, 3) is a local minimum and there is no local maximum.\n• Rational Example 2: f(x) = 4 / (x² + 1) (Domain: R). f'(x) = -8x / (x² + 1)² = 0 => x = 0, f(0) = 4. Sign changes from (+) to (−) across x = 0 => local maximum at (0, 4) and no local minimum.",
           "keyPointsEn": [
             "Example 1: f(x) = x³ + 3x² - 9x - 7 has local maximum (-3, 20) and local minimum (1, -12).",
             "Example 2: f(x) = x^(2/3)(2x - 5) has critical values x = 0 (f' undefined) and x = 1 (f' = 0), giving local max (0, 0) and local min (1, -3).",
@@ -443,7 +443,7 @@
             "For h(x) = 3 - x^(2/3), h'(x) = -2/(3∛x) is positive for x < 0 and negative for x > 0, so (0, 3) is a local maximum.",
             "For f(x) = x³ - 12x, f'(x) = 3(x² - 4) < 0 on ]-2, 2[, so f is decreasing on the open interval ]-2, 2[."
           ],
-          "notebookMarkdownEn": "#### A. Three-Step Classification Procedure & Exam Patterns (pp. 10–12)\n1. **Find Critical Values:** Compute `f'(x)` and find all `x` inside the domain where `f'(x) = 0` or `f'(x)` is undefined.\n2. **Test Signs on a Number Line:** Pick one sample point in each open subinterval determined by the critical values and evaluate the sign of `f'(x)`.\n3. **Classify & Evaluate `y = f(c)`:** Apply the First Derivative Test (`+` to `−` => local max; `−` to `+` => local min) and substitute `x = c` into `f(x)` to get the ordered pair `(c, f(c))`.\n* **Classic Exam & Textbook Patterns:**\n  * **Cubic Polynomials:** `f(x) = x³ + 3x² - 9x - 7` has local max **`(-3, 20)`** and local min **`(1, -12)`**; `f(x) = x³ + 3x² + 2` has `f'(x) = 3x(x + 2) = 0 =>` local max **`(-2, 6)`** and local min **`(0, 2)`**; `f(x) = x³ - 12x` has `f'(x) = 3(x² - 4) < 0` on open interval **`]-2, 2[` (decreasing)**.\n  * **Fractional-Power Cusp (Example 2, pp. 11–12):** `f(x) = x^(2/3)(2x - 5)` has `f'(x) = (10x - 10)/(3∛x)` with critical values `x = 0` (`f'` undefined) and `x = 1` (`f' = 0`), producing local max **`(0, 0)`** and local min **`(1, -3)`**.\n  * **Radical Peak:** `h(x) = 3 - x^(2/3)` has `h'(x) = -2/(3∛x)`, which is `+` on `]-∞, 0[` (increasing) and `−` on `]0, ∞[` (decreasing), giving local maximum **`(0, 3)`**.\n  * **Parameter Problem:** If a differentiable function such as `f(x) = x + a/x` has a local extremum at `x = -2`, solve `f'(-2) = 1 - a/(-2)² = 0 =>` **`a = 4`**.\n  * **Simple Quadratics:** `f(x) = -x²` is increasing on **`]-∞, 0[`**, while `f(x) = x² + 1` has a **local minimum** at `x = 0`.\n\n#### B. Worked Examples Box (pp. 10–12)\n```math\n--- Example 1: f(x) = x³ + 3x² - 9x - 7 ---\nf'(x) = 3x² + 6x - 9 = 3(x + 3)(x - 1) = 0 ==> x = -3, x = 1\nSign of f'(x):  (-∞, -3): +   |   (-3, 1): -   |   (1, ∞): +\nAt x = -3 (+ to -): Local Maximum = f(-3) = 20   ==> point (-3, 20)\nAt x =  1 (- to +): Local Minimum = f(1)  = -12  ==> point (1, -12)\n\n--- Example 2: f(x) = x^(2/3) · (2x - 5) ---\nf'(x) = (10x - 10) / (3 · ∛x)\nCritical points: x = 1 (f'=0) and x = 0 (f' undefined)\nSign of f'(x):  (-∞, 0): +    |   (0, 1): -    |   (1, ∞): +\nAt x = 0 (+ to -): Local Maximum = f(0) = 0      ==> point (0, 0)\nAt x = 1 (- to +): Local Minimum = f(1) = -3     ==> point (1, -3)\n```\n* **Sanity Check:** Notice that `f(-3) = 20 > f(1) = -12`, confirming `(-3, 20)` is the local maximum and `(1, -12)` is the local minimum.\n\n* 🎯 **Question Bank Focus:** Tests open-interval monotonicity (`x³ - 12x` decreasing on `]-2, 2[`, not `[-2, 2]`; `-x²` increasing on `]-∞, 0[`), parameter solving (`f(x) = x + a/x` extremum at `x = -2 => a = 4`), quadratic classification (`x² + 1` has a local minimum at `x = 0`), radical True/False traps (`h(x) = 3 - x^(2/3)` has local max `(0, 3)` is **True**; claiming `h` decreases on both `]-∞, 0[` and `]0, ∞[` is **False**), and full worked solutions for `x³ + 3x² + 2` and `x³ + 3x² - 9x - 7`."
+          "notebookMarkdownEn": "#### A. Three-Step Classification Procedure & Exam Patterns (pp. 10–12)\n1. **Find Critical Values:** Compute `f'(x)` and find all `x` inside the domain where `f'(x) = 0` or `f'(x)` is undefined.\n2. **Test Signs on a Number Line:** Pick one sample point in each open subinterval determined by the critical values and evaluate the sign of `f'(x)`.\n3. **Classify & Evaluate `y = f(c)`:** Apply the First Derivative Test (`+` to `−` => local max; `−` to `+` => local min) and substitute `x = c` into `f(x)` to get the ordered pair `(c, f(c))`.\n* **Classic Exam & Textbook Patterns:**\n  * **Cubic Polynomials:** `f(x) = x³ + 3x² - 9x - 7` has local max **`(-3, 20)`** and local min **`(1, -12)`**; `f(x) = x³ + 3x² + 2` has `f'(x) = 3x(x + 2) = 0 =>` local max **`(-2, 6)`** and local min **`(0, 2)`**; `f(x) = x³ - 12x` has `f'(x) = 3(x² - 4) < 0` on open interval **`]-2, 2[` (decreasing)**.\n  * **Fractional-Power Cusp (Example 2, pp. 11–12):** `f(x) = x^(2/3)(2x - 5)` has `f'(x) = (10x - 10)/(3∛x)` with critical values `x = 0` (`f'` undefined) and `x = 1` (`f' = 0`), producing local max **`(0, 0)`** and local min **`(1, -3)`**.\n  * **Radical Peak:** `h(x) = 3 - x^(2/3)` has `h'(x) = -2/(3∛x)`, which is `+` on `]-∞, 0[` (increasing) and `−` on `]0, ∞[` (decreasing), giving local maximum **`(0, 3)`**.\n  * **Parameter Problem:** If a differentiable function such as `f(x) = x + a/x` has a local extremum at `x = -2`, solve `f'(-2) = 1 - a/(-2)² = 0 =>` **`a = 4`**.\n  * **Simple Quadratics:** `f(x) = -x²` is increasing on **`]-∞, 0[`**, while `f(x) = x² + 1` has a **local minimum** at `x = 0`.\n\n#### B. Worked Examples Box (pp. 10–12)\n```math\n--- Example 1: f(x) = x³ + 3x² - 9x - 7 ---\nf'(x) = 3x² + 6x - 9 = 3(x + 3)(x - 1) = 0 ==> x = -3, x = 1\nSign of f'(x):  (-∞, -3): +   |   (-3, 1): -   |   (1, ∞): +\nAt x = -3 (+ to -): Local Maximum = f(-3) = 20   ==> point (-3, 20)\nAt x =  1 (- to +): Local Minimum = f(1)  = -12  ==> point (1, -12)\n\n--- Example 2: f(x) = x^(2/3) · (2x - 5) ---\nf'(x) = (10x - 10) / (3 · ∛x)\nCritical points: x = 1 (f'=0) and x = 0 (f' undefined)\nSign of f'(x):  (-∞, 0): +    |   (0, 1): -    |   (1, ∞): +\nAt x = 0 (+ to -): Local Maximum = f(0) = 0      ==> point (0, 0)\nAt x = 1 (- to +): Local Minimum = f(1) = -3     ==> point (1, -3)\n```\n* **Sanity Check:** Notice that `f(-3) = 20 > f(1) = -12`, confirming `(-3, 20)` is the local maximum and `(1, -12)` is the local minimum.\n\n* 🎯 **Question Bank Focus:** Tests open-interval monotonicity (`x³ - 12x` decreasing on `]-2, 2[`, not `[-2, 2]`; `-x²` increasing on `]-∞, 0[`), parameter solving (`f(x) = x + a/x` extremum at `x = -2 => a = 4`), quadratic classification (`x² + 1` has a local minimum at `x = 0`), radical True/False traps (`h(x) = 3 - x^(2/3)` has local max `(0, 3)` is **True**; claiming `h` decreases on both `]-∞, 0[` and `]0, ∞[` is **False**), and full worked solutions for `x³ + 3x² + 2` and `x³ + 3x² - 9x - 7`.\n\n#### D. Classroom Rational-Function Extrema Examples\n* **Domain-Exclusion Trap (`f(x) = x + 4/x²`, Domain `R - {0}`):** `f'(x) = 1 - 8/x³ = 0` ⇒ `x = 2` (`x = 0` is excluded from domain). Sign line: `+` on `]-∞, 0[`, `−` on `]0, 2[`, `+` on `]2, ∞[` ⇒ **local minimum `(2, 3)`**, no local maximum.\n* **Bell-Curve Rational (`f(x) = 4 / (x² + 1)`, Domain `R`):** `f'(x) = -8x / (x² + 1)² = 0` ⇒ `x = 0`; sign changes `+` → `−` ⇒ **local maximum `(0, 4)`**, no local minimum."
         }
       ],
       "keyTerms": [
@@ -488,7 +488,7 @@
           "heading": "خطوات إيجاد القيم العظمى والصغرى المطلقة (Finding Absolute Extrema on [a, b])",
           "headingEn": "Absolute Maximum and Absolute Minimum on [a, b]",
           "pageRef": 13,
-          "explanationAr": "لو الدالة f متصلة على فترة مغلقة [a, b]، عشان تجيب القيمة العظمى المطلقة والصغرى المطلقة اتّبع الـ 3 خطوات بتوع المخطط في ص 13:\n1) هات النقط الحرجة للدالة (f'(x) = 0 أو غير معرّفة)، وخد بس القيم اللي جوا الفترة [a, b] (لو قيمة طلعت برا الفترة استبعدها!).\n2) احسب قيمة الدالة f عند طرفي الفترة f(a) و f(b)، وعند كل نقطة حرجة جوا الفترة.\n3) قارن كل القيم اللي طلعت: أكبر ناتج هو Absolute Maximum Value، وأصغر ناتج هو Absolute Minimum Value.",
+          "explanationAr": "لو الدالة f متصلة على فترة مغلقة [a, b]، عشان تجيب القيمة العظمى المطلقة والصغرى المطلقة اتّبع الـ 3 خطوات بتوع المخطط في ص 13:\n1) هات النقط الحرجة للدالة (f'(x) = 0 أو غير معرّفة)، وخد بس القيم اللي جوا الفترة [a, b] (لو قيمة طلعت برا الفترة استبعدها!).\n2) احسب قيمة الدالة f عند طرفي الفترة f(a) و f(b)، وعند كل نقطة حرجة جوا الفترة.\n3) قارن كل القيم اللي طلعت: أكبر ناتج هو Absolute Maximum Value، وأصغر ناتج هو Absolute Minimum Value.\n\nأمثلة فصل إضافية على الفترات المغلقة:\n• رفض النقطة الحرجة خارج الفترة: للدالة h(s) = 1 / (3 - s) على [0, 2]، المشتقة غير معرفة عند s = 3 ∉ [0, 2] (مرفوضة!). نعوض بطرفي الفترة فقط: h(0) = 1/3 (صغرى مطلقة) و h(2) = 1 (عظمى مطلقة).\n• دالة كسرية على [1, 3]: للدالة f(x) = x + 4/x، نجد f'(x) = 1 - 4/x² = 0 ⇐ x = 2 ∈ [1, 3] (ونرفض -2). بمقارنة f(1) = 5 و f(2) = 4 و f(3) = 13/3 نجد العظمى المطلقة = 5 والصغرى المطلقة = 4.",
           "englishSummary": "For a continuous function f on a closed interval [a, b]: evaluate f(a), f(b), and f(c) for all critical points c inside [a, b]. The largest value is the absolute maximum and the smallest is the absolute minimum.",
           "keyPoints": [
             "لازم نرفض أي نقطة حرجة تقع خارج الفترة المعطاة [a, b].",
@@ -504,7 +504,7 @@
               "noteEn": "Check the constant term carefully in exams: the question bank tests a similar variant with +2 instead of +12."
             }
           ],
-          "explanationEn": "Every continuous function f on a closed interval [a, b] attains both an absolute maximum value and an absolute minimum value. Follow the 3-step textbook procedure (pp. 13–14):\n1. Compute f'(x) and find all critical points (f'(x) = 0 or f'(x) undefined). Keep ONLY the critical values that lie inside [a, b]; reject any critical value outside [a, b].\n2. Evaluate the original function f(x) at the left endpoint x = a, the right endpoint x = b, and every valid critical value c ∈ [a, b].\n3. Compare all resulting values: the largest value is the Absolute Maximum Value, and the smallest value is the Absolute Minimum Value.\nWorked textbook & exam patterns:\n• Example (p. 14): f(x) = x³ - 12x + 12 on [-3, 3] => f'(x) = 3x² - 12 = 0 => x = -2, 2 (both in [-3, 3]). Evaluating: f(-3) = 21, f(-2) = 28 (abs max), f(2) = -4 (abs min), f(3) = 3.\n• Rejecting outside critical points: for f(x) = 1 + 12x - x³ on [1, 3], f'(x) = 12 - 3x² = 0 gives x = 2 ∈ [1, 3] and x = -2 ∉ [1, 3] (rejected). Comparing f(1) = 12, f(2) = 17 (abs max), f(3) = 10 (abs min).\n• Linear functions: f(x) = 2(3 - x) on [-1, 2] has f'(x) = -2 ≠ 0 (no critical points), so extrema occur at endpoints: abs max f(-1) = 8 and abs min f(2) = 2.",
+          "explanationEn": "Every continuous function f on a closed interval [a, b] attains both an absolute maximum value and an absolute minimum value. Follow the 3-step textbook procedure (pp. 13–14):\n1. Compute f'(x) and find all critical points (f'(x) = 0 or f'(x) undefined). Keep ONLY the critical values that lie inside [a, b]; reject any critical value outside [a, b].\n2. Evaluate the original function f(x) at the left endpoint x = a, the right endpoint x = b, and every valid critical value c ∈ [a, b].\n3. Compare all resulting values: the largest value is the Absolute Maximum Value, and the smallest value is the Absolute Minimum Value.\nWorked textbook & exam patterns:\n• Example (p. 14): f(x) = x³ - 12x + 12 on [-3, 3] => f'(x) = 3x² - 12 = 0 => x = -2, 2 (both in [-3, 3]). Evaluating: f(-3) = 21, f(-2) = 28 (abs max), f(2) = -4 (abs min), f(3) = 3.\n• Rejecting outside critical points: for f(x) = 1 + 12x - x³ on [1, 3], f'(x) = 12 - 3x² = 0 gives x = 2 ∈ [1, 3] and x = -2 ∉ [1, 3] (rejected). Comparing f(1) = 12, f(2) = 17 (abs max), f(3) = 10 (abs min).\n• Linear functions: f(x) = 2(3 - x) on [-1, 2] has f'(x) = -2 ≠ 0 (no critical points), so extrema occur at endpoints: abs max f(-1) = 8 and abs min f(2) = 2.\n\nAdditional Classroom Closed-Interval Examples:\n• Refused Critical Point Outside [a, b]: For h(s) = 1 / (3 - s) on [0, 2], h'(s) = 1 / (3 - s)² is undefined at s = 3, which lies OUTSIDE [0, 2] (refused!). Evaluating endpoints only: h(0) = 1/3 (absolute minimum) and h(2) = 1 (absolute maximum).\n• Rational Function on [1, 3]: For f(x) = x + 4/x on [1, 3], f'(x) = 1 - 4/x² = 0 => x = 2 ∈ [1, 3] (x = -2 refused). Comparing f(1) = 5, f(2) = 4, and f(3) = 13/3 ≈ 4.33 gives absolute maximum 5 (at x = 1) and absolute minimum 4 (at x = 2).",
           "keyPointsEn": [
             "A continuous function on a closed interval [a, b] ALWAYS has both an absolute maximum and an absolute minimum.",
             "We compare f(x) at the endpoints a, b AND all critical points inside [a, b]—never skip endpoints!",
@@ -512,7 +512,7 @@
             "For a strictly monotonic/linear function like f(x) = 2(3 - x) on [-1, 2], the absolute extrema occur at the endpoints a and b.",
             "Exam trap: check the constant term carefully! Changing +12 to +2 in x³ - 12x + 12 shifts the absolute maximum from 28 down to 18."
           ],
-          "notebookMarkdownEn": "#### A. Definitions & Existence on Closed Intervals (pp. 13–14)\n* **Absolute Maximum Value:** The largest value attained by a continuous function `f(x)` over the entire closed interval **`[a, b]`**.\n* **Absolute Minimum Value:** The smallest value attained by a continuous function `f(x)` over the entire closed interval **`[a, b]`**.\n* **Guaranteed Existence:** Every continuous function on a closed interval `[a, b]` **always** attains both an absolute maximum value and an absolute minimum value (at an interior critical point or at an endpoint `a` or `b`).\n\n#### B. Three-Step Textbook Procedure & Key Patterns\n1. **Locate Interior Critical Values:** Compute `f'(x)` and find all critical points (`f'(x) = 0` or `f'(x)` undefined). **Keep only** critical values lying inside `[a, b]`; **reject** any critical value outside `[a, b]`.\n2. **Evaluate Endpoints & Valid Critical Points:** Substitute `x = a`, `x = b`, and every valid critical value `c ∈ [a, b]` into the **original function `f(x)`** — never skip the endpoints!\n3. **Compare Outputs:** The largest value is the **Absolute Maximum Value**; the smallest value is the **Absolute Minimum Value**.\n* **High-Frequency Exam Patterns:**\n  * **Rejecting Outside Critical Points:** For `f(x) = 1 + 12x - x³` on `[1, 3]`, `f'(x) = 12 - 3x² = 0` yields `x = 2 ∈ [1, 3]` and `x = -2 ∉ [1, 3]` (rejected). Comparing `f(1) = 12`, `f(2) = 17` (**abs max**), and `f(3) = 10` (**abs min**).\n  * **Strictly Monotonic / Linear Functions:** `f(x) = 2(3 - x)` on `[-1, 2]` has `f'(x) = -2 ≠ 0` (no critical points), so extrema occur at the endpoints: **abs max `f(-1) = 8`** and **abs min `f(2) = 2`**.\n  * **Quadratic & Cubic Benchmarks:** `f(x) = x² + 2x - 4` on `[-1, 1]` has `f'(x) = 2x + 2 = 0 => x = -1`, giving **abs min `-5` at `x = -1`**; `f(x) = x³ - 12x` on `[0, 4]` has `f'(x) = 3x² - 12 = 0 => x = 2` (reject `-2`), giving **abs min at `x = 2`** (`f(2) = -16`).\n  * **Constant-Term Shift Trap:** Changing `+12` to `+2` in `x³ - 12x + 12` shifts the absolute maximum on `[-3, 3]` from `28` down to **`18`**!\n\n#### C. Worked Example Box (p. 14)\n```math\nGiven: f(x) = x³ - 12x + 12,   x ∈ [-3, 3]\nStep 1: f'(x) = 3x² - 12 = 0  ==>  3(x + 2)(x - 2) = 0\n        Critical values: x = -2 ∈ [-3, 3],  x = 2 ∈ [-3, 3]\nStep 2: Evaluate f at endpoints and critical values:\n        f(-3) = (-3)³ - 12(-3) + 12 = 21\n        f(-2) = (-2)³ - 12(-2) + 12 = 28   <-- Largest\n        f(2)  = (2)³  - 12(2)  + 12 = -4   <-- Smallest\n        f(3)  = (3)³  - 12(3)  + 12 = 3\nStep 3: Compare:\n        Absolute Maximum value = 28  at x = -2\n        Absolute Minimum value = -4  at x = 2\n```\n* **Exam Reminder:** Always verify the constant term carefully — the question bank tests a near-identical variant with `+2` instead of `+12`.\n\n* 🎯 **Question Bank Focus:** Tests comparing `f` at **both endpoints and all interior critical points** (MCQ), finding absolute extrema of `x² + 2x - 4` on `[-1, 1]` (`-5` at `x = -1`), `x³ - 12x` on `[0, 4]` (min at `x = 2`), `x³ - 12x + 12` on `[-3, 3]` (max `28`, min `-4`), `1 + 12x - x³` on `[1, 3]` (max `17`, min `10`), and `2(3 - x)` on `[-1, 2]` (max `8`, min `2` — **True**); plus True/False traps on the `+2` constant shift (`28` is **False**, actual max is `18`) and claiming `1 + 12x - x³` on `[1, 3]` has no absolute minimum (**False**)."
+          "notebookMarkdownEn": "#### A. Definitions & Existence on Closed Intervals (pp. 13–14)\n* **Absolute Maximum Value:** The largest value attained by a continuous function `f(x)` over the entire closed interval **`[a, b]`**.\n* **Absolute Minimum Value:** The smallest value attained by a continuous function `f(x)` over the entire closed interval **`[a, b]`**.\n* **Guaranteed Existence:** Every continuous function on a closed interval `[a, b]` **always** attains both an absolute maximum value and an absolute minimum value (at an interior critical point or at an endpoint `a` or `b`).\n\n#### B. Three-Step Textbook Procedure & Key Patterns\n1. **Locate Interior Critical Values:** Compute `f'(x)` and find all critical points (`f'(x) = 0` or `f'(x)` undefined). **Keep only** critical values lying inside `[a, b]`; **reject** any critical value outside `[a, b]`.\n2. **Evaluate Endpoints & Valid Critical Points:** Substitute `x = a`, `x = b`, and every valid critical value `c ∈ [a, b]` into the **original function `f(x)`** — never skip the endpoints!\n3. **Compare Outputs:** The largest value is the **Absolute Maximum Value**; the smallest value is the **Absolute Minimum Value**.\n* **High-Frequency Exam Patterns:**\n  * **Rejecting Outside Critical Points:** For `f(x) = 1 + 12x - x³` on `[1, 3]`, `f'(x) = 12 - 3x² = 0` yields `x = 2 ∈ [1, 3]` and `x = -2 ∉ [1, 3]` (rejected). Comparing `f(1) = 12`, `f(2) = 17` (**abs max**), and `f(3) = 10` (**abs min**).\n  * **Strictly Monotonic / Linear Functions:** `f(x) = 2(3 - x)` on `[-1, 2]` has `f'(x) = -2 ≠ 0` (no critical points), so extrema occur at the endpoints: **abs max `f(-1) = 8`** and **abs min `f(2) = 2`**.\n  * **Quadratic & Cubic Benchmarks:** `f(x) = x² + 2x - 4` on `[-1, 1]` has `f'(x) = 2x + 2 = 0 => x = -1`, giving **abs min `-5` at `x = -1`**; `f(x) = x³ - 12x` on `[0, 4]` has `f'(x) = 3x² - 12 = 0 => x = 2` (reject `-2`), giving **abs min at `x = 2`** (`f(2) = -16`).\n  * **Constant-Term Shift Trap:** Changing `+12` to `+2` in `x³ - 12x + 12` shifts the absolute maximum on `[-3, 3]` from `28` down to **`18`**!\n\n#### C. Worked Example Box (p. 14)\n```math\nGiven: f(x) = x³ - 12x + 12,   x ∈ [-3, 3]\nStep 1: f'(x) = 3x² - 12 = 0  ==>  3(x + 2)(x - 2) = 0\n        Critical values: x = -2 ∈ [-3, 3],  x = 2 ∈ [-3, 3]\nStep 2: Evaluate f at endpoints and critical values:\n        f(-3) = (-3)³ - 12(-3) + 12 = 21\n        f(-2) = (-2)³ - 12(-2) + 12 = 28   <-- Largest\n        f(2)  = (2)³  - 12(2)  + 12 = -4   <-- Smallest\n        f(3)  = (3)³  - 12(3)  + 12 = 3\nStep 3: Compare:\n        Absolute Maximum value = 28  at x = -2\n        Absolute Minimum value = -4  at x = 2\n```\n* **Exam Reminder:** Always verify the constant term carefully — the question bank tests a near-identical variant with `+2` instead of `+12`.\n\n* 🎯 **Question Bank Focus:** Tests comparing `f` at **both endpoints and all interior critical points** (MCQ), finding absolute extrema of `x² + 2x - 4` on `[-1, 1]` (`-5` at `x = -1`), `x³ - 12x` on `[0, 4]` (min at `x = 2`), `x³ - 12x + 12` on `[-3, 3]` (max `28`, min `-4`), `1 + 12x - x³` on `[1, 3]` (max `17`, min `10`), and `2(3 - x)` on `[-1, 2]` (max `8`, min `2` — **True**); plus True/False traps on the `+2` constant shift (`28` is **False**, actual max is `18`) and claiming `1 + 12x - x³` on `[1, 3]` has no absolute minimum (**False**).\n\n#### D. Classroom Interval-Filtering Benchmarks\n* **Refused Point Outside `[a, b]`:** `h(s) = 1 / (3 - s)` on `[0, 2]` ⇒ `h'(s) = 1 / (3 - s)²` undefined at `s = 3 ∉ [0, 2]` (refused) ⇒ check endpoints only: **`h(0) = 1/3`** (abs min), **`h(2) = 1`** (abs max).\n* **Interior Critical Point:** `f(x) = x + 4/x` on `[1, 3]` ⇒ `x = 2 ∈ [1, 3]` (`-2` refused) ⇒ `f(1) = 5` (**abs max**), `f(2) = 4` (**abs min**), `f(3) = 13/3`."
         }
       ],
       "keyTerms": [
@@ -557,7 +557,7 @@
           "heading": "اختبار المشتقة التانية للتحدب (Convexity Test using f''(x))",
           "headingEn": "Convex Upward and Convex Downward",
           "pageRef": 15,
-          "explanationAr": "القاعدة في ص 15 واضحة جداً وبتيجي في الاختيارات كتير جداً في الامتحان:\n• لو f''(x) > 0 (موجبة) على الفترة I ⇐ المنحنى محدّب لأسفل (Convex Downward) على I (افتكرها بـ وش مبتسم ∪ عشان موجب!).\n• لو f''(x) < 0 (سالبة) على الفترة I ⇐ المنحنى محدّب لأعلى (Convex Upward) على I (افتكرها بـ وش زعلان ∩ عشان سالب!).\n\nخد بالك من المصطلح الإنجليزي في الكتاب المصري: f'' > 0 اسمها Convex Downward (يعني التحدب لأسفل، وفتحة المنحنى لفوق)، و f'' < 0 اسمها Convex Upward (يعني التحدب لأعلى، وفتحة المنحنى لتحت). التزم بالاسم ده بالظبط لأنه اللي في الكتاب وبنك الأسئلة!",
+          "explanationAr": "القاعدة في ص 15 واضحة جداً وبتيجي في الاختيارات كتير جداً في الامتحان:\n• لو f''(x) > 0 (موجبة) على الفترة I ⇐ المنحنى محدّب لأسفل (Convex Downward) على I (افتكرها بـ وش مبتسم ∪ عشان موجب!).\n• لو f''(x) < 0 (سالبة) على الفترة I ⇐ المنحنى محدّب لأعلى (Convex Upward) على I (افتكرها بـ وش زعلان ∩ عشان سالب!).\n\nخد بالك من المصطلح الإنجليزي في الكتاب المصري: f'' > 0 اسمها Convex Downward (يعني التحدب لأسفل، وفتحة المنحنى لفوق)، و f'' < 0 اسمها Convex Upward (يعني التحدب لأعلى، وفتحة المنحنى لتحت). التزم بالاسم ده بالظبط لأنه اللي في الكتاب وبنك الأسئلة!\n\nأمثلة الفصل على تحدب الدوال الكسرية:\n• مثال شرائح الفصل (مشتقة ثانية غير معرفة عند خط تقارب): للدالة f(x) = (x² - 1) / (2x + 1) (المجال R - {-1/2})، نجد f'(x) = (2x² + 2x + 2)/(2x + 1)² ثم f''(x) = -6 / (2x + 1)³. نلاحظ أن f''(x) ≠ 0 دائماً وغير معرفة عند x = -1/2. باختبار الإشارة: f''(-1) = +6 (محدب لأسفل على ]-∞, -1/2[) و f''(0) = -6 (محدب لأعلى على ]-1/2, ∞[)، ولا توجد نقط انقلاب لأن -1/2 خارج المجال!\n• مثال دالة كسرية متصلة: للدالة f(x) = 6 / (x² + 3)، نجد f''(x) = 36(x² - 1)/(x² + 3)³ = 0 ⇐ x = ±1؛ المنحنى محدب لأسفل على ]-∞, -1[ و ]1, ∞[، ومحدب لأعلى على ]-1, 1[.",
           "englishSummary": "If f''(x) > 0 on interval I, the graph is convex downward on I. If f''(x) < 0 on interval I, the graph is convex upward on I.",
           "keyPoints": [
             "f''(x) > 0 ⇐ Convex Downward (محدّب لأسفل، شكل ∪).",
@@ -593,7 +593,7 @@
               ]
             ]
           },
-          "explanationEn": "Just as the sign of f'(x) determines increasing/decreasing intervals, the sign of the second derivative f''(x) determines the convexity (curvature) of y = f(x) on an open interval I (pp. 15–16):\n• If f''(x) > 0 for all x ∈ I, the curve of f is convex downward on I (cup-shaped ∪, opening upward).\n• If f''(x) < 0 for all x ∈ I, the curve of f is convex upward on I (cap-shaped ∩, opening downward).\nProcedure to find intervals of convexity: (1) compute f'(x) and f''(x); (2) find where f''(x) = 0 or f''(x) is undefined; (3) test the sign of f''(x) in each resulting open subinterval. For example, if f''(x) = (x - 3)(x + 2), then f''(x) < 0 on ]-2, 3[ (convex upward) and f''(x) > 0 on ]-∞, -2[ and ]3, ∞[ (convex downward). For f(x) = x + 1/x, f''(x) = 2/x³, which is negative on ]-∞, 0[ (convex upward) and positive on ]0, ∞[ (convex downward).",
+          "explanationEn": "Just as the sign of f'(x) determines increasing/decreasing intervals, the sign of the second derivative f''(x) determines the convexity (curvature) of y = f(x) on an open interval I (pp. 15–16):\n• If f''(x) > 0 for all x ∈ I, the curve of f is convex downward on I (cup-shaped ∪, opening upward).\n• If f''(x) < 0 for all x ∈ I, the curve of f is convex upward on I (cap-shaped ∩, opening downward).\nProcedure to find intervals of convexity: (1) compute f'(x) and f''(x); (2) find where f''(x) = 0 or f''(x) is undefined; (3) test the sign of f''(x) in each resulting open subinterval. For example, if f''(x) = (x - 3)(x + 2), then f''(x) < 0 on ]-2, 3[ (convex upward) and f''(x) > 0 on ]-∞, -2[ and ]3, ∞[ (convex downward). For f(x) = x + 1/x, f''(x) = 2/x³, which is negative on ]-∞, 0[ (convex upward) and positive on ]0, ∞[ (convex downward).\n\nClassroom Rational-Function Convexity Examples:\n• Classroom PDF Example (f'' undefined at asymptote): For f(x) = (x² - 1) / (2x + 1) (Domain: R - {-1/2}), using the quotient rule gives f'(x) = (2x² + 2x + 2) / (2x + 1)² and f''(x) = -6 / (2x + 1)³. Here f''(x) ≠ 0 everywhere, and f''(x) is undefined at x = -1/2. Testing signs: f''(-1) = +6 > 0 (convex downward on ]-∞, -1/2[) and f''(0) = -6 < 0 (convex upward on ]-1/2, ∞[). Because x = -1/2 is NOT in the domain, there are NO inflection points despite the sign change!\n• Bell-Shaped Rational Function: For f(x) = 6 / (x² + 3), f'(x) = -12x / (x² + 3)² and f''(x) = 36(x² - 1) / (x² + 3)³ = 0 => x = ±1. Testing signs gives convex downward on ]-∞, -1[ and ]1, ∞[, and convex upward on ]-1, 1[.",
           "keyPointsEn": [
             "Textbook terminology: f''(x) > 0 => Convex Downward (∪); f''(x) < 0 => Convex Upward (∩).",
             "Always match exact textbook terms: convex upward means f''(x) < 0, NOT f''(x) > 0!",
@@ -630,14 +630,14 @@
               ]
             ]
           },
-          "notebookMarkdownEn": "#### A. Second Derivative Test for Convexity (pp. 15–16)\n* **Convex Downward (`∪`):** Curve behavior on an open interval `I` where **`f''(x) > 0`** for all `x ∈ I` (cup-shaped, opening upward).\n* **Convex Upward (`∩`):** Curve behavior on an open interval `I` where **`f''(x) < 0`** for all `x ∈ I` (cap-shaped, opening downward).\n* **Terminology Trap:** Match the exact WE textbook terminology carefully — **convex upward** means **`f''(x) < 0`** (NOT `f''(x) > 0`), and **convex downward** means **`f''(x) > 0`**.\n\n#### B. Procedure & Exam Benchmarks\n1. Compute `f'(x)` and `f''(x)`.\n2. Locate all `x`-values where `f''(x) = 0` or `f''(x)` is undefined.\n3. Test the sign of `f''(x)` on each open subinterval:\n   * **Factored Second Derivative:** If `f''(x) = (x - 3)(x + 2)`, then `f''(x) < 0` between the roots (`]-2, 3[`, **convex upward**) and `f''(x) > 0` on `]-∞, -2[` and `]3, ∞[` (**convex downward**).\n   * **Cubic with Negative Leading Term:** For `f(x) = 2 - 3x² - x³`, `f''(x) = -6 - 6x = -6(x + 1)`, so `f'' < 0` on **`]-1, ∞[` (convex upward)** and `f'' > 0` on **`]-∞, -1[` (convex downward)**.\n   * **Rational Function:** For `f(x) = x + 1/x`, `f''(x) = 2/x³`, which is `< 0` on **`]-∞, 0[` (convex upward)** and `> 0` on **`]0, ∞[` (convex downward)**.\n\n#### C. First vs. Second Derivative Behavior Table (pp. 15–16)\n| Derivative | Sign Condition | Curve Behavior of f(x) |\n| :--- | :--- | :--- |\n| `f'(x)` | `f'(x) > 0` | Increasing |\n| `f'(x)` | `f'(x) < 0` | Decreasing |\n| `f''(x)` | `f''(x) > 0` | **Convex Downward (`∪`)** |\n| `f''(x)` | `f''(x) < 0` | **Convex Upward (`∩`)** |\n\n* 🎯 **Question Bank Focus:** Tests direct recognition that **convex upward** requires `f''(x) < 0`, sign-interval testing for `f''(x) = (x - 3)(x + 2)` (convex upward on `]-2, 3[`), completion for `x³ + 3x² - 9x + 2` (convex upward on `]-∞, -1[`), and True/False checks on `f(x) = 2 - 3x² - x³` (convex upward on `]-1, ∞[` is **True**; convex downward on `]-∞, -1[` is **True**) and `f(x) = x + 1/x` (convex upward on `]-∞, 0[` is **True**)."
+          "notebookMarkdownEn": "#### A. Second Derivative Test for Convexity (pp. 15–16)\n* **Convex Downward (`∪`):** Curve behavior on an open interval `I` where **`f''(x) > 0`** for all `x ∈ I` (cup-shaped, opening upward).\n* **Convex Upward (`∩`):** Curve behavior on an open interval `I` where **`f''(x) < 0`** for all `x ∈ I` (cap-shaped, opening downward).\n* **Terminology Trap:** Match the exact WE textbook terminology carefully — **convex upward** means **`f''(x) < 0`** (NOT `f''(x) > 0`), and **convex downward** means **`f''(x) > 0`**.\n\n#### B. Procedure & Exam Benchmarks\n1. Compute `f'(x)` and `f''(x)`.\n2. Locate all `x`-values where `f''(x) = 0` or `f''(x)` is undefined.\n3. Test the sign of `f''(x)` on each open subinterval:\n   * **Factored Second Derivative:** If `f''(x) = (x - 3)(x + 2)`, then `f''(x) < 0` between the roots (`]-2, 3[`, **convex upward**) and `f''(x) > 0` on `]-∞, -2[` and `]3, ∞[` (**convex downward**).\n   * **Cubic with Negative Leading Term:** For `f(x) = 2 - 3x² - x³`, `f''(x) = -6 - 6x = -6(x + 1)`, so `f'' < 0` on **`]-1, ∞[` (convex upward)** and `f'' > 0` on **`]-∞, -1[` (convex downward)**.\n   * **Rational Function:** For `f(x) = x + 1/x`, `f''(x) = 2/x³`, which is `< 0` on **`]-∞, 0[` (convex upward)** and `> 0` on **`]0, ∞[` (convex downward)**.\n\n#### C. First vs. Second Derivative Behavior Table (pp. 15–16)\n| Derivative | Sign Condition | Curve Behavior of f(x) |\n| :--- | :--- | :--- |\n| `f'(x)` | `f'(x) > 0` | Increasing |\n| `f'(x)` | `f'(x) < 0` | Decreasing |\n| `f''(x)` | `f''(x) > 0` | **Convex Downward (`∪`)** |\n| `f''(x)` | `f''(x) < 0` | **Convex Upward (`∩`)** |\n\n* 🎯 **Question Bank Focus:** Tests direct recognition that **convex upward** requires `f''(x) < 0`, sign-interval testing for `f''(x) = (x - 3)(x + 2)` (convex upward on `]-2, 3[`), completion for `x³ + 3x² - 9x + 2` (convex upward on `]-∞, -1[`), and True/False checks on `f(x) = 2 - 3x² - x³` (convex upward on `]-1, ∞[` is **True**; convex downward on `]-∞, -1[` is **True**) and `f(x) = x + 1/x` (convex upward on `]-∞, 0[` is **True**).\n\n#### D. Classroom Rational-Function Convexity Cases\n```math\n--- Classroom Slide Example: f(x) = (x² - 1) / (2x + 1) ---\nf'(x)  = (2x² + 2x + 2) / (2x + 1)²\nf''(x) = -6 / (2x + 1)³    (never 0; undefined at x = -1/2 ∉ Domain)\nx = -1 ==> f''(-1) = +6 > 0  ==> Convex Downward on ]-∞, -1/2[\nx =  0 ==> f''(0)  = -6 < 0  ==> Convex Upward   on ]-1/2, ∞[\nConclusion: NO inflection points (x = -1/2 is not in the domain).\n```\n* **Smooth Rational Case (`f(x) = 6 / (x² + 3)`):** `f''(x) = 36(x² - 1) / (x² + 3)³ = 0` ⇒ `x = ±1` ⇒ **convex downward** on `]-∞, -1[` and `]1, ∞[`, **convex upward** on `]-1, 1[`."
         },
         {
           "id": "u09_l5_s2",
           "heading": "نقط الانقلاب وأمثلة الكتاب (Inflection Points & Worked Examples)",
           "headingEn": "The Inflection Points",
           "pageRef": 17,
-          "explanationAr": "النقطة (c, f(c)) بتتسمّى نقطة انقلاب (Inflection Point) للمنحنى لو تحققت 3 شروط (ص 17):\n1) الدالة f متصلة عند c.\n2) يوجد مماس للمنحنى عند النقطة (c, f(c)) (لاحظ في ص 17: لو مفيش مماس عند c يبقى NO inflection point!).\n3) يتغيّر نوع التحدب عند c من محدّب لأسفل لمحدّب لأعلى أو العكس (يعني إشارة f''(x) تتغير قبل وبعد c).\n\nشوف مثال ص 16: f(x) = x³ + 3x² - 9x + 2.\nنجيب f'(x) = 3x² + 6x - 9، ثم f''(x) = 6x + 6.\nنساوي f''(x) = 0 ⇐ x = -1.\nقبل -1: f'' سالبة ⇐ Convex Upward على ]-∞, -1[. بعد -1: f'' موجبة ⇐ Convex Downward على ]-1, ∞[. إذن يوجد نقطة انقلاب عند x = -1.",
+          "explanationAr": "النقطة (c, f(c)) بتتسمّى نقطة انقلاب (Inflection Point) للمنحنى لو تحققت 3 شروط (ص 17):\n1) الدالة f متصلة عند c.\n2) يوجد مماس للمنحنى عند النقطة (c, f(c)) (لاحظ في ص 17: لو مفيش مماس عند c يبقى NO inflection point!).\n3) يتغيّر نوع التحدب عند c من محدّب لأسفل لمحدّب لأعلى أو العكس (يعني إشارة f''(x) تتغير قبل وبعد c).\n\nشوف مثال ص 16: f(x) = x³ + 3x² - 9x + 2.\nنجيب f'(x) = 3x² + 6x - 9، ثم f''(x) = 6x + 6.\nنساوي f''(x) = 0 ⇐ x = -1.\nقبل -1: f'' سالبة ⇐ Convex Upward على ]-∞, -1[. بعد -1: f'' موجبة ⇐ Convex Downward على ]-1, ∞[. إذن يوجد نقطة انقلاب عند x = -1.\n\nأمثلة شرائح الفصل على نقط الانقلاب:\n• مثال شرائح الفصل (قاعدة الضرب لدالة من الدرجة الرابعة): أوجد نقط الانقلاب للدالة f(x) = (x - 1)³(x - 5).\n  1) f'(x) = (x - 1)²(4x - 16).\n  2) f''(x) = (x - 1)(12x - 36) = 12(x - 1)(x - 3).\n  3) بوضع f''(x) = 0 نجد x = 1 أو x = 3 وتتغير الإشارة حول كل منهما ⇐ نقطتا الانقلاب هما (1, 0) و (3, -16).\n• تذكير شرط المماس (شريحة 3): حتى لو تغير التحدب عند c، إذا لم يوجد مماس للمنحنى عند النقطة (زاوية حادة أو عدم اتصال) فلا توجد نقطة انقلاب!",
           "englishSummary": "A point (c, f(c)) is an inflection point if f is continuous at c, has a tangent at (c, f(c)), and its convexity changes between convex upward and convex downward across c.",
           "keyPoints": [
             "شرط ضروري للانقلاب: تغيّر إشارة f''(x) حول x = c ووجود مماس للمنحنى عندها.",
@@ -653,7 +653,7 @@
               "noteEn": "When asked to find an unknown constant K given an inflection point at x = c, set f''(c) = 0 and solve for K immediately."
             }
           ],
-          "explanationEn": "Let f be continuous on ]a, b[ with c ∈ ]a, b[. The point (c, f(c)) is an inflection point of the curve of f if ALL three conditions hold (p. 17):\n1. f is continuous at x = c.\n2. The curve has a tangent line at (c, f(c)) — if no tangent exists at c, there is NO inflection point.\n3. The convexity of the curve changes at x = c (from convex downward to convex upward, or vice versa — i.e., f''(x) changes sign across c).\nWorked patterns:\n• Cubic polynomials f(x) = ax³ + bx² + cx + d always have f''(x) = 6ax + 2b, which changes sign once at x = -b/(3a), giving exactly one inflection point. Example (p. 16): f(x) = x³ + 3x² - 9x + 2 => f''(x) = 6x + 6 = 0 => x = -1; convex upward on ]-∞, -1[, convex downward on ]-1, ∞[, inflection point (-1, 13).\n• Quartics: f(x) = x⁴ - 18x² + 5 => f''(x) = 12x² - 36 = 0 => x = ±√3 (sign changes at both), giving two inflection points (-√3, -40) and (√3, -40). By contrast, f(x) = x⁴ has f''(x) = 12x² ≥ 0 (no sign change at 0), so NO inflection point.\n• Finding unknown constants: if (c, d) is an inflection point of f, form two equations: (1) f''(c) = 0 and (2) f(c) = d (point lies on the curve). For example, if f(x) = ax³ + bx² has inflection point (1, 12), then 6a + 2b = 0 (b = -3a) and a + b = 12 => a = -6, b = 18.",
+          "explanationEn": "Let f be continuous on ]a, b[ with c ∈ ]a, b[. The point (c, f(c)) is an inflection point of the curve of f if ALL three conditions hold (p. 17):\n1. f is continuous at x = c.\n2. The curve has a tangent line at (c, f(c)) — if no tangent exists at c, there is NO inflection point.\n3. The convexity of the curve changes at x = c (from convex downward to convex upward, or vice versa — i.e., f''(x) changes sign across c).\nWorked patterns:\n• Cubic polynomials f(x) = ax³ + bx² + cx + d always have f''(x) = 6ax + 2b, which changes sign once at x = -b/(3a), giving exactly one inflection point. Example (p. 16): f(x) = x³ + 3x² - 9x + 2 => f''(x) = 6x + 6 = 0 => x = -1; convex upward on ]-∞, -1[, convex downward on ]-1, ∞[, inflection point (-1, 13).\n• Quartics: f(x) = x⁴ - 18x² + 5 => f''(x) = 12x² - 36 = 0 => x = ±√3 (sign changes at both), giving two inflection points (-√3, -40) and (√3, -40). By contrast, f(x) = x⁴ has f''(x) = 12x² ≥ 0 (no sign change at 0), so NO inflection point.\n• Finding unknown constants: if (c, d) is an inflection point of f, form two equations: (1) f''(c) = 0 and (2) f(c) = d (point lies on the curve). For example, if f(x) = ax³ + bx² has inflection point (1, 12), then 6a + 2b = 0 (b = -3a) and a + b = 12 => a = -6, b = 18.\n\nClassroom Slide Worked Examples on Inflection Points:\n• Classroom PDF Example 1 — Factored Quartic via Product Rule: Find the inflection points of f(x) = (x - 1)³(x - 5).\n  1. f'(x) = (x - 1)³(1) + (x - 5)·3(x - 1)² = (x - 1)²[(x - 1) + 3(x - 5)] = (x - 1)²(4x - 16).\n  2. f''(x) = (x - 1)²(4) + (4x - 16)·2(x - 1) = (x - 1)[4(x - 1) + 2(4x - 16)] = (x - 1)(12x - 36).\n  3. Setting f''(x) = 0 gives x = 1 or x = 3. The sign of f'' changes across both (+, −, +), so the two inflection points are (1, 0) and (3, -16).\n• Tangent-Existence Reminder (Classroom Slide p. 3): A point where convexity changes is ONLY an inflection point if the curve has a tangent line at (c, f(c)) — sharp corners or vertical asymptotes have NO inflection point.\n• Quartic Benchmark: For f(x) = x⁴ + x³ - 3x² + 1, f''(x) = 12x² + 6x - 6 = 6(2x - 1)(x + 1) = 0 => inflection points at x = 1/2 and x = -1.",
           "keyPointsEn": [
             "An inflection point separates the convex upward and convex downward parts of a smooth curve.",
             "Three requirements: f continuous at c, tangent exists at (c, f(c)), AND f''(x) changes sign around c.",
@@ -661,7 +661,7 @@
             "For cubic f(x) = ax³ + bx² + cx + d, the unique inflection x-value solves 6ax + 2b = 0, i.e., x = -b/(3a).",
             "Two-equation trick for unknown coefficients at inflection point (c, d): use BOTH f''(c) = 0 AND f(c) = d."
           ],
-          "notebookMarkdownEn": "#### A. Definition & Three Necessary Conditions (p. 17)\n* **Inflection Point:** A point **`(c, f(c))`** on the curve of `f` (with `c ∈ ]a, b[`) that separates the convex upward and convex downward parts of a smooth curve. **ALL three conditions** must hold:\n  1. `f` is **continuous** at `x = c`.\n  2. The curve has a **tangent line** at `(c, f(c))` (no tangent => no inflection point).\n  3. **Convexity changes sign** at `x = c` (`f''(x)` changes from `+` to `−` or from `−` to `+` across `c`).\n* **Sign-Change Trap:** `f''(c) = 0` alone does **NOT** guarantee an inflection point — for example, `f(x) = x⁴` has `f''(x) = 12x² ≥ 0` with no sign change at `x = 0`, so it has **no inflection point**.\n\n#### B. Polynomial & Parameter-Solving Patterns\n* **Cubic Shortcut:** Any cubic `f(x) = ax³ + bx² + cx + d` has `f''(x) = 6ax + 2b`, which changes sign once at **`x = -b/(3a)`** (e.g., `f(x) = x³ - 3x - 1` gives `f''(x) = 6x = 0 =>` **`(0, -1)`**).\n* **Quartics:** `f(x) = x⁴ - 18x² + 5` has `f''(x) = 12x² - 36 = 0 => x = ±√3` (sign changes at both roots), yielding **two inflection points**: **`(-√3, -40)`** and **`(√3, -40)`**.\n* **Finding Unknown Constants from an Inflection Point `(c, d)`:**\n  1. **Single Unknown (`K`):** Set **`f''(c) = 0`** and solve immediately (e.g., `f(x) = x³ + Kx² + 4` with inflection point at `x = 2 => 6(2) + 2K = 0 => K = -6`).\n  2. **Two Unknowns (`a, b`):** Form **two equations** — **`f''(c) = 0`** AND **`f(c) = d`** (point lies on the curve):\n     * For `f(x) = ax³ + bx²` with inflection point `(1, 12)`: `6a + 2b = 0 => b = -3a` and `a + b = 12 => a = -6, b = 18`.\n     * For `f(x) = x³ + ax² + bx` with inflection point `(3, -9)`: `f''(3) = 18 + 2a = 0 => a = -9`, and `f(3) = 27 - 81 + 3b = -9 => b = 15`, so **`a / b = -9/15 = -3/5`**.\n\n#### C. Worked Example Box (p. 16)\n```math\nf(x)   = x³ + 3x² - 9x + 2\nf'(x)  = 3x² + 6x - 9\nf''(x) = 6x + 6\nSet f''(x) = 0  ==>  6x + 6 = 0  ==>  x = -1\nFor x < -1: f''(x) < 0  ==> Convex Upward   on ]-∞, -1[\nFor x > -1: f''(x) > 0  ==> Convex Downward on ]-1, ∞[\nInflection point at x = -1:  f(-1) = -1 + 3 + 9 + 2 = 13 ==> (-1, 13)\n```\n* **Exam Shortcut:** Whenever an exam asks for an unknown constant `K` given an inflection point at `x = c`, set `f''(c) = 0` and solve for `K` immediately.\n\n* 🎯 **Question Bank Focus:** Tests completing the definition of an **inflection** point, finding inflection points of cubics (`x³ - 3x - 1 => (0, -1)`, `x³ + 3x² - 9x + 2 => (-1, 13)`, plus matching four cubics to `(3, 0)`, `(1, 0)`, `(3, -53)`, `(-1, 0)`) and quartics (`x⁴ - 18x² + 5 => (-√3, -40)` and `(√3, -40)`), and solving parameter problems (`x³ + Kx² + 4` at `x = 2 => K = -6`; `x³ + ax² + bx` at `(3, -9) => a/b = -3/5`; `ax³ + bx²` at `(1, 12) => a = -6, b = 18`)."
+          "notebookMarkdownEn": "#### A. Definition & Three Necessary Conditions (p. 17)\n* **Inflection Point:** A point **`(c, f(c))`** on the curve of `f` (with `c ∈ ]a, b[`) that separates the convex upward and convex downward parts of a smooth curve. **ALL three conditions** must hold:\n  1. `f` is **continuous** at `x = c`.\n  2. The curve has a **tangent line** at `(c, f(c))` (no tangent => no inflection point).\n  3. **Convexity changes sign** at `x = c` (`f''(x)` changes from `+` to `−` or from `−` to `+` across `c`).\n* **Sign-Change Trap:** `f''(c) = 0` alone does **NOT** guarantee an inflection point — for example, `f(x) = x⁴` has `f''(x) = 12x² ≥ 0` with no sign change at `x = 0`, so it has **no inflection point**.\n\n#### B. Polynomial & Parameter-Solving Patterns\n* **Cubic Shortcut:** Any cubic `f(x) = ax³ + bx² + cx + d` has `f''(x) = 6ax + 2b`, which changes sign once at **`x = -b/(3a)`** (e.g., `f(x) = x³ - 3x - 1` gives `f''(x) = 6x = 0 =>` **`(0, -1)`**).\n* **Quartics:** `f(x) = x⁴ - 18x² + 5` has `f''(x) = 12x² - 36 = 0 => x = ±√3` (sign changes at both roots), yielding **two inflection points**: **`(-√3, -40)`** and **`(√3, -40)`**.\n* **Finding Unknown Constants from an Inflection Point `(c, d)`:**\n  1. **Single Unknown (`K`):** Set **`f''(c) = 0`** and solve immediately (e.g., `f(x) = x³ + Kx² + 4` with inflection point at `x = 2 => 6(2) + 2K = 0 => K = -6`).\n  2. **Two Unknowns (`a, b`):** Form **two equations** — **`f''(c) = 0`** AND **`f(c) = d`** (point lies on the curve):\n     * For `f(x) = ax³ + bx²` with inflection point `(1, 12)`: `6a + 2b = 0 => b = -3a` and `a + b = 12 => a = -6, b = 18`.\n     * For `f(x) = x³ + ax² + bx` with inflection point `(3, -9)`: `f''(3) = 18 + 2a = 0 => a = -9`, and `f(3) = 27 - 81 + 3b = -9 => b = 15`, so **`a / b = -9/15 = -3/5`**.\n\n#### C. Worked Example Box (p. 16)\n```math\nf(x)   = x³ + 3x² - 9x + 2\nf'(x)  = 3x² + 6x - 9\nf''(x) = 6x + 6\nSet f''(x) = 0  ==>  6x + 6 = 0  ==>  x = -1\nFor x < -1: f''(x) < 0  ==> Convex Upward   on ]-∞, -1[\nFor x > -1: f''(x) > 0  ==> Convex Downward on ]-1, ∞[\nInflection point at x = -1:  f(-1) = -1 + 3 + 9 + 2 = 13 ==> (-1, 13)\n```\n* **Exam Shortcut:** Whenever an exam asks for an unknown constant `K` given an inflection point at `x = c`, set `f''(c) = 0` and solve for `K` immediately.\n\n* 🎯 **Question Bank Focus:** Tests completing the definition of an **inflection** point, finding inflection points of cubics (`x³ - 3x - 1 => (0, -1)`, `x³ + 3x² - 9x + 2 => (-1, 13)`, plus matching four cubics to `(3, 0)`, `(1, 0)`, `(3, -53)`, `(-1, 0)`) and quartics (`x⁴ - 18x² + 5 => (-√3, -40)` and `(√3, -40)`), and solving parameter problems (`x³ + Kx² + 4` at `x = 2 => K = -6`; `x³ + ax² + bx` at `(3, -9) => a/b = -3/5`; `ax³ + bx²` at `(1, 12) => a = -6, b = 18`).\n\n#### D. Classroom Slide Worked Example: Factored Quartic\n```math\nf(x)   = (x - 1)³(x - 5)\nf'(x)  = (x - 1)³ + 3(x - 1)²(x - 5) = (x - 1)²(4x - 16)\nf''(x) = 4(x - 1)² + 2(x - 1)(4x - 16) = (x - 1)(12x - 36)\nf''(x) = 0  ==>  x = 1  or  x = 3   (signs: +, −, +)\nf(1) = 0,   f(3) = (2)³(-2) = -16\nInflection Points: (1, 0) and (3, -16)\n```\n* **Classroom Visual Rule (Slide 3):** Convexity change + **existence of a tangent at `c`** ⇒ inflection point; **no tangent at `c`** ⇒ **NO inflection point**."
         }
       ],
       "keyTerms": [
@@ -713,14 +713,14 @@
           "heading": "خطوات رسم منحنيات كثيرات الحدود (Steps for Curve Sketching)",
           "headingEn": "Curve Sketching for Polynomials",
           "pageRef": 19,
-          "explanationAr": "الكتاب في ص 18 و ص 19 بيحدد 5 خطوات أساسية لرسم أي كثيرة حدود من الدرجة التالتة أو أقل:\n1) التماثل (Symmetry): لو الدالة زوجية (Even: f(-x) = f(x)) يبقى المنحنى متماثل حول محور الصادات (y-axis). ولو فردية (Odd: f(-x) = -f(x)) يبقى متماثل حول نقطة الأصل (Origin).\n2) دراسة المشتقة الأولى f'(x): إيجاد النقط الحرجة وفترات التزايد والتناقص والقيم العظمى والصغرى المحلية.\n3) دراسة المشتقة التانية f''(x): إيجاد فترات التحدب لأعلى ولأسفل ونقط الانقلاب، وعمل جدول السلوك (Increasing, Decreasing, Convexity).\n4) نقط التقاطع مع المحورين (إن أمكن): مع محور y نحط x = 0، ومع محور x نحط y = 0.\n5) تعيين النقط على الشبكة والاستعانة بنقط مساعدة (Helping Points) وتوصيل المنحنى بنعومة.",
+          "explanationAr": "الكتاب في ص 18 و ص 19 بيحدد 5 خطوات أساسية لرسم أي كثيرة حدود من الدرجة التالتة أو أقل:\n1) التماثل (Symmetry): لو الدالة زوجية (Even: f(-x) = f(x)) يبقى المنحنى متماثل حول محور الصادات (y-axis). ولو فردية (Odd: f(-x) = -f(x)) يبقى متماثل حول نقطة الأصل (Origin).\n2) دراسة المشتقة الأولى f'(x): إيجاد النقط الحرجة وفترات التزايد والتناقص والقيم العظمى والصغرى المحلية.\n3) دراسة المشتقة التانية f''(x): إيجاد فترات التحدب لأعلى ولأسفل ونقط الانقلاب، وعمل جدول السلوك (Increasing, Decreasing, Convexity).\n4) نقط التقاطع مع المحورين (إن أمكن): مع محور y نحط x = 0، ومع محور x نحط y = 0.\n5) تعيين النقط على الشبكة والاستعانة بنقط مساعدة (Helping Points) وتوصيل المنحنى بنعومة.\n\nقائمة الخطوات السبع لرسم المنحنيات وقراءة الرسم البياني عكسياً:\n• الخطوات السبع بالترتيب: (1) المجال، (2) التماثل (الدالة الزوجية حول محور y، والفردية حول نقطة الأصل وليس محور x!)، (3) المشتقة الأولى للتزايد والتناقص والنقط الحرجة، (4) المشتقة الثانية للتحدب ونقط الانقلاب، (5) القيم العظمى والصغرى المحلية، (6) التقاطع مع المحورين (خطوة أساسية لدقة الرسم)، (7) نقط مساعدة ثم الرسم.\n• قراءة الرسم البياني: القمم والقيعان تمثل عظمى وصغرى محلية (f' = 0)، والجزء الصاعد يعني f' > 0 والهابط f' < 0، ونقطة تغيّر الانحناء بين ∪ و ∩ هي نقطة الانقلاب.",
           "englishSummary": "Polynomial curve sketching follows five steps: check symmetry (even/odd), analyze f'(x) for critical points and extrema, analyze f''(x) for convexity and inflection points, find axis intercepts, and plot with helping points.",
           "keyPoints": [
             "الدالة الزوجية (Even) متماثلة حول محور y، والدالة الفردية (Odd) متماثلة حول نقطة الأصل (0, 0).",
             "يمكن استخدام اختبار المشتقة التانية عند نقطة حرجة c (حيث f'(c)=0): لو f''(c) < 0 ⇐ عظمى محلية، ولو f''(c) > 0 ⇐ صغرى محلية.",
             "النقط المساعدة (Helping Points) بتخلي الرسم أدق بكتير."
           ],
-          "explanationEn": "To sketch a polynomial function of degree 3 or less, f(x) = ax³ + bx² + cx + d, follow the 5 textbook steps (p. 19):\n1. Check Symmetry: If f is even (f(-x) = f(x)), its curve is symmetric about the y-axis. If f is odd (f(-x) = -f(x)), its curve is symmetric about the origin point (0, 0).\n2. Study f'(x) and f''(x): Find critical points, intervals of increase/decrease, local maximum and minimum values (using the First Derivative Test or the Second Derivative Test: at f'(c) = 0, f''(c) < 0 => local maximum, f''(c) > 0 => local minimum), intervals of convexity, and inflection points.\n3. Construct the behavior table summarizing increasing, decreasing, convexity, critical points, and inflection points.\n4. Find coordinate-axis intercepts if possible: set x = 0 for the y-intercept (0, f(0)), and solve f(x) = 0 for x-intercepts.\n5. Plot all key points together with a few extra helping points and join them with a smooth curve.",
+          "explanationEn": "To sketch a polynomial function of degree 3 or less, f(x) = ax³ + bx² + cx + d, follow the 5 textbook steps (p. 19):\n1. Check Symmetry: If f is even (f(-x) = f(x)), its curve is symmetric about the y-axis. If f is odd (f(-x) = -f(x)), its curve is symmetric about the origin point (0, 0).\n2. Study f'(x) and f''(x): Find critical points, intervals of increase/decrease, local maximum and minimum values (using the First Derivative Test or the Second Derivative Test: at f'(c) = 0, f''(c) < 0 => local maximum, f''(c) > 0 => local minimum), intervals of convexity, and inflection points.\n3. Construct the behavior table summarizing increasing, decreasing, convexity, critical points, and inflection points.\n4. Find coordinate-axis intercepts if possible: set x = 0 for the y-intercept (0, f(0)), and solve f(x) = 0 for x-intercepts.\n5. Plot all key points together with a few extra helping points and join them with a smooth curve.\n\nClassroom 7-Step Curve-Tracing Checklist & Reading Graphs Backwards:\n• Full 7-Step Order: (1) Domain, (2) Symmetry (even => y-axis; odd => origin, NOT x-axis!), (3) f' for critical points and increasing/decreasing intervals, (4) f'' for convexity and inflection points, (5) Local extrema, (6) Intersections with coordinate axes (essential for accurate plotting!), and (7) Helping points & smooth sketch.\n• Reading Features Directly from a Graph: Horizontal tangents at valleys/peaks mark local min/max critical points; rising segments correspond to f'(x) > 0 and falling segments to f'(x) < 0; the transition point where bending switches between ∪ (f'' > 0) and ∩ (f'' < 0) is the inflection point.",
           "keyPointsEn": [
             "Even function (f(-x) = f(x)) => symmetric about the y-axis (NOT the origin!).",
             "Odd function (f(-x) = -f(x)) => symmetric about the origin point (0, 0).",
@@ -728,7 +728,7 @@
             "Intercepts: put x = 0 to get the y-intercept (0, f(0)), and y = 0 to get x-intercepts.",
             "Always include 1–2 helping points outside the critical values to anchor the curve's shape accurately."
           ],
-          "notebookMarkdownEn": "#### A. Five-Step Curve-Sketching Workflow (p. 19)\nTo sketch any polynomial function of degree 3 or less, `f(x) = ax³ + bx² + cx + d`, execute these five textbook steps in order:\n1. **Check Symmetry of Curves:**\n   * **Even Function (`f(-x) = f(x)`):** Symmetric about the **`y`-axis** (NEVER the origin!).\n   * **Odd Function (`f(-x) = -f(x)`):** Symmetric about the **origin point `(0, 0)`**.\n2. **Analyze `f'(x)` and `f''(x)`:**\n   * Compute `f'(x)` to locate critical points, intervals of increase (`f' > 0`), and intervals of decrease (`f' < 0`).\n   * Classify stationary points (`f'(c) = 0`) using the First Derivative Test or the **Second Derivative Test**: at `f'(c) = 0`, **`f''(c) < 0`** indicates a **local maximum**, while **`f''(c) > 0`** indicates a **local minimum**.\n   * Solve `f''(x) = 0` to determine intervals of convexity (upward vs. downward) and **inflection points**.\n3. **Construct the Behavior Table:** Summarize critical points, monotonicity (`↗` / `↘`), inflection points, and convexity (`∩` / `∪`) across intervals.\n4. **Find Coordinate-Axis Intercepts (When Possible):** Set `x = 0` to get the **`y`-intercept `(0, f(0))`**, and solve `f(x) = 0` for `x`-intercepts.\n5. **Plot Key & Helping Points:** Plot all extrema, inflection points, intercepts, and **1–2 extra helping points** outside the critical values, then join them with a smooth curve.\n\n* 🎯 **Question Bank Focus:** Tests listing all 5 curve-sketching steps in short-answer form, distinguishing **Symmetry of Curves** (even `=> y`-axis; odd `=>` origin `(0, 0)`), catching the True/False trap claiming an even function is symmetric about the origin (**False**), and applying the **Second Derivative Test** (`f'(c) = 0, f''(c) < 0 =>` local maximum)."
+          "notebookMarkdownEn": "#### A. Five-Step Curve-Sketching Workflow (p. 19)\nTo sketch any polynomial function of degree 3 or less, `f(x) = ax³ + bx² + cx + d`, execute these five textbook steps in order:\n1. **Check Symmetry of Curves:**\n   * **Even Function (`f(-x) = f(x)`):** Symmetric about the **`y`-axis** (NEVER the origin!).\n   * **Odd Function (`f(-x) = -f(x)`):** Symmetric about the **origin point `(0, 0)`**.\n2. **Analyze `f'(x)` and `f''(x)`:**\n   * Compute `f'(x)` to locate critical points, intervals of increase (`f' > 0`), and intervals of decrease (`f' < 0`).\n   * Classify stationary points (`f'(c) = 0`) using the First Derivative Test or the **Second Derivative Test**: at `f'(c) = 0`, **`f''(c) < 0`** indicates a **local maximum**, while **`f''(c) > 0`** indicates a **local minimum**.\n   * Solve `f''(x) = 0` to determine intervals of convexity (upward vs. downward) and **inflection points**.\n3. **Construct the Behavior Table:** Summarize critical points, monotonicity (`↗` / `↘`), inflection points, and convexity (`∩` / `∪`) across intervals.\n4. **Find Coordinate-Axis Intercepts (When Possible):** Set `x = 0` to get the **`y`-intercept `(0, f(0))`**, and solve `f(x) = 0` for `x`-intercepts.\n5. **Plot Key & Helping Points:** Plot all extrema, inflection points, intercepts, and **1–2 extra helping points** outside the critical values, then join them with a smooth curve.\n\n* 🎯 **Question Bank Focus:** Tests listing all 5 curve-sketching steps in short-answer form, distinguishing **Symmetry of Curves** (even `=> y`-axis; odd `=>` origin `(0, 0)`), catching the True/False trap claiming an even function is symmetric about the origin (**False**), and applying the **Second Derivative Test** (`f'(c) = 0, f''(c) < 0 =>` local maximum).\n\n#### D. Classroom 7-Step Checklist & Reading Graphs Backwards\n* **Complete 7-Step Sequence:** `① Domain` → `② Symmetry` (`even => y-axis`, `odd => origin`) → `③ f'` (critical points & monotonicity) → `④ f''` (convexity & inflection) → `⑤ Local extrema` → `⑥ Axis intercepts` → `⑦ Helping points & sketch`.\n* **Exam T/F Traps:** An odd function is symmetric about the **origin** (NOT the `x`-axis); finding domain and axis intercepts are **essential** steps."
         },
         {
           "id": "u09_l6_s2",
@@ -826,7 +826,7 @@
           "heading": "أمثلة الكتاب المحلولة: الصندوق المفتوح وأقصر سلم (Worked Examples)",
           "headingEn": "Worked Examples: Open Box & Minimum Ladder",
           "pageRef": 23,
-          "explanationAr": "• مثال 1 (ص 23-24) — الصندوق المفتوح ذو القاعدة المربعة:\nمصنع عايز يصمّم صندوق مفتوح من فوق قاعدته مربعة طول ضلعها x وارتفاعه h، بمساحة سطح كلية S = 108 cm²، وعايزين أكبر حجم V = x²h.\nالمساحة الكلية = مساحة القاعدة + مساحة الـ 4 جوانب ⇐ x² + 4xh = 108 ⇐ h = (108 - x²) / (4x).\nنعوّض في الحجم: V = x² · (108 - x²)/(4x) = 27x - (1/4)x³.\nنشتق: dV/dx = 27 - (3/4)x² = 0 ⇐ x² = 36 ⇐ x = 6 cm (ورفضنا -6).\nالمشتقة التانية d²V/dx² = -(3/2)x، وعند x = 6 تكون سالبة (-9 < 0) ⇐ الحجم أكبر ما يمكن! والارتفاع h = (108 - 36)/24 = 3 cm.\n\n• مثال 2 (ص 24) — أقصر سلم (Minimum Ladder):\nباستخدام نظرية فيثاغورس L² = (x + 2)² + y² والتشابه y/2 = (x + 2)/x ⇐ y = 2 + 4/x.\nنعوّض في L² ونشتقها بالنسبة لـ x ونساويها بالصفر: 2(x + 2)[1 - 8/x³] = 0 ⇐ x = 2 m، و y = 4 m، و L² = 32 ⇐ أقصر طول للسلم L = 4√2 m.",
+          "explanationAr": "• مثال 1 (ص 23-24) — الصندوق المفتوح ذو القاعدة المربعة:\nمصنع عايز يصمّم صندوق مفتوح من فوق قاعدته مربعة طول ضلعها x وارتفاعه h، بمساحة سطح كلية S = 108 cm²، وعايزين أكبر حجم V = x²h.\nالمساحة الكلية = مساحة القاعدة + مساحة الـ 4 جوانب ⇐ x² + 4xh = 108 ⇐ h = (108 - x²) / (4x).\nنعوّض في الحجم: V = x² · (108 - x²)/(4x) = 27x - (1/4)x³.\nنشتق: dV/dx = 27 - (3/4)x² = 0 ⇐ x² = 36 ⇐ x = 6 cm (ورفضنا -6).\nالمشتقة التانية d²V/dx² = -(3/2)x، وعند x = 6 تكون سالبة (-9 < 0) ⇐ الحجم أكبر ما يمكن! والارتفاع h = (108 - 36)/24 = 3 cm.\n\n• مثال 2 (ص 24) — أقصر سلم (Minimum Ladder):\nباستخدام نظرية فيثاغورس L² = (x + 2)² + y² والتشابه y/2 = (x + 2)/x ⇐ y = 2 + 4/x.\nنعوّض في L² ونشتقها بالنسبة لـ x ونساويها بالصفر: 2(x + 2)[1 - 8/x³] = 0 ⇐ x = 2 m، و y = 4 m، و L² = 32 ⇐ أقصر طول للسلم L = 4√2 m.\n\nمسائل تطبيقية إضافية من الفصل:\n• مستطيل محيطه 1000 متر: x + y = 500 ⇐ A(x) = 500x - x² ⇐ A'(x) = 500 - 2x = 0 ⇐ x = y = 250 م، وأكبر مساحة = 62,500 م².\n• تنبيه اختبار المشتقة الثانية (أصغر مجموع مربعين): إذا كان x + y = 16 فإن S = x² + (16 - x)² = 2x² - 32x + 256 ⇐ S'(x) = 4x - 32 = 0 ⇐ x = y = 8 والمجموع S = 128، وبما أن S''(x) = 4 > 0 فهي قيمة صغرى (Minimum) وليست عظمى!",
           "englishSummary": "Example 1 maximizes the volume of an open square-base box with surface area 108 cm², yielding x = 6 cm and h = 3 cm. Example 2 minimizes the length of a ladder using Pythagoras and similar triangles, yielding L = 4√2 m.",
           "keyPoints": [
             "ملاحظة في مثال 1 ص 23: المشتقة التانية عند x=6 هي -(3/2)(6) = -9 < 0 (في الكتاب كُتبت -3 سهواً، لكن الإشارة سالبة في الحالتين فالحجم عظمى).",
@@ -841,7 +841,7 @@
               "noteEn": "All four classic optimization formulas above appear directly in Exercise (9-6) and the official exam bank."
             }
           ],
-          "explanationEn": "Master the two worked textbook examples (pp. 23–24) plus the classic Exercise (9-6) models (pp. 24–25):\n• Example 1 — Open Square-Base Box (pp. 23–24): Base side x, height h, no cover => surface area S = x² + 4xh = 108 => h = (108 - x²)/(4x). Volume V = x²h = 27x - (1/4)x³ => dV/dx = 27 - (3/4)x² = 0 => x = 6 cm (reject -6), d²V/dx² = -(3/2)x = -9 < 0 (max), and h = 3 cm.\n• Example 2 — Minimum Ladder (p. 24): Wall height 2 m located 2 m from a house. Pythagoras: L² = (x + 2)² + y²; similarity: y/2 = (x + 2)/x => y = 2 + 4/x. Setting d(L²)/dx = 2(x + 2)(1 - 8/x³) = 0 => x = 2 m, y = 4 m, L² = 32 => minimum ladder length L = 4√2 m.\n• Classic Exercise (9-6) results tested in exams:\n  - Two numbers with fixed sum S & max product P = x(S - x): x = y = S/2 (sum 30 => 15 & 15; sum 20 => 10 & 10).\n  - Positive number x minimizing x + 1/x: f'(x) = 1 - 1/x² = 0 => x = 1.\n  - Two positive integers with sum 5 minimizing x³ + 2(5 - x)²: test derivative/integers => 2 and 3.\n  - Rectangle with 120 m fence (2x + 2y = 120): A = x(60 - x) => square 30 × 30, max area = 900 m².\n  - Rectangular field along a river (3 sides: 2x + y = 800): A = x(800 - 2x) => x = 200 m, y = 400 m, max area = 80,000 m².\n  - Circular sector perimeter 2r + l = 30 cm: A = (1/2)lr = 15r - r² => r = 7.5 cm.\n  - Right triangle hypotenuse 10 cm (a² + b² = 100): max area when legs are equal, a = b = √50 = 5√2 cm.\n  - Square-base cuboid with sum of 12 edges 8x + 4h = 240: max volume when cube 20 × 20 × 20 cm.\n  - Closed cylindrical can of fixed volume k = πr²h: S = 2πr² + 2k/r => dS/dr = 0 gives k = 2πr³ => h = 2r, so h : r = 2 : 1 (NOT 1 : 2!).",
+          "explanationEn": "Master the two worked textbook examples (pp. 23–24) plus the classic Exercise (9-6) models (pp. 24–25):\n• Example 1 — Open Square-Base Box (pp. 23–24): Base side x, height h, no cover => surface area S = x² + 4xh = 108 => h = (108 - x²)/(4x). Volume V = x²h = 27x - (1/4)x³ => dV/dx = 27 - (3/4)x² = 0 => x = 6 cm (reject -6), d²V/dx² = -(3/2)x = -9 < 0 (max), and h = 3 cm.\n• Example 2 — Minimum Ladder (p. 24): Wall height 2 m located 2 m from a house. Pythagoras: L² = (x + 2)² + y²; similarity: y/2 = (x + 2)/x => y = 2 + 4/x. Setting d(L²)/dx = 2(x + 2)(1 - 8/x³) = 0 => x = 2 m, y = 4 m, L² = 32 => minimum ladder length L = 4√2 m.\n• Classic Exercise (9-6) results tested in exams:\n  - Two numbers with fixed sum S & max product P = x(S - x): x = y = S/2 (sum 30 => 15 & 15; sum 20 => 10 & 10).\n  - Positive number x minimizing x + 1/x: f'(x) = 1 - 1/x² = 0 => x = 1.\n  - Two positive integers with sum 5 minimizing x³ + 2(5 - x)²: test derivative/integers => 2 and 3.\n  - Rectangle with 120 m fence (2x + 2y = 120): A = x(60 - x) => square 30 × 30, max area = 900 m².\n  - Rectangular field along a river (3 sides: 2x + y = 800): A = x(800 - 2x) => x = 200 m, y = 400 m, max area = 80,000 m².\n  - Circular sector perimeter 2r + l = 30 cm: A = (1/2)lr = 15r - r² => r = 7.5 cm.\n  - Right triangle hypotenuse 10 cm (a² + b² = 100): max area when legs are equal, a = b = √50 = 5√2 cm.\n  - Square-base cuboid with sum of 12 edges 8x + 4h = 240: max volume when cube 20 × 20 × 20 cm.\n  - Closed cylindrical can of fixed volume k = πr²h: S = 2πr² + 2k/r => dS/dr = 0 gives k = 2πr³ => h = 2r, so h : r = 2 : 1 (NOT 1 : 2!).\n\nAdditional Classroom Optimization Benchmarks:\n• Perimeter-to-Area Rectangle (P = 1000 m): 2x + 2y = 1000 => y = 500 - x => A(x) = 500x - x² => A'(x) = 500 - 2x = 0 => x = y = 250 m, giving maximum area A = 62,500 m².\n• Sign-Check Trap (Minimum Sum of Squares): If x + y = 16, minimizing S = x² + y² = x² + (16 - x)² = 2x² - 32x + 256 gives S'(x) = 4x - 32 = 0 => x = y = 8 and S = 128. Because S''(x) = 4 > 0, this is ALWAYS a MINIMUM (even if a worksheet accidentally says 'maximum', verify with the second derivative!).",
           "keyPointsEn": [
             "Open square-base box (no cover): S = x² + 4xh = 108 => max volume at x = 6 cm, h = 3 cm (d²V/dx² = -9 < 0).",
             "Minimum ladder over a 2 m wall 2 m from a house: x = 2 m, y = 4 m, minimum length L = 4√2 m.",
@@ -850,7 +850,7 @@
             "Circular sector (P = 30 cm) => r = 7.5 cm; right triangle (hypotenuse 10 cm) => legs = 5√2 = √50 cm; cuboid (12 edges = 240 cm) => 20×20×20 cm.",
             "Closed cylinder of fixed volume k using minimum material: h = 2r, so the ratio h : r = 2 : 1 (T/F trap: NOT 1 : 2!)."
           ],
-          "notebookMarkdownEn": "#### A. Two Core Textbook Worked Examples (pp. 23–24)\n* **Example 1 — Open Square-Base Box (No Cover, pp. 23–24):** Base side `x`, height `h`, total surface area **`S = x² + 4xh = 108`** `=> h = (108 - x²)/(4x)`. Volume `V(x) = x²h = 27x - (1/4)x³ => dV/dx = 27 - (3/4)x² = 0 =>` **`x = 6 cm`** (reject `-6`), `d²V/dx² = -(3/2)x = -9 < 0` (maximum), giving **`h = 3 cm`**.\n* **Example 2 — Minimum Ladder Over a Wall (p. 24):** Wall height `2 m` located `2 m` from a house. Pythagoras gives `L² = (x + 2)² + y²`; similar triangles give `y/2 = (x + 2)/x => y = 2 + 4/x`. Setting `d(L²)/dx = 2(x + 2)(1 - 8/x³) = 0 => x = 2 m`, `y = 4 m`, `L² = 32 =>` minimum ladder length **`L = 4√2 m`**.\n\n#### B. Classic Exercise (9-6) Optimization Benchmarks (pp. 24–25)\n* **Fixed Sum `S`, Maximum Product:** `P(x) = x(S - x) => x = y = S/2` (sum `30 =>` **`15` and `15`**; sum `20 =>` **`10` and `10`**).\n* **Positive Number Plus Reciprocal:** Minimize `f(x) = x + 1/x` (`x > 0`): `f'(x) = 1 - 1/x² = 0 =>` **`x = 1`**.\n* **Two Positive Integers (`x + y = 5`):** Minimizing `x³ + 2(5 - x)²` yields **`2` and `3`**.\n* **Four-Sided Rectangular Fence (`P = 120 m`):** `2x + 2y = 120 => A = x(60 - x) =>` square `30 × 30`, maximum area **`900 m²`**.\n* **Three-Sided River Field (`2x + y = 800 m`):** `A(x) = x(800 - 2x) => A'(x) = 800 - 4x = 0 => x = 200 m, y = 400 m` (`A'' = -4 < 0`), maximum area **`80,000 m²`**.\n* **Circular Sector (`P = 2r + l = 30 cm`):** `A = (1/2)lr = 15r - r² =>` **`r = 7.5 cm`**.\n* **Right Triangle (Hypotenuse `10 cm`):** `a² + b² = 100 =>` maximum area when legs are equal, **`a = b = √50 = 5√2 cm`**.\n* **Square-Base Cuboid (`12` Edges Sum to `240 cm`):** `8x + 4h = 240 =>` maximum volume is the cube **`20 cm × 20 cm × 20 cm`**.\n* **Closed Cylindrical Can (Fixed Volume `k = πr²h`, Minimum Material):** `S = 2πr² + 2k/r => dS/dr = 0` yields `k = 2πr³ => h = 2r`, so **`h : r = 2 : 1`** (**NOT `1 : 2`!**).\n\n#### C. Worked Formulas & Exercise Reference Box (pp. 23–25)\n```math\n--- Example 1: Open square-base box, S = 108 cm² ---\nVolume:       V = x² · h                 ...(1)\nSurface area: x² + 4xh = 108 ==> h = (108 - x²) / (4x) ...(2)\nSubstitute:   V(x) = 27x - (1/4)x³\nDerivative:   dV/dx = 27 - (3/4)x² = 0 ==> x² = 36 ==> x = 6 cm\nCheck:        d²V/dx² = -(3/2)x ==> at x=6: -9 < 0 (Maximum)\nHeight:       h = (108 - 36) / (4 × 6) = 3 cm\n\n--- Key Optimization Results from Exercise (pp. 24-25) ---\n• Sum = 30, max product:          P = x(30-x) ==> x = 15, y = 15\n• Positive x + 1/x minimum:       f'(x) = 1 - 1/x² = 0 ==> x = 1\n• Rectangle perimeter = 120 m:    A = x(60-x) ==> x=30, max Area = 900 m²\n• Circular sector perimeter = 30: P = 2r + l = 30, A = (1/2)lr = 15r - r² ==> r = 7.5 cm\n```\n* **Exam Coverage:** All four Exercise (9-6) benchmarks above appear directly in the official exam bank.\n\n* 🎯 **Question Bank Focus:** Tests every benchmark directly — positive `x + 1/x => 1`, `120 m` fence `=> 900 m²`, sum `20 => 10, 10`, sum `30 => 15, 15`, sector `P = 30 => r = 7.5 cm`, hypotenuse `10 => √50 = 5√2 cm`, open box `S = 108 => x = 6 cm, h = 3 cm`, integers sum `5 => 2` and `3`, minimum ladder `=> 4√2 m`, and 3-sided river fence `800 m => 200 × 400 = 80,000 m²`; plus True/False checks on open-box `S = x² + 4xh` (**True**), `240 cm` cuboid `=> 20×20×20` (**True**), and the closed-cylinder ratio trap `h : r = 1 : 2` (**False**, true ratio is `2 : 1`)."
+          "notebookMarkdownEn": "#### A. Two Core Textbook Worked Examples (pp. 23–24)\n* **Example 1 — Open Square-Base Box (No Cover, pp. 23–24):** Base side `x`, height `h`, total surface area **`S = x² + 4xh = 108`** `=> h = (108 - x²)/(4x)`. Volume `V(x) = x²h = 27x - (1/4)x³ => dV/dx = 27 - (3/4)x² = 0 =>` **`x = 6 cm`** (reject `-6`), `d²V/dx² = -(3/2)x = -9 < 0` (maximum), giving **`h = 3 cm`**.\n* **Example 2 — Minimum Ladder Over a Wall (p. 24):** Wall height `2 m` located `2 m` from a house. Pythagoras gives `L² = (x + 2)² + y²`; similar triangles give `y/2 = (x + 2)/x => y = 2 + 4/x`. Setting `d(L²)/dx = 2(x + 2)(1 - 8/x³) = 0 => x = 2 m`, `y = 4 m`, `L² = 32 =>` minimum ladder length **`L = 4√2 m`**.\n\n#### B. Classic Exercise (9-6) Optimization Benchmarks (pp. 24–25)\n* **Fixed Sum `S`, Maximum Product:** `P(x) = x(S - x) => x = y = S/2` (sum `30 =>` **`15` and `15`**; sum `20 =>` **`10` and `10`**).\n* **Positive Number Plus Reciprocal:** Minimize `f(x) = x + 1/x` (`x > 0`): `f'(x) = 1 - 1/x² = 0 =>` **`x = 1`**.\n* **Two Positive Integers (`x + y = 5`):** Minimizing `x³ + 2(5 - x)²` yields **`2` and `3`**.\n* **Four-Sided Rectangular Fence (`P = 120 m`):** `2x + 2y = 120 => A = x(60 - x) =>` square `30 × 30`, maximum area **`900 m²`**.\n* **Three-Sided River Field (`2x + y = 800 m`):** `A(x) = x(800 - 2x) => A'(x) = 800 - 4x = 0 => x = 200 m, y = 400 m` (`A'' = -4 < 0`), maximum area **`80,000 m²`**.\n* **Circular Sector (`P = 2r + l = 30 cm`):** `A = (1/2)lr = 15r - r² =>` **`r = 7.5 cm`**.\n* **Right Triangle (Hypotenuse `10 cm`):** `a² + b² = 100 =>` maximum area when legs are equal, **`a = b = √50 = 5√2 cm`**.\n* **Square-Base Cuboid (`12` Edges Sum to `240 cm`):** `8x + 4h = 240 =>` maximum volume is the cube **`20 cm × 20 cm × 20 cm`**.\n* **Closed Cylindrical Can (Fixed Volume `k = πr²h`, Minimum Material):** `S = 2πr² + 2k/r => dS/dr = 0` yields `k = 2πr³ => h = 2r`, so **`h : r = 2 : 1`** (**NOT `1 : 2`!**).\n\n#### C. Worked Formulas & Exercise Reference Box (pp. 23–25)\n```math\n--- Example 1: Open square-base box, S = 108 cm² ---\nVolume:       V = x² · h                 ...(1)\nSurface area: x² + 4xh = 108 ==> h = (108 - x²) / (4x) ...(2)\nSubstitute:   V(x) = 27x - (1/4)x³\nDerivative:   dV/dx = 27 - (3/4)x² = 0 ==> x² = 36 ==> x = 6 cm\nCheck:        d²V/dx² = -(3/2)x ==> at x=6: -9 < 0 (Maximum)\nHeight:       h = (108 - 36) / (4 × 6) = 3 cm\n\n--- Key Optimization Results from Exercise (pp. 24-25) ---\n• Sum = 30, max product:          P = x(30-x) ==> x = 15, y = 15\n• Positive x + 1/x minimum:       f'(x) = 1 - 1/x² = 0 ==> x = 1\n• Rectangle perimeter = 120 m:    A = x(60-x) ==> x=30, max Area = 900 m²\n• Circular sector perimeter = 30: P = 2r + l = 30, A = (1/2)lr = 15r - r² ==> r = 7.5 cm\n```\n* **Exam Coverage:** All four Exercise (9-6) benchmarks above appear directly in the official exam bank.\n\n* 🎯 **Question Bank Focus:** Tests every benchmark directly — positive `x + 1/x => 1`, `120 m` fence `=> 900 m²`, sum `20 => 10, 10`, sum `30 => 15, 15`, sector `P = 30 => r = 7.5 cm`, hypotenuse `10 => √50 = 5√2 cm`, open box `S = 108 => x = 6 cm, h = 3 cm`, integers sum `5 => 2` and `3`, minimum ladder `=> 4√2 m`, and 3-sided river fence `800 m => 200 × 400 = 80,000 m²`; plus True/False checks on open-box `S = x² + 4xh` (**True**), `240 cm` cuboid `=> 20×20×20` (**True**), and the closed-cylinder ratio trap `h : r = 1 : 2` (**False**, true ratio is `2 : 1`).\n\n#### D. Additional Classroom Optimization Problems\n* **Maximum-Area Rectangle (`P = 1000 m`):** `x + y = 500`, `A(x) = 500x - x²` ⇒ `x = y = 250 m`, **`A_max = 62,500 m²`**.\n* **Second-Derivative Verification Trap (`x + y = 16`, `S = x² + y²`):** `S(x) = 2x² - 32x + 256` ⇒ `x = y = 8`, `S = 128`. Since `S''(x) = +4 > 0`, `128` is the **MINIMUM** sum of squares (always verify `f''`!)."
         }
       ],
       "keyTerms": [
@@ -3155,6 +3155,698 @@
       "acceptedAnswers": [
         "f'(x) = 3x² + 2Kx and f''(x) = 6x + 2K. Since x = 2 is an inflection point, f''(2) = 12 + 2K = 0 => K = -6. Thus f''(x) = 6x - 12: f is convex upward on ]-∞, 2[ (f'' < 0) and convex downward on ]2, ∞[ (f'' > 0)."
       ]
+    },
+    {
+      "id": "math_u09_q124",
+      "unit": 9,
+      "lessonId": "u09_l1",
+      "tpkCode": "TPK08",
+      "type": "complete",
+      "promptEn": "If f(x) = x · cos x · sec x (where cos x ≠ 0), then f'(x) = ..........",
+      "promptArHint": "اختصر cos x · sec x أولاً قبل الاشتقاق.",
+      "correctAnswer": "1",
+      "acceptedAnswers": [
+        "1",
+        "f'(x) = 1"
+      ],
+      "explanationAr": "بما أن sec x = 1 / cos x فإن cos x · sec x = 1، ومن ثم f(x) = x، وتكون f'(x) = 1 (و f''(x) = 0) — من Activity 1.",
+      "explanationEn": "Since sec x = 1 / cos x, we simplify cos x · sec x = 1 first. Thus f(x) = x, which immediately gives f'(x) = 1 (and f''(x) = 0).",
+      "pageRef": 3,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q125",
+      "unit": 9,
+      "lessonId": "u09_l1",
+      "tpkCode": "TPK08",
+      "type": "mcq",
+      "promptEn": "If y = x⁴ - 3x² + 5, then y'' = ..........",
+      "promptArHint": "طبّق قاعدة القوة مرتين على كثيرة الحدود.",
+      "options": [
+        "4x³ - 6x",
+        "12x² - 6",
+        "12x² - 3",
+        "4x² - 6"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "المشتقة الأولى y' = 4x³ - 6x، وبالتفاضل مرة ثانية نجد y'' = 12x² - 6.",
+      "explanationEn": "Applying the power rule twice: y' = 4x³ - 6x, and differentiating again yields y'' = 12x² - 6.",
+      "pageRef": 4,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q126",
+      "unit": 9,
+      "lessonId": "u09_l1",
+      "tpkCode": "TPK08",
+      "type": "mcq",
+      "promptEn": "If y = cos(2x + 1), then y'' = ..........",
+      "promptArHint": "استخدم قاعدة السلسلة مرتين (مشتقة الزاوية = 2).",
+      "options": [
+        "-2 sin(2x + 1)",
+        "4 cos(2x + 1)",
+        "-4 cos(2x + 1)",
+        "-4 sin(2x + 1)"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "باستخدام قاعدة السلسلة: y' = -2 sin(2x + 1)، وبالتفاضل مرة أخرى y'' = -2 · 2 cos(2x + 1) = -4 cos(2x + 1).",
+      "explanationEn": "By the chain rule: y' = -2 sin(2x + 1), and differentiating a second time gives y'' = -2 · 2 cos(2x + 1) = -4 cos(2x + 1).",
+      "pageRef": 4,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q127",
+      "unit": 9,
+      "lessonId": "u09_l1",
+      "tpkCode": "TPK08",
+      "type": "complete",
+      "promptEn": "If y = x⁵ + 3x² - 7, then the third derivative y''' = ..........",
+      "promptArHint": "اشتق الدالة 3 مرات متتالية بقاعدة القوة.",
+      "correctAnswer": "60x²",
+      "acceptedAnswers": [
+        "60x²",
+        "60x^2",
+        "60 x²",
+        "60 x^2"
+      ],
+      "explanationAr": "y' = 5x⁴ + 6x، ثم y'' = 20x³ + 6، ثم المشتقة الثالثة y''' = 60x².",
+      "explanationEn": "Differentiating three times with the power rule: y' = 5x⁴ + 6x, y'' = 20x³ + 6, and y''' = 60x².",
+      "pageRef": 4,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q128",
+      "unit": 9,
+      "lessonId": "u09_l1",
+      "tpkCode": "TPK08",
+      "type": "short",
+      "promptEn": "If x² + y² = 9, show how to derive y(d²y/dx²) + (dy/dx)² + 1 = 0 by implicit differentiation.",
+      "promptArHint": "اشتق الطرفين ضمنياً بالنسبة لـ x مرتين (مع قاعدة الضرب في المرة الثانية).",
+      "correctAnswer": "Differentiating once gives 2x + 2yy' = 0, so x + yy' = 0. Differentiating again gives 1 + (y')² + yy'' = 0.",
+      "acceptedAnswers": [
+        "2x + 2yy' = 0 => x + yy' = 0 => 1 + (y')² + yy'' = 0",
+        "x + yy' = 0 then 1 + (y')^2 + yy'' = 0",
+        "1 + (y')² + yy'' = 0"
+      ],
+      "explanationAr": "نشتق المعادلة x² + y² = 9 بالنسبة لـ x: نحصل على 2x + 2y y' = 0، وبالقسمة على 2: x + y y' = 0. نشتق مرة ثانية بقاعدة الضرب: 1 + y'·y' + y·y'' = 0، أي y(d²y/dx²) + (dy/dx)² + 1 = 0.",
+      "explanationEn": "Differentiate x² + y² = 9 implicitly with respect to x: 2x + 2y(dy/dx) = 0, which simplifies to x + y y' = 0. Differentiate again using the product rule on y y': 1 + (y')² + y y'' = 0.",
+      "pageRef": 5,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q129",
+      "unit": 9,
+      "lessonId": "u09_l1",
+      "tpkCode": "TPK08",
+      "type": "short",
+      "promptEn": "If y = x sin x, find y', y'', and y''' and verify that x y''' + x y' + 2y = 0.",
+      "promptArHint": "استخدم قاعدة الضرب ثلاث مرات متتالية ثم عوض في الطرف الأيسر.",
+      "correctAnswer": "y' = sin x + x cos x, y'' = 2 cos x - x sin x, y''' = -3 sin x - x cos x; substituting gives x(-3 sin x - x cos x) + x(sin x + x cos x) + 2x sin x = 0.",
+      "acceptedAnswers": [
+        "y' = sin x + x cos x; y'' = 2 cos x - x sin x; y''' = -3 sin x - x cos x",
+        "y''' = -3 sin x - x cos x",
+        "x y''' + x y' + 2y = 0"
+      ],
+      "explanationAr": "بقاعدة الضرب: y' = sin x + x cos x؛ ثم y'' = cos x + cos x - x sin x = 2 cos x - x sin x؛ ثم y''' = -2 sin x - sin x - x cos x = -3 sin x - x cos x. بالتعويض في x y''' + x y' + 2y = (-3x sin x - x² cos x) + (x sin x + x² cos x) + 2x sin x = 0.",
+      "explanationEn": "Using the product rule repeatedly: y' = sin x + x cos x, y'' = 2 cos x - x sin x, and y''' = -3 sin x - x cos x. Substituting into x y''' + x y' + 2y yields (-3x sin x - x² cos x) + (x sin x + x² cos x) + 2x sin x = 0.",
+      "pageRef": 5,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q130",
+      "unit": 9,
+      "lessonId": "u09_l2",
+      "tpkCode": "TPK09",
+      "type": "mcq",
+      "promptEn": "A critical point of a continuous function f(x) occurs when ..........",
+      "promptArHint": "تذكّر شرطي النقطة الحرجة من Activity 1.",
+      "options": [
+        "f(x) = 0 only",
+        "f'(x) = 0 or f'(x) is undefined",
+        "f(x) = 1",
+        "f(x) = 0 or f(x) is undefined"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "تحدث النقطة الحرجة عند قيمة x في مجال الدالة يكون عندها f'(x) = 0 (مماس أفقي) أو f'(x) غير معرفة (Activity 1).",
+      "explanationEn": "By definition (Activity 1), a critical point occurs at a point c in the domain of f where f'(c) = 0 or f'(c) is undefined.",
+      "pageRef": 6,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q131",
+      "unit": 9,
+      "lessonId": "u09_l2",
+      "tpkCode": "TPK09",
+      "type": "mcq",
+      "promptEn": "If f'(x) = 3x - 6, then the critical point of f occurs at ..........",
+      "promptArHint": "ساوي المشتقة الأولى بالصفر وحل المعادلة.",
+      "options": [
+        "x = -2",
+        "x = 0",
+        "x = 2",
+        "x = 6"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "بوضع f'(x) = 0: 3x - 6 = 0 ⇐ 3x = 6 ⇐ x = 2.",
+      "explanationEn": "Setting f'(x) = 0 gives 3x - 6 = 0 => 3x = 6 => x = 2.",
+      "pageRef": 7,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q132",
+      "unit": 9,
+      "lessonId": "u09_l2",
+      "tpkCode": "TPK09",
+      "type": "mcq",
+      "promptEn": "The critical point of the function f(x) = x² - 4x + 3 occurs at ..........",
+      "promptArHint": "أوجد f'(x) ثم ساويها بالصفر.",
+      "options": [
+        "x = 0",
+        "x = 2",
+        "x = 3",
+        "x = 4"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "f'(x) = 2x - 4. بوضع f'(x) = 0 نجد 2x = 4 ⇐ x = 2.",
+      "explanationEn": "Differentiating gives f'(x) = 2x - 4. Setting 2x - 4 = 0 yields x = 2.",
+      "pageRef": 7,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q133",
+      "unit": 9,
+      "lessonId": "u09_l2",
+      "tpkCode": "TPK09",
+      "type": "complete",
+      "promptEn": "The critical point of the function f(x) = x² + 6x - 3 is ..........",
+      "promptArHint": "هات x من f'(x) = 0 ثم عوض في f(x) لإيجاد الإحداثي الصادي.",
+      "correctAnswer": "(-3, -12)",
+      "acceptedAnswers": [
+        "(-3, -12)",
+        "(-3,-12)",
+        "( -3 , -12 )"
+      ],
+      "explanationAr": "f'(x) = 2x + 6 = 0 ⇐ x = -3، وبالتعويض f(-3) = (-3)² + 6(-3) - 3 = 9 - 18 - 3 = -12، إذن النقطة الحرجة هي (-3, -12).",
+      "explanationEn": "Setting f'(x) = 2x + 6 = 0 gives x = -3. Substituting back gives f(-3) = 9 - 18 - 3 = -12, so the critical point is (-3, -12).",
+      "pageRef": 7,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q134",
+      "unit": 9,
+      "lessonId": "u09_l2",
+      "tpkCode": "TPK09",
+      "type": "short",
+      "promptEn": "Find the critical points of the function f(x) = x³ - 3x + 6.",
+      "promptArHint": "ساوي f'(x) = 3x² - 3 بالصفر ثم احسب f(1) و f(-1).",
+      "correctAnswer": "The critical points are (1, 4) and (-1, 8).",
+      "acceptedAnswers": [
+        "(1, 4) and (-1, 8)",
+        "(-1, 8) and (1, 4)",
+        "(1, 4), (-1, 8)"
+      ],
+      "explanationAr": "f'(x) = 3x² - 3 = 0 ⇐ x² = 1 ⇐ x = 1 أو x = -1. نحسب f(1) = 1 - 3 + 6 = 4، و f(-1) = -1 + 3 + 6 = 8. إذن النقطتان الحرجتان هما (1, 4) و (-1, 8).",
+      "explanationEn": "Differentiating gives f'(x) = 3x² - 3 = 3(x - 1)(x + 1) = 0 => x = 1 or x = -1. Evaluating f(1) = 1 - 3 + 6 = 4 and f(-1) = -1 + 3 + 6 = 8 gives critical points (1, 4) and (-1, 8).",
+      "pageRef": 7,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q135",
+      "unit": 9,
+      "lessonId": "u09_l3",
+      "tpkCode": "TPK09",
+      "type": "complete",
+      "promptEn": "If the sign of f'(x) changes from negative to positive around a critical point, then the point is a local ..........",
+      "promptArHint": "الدالة تتناقص ثم تتزايد (قاع) ⇐ عظمى أم صغرى؟",
+      "correctAnswer": "minimum",
+      "acceptedAnswers": [
+        "minimum",
+        "local minimum",
+        "min"
+      ],
+      "explanationAr": "عندما تتغير إشارة f'(x) من سالب (تناقص) إلى موجب (تزايد) حول نقطة حرجة، فإن النقطة تكون قيمة صغرى محلية (local minimum) — Activity 1.",
+      "explanationEn": "When f'(x) changes sign from negative (decreasing) to positive (increasing) across a critical point, the curve forms a valley, so the point is a local minimum.",
+      "pageRef": 9,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q136",
+      "unit": 9,
+      "lessonId": "u09_l3",
+      "tpkCode": "TPK09",
+      "type": "complete",
+      "promptEn": "If f(x) = x² - 2x + 1, then the function f is decreasing on the open interval ..........",
+      "promptArHint": "حل المتباينة f'(x) < 0.",
+      "correctAnswer": "]-∞, 1[",
+      "acceptedAnswers": [
+        "]-∞, 1[",
+        "]-∞,1[",
+        "(-∞, 1)",
+        "(-∞,1)",
+        "x < 1"
+      ],
+      "explanationAr": "f'(x) = 2x - 2 < 0 ⇐ 2x < 2 ⇐ x < 1، إذن الدالة متناقصة على الفترة المفتوحة ]-∞, 1[.",
+      "explanationEn": "We have f'(x) = 2x - 2. Solving f'(x) < 0 gives 2x - 2 < 0 => x < 1, so f is decreasing on ]-∞, 1[.",
+      "pageRef": 10,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q137",
+      "unit": 9,
+      "lessonId": "u09_l3",
+      "tpkCode": "TPK09",
+      "type": "complete",
+      "promptEn": "If the function f(x) = x² + ax has a local minimum at x = 3, then its local minimum value equals ..........",
+      "promptArHint": "استخدم f'(3) = 0 لإيجاد a، ثم احسب f(3).",
+      "correctAnswer": "-9",
+      "acceptedAnswers": [
+        "-9",
+        "- 9"
+      ],
+      "explanationAr": "بما أن x = 3 قيمة صغرى محلية فإن f'(3) = 2(3) + a = 0 ⇐ a = -6. بالتعويض في الدالة: f(3) = 3² - 6(3) = 9 - 18 = -9.",
+      "explanationEn": "Since x = 3 is a local minimum, f'(3) = 2(3) + a = 0 => a = -6. Therefore the local minimum value is f(3) = 3² - 6(3) = 9 - 18 = -9.",
+      "pageRef": 10,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q138",
+      "unit": 9,
+      "lessonId": "u09_l3",
+      "tpkCode": "TPK09",
+      "type": "mcq",
+      "promptEn": "The local minimum value of the function f(x) = x + 1/x occurs at x = ..........",
+      "promptArHint": "اشتق الدالة وساوي f'(x) = 0 ثم اختبر إشارة المشتقة الثانية f''(x).",
+      "options": [
+        "2",
+        "0",
+        "-1",
+        "1"
+      ],
+      "correctAnswer": "D",
+      "explanationAr": "f'(x) = 1 - 1/x² = 0 ⇐ x² = 1 ⇐ x = ±1. وبما أن f''(x) = 2/x³، فعند x = 1 تكون f''(1) = 2 > 0 ⇐ قيمة صغرى محلية عند x = 1.",
+      "explanationEn": "Setting f'(x) = 1 - 1/x² = 0 gives x = ±1. Since f''(x) = 2/x³, at x = 1 we have f''(1) = 2 > 0, confirming a local minimum at x = 1.",
+      "pageRef": 11,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q139",
+      "unit": 9,
+      "lessonId": "u09_l3",
+      "tpkCode": "TPK09",
+      "type": "mcq",
+      "promptEn": "The function f(x) = x³ - 3x² is decreasing on the open interval ..........",
+      "promptArHint": "ادرس إشارة f'(x) = 3x(x - 2) على خط الأعداد.",
+      "options": [
+        "]-∞, 3[",
+        "]2, ∞[",
+        "]0, 2[",
+        "]0, 3["
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "f'(x) = 3x² - 6x = 3x(x - 2). تكون المشتقة سالبة بين الجذرين 0 و 2، أي أن الدالة متناقصة على ]0, 2[.",
+      "explanationEn": "Factoring f'(x) = 3x² - 6x = 3x(x - 2), we see f'(x) < 0 strictly between its roots 0 and 2, so f is decreasing on ]0, 2[.",
+      "pageRef": 10,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q140",
+      "unit": 9,
+      "lessonId": "u09_l3",
+      "tpkCode": "TPK09",
+      "type": "mcq",
+      "promptEn": "If f is a polynomial function and has a local maximum at (a, b), then dy/dx at x = a equals ..........",
+      "promptArHint": "كثيرة الحدود قابلة للاشتقاق دائماً؛ ما ميل المماس عند القيمة العظمى؟",
+      "options": [
+        "b",
+        "0",
+        "-b/a",
+        "undefined"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "الدالة كثيرة الحدود قابلة للاشتقاق عند كل x، لذا عند القيمة العظمى المحلية يكون المماس أفقياً وتكون المشتقة dy/dx = 0 عند x = a.",
+      "explanationEn": "Because every polynomial is differentiable everywhere, a local maximum at (a, b) must have a horizontal tangent, so dy/dx = 0 at x = a.",
+      "pageRef": 9,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q141",
+      "unit": 9,
+      "lessonId": "u09_l3",
+      "tpkCode": "TPK09",
+      "type": "short",
+      "promptEn": "Find the local minimum point of the function f(x) = x + 4/x² (where x ≠ 0).",
+      "promptArHint": "اكتب الدالة x + 4x⁻² وساوي f'(x) = 0 ثم اختبر الإشارة حول x = 2.",
+      "correctAnswer": "Local minimum at (2, 3), with no local maximum.",
+      "acceptedAnswers": [
+        "(2, 3)",
+        "local minimum at (2, 3)",
+        "local minimum value = 3 at x = 2"
+      ],
+      "explanationAr": "المجال R - {0}. نشتق: f'(x) = 1 - 8/x³ = 0 ⇐ x³ = 8 ⇐ x = 2، وقيمة f(2) = 2 + 4/4 = 3. باختبار الإشارة حول x = 2 نجد f'(1) = -7 (−) و f'(3) = 19/27 (+)، إذن توجد قيمة صغرى محلية عند (2, 3) ولا توجد عظمى محلية.",
+      "explanationEn": "Domain is R - {0}. Differentiating: f'(x) = 1 - 8/x³ = 0 => x³ = 8 => x = 2, giving f(2) = 2 + 1 = 3. Since f'(1) = -7 < 0 and f'(3) = 19/27 > 0, f' changes from − to +, so (2, 3) is a local minimum and there is no local maximum.",
+      "pageRef": 11,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q142",
+      "unit": 9,
+      "lessonId": "u09_l3",
+      "tpkCode": "TPK09",
+      "type": "short",
+      "promptEn": "Find the local maximum point of the function f(x) = 4 / (x² + 1).",
+      "promptArHint": "اشتق الدالة كقوة سالبة 4(x² + 1)⁻¹ ثم ادرس إشارة f'(x) حول x = 0.",
+      "correctAnswer": "Local maximum at (0, 4), with no local minimum.",
+      "acceptedAnswers": [
+        "(0, 4)",
+        "local maximum at (0, 4)",
+        "local maximum value = 4 at x = 0"
+      ],
+      "explanationAr": "المجال R. نشتق: f'(x) = -8x / (x² + 1)² = 0 ⇐ x = 0، و f(0) = 4. باختبار الإشارة: f'(-1) = +2 (+) و f'(1) = -2 (−)، إذن تتغير الإشارة من (+) إلى (−) فتوجد قيمة عظمى محلية عند (0, 4) ولا توجد صغرى محلية.",
+      "explanationEn": "Domain is R. Differentiating gives f'(x) = -8x / (x² + 1)² = 0 => x = 0, with f(0) = 4. Testing signs: f'(-1) = 2 > 0 and f'(1) = -2 < 0, so f' changes from + to −, giving a local maximum at (0, 4) and no local minimum.",
+      "pageRef": 11,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q143",
+      "unit": 9,
+      "lessonId": "u09_l4",
+      "tpkCode": "TPK09",
+      "type": "complete",
+      "promptEn": "The absolute maximum value of the function f(x) = x³ - 3x + 1 on the closed interval [-2, 1] equals ..........",
+      "promptArHint": "أوجد النقط الحرجة داخل [-2, 1] وقارن قيم الدالة عندها وعند طرفي الفترة.",
+      "correctAnswer": "3",
+      "acceptedAnswers": [
+        "3",
+        "f(-1) = 3"
+      ],
+      "explanationAr": "f'(x) = 3x² - 3 = 0 ⇐ x = ±1 (وكلاهما في [-2, 1]). نحسب: f(-2) = -1، f(-1) = 3، f(1) = -1. إذن القيمة العظمى المطلقة هي 3.",
+      "explanationEn": "Setting f'(x) = 3x² - 3 = 0 gives x = -1 and x = 1 (both in [-2, 1]). Comparing f(-2) = -1, f(-1) = 3, and f(1) = -1 shows the absolute maximum value is 3.",
+      "pageRef": 13,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q144",
+      "unit": 9,
+      "lessonId": "u09_l4",
+      "tpkCode": "TPK09",
+      "type": "complete",
+      "promptEn": "The absolute maximum value of the function f(x) = x + 4/x on the closed interval [1, 3] equals ..........",
+      "promptArHint": "هات x من f'(x) = 0 داخل [1, 3] وقارن f(1) و f(2) و f(3).",
+      "correctAnswer": "5",
+      "acceptedAnswers": [
+        "5",
+        "f(1) = 5"
+      ],
+      "explanationAr": "f'(x) = 1 - 4/x² = 0 ⇐ x = 2 ∈ [1, 3] (ونرفض -2). نقارن: f(1) = 5، f(2) = 4، f(3) = 13/3 ≈ 4.33. أكبر قيمة هي 5.",
+      "explanationEn": "Solving f'(x) = 1 - 4/x² = 0 gives x = 2 ∈ [1, 3] (-2 is outside the interval). Comparing f(1) = 5, f(2) = 4, and f(3) = 13/3 ≈ 4.33 gives an absolute maximum value of 5.",
+      "pageRef": 14,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q145",
+      "unit": 9,
+      "lessonId": "u09_l4",
+      "tpkCode": "TPK09",
+      "type": "mcq",
+      "promptEn": "The absolute minimum value of the function f(x) = 5 + x² on the closed interval [-1, 2] equals ..........",
+      "promptArHint": "x² ≥ 0 دائماً؛ هل x = 0 تنتمي للفترة [-1, 2]؟",
+      "options": [
+        "-1",
+        "2",
+        "0",
+        "5"
+      ],
+      "correctAnswer": "D",
+      "explanationAr": "f'(x) = 2x = 0 ⇐ x = 0 ∈ [-1, 2]. نقارن f(-1) = 6، f(0) = 5، f(2) = 9. أصغر قيمة (الصغرى المطلقة) هي 5.",
+      "explanationEn": "Setting f'(x) = 2x = 0 gives x = 0 ∈ [-1, 2]. Comparing f(-1) = 6, f(0) = 5, and f(2) = 9 gives an absolute minimum value of 5.",
+      "pageRef": 13,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q146",
+      "unit": 9,
+      "lessonId": "u09_l4",
+      "tpkCode": "TPK09",
+      "type": "mcq",
+      "promptEn": "The absolute minimum value of the linear function f(x) = (1/3)(2x + 5) on [0, 5] equals 5/3 at x = ..........",
+      "promptArHint": "المشتقة موجبة ثابتة (الدالة متزايدة)، فأين تقع القيمة الصغرى المطلقة؟",
+      "options": [
+        "5",
+        "0",
+        "3",
+        "2"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "f'(x) = 2/3 > 0 دائماً، أي أن الدالة متزايدة على [0, 5]، لذا تقع القيمة الصغرى المطلقة عند الطرف الأيسر x = 0 حيث f(0) = 5/3.",
+      "explanationEn": "Since f'(x) = 2/3 > 0 everywhere, f is strictly increasing on [0, 5]. Therefore its absolute minimum occurs at the left endpoint x = 0, where f(0) = 5/3.",
+      "pageRef": 14,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q147",
+      "unit": 9,
+      "lessonId": "u09_l4",
+      "tpkCode": "TPK09",
+      "type": "short",
+      "promptEn": "Find the absolute maximum and absolute minimum values of f(x) = 5 - 2x² on the closed interval [0, 3].",
+      "promptArHint": "أوجد النقطة الحرجة ثم قارن f(0) و f(3).",
+      "correctAnswer": "Absolute maximum is 5 at x = 0; absolute minimum is -13 at x = 3.",
+      "acceptedAnswers": [
+        "Absolute maximum = 5 at x = 0; absolute minimum = -13 at x = 3",
+        "max = 5, min = -13",
+        "5 and -13"
+      ],
+      "explanationAr": "f'(x) = -4x = 0 ⇐ x = 0 ∈ [0, 3]. نحسب عند الطرفين: f(0) = 5 - 0 = 5 و f(3) = 5 - 2(9) = -13. إذن العظمى المطلقة = 5 عند x = 0، والصغرى المطلقة = -13 عند x = 3.",
+      "explanationEn": "Setting f'(x) = -4x = 0 gives x = 0 ∈ [0, 3]. Evaluating at the endpoints: f(0) = 5 and f(3) = 5 - 2(9) = -13. Thus the absolute maximum is 5 (at x = 0) and the absolute minimum is -13 (at x = 3).",
+      "pageRef": 14,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q148",
+      "unit": 9,
+      "lessonId": "u09_l5",
+      "tpkCode": "TPK10",
+      "type": "mcq",
+      "promptEn": "A function f is convex downward on an open interval I when .......... for all x ∈ I.",
+      "promptArHint": "تذكّر مصطلح الكتاب: التحدب لأسفل (Convex Downward) يقابل أي إشارة لـ f''(x)؟",
+      "options": [
+        "f''(x) > 0",
+        "f''(x) < 0",
+        "f'(x) < 0",
+        "f''(x) = 0"
+      ],
+      "correctAnswer": "A",
+      "explanationAr": "وفق قاعدة الكتاب و Activity 1: إذا كانت f''(x) > 0 لجميع x ∈ I فإن المنحنى محدب لأسفل (Convex Downward) على I.",
+      "explanationEn": "By the second-derivative convexity test (Activity 1 & Classroom Slide 2), f is convex downward (∪) on I when f''(x) > 0 for all x ∈ I.",
+      "pageRef": 15,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q149",
+      "unit": 9,
+      "lessonId": "u09_l5",
+      "tpkCode": "TPK11",
+      "type": "mcq",
+      "promptEn": "A candidate for an inflection point of a function f(x) occurs when .......... (provided convexity changes and a tangent exists).",
+      "promptArHint": "ما شرط المشتقة الثانية لإيجاد المرشحين لنقط الانقلاب في Activity 1؟",
+      "options": [
+        "f'(x) = 0",
+        "f''(x) = 0 or f''(x) is undefined",
+        "f(x) = 0",
+        "f'(x) is undefined"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "المرشحون لنقط الانقلاب هم القيم التي تكون عندها f''(x) = 0 أو f''(x) غير معرفة، بشرط اتصال الدالة ووجود مماس وتغيّر إشارة التحدب (Activity 1).",
+      "explanationEn": "Candidates for inflection points occur where f''(x) = 0 or f''(x) is undefined (Activity 1), provided f is continuous, has a tangent line there, and f'' changes sign.",
+      "pageRef": 17,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q150",
+      "unit": 9,
+      "lessonId": "u09_l5",
+      "tpkCode": "TPK11",
+      "type": "tf",
+      "promptEn": "Every point where f''(x) = 0 must be an inflection point of the curve of f.",
+      "promptArHint": "جرّب الدالة f(x) = x⁴ عند x = 0!",
+      "correctAnswer": "False",
+      "explanationAr": "خطأ! شرط f''(c) = 0 غير كافٍ وحده؛ يجب أن تتغير إشارة f''(x) حول c. مثال مضاد: f(x) = x⁴ حيث f''(0) = 0 لكن f''(x) = 12x² ≥ 0 دائماً فلا توجد نقطة انقلاب.",
+      "explanationEn": "False: f''(c) = 0 alone is not sufficient — the convexity must also change sign across c. Counterexample: f(x) = x⁴ has f''(0) = 0, but f''(x) = 12x² ≥ 0 everywhere, so (0, 0) is not an inflection point.",
+      "pageRef": 17,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q151",
+      "unit": 9,
+      "lessonId": "u09_l5",
+      "tpkCode": "TPK11",
+      "type": "tf",
+      "promptEn": "If a curve changes convexity at x = c but has no tangent line at (c, f(c)), then (c, f(c)) is still an inflection point.",
+      "promptArHint": "راجع الشروط الثلاثة لنقطة الانقلاب في شريحة الفصل ص 3.",
+      "correctAnswer": "False",
+      "explanationAr": "خطأ! من شروط نقطة الانقلاب في شرائح الفصل (ص 3) وجود مماس للمنحنى عند (c, f(c))؛ إذا لم يوجد مماس فلا توجد نقطة انقلاب حتى لو تغيّر التحدب.",
+      "explanationEn": "False: by definition (Classroom Convexity Slide 3), an inflection point requires continuity, a change in convexity, AND the existence of a tangent line at (c, f(c)). Without a tangent line, there is NO inflection point.",
+      "pageRef": 17,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q152",
+      "unit": 9,
+      "lessonId": "u09_l5",
+      "tpkCode": "TPK11",
+      "type": "mcq",
+      "promptEn": "The inflection points of the function f(x) = (x - 1)³(x - 5) are ..........",
+      "promptArHint": "استخدم قاعدة الضرب لإيجاد f''(x) = (x - 1)(12x - 36) ثم ساويها بالصفر (مثال شرائح الفصل).",
+      "options": [
+        "(1, 0) and (5, 0)",
+        "(1, 0) and (3, -16)",
+        "(3, -16) only",
+        "(1, 0) and (4, -27)"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "من مثال شرائح الفصل (ص 5): f'(x) = (x - 1)²(4x - 16)، و f''(x) = (x - 1)(12x - 36) = 0 ⇐ x = 1 أو x = 3. وبالتعويض: f(1) = 0 و f(3) = 2³(-2) = -16، وتتغير الإشارة حول كل منهما ⇐ نقطتا الانقلاب هما (1, 0) و (3, -16).",
+      "explanationEn": "Using the product rule twice (Classroom Slide 5): f'(x) = (x - 1)²(4x - 16) and f''(x) = (x - 1)(12x - 36) = 12(x - 1)(x - 3) = 0 => x = 1 or x = 3. Since f'' changes sign at both and f(1) = 0, f(3) = -16, the inflection points are (1, 0) and (3, -16).",
+      "pageRef": 17,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q153",
+      "unit": 9,
+      "lessonId": "u09_l5",
+      "tpkCode": "TPK10",
+      "type": "mcq",
+      "promptEn": "For the rational function f(x) = (x² - 1) / (2x + 1), which statement about its convexity and inflection points is correct?",
+      "promptArHint": "احسب f''(x) = -6 / (2x + 1)³ وانتبه لمجال الدالة عند x = -1/2 (مثال شرائح الفصل ص 7–8).",
+      "options": [
+        "Convex downward on ]-∞, -1/2[, convex upward on ]-1/2, ∞[, and NO inflection points",
+        "Convex upward on ]-∞, -1/2[, convex downward on ]-1/2, ∞[, with an inflection point at x = -1/2",
+        "Convex downward everywhere on R with no inflection points",
+        "Has an inflection point at (0, -1)"
+      ],
+      "correctAnswer": "A",
+      "explanationAr": "من مثال شرائح الفصل (ص 7–8): f'(x) = (2x² + 2x + 2)/(2x + 1)²، ثم f''(x) = -6 / (2x + 1)³. عند x = -1 تكون f''(-1) = +6 > 0 (محدب لأسفل على ]-∞, -1/2[)، وعند x = 0 تكون f''(0) = -6 < 0 (محدب لأعلى على ]-1/2, ∞[)، وبما أن x = -1/2 خارج المجال فلا توجد نقط انقلاب.",
+      "explanationEn": "From Classroom Slides 7–8: f'(x) = (2x² + 2x + 2)/(2x + 1)² and f''(x) = -6/(2x + 1)³, which is never 0 and undefined at x = -1/2 ∉ Domain. Since f''(-1) = +6 > 0 (convex downward on ]-∞, -1/2[) and f''(0) = -6 < 0 (convex upward on ]-1/2, ∞[), and x = -1/2 is excluded from the domain, f has NO inflection points.",
+      "pageRef": 17,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q154",
+      "unit": 9,
+      "lessonId": "u09_l5",
+      "tpkCode": "TPK10",
+      "type": "short",
+      "promptEn": "Determine the open intervals on which f(x) = 6 / (x² + 3) is convex upward and convex downward.",
+      "promptArHint": "احسب f''(x) = 36(x² - 1) / (x² + 3)³ وادرس إشارتها حول x = ±1.",
+      "correctAnswer": "Convex downward on ]-∞, -1[ and ]1, ∞[; convex upward on ]-1, 1[.",
+      "acceptedAnswers": [
+        "Convex downward on ]-∞, -1[ and ]1, ∞[; convex upward on ]-1, 1[",
+        "Convex downward on (-∞, -1) and (1, ∞); convex upward on (-1, 1)"
+      ],
+      "explanationAr": "نكتب f(x) = 6(x² + 3)⁻¹ ⇐ f'(x) = -12x/(x² + 3)² ⇐ f''(x) = 36(x² - 1)/(x² + 3)³. بوضع f''(x) = 0 نجد x = ±1. المقام موجب دائماً، لذا f'' > 0 (محدب لأسفل) على ]-∞, -1[ و ]1, ∞[، و f'' < 0 (محدب لأعلى) على ]-1, 1[.",
+      "explanationEn": "Writing f(x) = 6(x² + 3)⁻¹ gives f'(x) = -12x/(x² + 3)² and f''(x) = 36(x² - 1)/(x² + 3)³. Setting f''(x) = 0 gives x = ±1. Since (x² + 3)³ > 0 always, f''(x) > 0 (convex downward) on ]-∞, -1[ and ]1, ∞[, and f''(x) < 0 (convex upward) on ]-1, 1[.",
+      "pageRef": 16,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q155",
+      "unit": 9,
+      "lessonId": "u09_l6",
+      "tpkCode": "TPK11",
+      "type": "tf",
+      "promptEn": "An odd function has a curve that is symmetrical about the x-axis.",
+      "promptArHint": "هل الدالة الفردية متماثلة حول محور x أم حول نقطة الأصل؟",
+      "correctAnswer": "False",
+      "explanationAr": "خطأ! منحنى الدالة الفردية متماثل حول نقطة الأصل (origin point)، وليس حول محور السينات (x-axis).",
+      "explanationEn": "False: an odd function (f(-x) = -f(x)) is symmetrical about the origin (0, 0), not about the x-axis.",
+      "pageRef": 19,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q156",
+      "unit": 9,
+      "lessonId": "u09_l6",
+      "tpkCode": "TPK11",
+      "type": "tf",
+      "promptEn": "Finding the intersections of a curve with the coordinate axes is unnecessary when tracing a graph.",
+      "promptArHint": "هل نقط التقاطع مع المحورين تساعد في دقة رسم المنحنى؟",
+      "correctAnswer": "False",
+      "explanationAr": "خطأ! إيجاد نقط التقاطع مع محوري الإحداثيات (x-intercepts و y-intercept) خطوة أساسية لتحديد نقط دقيقة على المنحنى عند الرسم.",
+      "explanationEn": "False: finding the intersections with the coordinate axes provides exact reference points needed to sketch the curve accurately.",
+      "pageRef": 19,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q157",
+      "unit": 9,
+      "lessonId": "u09_l6",
+      "tpkCode": "TPK11",
+      "type": "tf",
+      "promptEn": "Finding the domain of a function is one of the essential steps in tracing its curve.",
+      "promptArHint": "ما أول خطوة قبل دراسة المشتقات ورسم المنحنى؟",
+      "correctAnswer": "True",
+      "explanationAr": "صحيح! تحديد مجال الدالة هو الخطوة الأولى الأساسية في رسم المنحنيات لمعرفة القيم المعرّفة والمستبعدة.",
+      "explanationEn": "True: determining the domain of f is the first essential step in curve tracing so we know where the curve is defined and where discontinuities occur.",
+      "pageRef": 19,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q158",
+      "unit": 9,
+      "lessonId": "u09_l7",
+      "tpkCode": "TPK09",
+      "type": "mcq",
+      "promptEn": "The maximum value of the expression 4x - x² for x ∈ R equals ..........",
+      "promptArHint": "اشتق المقدار وساوي المشتقة بالصفر ثم عوض بقيمة x.",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "correctAnswer": "A",
+      "explanationAr": "نضع f(x) = 4x - x² ⇐ f'(x) = 4 - 2x = 0 ⇐ x = 2، و f''(x) = -2 < 0 (عظمى). إذن أكبر قيمة = f(2) = 4(2) - 2² = 4.",
+      "explanationEn": "Let f(x) = 4x - x². Setting f'(x) = 4 - 2x = 0 gives x = 2, and f''(x) = -2 < 0 confirms a maximum. Thus the maximum value is f(2) = 8 - 4 = 4.",
+      "pageRef": 23,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q159",
+      "unit": 9,
+      "lessonId": "u09_l7",
+      "tpkCode": "TPK09",
+      "type": "complete",
+      "promptEn": "The maximum area (in m²) of a rectangle whose perimeter is 1000 meters equals ..........",
+      "promptArHint": "2x + 2y = 1000 ⇐ y = 500 - x، اشتق المساحة A(x) = x(500 - x).",
+      "correctAnswer": "62500",
+      "acceptedAnswers": [
+        "62500",
+        "62,500",
+        "62500 m²",
+        "62,500 m²"
+      ],
+      "explanationAr": "المحيط 2x + 2y = 1000 ⇐ y = 500 - x. المساحة A(x) = 500x - x² ⇐ A'(x) = 500 - 2x = 0 ⇐ x = 250 م و y = 250 م (و A'' = -2 < 0). أكبر مساحة = 250 × 250 = 62,500 م².",
+      "explanationEn": "From 2x + 2y = 1000 we get y = 500 - x, so A(x) = 500x - x². Setting A'(x) = 500 - 2x = 0 gives x = 250 m and y = 250 m (A'' = -2 < 0), yielding maximum area 250 × 250 = 62,500 m².",
+      "pageRef": 24,
+      "sourceFlag": "term1_classroom_2026"
+    },
+    {
+      "id": "math_u09_q160",
+      "unit": 9,
+      "lessonId": "u09_l7",
+      "tpkCode": "TPK09",
+      "type": "short",
+      "promptEn": "The sum of two numbers is 16 and the sum of their squares is as minimum as possible. Find the two numbers and their minimum sum of squares.",
+      "promptArHint": "افرض العددين x و (16 - x) واشتق S(x) = x² + (16 - x)².",
+      "correctAnswer": "The two numbers are 8 and 8, and the minimum sum of their squares is 128.",
+      "acceptedAnswers": [
+        "8 and 8; minimum sum of squares = 128",
+        "8, 8 and 128",
+        "x = 8, y = 8, S = 128"
+      ],
+      "explanationAr": "نفرض العددين x و (16 - x)، فمجموع مربعيهما S(x) = x² + (16 - x)² = 2x² - 32x + 256. نشتق: S'(x) = 4x - 32 = 0 ⇐ x = 8 و y = 8، وبما أن S''(x) = 4 > 0 فهي قيمة صغرى، ومجموع المربعين = 64 + 64 = 128.",
+      "explanationEn": "Let the two numbers be x and 16 - x. Then S(x) = x² + (16 - x)² = 2x² - 32x + 256. Setting S'(x) = 4x - 32 = 0 gives x = 8 and y = 8. Since S''(x) = 4 > 0, this is a minimum, and S = 8² + 8² = 128.",
+      "pageRef": 24,
+      "sourceFlag": "term1_classroom_2026"
     }
   ]
 }

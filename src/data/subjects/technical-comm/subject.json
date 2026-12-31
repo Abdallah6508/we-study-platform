@@ -1,0 +1,13 @@
+{
+  "id": "technical-comm",
+  "nameAr": "مهارات التواصل التقني",
+  "nameEn": "Technical Communication Skills",
+  "gradeAr": "الصف الثالث الثانوي التكنولوجي",
+  "schoolAr": "مدارس WE للتكنولوجيا التطبيقية",
+  "descriptionAr": "منهج مهارات التواصل التقني للصف الثالث (2026–2027) — 5 وحدات تفاعلية تشرح التواصل التقني، التوازن الرقمي، إدارة المعلومات، المجتمع اللانقدي، وبناء البورتفوليو المهني مع أسئلة شاملة من الكتاب.",
+  "accentColor": "teal",
+  "icon": "message",
+  "track": "common",
+  "language": "bilingual_en",
+  "order": 9
+}

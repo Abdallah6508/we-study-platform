@@ -1,0 +1,653 @@
+{
+  "id": "unit-02",
+  "unitNumber": 2,
+  "term": 1,
+  "titleEn": "Cashless Society",
+  "titleAr": "المجتمع اللانقدي",
+  "descriptionAr": "الوحدة الثانية (الحصتان 3 و4 — ص 12–18) تستعرض مفهوم المجتمع اللانقدي (Cashless Society) ووسائل الدفع الإلكتروني مثل البطاقات والمحافظ الرقمية ورموز QR، وتناقش المزايا (السهولة والأمان وتتبع الميزانية) والتحديات (المناطق الريفية، انقطاع الإنترنت، الخصوصية، والاحتيال الإلكتروني)، بالإضافة إلى نشاط كتابة فقرة عن انقطاع الإنترنت ونشاط استماع وحل مشكلات لمجتمع لانقدي بنسبة 100%.",
+  "guidePdfUrl": "/books/technical-comm/guide-term1.pdf",
+  "qbPdfUrl": null,
+  "totalPages": 67,
+  "lessons": [
+    {
+      "id": "u2_l1",
+      "lessonNumber": 1,
+      "titleEn": "Session 3: Reading Comprehension & Writing — Cashless Society",
+      "titleAr": "الحصة 3: القراءة والكتابة — المجتمع اللانقدي",
+      "startPage": 12,
+      "endPage": 16,
+      "objectivesAr": [
+        "قراءة نص المجتمع اللانقدي لاستخراج الفكرة الرئيسية والتفاصيل الدقيقة.",
+        "اختيار المفردات الدقيقة المتعلقة بالمدفوعات الرقمية لإكمال الجمل بشكل صحيح.",
+        "المقارنة بين مميزات وتحديات المجتمع اللانقدي ومتطلبات نجاحه.",
+        "كتابة فقرة منظمة (6–7 جمل) تصف أثر انقطاع الإنترنت على أنظمة الدفع الرقمي واقتراح حلول عملية."
+      ],
+      "objectivesEn": [
+        "Read the Cashless Society passage for the main idea and specific details.",
+        "Select appropriate digital payment vocabulary to complete sentences accurately.",
+        "Compare the advantages, challenges, and success requirements of a cashless society.",
+        "Write a well-organized 6–7 sentence paragraph describing an internet outage's impact on digital payments and practical solutions."
+      ],
+      "overviewAr": "تغطي الحصة الثالثة (ص 12–16) جميع مفردات الدفع الرقمي ونص القراءة الأساسي للوحدة الثانية حول المجتمع اللانقدي، مع تدريبات إكمال الجمل والصواب والخطأ، وتختتم بنشاط كتابة عملي يصف يوماً توقفت فيه أنظمة الدفع الرقمي بالمدينة بسبب انقطاع الإنترنت.",
+      "overviewEn": "Session 3 (pp. 12–16) introduces 12 key terms on digital payments, analyzes the Cashless Society passage (advantages, challenges, and requirements), provides gap-fill and True/False practice, and concludes with a paragraph writing task on handling a citywide internet outage.",
+      "sections": [
+        {
+          "id": "u2_l1_s1",
+          "heading": "المفردات الأساسية للمجتمع اللانقدي (New Words)",
+          "headingEn": "Core Cashless Society Vocabulary (pp. 13–14)",
+          "pageRef": 13,
+          "explanationAr": "تقدم ص 13 اثني عشر مصطلحاً أساسياً في مجال التكنولوجيا المالية والمدفوعات الرقمية، بالإضافة إلى 7 كلمات مستهدفة في تمرين الإكمال ص 14 (prefer, reliable, payment, accessible, stored, internet outage, online fraud). إتقان هذه المصطلحات يمكّن الطالب من فهم نصوص المعاملات البنكية والأمن السيبراني بدقة.",
+          "explanationEn": "Page 13 introduces 12 core financial-technology terms—from cashless society and digital wallets to outages, system failures, digital literacy, and fraud—reinforced on p. 14 by seven contextual vocabulary items (prefer, reliable, payment, accessible, stored, internet outage, online fraud).",
+          "englishSummary": "Master 12 New Words (p. 13) and 7 context vocabulary items (p. 14) covering digital payments, financial tracking, technical outages, and cybersecurity.",
+          "keyPoints": [
+            "Cashless society = مجتمع تتم فيه معظم المدفوعات بالبطاقات أو تطبيقات الدفع أو المحافظ الرقمية بدلاً من النقود الورقية.",
+            "Digital wallets = تطبيقات تحفظ بيانات الدفع على الهاتف؛ Transaction = عملية الشراء أو البيع أو الدفع.",
+            "Outages (انقطاع الإنترنت أو الكهرباء) و System failures (توقف النظام) من أبرز المشكلات التقنية.",
+            "Digital literacy = المهارات اللازمة لاستخدام التكنولوجيا الرقمية؛ Fraud = الاحتيال وخداع الناس للاستيلاء على أموالهم."
+          ],
+          "keyPointsEn": [
+            "Cashless society: payments made mainly with debit/credit cards, mobile payment apps, or digital wallets instead of cash.",
+            "Digital wallets store payment info on a phone; Transaction is the act of buying, selling, or paying; Budget is money available to spend.",
+            "Outages (service stops) and system failures (system stops working) are key technical obstacles.",
+            "Digital literacy refers to skills needed to use digital technology; Fraud means cheating people for money."
+          ],
+          "table": {
+            "headers": [
+              "المصطلح",
+              "التعريف الإنجليزي من الكتاب (ص 13)",
+              "المعنى بالعربية"
+            ],
+            "rows": [
+              ["Cashless society", "a society where people make most of their payments with debit cards, credit cards, mobile payment apps, or digital wallets instead of cash", "المجتمع اللانقدي"],
+              ["Digital wallets", "an app that stores payment information on a phone", "المحافظ الرقمية"],
+              ["Convenience", "being easy and useful", "السهولة والملاءمة"],
+              ["Secure", "safe", "آمن"],
+              ["Theft", "stealing money", "السرقة"],
+              ["Transaction", "the act of buying, selling, or paying for something", "معاملة مالية"],
+              ["Budget", "the amount of money that a person has to spend", "الميزانية"],
+              ["Rural", "relating to the countryside, not the city", "ريفي (خارج المدينة)"],
+              ["Outages", "times when the internet, electricity, or another service stops working", "انقطاعات الخدمة"],
+              ["System failures", "when a system stops working", "أعطال النظام"],
+              ["Digital literacy", "the skills needed to use digital technology", "محو الأمية الرقمية / الثقافة الرقمية"],
+              ["Fraud", "cheating people for money", "الاحتيال / النصب المالي"]
+            ]
+          },
+          "tableEn": {
+            "headers": [
+              "Term",
+              "Exact Textbook Definition (p. 13)",
+              "Context Word / Note (p. 14)"
+            ],
+            "rows": [
+              ["Cashless society", "Society making most payments via cards, mobile apps, or digital wallets instead of cash", "Debit/credit cards, QR codes"],
+              ["Digital wallets", "An app that stores payment information on a phone", "Mobile payment apps"],
+              ["Convenience", "Being easy and useful", "Payments completed in seconds"],
+              ["Secure", "Safe", "Choose reliable & secure methods"],
+              ["Theft", "Stealing money", "Reduced by carrying less cash"],
+              ["Transaction", "The act of buying, selling, or paying for something", "Creates an electronic record"],
+              ["Budget", "The amount of money that a person has to spend", "Track spending effectively"],
+              ["Rural", "Relating to the countryside, not the city", "Less access to banks/smartphones"],
+              ["Outages", "Times when internet, electricity, or another service stops working", "Internet outage stops card payments"],
+              ["System failures", "When a system stops working", "Technical problem"],
+              ["Digital literacy", "The skills needed to use digital technology", "Needed for cashless success"],
+              ["Fraud", "Cheating people for money", "Online fraud & data theft"]
+            ]
+          },
+          "notebookMarkdownEn": "#### A. New Words (p. 13)\n* **Cashless society:** A society where people make most payments with **debit cards**, **credit cards**, **mobile payment apps**, or **digital wallets** instead of cash.\n* **Digital wallets:** An app that stores payment information on a phone.\n* **Convenience:** Being easy and useful.\n* **Secure:** Safe.\n* **Theft:** Stealing money.\n* **Transaction:** The act of buying, selling, or paying for something.\n* **Budget:** The amount of money that a person has to spend.\n* **Rural:** Relating to the countryside, not the city.\n* **Outages:** Times when the internet, electricity, or another service stops working.\n* **System failures:** When a system stops working.\n* **Digital literacy:** The skills needed to use digital technology.\n* **Fraud:** Cheating people for money.\n\n#### B. Context Gap-Fill Words (p. 14 & Answer Key p. 57)\n* A sudden **internet outage** stopped customers from paying with bank cards.\n* Most young people **prefer** using mobile apps instead of carrying cash.\n* Banking information is **stored** safely in the bank's computer system.\n* Never share bank details because criminals use them for **online fraud**.\n* Public services should be **accessible** to all people, including those with disabilities.\n* People should choose **reliable** payment methods to protect personal info.\n* Make sure your **payment** has been completed successfully before buying online.\n\n* 🎯 **Question Bank Focus:** Every single one of the 7 gap-fill sentences on p. 14 (Answer Key p. 57) is prime exam material—especially **internet outage**, **online fraud**, **accessible**, **stored**, and **reliable**."
+        },
+        {
+          "id": "u2_l1_s2",
+          "heading": "تحليل نص القراءة: المزايا والتحديات وشروط نجاح المجتمع اللانقدي",
+          "headingEn": "Reading Passage: Advantages, Challenges & Success Factors (pp. 13–14)",
+          "pageRef": 14,
+          "explanationAr": "يقسّم نص القراءة (ص 13–14) موضوع المجتمع اللانقدي إلى ثلاثة محاور واضحة:\n1. المزايا (Advantages): أولاً السهولة والملاءمة (convenience)؛ لا حاجة لحمل مبالغ نقدية كبيرة أثناء التسوق أو السفر، وتتم المدفوعات في ثوانٍ عبر تمرير البطاقة (tapping a card) أو مسح رمز الاستجابة السريعة (scanning a QR code)، كما يصبح التسوق عبر الإنترنت أسهل عبر أنظمة دفع آمنة. ثانياً الأمان (security)؛ حمل نقود أقل يقلل خطر السرقة أو الفقدان، كما تنشئ المدفوعات الرقمية سجلاً إلكترونياً لكل معاملة يساعد على تتبع الإنفاق وإدارة الميزانية بفاعلية، وتفضلها الشركات لأنها أسرع.\n2. التحديات (Challenges): ليس لدى الجميع حساب بنكي أو هاتف ذكي خاصة في المناطق الريفية (rural areas)، وقد تمنع المشكلات التقنية مثل انقطاع الإنترنت (internet outages) أو أعطال الأنظمة (system failures) إتمام الدفع، بالإضافة إلى مخاوف الخصوصية (privacy) لأن المعاملات الرقمية تُخزَّن لدى المؤسسات المالية.\n3. شروط النجاح (Requirements): يحتاج الناس إلى الثقافة الرقمية (digital literacy) وتكنولوجيا موثوقة (reliable technology)، ويجب على الحكومات والبنوك تحسين الأمن السيبراني (cybersecurity) لحماية العملاء من الاحتيال الإلكتروني (online fraud) وسرقة البيانات (data theft).",
+          "explanationEn": "The reading passage (pp. 13–14) breaks down the cashless society into three structured parts:\n1. Advantages: (a) Convenience—no need to carry large amounts of cash when shopping or traveling; payments finish in seconds by tapping a card or scanning a QR code; online shopping becomes easier through secure systems. (b) Security & Tracking—carrying less cash lowers the risk of theft or losing money; electronic records of every transaction help people track spending and manage budgets; businesses prefer digital payments because they are faster.\n2. Challenges: Limited access to bank accounts or smartphones (especially in rural areas), technical issues like internet outages or system failures blocking payments, and privacy concerns because financial institutions store transaction data.\n3. Requirements for Success: People need digital literacy and access to reliable technology, while governments and banks must strengthen cybersecurity to protect customers from online fraud and data theft.",
+          "englishSummary": "Cashless societies offer convenience, speed, budget tracking, and lower theft risk, but face rural access gaps, outages, privacy worries, and fraud—requiring digital literacy, reliable tech, and strong cybersecurity.",
+          "keyPoints": [
+            "طرق الدفع اللانقدي: debit cards, credit cards, mobile payment apps, digital wallets, QR codes.",
+            "المزايا: Convenience (السهولة والسرعة)، Security (تقليل السرقة وفقدان المال)، Electronic record (تتبع الإنفاق وإدارة الميزانية)، أسرع للشركات.",
+            "التحديات: المناطق الريفية (نقص الحسابات البنكية والهواتف)، انقطاع الإنترنت وأعطال الأنظمة، القلق على الخصوصية.",
+            "شروط النجاح: Digital literacy + reliable technology + تحسين الحكومات والبنوك لـ cybersecurity ضد online fraud و data theft."
+          ],
+          "keyPointsEn": [
+            "Cashless methods: debit cards, credit cards, mobile payment apps, digital wallets, tapping cards, scanning QR codes.",
+            "Advantages: convenience, faster business checkout, reduced theft/loss risk, and electronic transaction records for budget management.",
+            "Challenges: lack of bank accounts/smartphones in rural areas, internet outages/system failures, and privacy concerns.",
+            "Requirements: digital literacy, reliable technology, and stronger cybersecurity from governments and banks against online fraud and data theft."
+          ],
+          "notebookMarkdownEn": "#### A. Advantages vs. Challenges of a Cashless Society (pp. 13–14)\n\n| Advantages | Challenges |\n| --- | --- |\n| **Convenience:** No need to carry large amounts of cash when shopping or traveling | **Access gap:** Not everyone has a bank account or smartphone, especially in **rural areas** |\n| **Speed:** Completed in seconds by **tapping a card** or **scanning a QR code**; businesses prefer them because they are **faster** | **Technical failures:** **Internet outages** or **system failures** may prevent people from paying |\n| **Security:** Carrying less cash reduces risk of **theft** or losing money | **Privacy concerns:** Digital transactions can be stored by **financial institutions** |\n| **Budgeting:** Creates an **electronic record** of every transaction to track spending and manage **budgets** | **Cyber threats:** Exposure to **online fraud** and **data theft** without strong security |\n\n#### B. What Is Needed for a Cashless Society to Succeed? (p. 14 & Answer Key pp. 57–58)\n1. **People need:** **Digital literacy** and access to **reliable technology**.\n2. **Governments and banks should:** Improve **cybersecurity** to protect customers from **online fraud** and **data theft**.\n3. **Goal:** Payment systems that remain **safe, reliable, and accessible to everyone**.\n\n* 🎯 **Question Bank Focus:** Review all 6 True/False traps on p. 15 (Answer Key p. 58): QR codes make digital payments (**True**); everyone feels comfortable because systems are completely private (**False**); online fraud is not a concern (**False**); rural areas may face difficulties (**True**); carrying less cash decreases risk of losing money (**True**); businesses avoid digital payments because they are slower (**False**—they prefer them because they are **faster**!)."
+        },
+        {
+          "id": "u2_l1_s3",
+          "heading": "نشاط الكتابة والعناوين البديلة (Internet Outage Paragraph)",
+          "headingEn": "Writing Activity & Alternative Titles (pp. 15–16)",
+          "pageRef": 16,
+          "explanationAr": "في ص 15 يطلب الكتاب اقتراح عنوان بديل للنص، ويقدم دليل الإجابات (ص 58) عناوين نموذجية مثل: Digital Payments، و Benefits and Challenges of a Cashless Society، و Living in a Cashless Society، و Cashless Payments، و A World Without Cash. وفي ص 16 يطبّق الطلاب ما تعلموه في نشاط كتابة فقرة منظمة من 6 إلى 7 جمل عن انقطاع مفاجئ للإنترنت أوقف جميع أنظمة الدفع الرقمي في المدينة بالأمس، على أن تشمل الفقرة أربعة عناصر أساسية: ماذا حدث، كيف تفاعل الناس، ما المشكلات التي واجهوها، وما الحلول الممكنة لمنع تكرار المشكلة مستقبلاً.",
+          "explanationEn": "Page 15 asks students to suggest another title for the passage (Answer Key p. 58 lists: 'Digital Payments', 'Benefits and Challenges of a Cashless Society', 'Living in a Cashless Society', 'Cashless Payments', 'A World Without Cash'). Page 16 presents a structured Writing Activity: write a 6–7 sentence paragraph about a citywide internet outage that halted all digital payment systems yesterday, addressing four required points: what happened, how people reacted, what problems they faced, and what could prevent this problem in the future.",
+          "englishSummary": "Write a structured 6–7 sentence paragraph about an internet outage stopping digital payments, covering events, reactions, problems, and preventive solutions.",
+          "keyPoints": [
+            "طول الفقرة المطلوب في ص 16: من 6 إلى 7 جمل (6–7 sentences).",
+            "العناصر الأربعة الإلزامية في الفقرة: what happened — how people reacted — what problems they faced — what could be done to prevent this in the future.",
+            "أمثلة حلول وقائية: الاحتفاظ بوسيلة دفع بديلة (نقود طوارئ)، توفير أنظمة دفع غير متصلة بالإنترنت (offline backup)، وتحسين موثوقية شبكات الإنترنت."
+          ],
+          "keyPointsEn": [
+            "Required paragraph length (p. 16): 6–7 sentences using passage vocabulary.",
+            "Four mandatory components: what happened, how people reacted, what problems they faced, and preventive solutions.",
+            "Model titles (Answer Key p. 58): 'Digital Payments', 'Benefits and Challenges of a Cashless Society', 'A World Without Cash'."
+          ],
+          "notebookMarkdownEn": "#### A. Writing Task Checklist (p. 16)\n* **Scenario:** Yesterday, an **internet outage** stopped all digital payment systems in your city.\n* **Length:** **6–7 well-organized sentences** using Unit 2 vocabulary (*internet outage, system failures, digital wallets, transactions, reliable, cash*).\n* **Four Required Elements:**\n  1. **What happened:** Sudden internet outage halted card machines and mobile payment apps.\n  2. **How people reacted:** Customers felt frustrated, worried, or surprised in long queues.\n  3. **What problems they faced:** People without cash could not buy groceries, pay for transport, or complete transactions.\n  4. **Preventive solutions:** Build backup offline payment systems, improve internet reliability, and keep emergency cash options.\n\n* 🎯 **Question Bank Focus:** Know the 4 required parts of the p. 16 internet-outage paragraph and be ready to name at least one valid alternative title for the Cashless Society passage."
+        }
+      ],
+      "keyTerms": [
+        {"term": "Cashless society", "definitionAr": "مجتمع يدفع فيه الناس معظم مدفوعاتهم بالبطاقات أو تطبيقات الدفع أو المحافظ الرقمية بدلاً من النقود.", "definitionEn": "A society where people make most payments with debit cards, credit cards, mobile payment apps, or digital wallets instead of cash.", "pageRef": 13},
+        {"term": "Digital wallets", "definitionAr": "تطبيق يخزن معلومات الدفع على الهاتف الذكي.", "definitionEn": "An app that stores payment information on a phone.", "pageRef": 13},
+        {"term": "Convenience", "definitionAr": "السهولة والفائدة والملاءمة.", "definitionEn": "Being easy and useful.", "pageRef": 13},
+        {"term": "Secure", "definitionAr": "آمن وموثوق.", "definitionEn": "Safe.", "pageRef": 13},
+        {"term": "Theft", "definitionAr": "سرقة الأموال.", "definitionEn": "Stealing money.", "pageRef": 13},
+        {"term": "Transaction", "definitionAr": "عملية شراء أو بيع أو دفع مقابل شيء ما.", "definitionEn": "The act of buying, selling, or paying for something.", "pageRef": 13},
+        {"term": "Budget", "definitionAr": "مقدار المال المتاح للشخص للإنفاق.", "definitionEn": "The amount of money that a person has to spend.", "pageRef": 13},
+        {"term": "Rural", "definitionAr": "ريفي يتعلق بالريف وليس بالمدينة.", "definitionEn": "Relating to the countryside, not the city.", "pageRef": 13},
+        {"term": "Outages", "definitionAr": "الأوقات التي تتوقف فيها خدمة الإنترنت أو الكهرباء أو غيرها عن العمل.", "definitionEn": "Times when the internet, electricity, or another service stops working.", "pageRef": 13},
+        {"term": "System failures", "definitionAr": "تعطل النظام وتوقفه عن العمل.", "definitionEn": "When a system stops working.", "pageRef": 13},
+        {"term": "Digital literacy", "definitionAr": "المهارات اللازمة لاستخدام التكنولوجيا الرقمية بفعالية.", "definitionEn": "The skills needed to use digital technology.", "pageRef": 13},
+        {"term": "Fraud", "definitionAr": "الاحتيال وخداع الناس للاستيلاء على أموالهم.", "definitionEn": "Cheating people for money.", "pageRef": 13}
+      ],
+      "videoFile": "",
+      "notebookLmPrompt": ""
+    },
+    {
+      "id": "u2_l2",
+      "lessonNumber": 2,
+      "titleEn": "Session 4: Listening Activity & Cashless City Problem Solving",
+      "titleAr": "الحصة 4: نشاط الاستماع وحل مشكلات المدينة اللانقدية",
+      "startPage": 17,
+      "endPage": 18,
+      "objectivesAr": [
+        "الاستماع لتسجيل حول المدفوعات الرقمية وإكمال الجمل بالكلمات الدقيقة.",
+        "اقتراح عنوان مناسب للتسجيل الصوتي بناءً على الفكرة الرئيسية.",
+        "التعاون في مجموعات لاقتراح حلول عملية لتحديات تحول المدينة إلى مجتمع لانقدي بنسبة 100%."
+      ],
+      "objectivesEn": [
+        "Listen to an audio recording about digital payments and accurately complete gap-fill sentences.",
+        "Suggest an appropriate title capturing the main idea of the listening text.",
+        "Collaborate in groups of four to propose practical solutions for a city transitioning to a 100% cashless society."
+      ],
+      "overviewAr": "تتكون الحصة الرابعة (ص 17–18) من نشاط استماع يركز على استخدام التطبيقات والهواتف في الدفع وحماية كلمات المرور، يليه نشاط تحدث وتفكير نقدي في مجموعات من 4 طلاب لاقتراح حلول عملية لأربع مشكلات رئيسية تواجه مدينة تخطط لأن تصبح لانقدية بنسبة 100%.",
+      "overviewEn": "Session 4 (pp. 17–18) combines a gap-fill listening activity on everyday digital payments and online safety with a collaborative group problem-solving task addressing four key challenges of a 100% cashless city.",
+      "sections": [
+        {
+          "id": "u2_l2_s1",
+          "heading": "نشاط الاستماع: المدفوعات الرقمية والأمان عبر الإنترنت",
+          "headingEn": "Listening Activity: Digital Payments & Staying Safe (p. 17)",
+          "pageRef": 17,
+          "explanationAr": "في نشاط الاستماع (ص 17، والإجابات الرسمية ص 58) يستمع الطلاب إلى تسجيل صوتي حول المدفوعات الرقمية ويكملون 6 جمل أساسية: يستخدم الناس الهواتف والتطبيقات (apps) للدفع، ويمكن الدفع مقابل الطعام أو المواصلات (transportation) أو الخدمات (services) بلمسة واحدة (just a tap)، ويجب على الناس حماية كلمات المرور (passwords) ومعلوماتهم الشخصية، وتتجه دول كثيرة نحو الأنظمة الرقمية (digital systems)، وعلى الرغم من أن المدفوعات الرقمية مفيدة (helpful) يجب أن يظل الناس منتبهين، فالحرص عبر الإنترنت (being careful online) يحفظ المال والمعلومات بأمان.",
+          "explanationEn": "In the Session 4 listening exercise (p. 17; Answer Key p. 58), students listen to a recording on digital payments and complete six key facts: (A) people use phones and apps to pay; (B) you can pay for food, transportation, or services with just a tap; (C) people should protect their passwords and personal information; (D) many countries are moving toward digital systems; (E) even though digital payments are helpful, people must stay aware; and (F) being careful online keeps money and information safe.",
+          "englishSummary": "Listening text on everyday digital payments via phones/apps for food, transportation, and services, stressing password protection and careful online habits.",
+          "keyPoints": [
+            "يستخدم الناس phones و apps للدفع مقابل food و transportation و services بلمسة واحدة.",
+            "يجب حماية passwords و personal information عند استخدام المدفوعات الرقمية.",
+            "دول كثيرة تتجه نحو digital systems.",
+            "رغم أن المدفوعات الرقمية helpful، يجب البقاء واعياً (stay aware) وحذراً عبر الإنترنت (online) لحفظ المال والبيانات."
+          ],
+          "keyPointsEn": [
+            "People use phones and apps to pay for food, transportation, or services with just a tap.",
+            "Users must protect their passwords and personal information.",
+            "Many countries are moving toward digital systems.",
+            "Even though digital payments are helpful, being careful online keeps money and information safe."
+          ],
+          "notebookMarkdownEn": "#### A. Official Listening Completions (p. 17 & Answer Key p. 58)\n* **A)** People use phones and **apps** to pay for things.\n* **B)** You can pay for food, **transportation**, or **services** with just a tap.\n* **C)** People should protect their **passwords** and personal information.\n* **D)** Many countries are moving toward digital **systems**.\n* **E)** Even though digital payments are **helpful**, people must stay aware.\n* **F)** Being careful **online** keeps money and information safe.\n\n* 🎯 **Question Bank Focus:** Memorize all seven bolded gap-fill words (**apps, transportation, services, passwords, systems, helpful, online**) directly from Answer Key p. 58."
+        },
+        {
+          "id": "u2_l2_s2",
+          "heading": "نشاط التحدث وحل المشكلات: مدينة لانقدية بنسبة 100%",
+          "headingEn": "Speaking Activity: 100% Cashless City Problem Solving (pp. 17–18)",
+          "pageRef": 18,
+          "explanationAr": "في نشاط التحدث (ص 17–18) يعمل الطلاب في مجموعات من 4 طلاب لمناقشة سيناريو: «تخطط مدينتك لتصبح مجتمعاً لانقدياً بنسبة 100% العام القادم، ولكن هذا التحول قد يخلق تحديات لفئات مختلفة». تطرح الصفحة أربعة تحديات رئيسية يجب وضع حلول عملية لها: (1) كيف سيدفع كبار السن (elderly people)؟ (2) كيف سيدفع من لا يملكون هواتف ذكية أو حسابات بنكية؟ (3) ماذا يجب أن يحدث إذا توقف الإنترنت عن العمل؟ (4) كيف يحمي الناس أنفسهم من الاحتيال الإلكتروني (online fraud)؟ وتخصص 10–15 دقيقة للنقاش ثم تعرض كل مجموعة خطتها ويصوت الفصل لأكثر الحلول عملية.",
+          "explanationEn": "In the speaking activity (pp. 17–18), groups of four students tackle a scenario where their city plans to become 100% cashless next year. Each group spends 10–15 minutes devising practical solutions to four specific challenges: (1) How will elderly people pay? (2) How will people without smartphones or bank accounts pay? (3) What should happen if the internet stops working? (4) How can people protect themselves from online fraud? Groups then present their plans and the class votes on the most practical solutions.",
+          "englishSummary": "Group problem-solving task (groups of 4) creating practical plans for elderly users, unbanked citizens, internet outages, and online fraud in a 100% cashless city.",
+          "keyPoints": [
+            "حجم المجموعة: 4 طلاب؛ زمن التحضير: 10–15 دقيقة؛ ثم عرض وتصويت الفصل.",
+            "التحديات الأربعة: كبار السن (elderly)، غير المالكين لهواتف ذكية أو حسابات بنكية، توقف الإنترنت، والاحتيال الإلكتروني.",
+            "المهارات المستهدفة: اقتراح حلول عملية، استخدام مفردات الدفع الرقمي، والتعاون الجماعي."
+          ],
+          "keyPointsEn": [
+            "Format: groups of 4, 10–15 minutes preparation, class presentations, and class vote.",
+            "Four core challenges: elderly citizens, people without smartphones or bank accounts, internet outages, and online fraud.",
+            "Target skills: proposing practical solutions, applying digital payment vocabulary, and collaborating effectively."
+          ],
+          "notebookMarkdownEn": "#### A. 100% Cashless City Scenario & Four Key Challenges (p. 18)\n1. **Elderly citizens:** How will elderly people pay? *(e.g., digital literacy workshops, simple prepaid tap cards, customer support desks)*.\n2. **Unbanked / No smartphone:** How will people without smartphones or bank accounts pay? *(e.g., accessible government-backed prepaid cards, free basic accounts)*.\n3. **Internet outages:** What happens if the internet stops working? *(e.g., offline backup payment terminals, emergency cash allowance)*.\n4. **Online fraud:** How can people stay protected? *(e.g., strong passwords, cybersecurity awareness, bank fraud alerts)*.\n\n* 🎯 **Question Bank Focus:** Know the exact four challenge categories listed on p. 18 and be able to explain at least one practical solution linked to Unit 2 vocabulary (**digital literacy**, **reliable technology**, **cybersecurity**, **accessible** services)."
+        }
+      ],
+      "keyTerms": [
+        {"term": "QR code", "definitionAr": "رمز استجابة سريعة يُمسح بالهاتف لإتمام الدفع الرقمي خلال ثوانٍ.", "definitionEn": "A scannable code used to complete digital payments in a few seconds.", "pageRef": 13},
+        {"term": "Internet outage", "definitionAr": "انقطاع مفاجئ في خدمة الإنترنت يعطل أنظمة الدفع الإلكتروني.", "definitionEn": "A temporary stoppage of internet service that can block digital payments.", "pageRef": 14},
+        {"term": "Online fraud", "definitionAr": "الاحتيال عبر الإنترنت باستخدام بيانات بنكية مسروقة.", "definitionEn": "Cheating people out of money online, often using stolen banking details.", "pageRef": 14},
+        {"term": "Cybersecurity", "definitionAr": "الأمن السيبراني لحماية العملاء والأنظمة المالية من الاحتيال وسرقة البيانات.", "definitionEn": "Protection of digital systems and customers from online fraud and data theft.", "pageRef": 14}
+      ],
+      "videoFile": "",
+      "notebookLmPrompt": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "u2_q01",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "mcq",
+      "promptEn": "What is a 'cashless society' as defined in Unit 2?",
+      "promptArHint": "ما تعريف المجتمع اللانقدي (Cashless society) في ص 13؟",
+      "options": [
+        "A society where people do not buy or sell goods",
+        "A society where people make most payments with cards, mobile payment apps, or digital wallets instead of cash",
+        "A society where banks do not exist",
+        "A society that only exists in rural areas"
+      ],
+      "correctAnswer": "B",
+      "explanationEn": "Page 13 defines a cashless society as one where people make most of their payments with debit cards, credit cards, mobile payment apps, or digital wallets instead of cash.",
+      "explanationAr": "يعرّف الكتاب في ص 13 المجتمع اللانقدي بأنه مجتمع يدفع فيه الناس معظم مدفوعاتهم ببطاقات الخصم أو الائتمان أو تطبيقات الدفع أو المحافظ الرقمية بدلاً من النقود.",
+      "pageRef": 13,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q02",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "mcq",
+      "promptEn": "A sudden .......... stopped customers from paying with their bank cards.",
+      "promptArHint": "اختر الكلمة الصحيحة من تمرين ص 14 (مفتاح الإجابة ص 57).",
+      "options": [
+        "online fraud",
+        "digital wallet",
+        "internet outage",
+        "budget"
+      ],
+      "correctAnswer": "C",
+      "explanationEn": "From Exercise 1A (p. 14, Answer Key p. 57): 'A sudden internet outage stopped customers from paying with their bank cards.'",
+      "explanationAr": "من تمرين 1 ص 14 (الإجابة ص 57): انقطاع الإنترنت المفاجئ (internet outage) منع العملاء من الدفع ببطاقاتهم البنكية.",
+      "pageRef": 14,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q03",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "mcq",
+      "promptEn": "Never share your bank account details because criminals may use them for ..........",
+      "promptArHint": "اختر الإجابة الصحيحة من تمرين ص 14.",
+      "options": [
+        "digital literacy",
+        "convenience",
+        "online fraud",
+        "system failures"
+      ],
+      "correctAnswer": "C",
+      "explanationEn": "From Exercise 1D (p. 14, Answer Key p. 57), criminals may use shared bank account details for 'online fraud'.",
+      "explanationAr": "من تمرين 1D ص 14 (الإجابة ص 57): قد يستخدم المجرمون بياناتك البنكية في الاحتيال الإلكتروني (online fraud).",
+      "pageRef": 14,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q04",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "mcq",
+      "promptEn": "Public services should be .......... to all people, including those with disabilities.",
+      "promptArHint": "أكمل الجملة من تمرين ص 14 بكلمة تعني متاحة للجميع.",
+      "options": [
+        "rural",
+        "accessible",
+        "stored",
+        "outdated"
+      ],
+      "correctAnswer": "B",
+      "explanationEn": "From Exercise 1E (p. 14, Answer Key p. 57): 'Public services should be accessible to all people, including those with disabilities.'",
+      "explanationAr": "من تمرين 1E ص 14 (الإجابة ص 57): يجب أن تكون الخدمات العامة متاحة (accessible) لجميع الناس بمن فيهم ذوو الإعاقة.",
+      "pageRef": 14,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q05",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "mcq",
+      "promptEn": "How do digital payments help people manage their budgets more effectively?",
+      "promptArHint": "كيف تساعد المدفوعات الرقمية في إدارة الميزانية وفقاً لص 14؟",
+      "options": [
+        "By creating an electronic record of every transaction to track spending",
+        "By eliminating all bank fees worldwide",
+        "By giving free money to smartphone users",
+        "By blocking all online shopping websites"
+      ],
+      "correctAnswer": "A",
+      "explanationEn": "Page 14 states: 'digital payments create an electronic record of every transaction. This helps people track their spending and manage their budgets more effectively.'",
+      "explanationAr": "يوضح النص ص 14 أن المدفوعات الرقمية تنشئ سجلاً إلكترونياً لكل معاملة مما يساعد على تتبع الإنفاق وإدارة الميزانية بكفاءة.",
+      "pageRef": 14,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q06",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "mcq",
+      "promptEn": "Why do some people worry about privacy in a cashless society?",
+      "promptArHint": "لماذا يقلق البعض بشأن الخصوصية في المجتمع اللانقدي؟",
+      "options": [
+        "Because cash bills carry tracking chips",
+        "Because digital transactions can be stored by financial institutions",
+        "Because QR codes are too slow to scan",
+        "Because businesses refuse to accept cards"
+      ],
+      "correctAnswer": "B",
+      "explanationEn": "Page 14 explains that some people worry about privacy because digital transactions can be stored by financial institutions.",
+      "explanationAr": "يذكر النص ص 14 أن القلق على الخصوصية ينبع من إمكانية تخزين المعاملات الرقمية لدى المؤسسات المالية.",
+      "pageRef": 14,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q07",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "mcq",
+      "promptEn": "What does 'digital literacy' mean according to Unit 2 (p. 13)?",
+      "promptArHint": "ما معنى مصطلح digital literacy في ص 13؟",
+      "options": [
+        "The amount of money a person has to spend",
+        "An app that stores payment info on a phone",
+        "The skills needed to use digital technology",
+        "Times when the internet stops working"
+      ],
+      "correctAnswer": "C",
+      "explanationEn": "Page 13 defines 'Digital literacy' as 'the skills needed to use digital technology'.",
+      "explanationAr": "يعرّف الكتاب في ص 13 مصطلح Digital literacy بأنه المهارات اللازمة لاستخدام التكنولوجيا الرقمية.",
+      "pageRef": 13,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q08",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "mcq",
+      "promptEn": "Who should improve cybersecurity to protect customers from online fraud and data theft?",
+      "promptArHint": "من الجهات المسؤولة عن تحسين الأمن السيبراني وفقاً لص 14؟",
+      "options": [
+        "Rural shoppers only",
+        "Governments and banks",
+        "Travel agencies only",
+        "Cash collectors"
+      ],
+      "correctAnswer": "B",
+      "explanationEn": "Page 14 (and Answer Key p. 58) states: 'Governments and banks should also improve cybersecurity to protect customers from online fraud and data theft.'",
+      "explanationAr": "ينص الكتاب ص 14 ودليل الإجابات ص 58 على أن الحكومات والبنوك (Governments and banks) يجب أن تحسّن الأمن السيبراني.",
+      "pageRef": 14,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q09",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "According to the Session 4 listening recording, people use phones and .......... to pay for things.",
+      "promptArHint": "ماذا يستخدم الناس مع الهواتف للدفع في نشاط الاستماع ص 17؟",
+      "options": [
+        "coins",
+        "apps",
+        "paper checks",
+        "receipts"
+      ],
+      "correctAnswer": "B",
+      "explanationEn": "From Session 4 Exercise 1A (p. 17, Answer Key p. 58): 'People use phones and apps to pay for things.'",
+      "explanationAr": "من تمرين الاستماع 1A ص 17 (الإجابة ص 58): يستخدم الناس الهواتف والتطبيقات (apps) للدفع.",
+      "pageRef": 17,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q10",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "In the Session 4 listening text, what should people protect alongside their personal information?",
+      "promptArHint": "ما الذي يجب حمايته مع المعلومات الشخصية حسب ص 17؟",
+      "options": [
+        "Their passwords",
+        "Their paper receipts",
+        "Their shopping bags",
+        "Their rural addresses"
+      ],
+      "correctAnswer": "A",
+      "explanationEn": "From Session 4 Exercise 1C (p. 17, Answer Key p. 58): 'People should protect their passwords and personal information.'",
+      "explanationAr": "بحسب تمرين 1C ص 17 ودليل الإجابات ص 58: يجب على الناس حماية كلمات المرور (passwords) ومعلوماتهم الشخصية.",
+      "pageRef": 17,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q11",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "tf",
+      "promptEn": "QR codes can be used to make digital payments.",
+      "promptArHint": "هل يمكن استخدام رموز QR لإجراء المدفوعات الرقمية؟ (تمرين ص 15).",
+      "correctAnswer": "True",
+      "explanationEn": "True (p. 15, Answer Key p. 58). Page 13 states payments can be completed in seconds by tapping a card or scanning a QR code.",
+      "explanationAr": "صحيح (True) — تمرين ص 15 والإجابة ص 58؛ حيث يمكن إتمام الدفع بمسح رمز QR في ثوانٍ (ص 13).",
+      "pageRef": 15,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q12",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "tf",
+      "promptEn": "Everyone feels comfortable with digital payment systems because they are completely private.",
+      "promptArHint": "هل يشعر الجميع بالراحة تجاه أنظمة الدفع الرقمي لأنها خاصة تماماً؟ (تمرين ص 15).",
+      "correctAnswer": "False",
+      "explanationEn": "False (p. 15, Answer Key p. 58). Some people worry about privacy because digital transactions can be stored by financial institutions.",
+      "explanationAr": "خطأ (False) — تمرين ص 15 والإجابة ص 58؛ فالبعض يقلق بشأن الخصوصية لأن المؤسسات المالية تخزن المعاملات الرقمية.",
+      "pageRef": 15,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q13",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "tf",
+      "promptEn": "Online fraud is not a concern in a cashless society.",
+      "promptArHint": "هل الاحتيال الإلكتروني ليس مصدر قلق في المجتمع اللانقدي؟ (تمرين ص 15).",
+      "correctAnswer": "False",
+      "explanationEn": "False (p. 15, Answer Key p. 58). Online fraud and data theft are real concerns requiring stronger cybersecurity from governments and banks.",
+      "explanationAr": "خطأ (False) — تمرين ص 15 والإجابة ص 58؛ بل هو مصدر قلق حقيقي يستلزم تحسين الأمن السيبراني.",
+      "pageRef": 15,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q14",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "tf",
+      "promptEn": "People living in rural areas may face difficulties using digital payment systems.",
+      "promptArHint": "هل قد يواجه سكان المناطق الريفية صعوبات في استخدام أنظمة الدفع الرقمي؟ (ص 15).",
+      "correctAnswer": "True",
+      "explanationEn": "True (p. 15, Answer Key p. 58). Page 14 notes that not everyone has access to a bank account or a smartphone, especially in rural areas.",
+      "explanationAr": "صحيح (True) — تمرين ص 15 والإجابة ص 58؛ إذ لا يتوفر لدى الجميع في المناطق الريفية حسابات بنكية أو هواتف ذكية.",
+      "pageRef": 15,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q15",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "tf",
+      "promptEn": "Carrying less cash can decrease the risk of losing money.",
+      "promptArHint": "هل حمل نقود أقل يقلل خطر فقدان المال؟ (تمرين ص 15).",
+      "correctAnswer": "True",
+      "explanationEn": "True (p. 15, Answer Key p. 58). Page 14 states that carrying less cash reduces the risk of theft or losing money.",
+      "explanationAr": "صحيح (True) — تمرين ص 15 والإجابة ص 58؛ حمل نقود أقل يقلل مخاطر السرقة وفقدان النقود.",
+      "pageRef": 15,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q16",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "tf",
+      "promptEn": "Businesses avoid digital payments because they are slower than cash.",
+      "promptArHint": "هل تتجنب الشركات المدفوعات الرقمية لأنها أبطأ من النقود؟ (تمرين ص 15).",
+      "correctAnswer": "False",
+      "explanationEn": "False (p. 15, Answer Key p. 58). Page 14 states that many businesses prefer digital payments precisely because they are faster.",
+      "explanationAr": "خطأ (False) — تمرين ص 15 والإجابة ص 58؛ فالشركات تفضل المدفوعات الرقمية لأنها أسرع (faster).",
+      "pageRef": 15,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q17",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "complete",
+      "promptEn": "Most young people .......... using mobile apps instead of carrying cash.",
+      "promptArHint": "أكمل من تمرين ص 14 (الإجابة ص 57).",
+      "correctAnswer": "prefer",
+      "acceptedAnswers": ["prefer"],
+      "explanationEn": "From Exercise 1B (p. 14, Answer Key p. 57): 'Most young people prefer using mobile apps instead of carrying cash.'",
+      "explanationAr": "من تمرين 1B ص 14 (الإجابة ص 57): يفضّل (prefer) معظم الشباب استخدام تطبيقات الهاتف بدلاً من حمل النقود.",
+      "pageRef": 14,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q18",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "complete",
+      "promptEn": "Your banking information is .......... safely in the bank's computer system.",
+      "promptArHint": "أكمل بكلمة تعني مُخزّنة من تمرين ص 14.",
+      "correctAnswer": "stored",
+      "acceptedAnswers": ["stored"],
+      "explanationEn": "From Exercise 1C (p. 14, Answer Key p. 57): 'Your banking information is stored safely in the bank's computer system.'",
+      "explanationAr": "من تمرين 1C ص 14 (الإجابة ص 57): تُخزّن (stored) معلوماتك البنكية بأمان في نظام البنك.",
+      "pageRef": 14,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q19",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "complete",
+      "promptEn": "People should choose .......... payment methods to protect their personal information.",
+      "promptArHint": "أكمل بكلمة تعني موثوقة من تمرين ص 14.",
+      "correctAnswer": "reliable",
+      "acceptedAnswers": ["reliable"],
+      "explanationEn": "From Exercise 1F (p. 14, Answer Key p. 57): 'People should choose reliable payment methods to protect their personal information.'",
+      "explanationAr": "من تمرين 1F ص 14 (الإجابة ص 57): يجب اختيار وسائل دفع موثوقة (reliable) لحماية المعلومات الشخصية.",
+      "pageRef": 14,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q20",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "complete",
+      "promptEn": "Before buying a product online, make sure your .......... has been completed successfully.",
+      "promptArHint": "أكمل بكلمة تعني عملية الدفع من تمرين ص 14.",
+      "correctAnswer": "payment",
+      "acceptedAnswers": ["payment"],
+      "explanationEn": "From Exercise 1G (p. 14, Answer Key p. 57): 'Before buying a product online, make sure your payment has been completed successfully.'",
+      "explanationAr": "من تمرين 1G ص 14 (الإجابة ص 57): تأكد من إتمام عملية الدفع (payment) بنجاح.",
+      "pageRef": 14,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q21",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "complete",
+      "promptEn": "From Session 4 Listening (p. 17): Even though digital payments are .........., people must stay aware.",
+      "promptArHint": "أكمل الكلمة الناقصة من تمرين الاستماع ص 17 (الإجابة ص 58).",
+      "correctAnswer": "helpful",
+      "acceptedAnswers": ["helpful"],
+      "explanationEn": "Official Answer Key (p. 58): 'Even though digital payments are helpful, people must stay aware.'",
+      "explanationAr": "من دليل الإجابات ص 58: على الرغم من أن المدفوعات الرقمية مفيدة (helpful)، يجب أن يظل الناس منتبهين.",
+      "pageRef": 17,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q22",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "complete",
+      "promptEn": "From Session 4 Listening (p. 17): Being careful .......... keeps money and information safe.",
+      "promptArHint": "أكمل الكلمة الناقصة من تمرين الاستماع ص 17 (الإجابة ص 58).",
+      "correctAnswer": "online",
+      "acceptedAnswers": ["online"],
+      "explanationEn": "Official Answer Key (p. 58): 'Being careful online keeps money and information safe.'",
+      "explanationAr": "من دليل الإجابات ص 58: الحذر عبر الإنترنت (online) يحفظ المال والمعلومات بأمان.",
+      "pageRef": 17,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q23",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "match",
+      "promptEn": "Match each Unit 2 financial/technical term with its exact definition from page 13.",
+      "promptArHint": "وصّل كل مصطلح من مفردات ص 13 بتعريفه الصحيح.",
+      "matchPairs": [
+        {"left": "Digital wallets", "right": "An app that stores payment information on a phone"},
+        {"left": "Transaction", "right": "The act of buying, selling, or paying for something"},
+        {"left": "Outages", "right": "Times when the internet, electricity, or another service stops working"},
+        {"left": "Fraud", "right": "Cheating people for money"}
+      ],
+      "correctAnswer": "",
+      "explanationEn": "All four definitions are taken verbatim from the Unit 2 New Words section on p. 13.",
+      "explanationAr": "التعريفات الأربعة مأخوذة نصاً من قائمة المفردات الجديدة للوحدة الثانية في ص 13.",
+      "pageRef": 13,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q24",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "short",
+      "promptEn": "Mention two advantages of a cashless society according to the reading passage.",
+      "promptArHint": "اذكر ميزتين للمجتمع اللانقدي وفقاً للنص (سؤال ص 14–15).",
+      "correctAnswer": "Convenience (paying in seconds without carrying large cash) and security (reducing theft risk while creating electronic transaction records to track spending and manage budgets).",
+      "acceptedAnswers": [
+        "Convenience and security: people do not need to carry large amounts of cash, theft risk is reduced, and electronic records help track spending and manage budgets.",
+        "One advantage is convenience because people do not carry large cash; another is security because carrying less cash reduces theft or losing money."
+      ],
+      "explanationEn": "Official Answer Key (p. 57) highlights convenience (no need to carry large amounts of cash), security (less risk of theft or loss), electronic transaction records for managing budgets, and faster payments for businesses.",
+      "explanationAr": "من دليل الإجابات ص 57: السهولة (عدم حمل نقود كثيرة والدفع في ثوانٍ) والأمان (تقليل خطر السرقة وإنشاء سجل إلكتروني لتتبع الإنفاق وإدارة الميزانية).",
+      "pageRef": 14,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q25",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "short",
+      "promptEn": "What do people, governments, and banks need to do for a cashless society to succeed?",
+      "promptArHint": "ما المطلوب لنجاح المجتمع اللانقدي حسب سؤال ص 15؟",
+      "correctAnswer": "People need digital literacy and access to reliable technology, while governments and banks should improve cybersecurity to protect customers from online fraud and data theft.",
+      "acceptedAnswers": [
+        "People need digital literacy and reliable technology, and governments and banks should improve cybersecurity against online fraud and data theft."
+      ],
+      "explanationEn": "Official Answer Key (pp. 57–58): People need digital literacy and access to reliable technology, and governments and banks should improve cybersecurity to protect customers from online fraud and data theft.",
+      "explanationAr": "من دليل الإجابات ص 57–58: يحتاج الناس إلى الثقافة الرقمية والتكنولوجيا الموثوقة، ويجب على الحكومات والبنوك تحسين الأمن السيبراني للحماية من الاحتيال وسرقة البيانات.",
+      "pageRef": 15,
+      "sourceFlag": "official_book"
+    },
+    {
+      "id": "u2_q26",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "short",
+      "promptEn": "List the four challenges highlighted in the Session 4 speaking activity for a city planning to become 100% cashless.",
+      "promptArHint": "اذكر التحديات الأربعة المطروحة في نشاط التحدث ص 18 لمدينة لانقدية بنسبة 100%.",
+      "correctAnswer": "How elderly people will pay, how people without smartphones or bank accounts will pay, what happens if the internet stops working, and how people can protect themselves from online fraud.",
+      "acceptedAnswers": [
+        "Elderly people paying, people without smartphones or bank accounts, internet stopping, and protection from online fraud."
+      ],
+      "explanationEn": "Page 18 lists these exact four problem-solving challenges for groups designing a 100% cashless city plan.",
+      "explanationAr": "تحدد ص 18 هذه التحديات الأربعة بالضبط: دفع كبار السن، غير المالكين لهواتف أو حسابات بنكية، انقطاع الإنترنت، والحماية من الاحتيال الإلكتروني.",
+      "pageRef": 18,
+      "sourceFlag": "official_book"
+    }
+  ]
+}

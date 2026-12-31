@@ -6,7 +6,7 @@
   "titleAr": "قوة الآلات والتكنولوجيا",
   "descriptionAr": "الوحدة التانية بتستعرض تاريخ الآلات في مصر من أيام الفراعنة والروافع البسيطة لحد الذكاء الاصطناعي والروبوتات، وبنعيش مكالمة دعم فني (Technical Support Call) لتصليح طابعة، وبنتقن قاعدة الكلام غير المباشر (Reported Speech) للجمل الخبرية والأوامر والطلبات، وبنتعلم إزاي نكتب مقال جدلي (Argumentative Essay) مقنع ومنظم.",
   "guidePdfUrl": "/books/english/guide-full.pdf",
-  "qbPdfUrl": null,
+  "qbPdfUrl": "/books/english/qb-term1.pdf",
   "totalPages": 286,
   "lessons": [
     {
@@ -398,7 +398,7 @@
               ]
             ]
           },
-          "notebookMarkdownEn": "#### A. Reporting Verbs, Optional \"that\" & Pronoun/Time Shifts (pp. 29–30)\n\n```text\nReported Statements:\n  Subject + said (that) + Subject + backshifted Verb ...\n  Subject + told + Object + (that) + Subject + backshifted Verb ...\n  Subject + explained (that) + Subject + backshifted Verb ...\n```\n\n* **Reported Statements:** Reporting what someone stated instead of quoting their exact words by shifting tenses back (when the reporting verb is past) and adjusting pronouns and time expressions.\n* **Reporting Verb Rule (`said` vs. `told`):**\n  * **said** takes **NO direct object** (*He **said** he could swim fast.* — not *told* without an object).\n  * **told** **ALWAYS requires an object** (*He **told me** that...*).\n  * **that is OPTIONAL:** The word `that` after `said`, `told`, or `explained` is optional, **NOT** always required.\n* **Pronoun & Time/Demonstrative Shifts:**\n  * Pronouns adjust to speaker/listener: `I` → `he/she`, `we` → `they`, `my` → `his/her`.\n  * Time and demonstratives shift: `tomorrow` → **the next day / the following day**, `now` → **then**, `this` → **that**.\n\n#### B. Tense & Modal Backshift Comparison Table (pp. 29–30)\n\n| Direct Speech Tense / Modal | Reported Speech Form | Textbook Example (pp. 29–30) |\n| --- | --- | --- |\n| **Present Simple** (`help` / `use`) | **Past Simple** (`helped` / `used`) | *Dr. Ali said that machines **helped** people work faster.* / *The engineer said they **used** solar energy.* |\n| **Present Continuous** (`am/is/are + V-ing`) | **Past Continuous** (`was/were + V-ing`) | *A student said machines **were changing** the future of jobs.* |\n| **Present Perfect** (`have/has + p.p.`) | **Past Perfect** (`had + p.p.`) | *The historian said that they **had made** a 3D model.* |\n| **Past Simple** (`built` / `was built`) | **Past Simple / Past Perfect** (`had built` / `had been built`) | *She said that they **had built** a new machine.* / *He said that their house **had been built** a long time ago.* |\n| **`will` / `can` / `may`** (+ `tomorrow`) | **`would` / `could` / `might`** (+ `the next day`) | *He said they **would** visit the museum **the next day**.* / *He said he **would** call me **the next day**.* |\n\n* 🎯 **Question Bank Focus:** Expect MCQs on **had built**, **would** (with `the next day`), and **said** (no direct object: *He said he could swim fast*). Watch **True/False** traps: claiming `that` is always required is **False**; stating that present tense shifts back to past tense (`help` → `helped`) is **True**. Practice completions (**had made** from `have made`, passive **had been built** from past passive) and full rewrites (*\"We use solar energy.\"* → *they used solar energy*; *\"We will visit tomorrow.\"* → *they would visit the next day*)."
+          "notebookMarkdownEn": "#### A. Reporting Verbs, Optional \"that\" & Pronoun/Time Shifts (pp. 29–30)\n\n```text\nReported Statements:\n  Subject + said (that) + Subject + backshifted Verb ...\n  Subject + told + Object + (that) + Subject + backshifted Verb ...\n  Subject + explained (that) + Subject + backshifted Verb ...\n```\n\n* **Reported Statements:** Reporting what someone stated instead of quoting their exact words by shifting tenses back (when the reporting verb is past) and adjusting pronouns and time expressions.\n* **Reporting Verb Rule (`said` vs. `told`):**\n  * **said** takes **NO direct object** (*He **said** he could swim fast.* — not *told* without an object).\n  * **told** **ALWAYS requires an object** (*He **told me** that...*).\n  * **that is OPTIONAL:** The word `that` after `said`, `told`, or `explained` is optional, **NOT** always required.\n* **Pronoun & Time/Demonstrative Shifts:**\n  * Pronouns adjust to speaker/listener: `I` → `he/she`, `we` → `they`, `my` → `his/her`.\n  * Time and demonstratives shift: `tomorrow` → **the next day / the following day**, `now` → **then**, `this` → **that**.\n\n#### B. Tense & Modal Backshift Comparison Table (pp. 29–30)\n\n| Direct Speech Tense / Modal | Reported Speech Form | Textbook Example (pp. 29–30) |\n| --- | --- | --- |\n| **Present Simple** (`help` / `use`) | **Past Simple** (`helped` / `used`) | *Dr. Ali said that machines **helped** people work faster.* / *The engineer said they **used** solar energy.* |\n| **Present Continuous** (`am/is/are + V-ing`) | **Past Continuous** (`was/were + V-ing`) | *A student said machines **were changing** the future of jobs.* |\n| **Present Perfect** (`have/has + p.p.`) | **Past Perfect** (`had + p.p.`) | *The historian said that they **had made** a 3D model.* |\n| **Past Simple** (`built` / `was built`) | **Past Simple / Past Perfect** (`had built` / `had been built`) | *She said that they **had built** a new machine.* / *He said that their house **had been built** a long time ago.* |\n| **`will` / `can` / `may`** (+ `tomorrow`) | **`would` / `could` / `might`** (+ `the next day`) | *He said they **would** visit the museum **the next day**.* / *He said he **would** call me **the next day**.* |\n\n* 🎯 **Question Bank Focus:** Expect MCQs on **had built**, **would** (with `the next day`), and **said** (no direct object: *He said he could swim fast*). Watch **True/False** traps: claiming `that` is always required is **False**; stating that present tense shifts back to past tense (`help` → `helped`) is **True**. Practice completions (**had made** from `have made`, passive **had been built** from past passive) and full rewrites (*\"We use solar energy.\"* → *they used solar energy*; *\"We will visit tomorrow.\"* → *they would visit the next day*).\n\n* 📌 **2026–2027 Term 1 QB Exam Highlights:** Watch reporting verbs beyond `said`/`told`—including **explained that** (*coral reefs were very fragile*) and **admitted that** (*they had never seen such a heatwave*)—plus modal shift `can` → **could** (*Karim said he could repair the offline printer*) and Past Perfect sequence (`By the time... had tested`, `had been deleted before the new system launched`)."
         },
         {
           "id": "u2_l2_s2",
@@ -485,7 +485,7 @@
             "household = relating to a home (household appliances; soap and vinegar are common household products); track = path/route (stay on the right track) or monitor (track heart rate).",
             "Main message & idiom: Humans must \"stay in charge\" (remain in control/responsible) so technology serves us rather than rules us."
           ],
-          "notebookMarkdownEn": "#### A. Machines at Home, in the Workplace & in Healthcare (p. 32)\n* **At Home:** People rely on **household appliances**—electrical machines used in the home, specifically **washing machines**, **microwaves**, and **vacuum cleaners**—to save time and make daily **chores** easier. Most people use over five machines daily, and leisure relies on smartphones, laptops, and smart TVs.\n* **In the Workplace:** **Both office workers and factory laborers rely on machines.** Office staff use computers for emails, documents, and online meetings; in factories, robots and **automated** systems build cars, pack products, and carry heavy items. One factory manager reported: *\"Our production has **doubled** since we started using automated systems.\"*\n* **In Healthcare:** **Smartwatches** **track** heart rate, steps, and sleep quality (**TRAP:** smartwatches are mentioned in the **HEALTH** section, **NOT** the home appliances section!), while doctors use advanced scanners to detect illnesses early.\n\n#### B. Risks, Author's Main Message & Key Vocabulary (pp. 32–33)\n* **Risks of Over-Reliance:** If technology fails, daily life could **come to a standstill** (stop completely), and students already struggle to write without spellcheck or grammar tools.\n* **Author's Core Message:** While machines bring comfort, speed, and **efficiency**, humans must **stay in charge** of their choices and skills—**\"technology should serve us, not rule us\"** (not the other way around).\n* **Core Lesson 4 Terms & Idioms:**\n  * **household appliances:** Electrical machines used in the home (washing machines, microwaves, vacuum cleaners). *Household* means relating to a home.\n  * **automated:** Done by machines with little human help (e.g., *an automated system to pack products without human labor*).\n  * **come to a standstill:** To stop completely (e.g., *After the power cut, factory machines came to a complete standstill*).\n  * **efficiency:** The ability to work well and produce good results without wasting time or energy.\n  * **stay in charge:** To remain in control or responsible (e.g., *The captain promised to stay in charge of the ship*).\n* **Reading Tip — Context Clues (p. 33):** When encountering an unfamiliar word, do not immediately reach for a dictionary; use surrounding words and sentences to infer its meaning.\n\n* 🎯 **Question Bank Focus:** Watch the #1 reading trap: **Smartwatch** is **NOT** mentioned in the home section (**False** to call smartwatches household appliances for chores — they belong to healthcare!). Expect MCQs on **automated** (done by machines with little human help), **come to a standstill** (stop completely), factory laborers **rely on machines**, and **stay in charge**; a **True/False** on factory production doubling (**True**); completions for **appliances**, **automated**, and **standstill**; and a short-answer question on the author's main message (stay in charge — technology should serve us, not rule us)."
+          "notebookMarkdownEn": "#### A. Machines at Home, in the Workplace & in Healthcare (p. 32)\n* **At Home:** People rely on **household appliances**—electrical machines used in the home, specifically **washing machines**, **microwaves**, and **vacuum cleaners**—to save time and make daily **chores** easier. Most people use over five machines daily, and leisure relies on smartphones, laptops, and smart TVs.\n* **In the Workplace:** **Both office workers and factory laborers rely on machines.** Office staff use computers for emails, documents, and online meetings; in factories, robots and **automated** systems build cars, pack products, and carry heavy items. One factory manager reported: *\"Our production has **doubled** since we started using automated systems.\"*\n* **In Healthcare:** **Smartwatches** **track** heart rate, steps, and sleep quality (**TRAP:** smartwatches are mentioned in the **HEALTH** section, **NOT** the home appliances section!), while doctors use advanced scanners to detect illnesses early.\n\n#### B. Risks, Author's Main Message & Key Vocabulary (pp. 32–33)\n* **Risks of Over-Reliance:** If technology fails, daily life could **come to a standstill** (stop completely), and students already struggle to write without spellcheck or grammar tools.\n* **Author's Core Message:** While machines bring comfort, speed, and **efficiency**, humans must **stay in charge** of their choices and skills—**\"technology should serve us, not rule us\"** (not the other way around).\n* **Core Lesson 4 Terms & Idioms:**\n  * **household appliances:** Electrical machines used in the home (washing machines, microwaves, vacuum cleaners). *Household* means relating to a home.\n  * **automated:** Done by machines with little human help (e.g., *an automated system to pack products without human labor*).\n  * **come to a standstill:** To stop completely (e.g., *After the power cut, factory machines came to a complete standstill*).\n  * **efficiency:** The ability to work well and produce good results without wasting time or energy.\n  * **stay in charge:** To remain in control or responsible (e.g., *The captain promised to stay in charge of the ship*).\n* **Reading Tip — Context Clues (p. 33):** When encountering an unfamiliar word, do not immediately reach for a dictionary; use surrounding words and sentences to infer its meaning.\n\n* 🎯 **Question Bank Focus:** Watch the #1 reading trap: **Smartwatch** is **NOT** mentioned in the home section (**False** to call smartwatches household appliances for chores — they belong to healthcare!). Expect MCQs on **automated** (done by machines with little human help), **come to a standstill** (stop completely), factory laborers **rely on machines**, and **stay in charge**; a **True/False** on factory production doubling (**True**); completions for **appliances**, **automated**, and **standstill**; and a short-answer question on the author's main message (stay in charge — technology should serve us, not rule us).\n\n* 📌 **2026–2027 Term 1 QB Exam Highlights:** Remember that smart sensors **detect** gas leaks early, automated machines handle **repetitive** factory tasks, and experts advise using automated tools **wisely** so technology supports human skill rather than replacing it."
         },
         {
           "id": "u2_l3_s2",
@@ -1426,6 +1426,499 @@
       "explanationEn": "Lesson 5 (p. 34) outlines five paragraphs—Introduction, Body 1, Body 2, Opposing View, Conclusion—and lists refuting phrases like 'However, I disagree because…' and 'This may be true, but…'.",
       "pageRef": 34,
       "sourceFlag": "guide-full"
+    },
+    {
+      "id": "u2_t1qb_001",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "The engineer said that they .......... clean solar energy.",
+      "promptArHint": "كلام غير مباشر (said that): نحول المضارع البسيط إلى ماضٍ بسيط.",
+      "options": [
+        "used",
+        "use",
+        "have used",
+        "will use"
+      ],
+      "correctAnswer": "A",
+      "explanationAr": "في الكلام غير المباشر بعد فعل القول الماضي 'said' نُرجع الزمن خطوة للخلف، فيتحول المضارع البسيط إلى ماضٍ بسيط (used).",
+      "explanationEn": "In reported speech after past reporting verb 'said', Present Simple ('use') backshifts to Past Simple ('used').",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_002",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "Ahmed said that he .......... the technical report already.",
+      "promptArHint": "كلام غير مباشر مع 'said that ... already': يتحول المضارع التام إلى ماضٍ تام.",
+      "options": [
+        "finishes",
+        "had finished",
+        "is finishing",
+        "will finish"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "بعد فعل القول الماضي 'said that' ومع كلمة 'already' يتحول المضارع التام إلى ماضٍ تام (had finished).",
+      "explanationEn": "After 'said that', Present Perfect ('has finished already') backshifts to Past Perfect ('had finished').",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_003",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "Mona told us that she .......... to the lab the next day.",
+      "promptArHint": "كلام غير مباشر مع 'told us' و 'the next day' (تحويل tomorrow): نستخدم would + مصدر.",
+      "options": [
+        "will go",
+        "goes",
+        "would go",
+        "went"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "في الكلام غير المباشر تتحول will + المصدر مع tomorrow إلى would + المصدر مع the next day، لذا الإجابة would go.",
+      "explanationEn": "In reported speech, 'will go ... tomorrow' shifts to 'would go ... the next day'.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_004",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "The doctor said that early screening .......... lives.",
+      "promptArHint": "كلام غير مباشر بعد 'The doctor said that': تحويل الفعل للماضي البسيط.",
+      "options": [
+        "saved",
+        "save",
+        "will save",
+        "is saving"
+      ],
+      "correctAnswer": "A",
+      "explanationAr": "مع فعل القول الماضي 'said' يتحول الفعل إلى الماضي البسيط (saved) في الجملة الخبرية غير المباشرة.",
+      "explanationEn": "With the past reporting verb 'said', the verb backshifts to Past Simple ('saved') in reported statements.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_005",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "The teacher explained that coral reefs .......... very fragile.",
+      "promptArHint": "كلام غير مباشر بعد 'The teacher explained that': تحويل are إلى were.",
+      "options": [
+        "are being",
+        "will be",
+        "were",
+        "have been"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "بعد فعل القول الماضي 'explained that' يتحول الفعل are إلى الماضي البسيط were ليطابق الفاعل الجمع coral reefs.",
+      "explanationEn": "After the past reporting verb 'explained that', 'are' backshifts to Past Simple 'were' to agree with plural 'coral reefs'.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_006",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "Karim said he .......... repair the offline printer himself.",
+      "promptArHint": "كلام غير مباشر بعد 'Karim said': تحويل can إلى could.",
+      "options": [
+        "can",
+        "will",
+        "could",
+        "shall"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "في الكلام غير المباشر بعد فعل القول الماضي 'said' يتحول الفعل الناقص can إلى could.",
+      "explanationEn": "In reported speech after 'said', the modal 'can' backshifts to 'could' ('Karim said he could repair...').",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_007",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "Our neighbor said that the road .......... flooded for hours.",
+      "promptArHint": "كلام غير مباشر بعد 'said that' مع 'for hours': تحويل has been إلى had been.",
+      "options": [
+        "is",
+        "will be",
+        "has been",
+        "had been"
+      ],
+      "correctAnswer": "D",
+      "explanationAr": "في الكلام غير المباشر يتحول المضارع التام (has been) إلى الماضي التام (had been) بعد فعل القول الماضي said.",
+      "explanationEn": "In reported speech, Present Perfect ('has been flooded for hours') backshifts to Past Perfect ('had been').",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_008",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "They admitted that they .......... never seen such a heatwave.",
+      "promptArHint": "كلام غير مباشر بعد 'admitted that': تحويل have never seen إلى had never seen.",
+      "options": [
+        "has",
+        "have",
+        "had",
+        "were"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "بعد فعل القول الماضي 'admitted that' يتحول المضارع التام (have never seen) إلى الماضي التام (had never seen).",
+      "explanationEn": "After the past reporting verb 'admitted that', 'have never seen' backshifts to Past Perfect 'had never seen'.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_009",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "By the time the investors arrived, the team .......... the prototype.",
+      "promptArHint": "مع 'By the time + ماضٍ بسيط' نستخدم الماضي التام للحدث الأقدم.",
+      "options": [
+        "had tested",
+        "tests",
+        "is testing",
+        "will test"
+      ],
+      "correctAnswer": "A",
+      "explanationAr": "مع الرابط 'By the time' متبوعاً بالماضي البسيط نستخدم الماضي التام (had tested) للتعبير عن الحدث الذي تم أولاً.",
+      "explanationEn": "Use Past Perfect ('had tested') with 'By the time + Past Simple' to show the prototype was tested before the investors arrived.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_010",
+      "unit": 2,
+      "lessonId": "u2_l2",
+      "type": "mcq",
+      "promptEn": "Most of the old files .......... before the new system launched.",
+      "promptArHint": "مبني للمجهول في الماضي التام للحدث الذي تم قبل إطلاق النظام الجديد (before).",
+      "options": [
+        "have deleted",
+        "are deleting",
+        "delete",
+        "had been deleted"
+      ],
+      "correctAnswer": "D",
+      "explanationAr": "الملفات القديمة (مفعول في المعنى) حُذفت قبل إطلاق النظام الجديد، لذا نستخدم الماضي التام المبني للمجهول: had been deleted.",
+      "explanationEn": "Most old files received the action before the system launched, requiring Past Perfect Passive: 'had been deleted'.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_011",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "mcq",
+      "promptEn": "The printer is currently .......... because it lost its network link.",
+      "promptArHint": "الطابعة غير متصلة بالشبكة لأنها فقدت اتصال الإنترنت.",
+      "options": [
+        "scorching",
+        "offline",
+        "fragile",
+        "annual"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "كلمة offline تعني غير متصل بالشبكة أو الإنترنت، وهي من أهم مصطلحات الدعم الفني في الدرس الثاني.",
+      "explanationEn": "'Offline' means disconnected from the internet or network, a core Lesson 2 technical support term.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_012",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "mcq",
+      "promptEn": "Computers need the right .......... installed so printers work properly.",
+      "promptArHint": "برنامج التعريف الذي تحتاجه الحواسيب لتشغيل الطابعة بشكل صحيح.",
+      "options": [
+        "reef",
+        "pulse",
+        "driver",
+        "drought"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "كلمة driver (برنامج التعريف) هي البرمجية التي تساعد الحاسوب على تشغيل الأجهزة الملحقة مثل الطابعة.",
+      "explanationEn": "A 'driver' is the software that allows a computer operating system to communicate with hardware devices like printers.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_013",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "mcq",
+      "promptEn": "Without smart backup systems, city traffic could come to a ...........",
+      "promptArHint": "بدون أنظمة احتياطية ذكية قد تتوقف حركة المرور تماماً (come to a ...).",
+      "options": [
+        "forecast",
+        "shift",
+        "habitat",
+        "standstill"
+      ],
+      "correctAnswer": "D",
+      "explanationAr": "التعبير الاصطلاحي 'come to a standstill' يعني يتوقف تماماً عن الحركة أو العمل.",
+      "explanationEn": "The idiom 'come to a standstill' means to stop completely due to a breakdown or failure.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_014",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "mcq",
+      "promptEn": "Modern factories use .......... systems to pack goods accurately.",
+      "promptArHint": "المصانع الحديثة تستخدم أنظمة آلية (أوتوماتيكية) لتغليف المنتجات بدقة.",
+      "options": [
+        "automated",
+        "scorching",
+        "fragile",
+        "pessimistic"
+      ],
+      "correctAnswer": "A",
+      "explanationAr": "كلمة automated تعني آلي أو مؤتمت، وتصف الأنظمة التي تعمل بالآلات بأقل تدخل بشري.",
+      "explanationEn": "'Automated' describes systems or machines that operate automatically with little or no human assistance.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_015",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "mcq",
+      "promptEn": "Smart sensors can .......... gas leaks early inside homes.",
+      "promptArHint": "الحساسات الذكية تستطيع اكتشاف تسربات الغاز مبكراً داخل المنازل.",
+      "options": [
+        "collapse",
+        "detect",
+        "panic",
+        "hatch"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "الفعل detect يعني يكتشف أو يرصد، مثل قدرة الحساسات الذكية على رصد تسرب الغاز مبكراً.",
+      "explanationEn": "'Detect' means to discover, sense, or notice something early—such as smart sensors detecting gas leaks.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_016",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "mcq",
+      "promptEn": "A ruling family holding power across generations is a ...........",
+      "promptArHint": "أسرة حاكمة تتوارث الحكم عبر الأجيال (مثل الأسر المصرية القديمة).",
+      "options": [
+        "reef",
+        "shift",
+        "dynasty",
+        "forecast"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "كلمة dynasty تعني أسرة حاكمة تمتد لعدة أجيال، وقد وردت في الدرس الأول عن الأسر المصرية القديمة.",
+      "explanationEn": "A 'dynasty' is a line of rulers from the same family holding power across generations (Unit 2 Lesson 1: early dynasties of Ancient Egypt).",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_017",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "mcq",
+      "promptEn": "Medical experts say we should use automated tools ...........",
+      "promptArHint": "ينصح الخبراء باستخدام الأدوات الآلية بحكمة.",
+      "options": [
+        "fragilely",
+        "offline",
+        "wisely",
+        "pale"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "الظرف wisely يعني بحكمة وعقلانية، وهو يعبّر عن فكرة الوحدة الثانية حول الاستخدام الحكيم للتكنولوجيا والآلات.",
+      "explanationEn": "'Wisely' is an adverb meaning in a smart, careful, and balanced manner—matching Unit 2's theme of using technology wisely.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_018",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "mcq",
+      "promptEn": "Automated machines now handle many boring, .......... tasks in factories.",
+      "promptArHint": "الآلات المؤتمتة تقوم بالمهام المتكررة المملة في المصانع.",
+      "options": [
+        "glamorous",
+        "packed",
+        "repetitive",
+        "creative"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "صفة repetitive تعني متكرر أو روتيني، وتصف المهام التي تتولى الآلات المؤتمتة تنفيذها في المصانع.",
+      "explanationEn": "'Repetitive' describes tasks done over and over in the same way, which automated factory machines now handle.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_019",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "complete",
+      "promptEn": "Modern household .......... save hours on weekly chores.",
+      "promptArHint": "الأجهزة المنزلية الكهربائية التي توفر ساعات في الأعمال اليومية.",
+      "correctAnswer": "appliances",
+      "acceptedAnswers": [
+        "appliances",
+        "household appliances"
+      ],
+      "explanationAr": "الإجابة appliances (الأجهزة المنزلية الكهربائية) التي توفر الوقت والجهد في المهام المنزلية.",
+      "explanationEn": "'Appliances' (household appliances) are electrical home machines like washing machines and microwaves that save time on chores.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_020",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "complete",
+      "promptEn": "Factories use .......... robots to assemble parts accurately.",
+      "promptArHint": "روبوتات آلية (مؤتمتة) تستخدمها المصانع لتجميع الأجزاء بدقة.",
+      "correctAnswer": "automated",
+      "acceptedAnswers": [
+        "automated"
+      ],
+      "explanationAr": "الإجابة automated (آلية / مؤتمتة) وتصف الروبوتات والأنظمة التي تعمل تلقائياً في المصانع.",
+      "explanationEn": "'Automated' robots operate automatically to assemble factory parts with speed and accuracy.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_021",
+      "unit": 2,
+      "lessonId": "u2_l1",
+      "type": "complete",
+      "promptEn": "The office printer went .......... after the router restarted.",
+      "promptArHint": "انقطع اتصال الطابعة بالشبكة بعد إعادة تشغيل الراوتر (غير متصل).",
+      "correctAnswer": "offline",
+      "acceptedAnswers": [
+        "offline"
+      ],
+      "explanationAr": "الإجابة offline (غير متصل بالشبكة) وتُستخدم عند انقطاع اتصال الطابعة أو الجهاز بالإنترنت.",
+      "explanationEn": "'Offline' means not connected to a computer network or the internet.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_022",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "complete",
+      "promptEn": "Without reliable power, city transport could grind to a ...........",
+      "promptArHint": "بدون طاقة موثوقة قد تتوقف المواصلات تماماً (grind to a ...).",
+      "correctAnswer": "standstill",
+      "acceptedAnswers": [
+        "standstill"
+      ],
+      "explanationAr": "الإجابة standstill وتكمل التعبير الاصطلاحي grind/come to a standstill بمعنى يتوقف تماماً.",
+      "explanationEn": "'Standstill' completes the idiom 'grind/come to a standstill', meaning to stop completely.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_023",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "mcq",
+      "promptEn": "Read the excerpt (Using Machines Wisely): \"Machines play an essential role in modern daily life. At home, household appliances save valuable time on cooking and cleaning. In factories, automated systems assemble products faster and more accurately than manual labor. Hospitals also depend on advanced scanners to detect serious illnesses early. Still, some educators worry that people rely too heavily on automated tools. If power systems failed suddenly, vital services could come to a standstill. One teacher noted that many students struggle to spell simple words without digital checkers. Experts advise using smart technology wisely so it supports human skill rather than replacing it.\" — How do automated systems help modern factories?",
+      "promptArHint": "سؤال فهم مقروء من نص 'استخدام الآلات بحكمة': كيف تساعد الأنظمة الآلية المصانع الحديثة؟",
+      "options": [
+        "They slow work down",
+        "They assemble goods faster and accurately",
+        "They stop safety checks",
+        "They raise waste"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "يذكر النص صراحةً أن الأنظمة الآلية في المصانع تُجمّع المنتجات بشكل أسرع وأكثر دقة مقارنةً بالعمل اليدوي.",
+      "explanationEn": "The passage explicitly states: 'In factories, automated systems assemble products faster and more accurately than manual labor.'",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_024",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "mcq",
+      "promptEn": "Read the excerpt (Using Machines Wisely): \"Machines play an essential role in modern daily life. At home, household appliances save valuable time on cooking and cleaning. In factories, automated systems assemble products faster and more accurately than manual labor. Hospitals also depend on advanced scanners to detect serious illnesses early. Still, some educators worry that people rely too heavily on automated tools. If power systems failed suddenly, vital services could come to a standstill. One teacher noted that many students struggle to spell simple words without digital checkers. Experts advise using smart technology wisely so it supports human skill rather than replacing it.\" — Why do doctors use advanced medical scanners?",
+      "promptArHint": "سؤال فهم مقروء من نص 'استخدام الآلات بحكمة': لماذا يستخدم الأطباء الماسحات الطبية المتطورة؟",
+      "options": [
+        "To detect illnesses early",
+        "To replace nurses",
+        "To print menus",
+        "To paint walls"
+      ],
+      "correctAnswer": "A",
+      "explanationAr": "يوضح النص أن المستشفيات تعتمد على الماسحات الطبية المتطورة لاكتشاف الأمراض الخطيرة مبكراً.",
+      "explanationEn": "The passage states: 'Hospitals also depend on advanced scanners to detect serious illnesses early.'",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_025",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "mcq",
+      "promptEn": "Read the excerpt (Using Machines Wisely): \"Machines play an essential role in modern daily life. At home, household appliances save valuable time on cooking and cleaning. In factories, automated systems assemble products faster and more accurately than manual labor. Hospitals also depend on advanced scanners to detect serious illnesses early. Still, some educators worry that people rely too heavily on automated tools. If power systems failed suddenly, vital services could come to a standstill. One teacher noted that many students struggle to spell simple words without digital checkers. Experts advise using smart technology wisely so it supports human skill rather than replacing it.\" — What worry did one teacher mention?",
+      "promptArHint": "سؤال فهم مقروء من نص 'استخدام الآلات بحكمة': ما القلق الذي ذكره أحد المعلمين؟",
+      "options": [
+        "Too few books",
+        "Short weekends",
+        "Weak spelling without tools",
+        "No science labs"
+      ],
+      "correctAnswer": "C",
+      "explanationAr": "أشار أحد المعلمين في النص إلى ضعف إملاء كثير من الطلاب عند الكتابة بدون برامج التدقيق الرقمي.",
+      "explanationEn": "The passage notes: 'One teacher noted that many students struggle to spell simple words without digital checkers.'",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_026",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "mcq",
+      "promptEn": "Read the excerpt (Using Machines Wisely): \"Machines play an essential role in modern daily life. At home, household appliances save valuable time on cooking and cleaning. In factories, automated systems assemble products faster and more accurately than manual labor. Hospitals also depend on advanced scanners to detect serious illnesses early. Still, some educators worry that people rely too heavily on automated tools. If power systems failed suddenly, vital services could come to a standstill. One teacher noted that many students struggle to spell simple words without digital checkers. Experts advise using smart technology wisely so it supports human skill rather than replacing it.\" — What is the experts’ main advice?",
+      "promptArHint": "سؤال فهم مقروء من نص 'استخدام الآلات بحكمة': ما النصيحة الرئيسية للخبراء؟",
+      "options": [
+        "Ban all machines",
+        "Stop using ovens",
+        "Ignore scanners",
+        "Use technology wisely"
+      ],
+      "correctAnswer": "D",
+      "explanationAr": "تتمثل النصيحة الرئيسية للخبراء في استخدام التكنولوجيا الذكية بحكمة بحيث تدعم مهارة الإنسان ولا تحل محله.",
+      "explanationEn": "The final sentence summarizes the experts' advice: 'Experts advise using smart technology wisely so it supports human skill rather than replacing it.'",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_027",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "mcq",
+      "promptEn": "Read the excerpt (Designing an Eco-Friendly Mobile App): \"A group of university students designed a mobile app to promote eco-friendly transportation. The app shows real-time bus arrivals, bicycle-sharing locations, and walking routes that avoid heavy traffic. To reduce phone battery use, the developers chose simple graphics and optimized the code. The app also includes a 'carbon calculator' that tells users how much pollution they avoided by choosing greener options. After its release, many students reported using cars less often. Teachers praised the project as a great example of combining technology with environmental responsibility.\" — Which of the following is NOT a feature provided by the app?",
+      "promptArHint": "سؤال فهم مقروء من نص 'تطبيق هاتف صديق للبيئة': أي ميزة لم يوفرها التطبيق؟",
+      "options": [
+        "Real-time bus arrivals",
+        "Locations of eco-friendly restaurants",
+        "Bicycle-sharing locations",
+        "Walking routes avoiding traffic"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "يذكر النص مواعيد الحافلات ومواقع الدراجات التشاركية ومسارات المشي وحاسبة الكربون، ولم يذكر أبداً مواقع مطاعم صديقة للبيئة.",
+      "explanationEn": "The passage lists real-time bus arrivals, bicycle-sharing locations, walking routes avoiding heavy traffic, and a carbon calculator—it never mentions eco-friendly restaurants.",
+      "sourceFlag": "official_qb_2026"
+    },
+    {
+      "id": "u2_t1qb_028",
+      "unit": 2,
+      "lessonId": "u2_l3",
+      "type": "mcq",
+      "promptEn": "Read the excerpt (Designing an Eco-Friendly Mobile App): \"A group of university students designed a mobile app to promote eco-friendly transportation. The app shows real-time bus arrivals, bicycle-sharing locations, and walking routes that avoid heavy traffic. To reduce phone battery use, the developers chose simple graphics and optimized the code. The app also includes a 'carbon calculator' that tells users how much pollution they avoided by choosing greener options. After its release, many students reported using cars less often. Teachers praised the project as a great example of combining technology with environmental responsibility.\" — What happened after the app was released?",
+      "promptArHint": "سؤال فهم مقروء من نص 'تطبيق هاتف صديق للبيئة': ماذا حدث بعد إطلاق التطبيق؟",
+      "options": [
+        "Students had to redesign it",
+        "Many students used cars less often",
+        "It became mandatory for everyone",
+        "Bike stations became overcrowded"
+      ],
+      "correctAnswer": "B",
+      "explanationAr": "يوضح النص أنه بعد إطلاق التطبيق أفاد كثير من الطلاب بأنهم أصبحوا يستخدمون السيارات بمعدل أقل.",
+      "explanationEn": "The passage states: 'After its release, many students reported using cars less often.'",
+      "sourceFlag": "official_qb_2026"
     }
   ]
 }
