@@ -17,7 +17,6 @@ import {
   GraduationCap,
   Languages,
   Layers,
-  MessageSquareText,
   Moon,
   PlayCircle,
   Radio,
@@ -55,8 +54,6 @@ function SubjectIcon({ icon, className }: { icon: string; className?: string }) 
       return <TrendingUp className={className} />;
     case "moon":
       return <Moon className={className} />;
-    case "message":
-      return <MessageSquareText className={className} />;
     default:
       return <BookOpen className={className} />;
   }
@@ -97,7 +94,7 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
             أهلاً بيك! اختار قسمك عشان نجهّزلك موادك
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            أول ما تختار قسمك، المنصة هتفتحلك كل المواد المشتركة (فيزياء، ماث، عربي، إنجليزي، مهارات التواصل التقني، دراسات، اقتصاد، دين) + مادة تخصصك فقط، وهتخفي باقي التخصصات تلقائياً. وتقدر تغيّر القسم في أي وقت.
+            أول ما تختار قسمك، المنصة هتفتحلك كل المواد المشتركة (فيزياء، ماث، عربي، إنجليزي، دراسات، اقتصاد، دين) + مادة تخصصك فقط، وهتخفي باقي التخصصات تلقائياً. وتقدر تغيّر القسم في أي وقت.
           </p>
         </div>
 
