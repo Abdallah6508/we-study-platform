@@ -3,9 +3,9 @@ import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
-  title: "منصة المذاكرة الذكية | مدارس WE للتكنولوجيا التطبيقية",
+  title: "منصة المذاكرة | مدارس WE للتكنولوجيا التطبيقية — الصف الثالث",
   description:
-    "منصة تعليمية هادئة ومتكاملة ملتزمة 100% بكتب المنهج: شروحات مبسّطة، فيديوهات لكل درس، تقسيم الشاشة مع الكتاب الأصلي، اختبارات شاملة، وبوت مذاكرة مجاني.",
+    "منصة دراسية لطلاب الصف الثالث بمدارس WE: شروحات ملتزمة بالكتب الرسمية، قراءة الكتاب جنباً إلى جنب مع الشرح، بنوك أسئلة واختبارات، ولابات عملي.",
 };
 
 export default function RootLayout({
@@ -17,9 +17,13 @@ export default function RootLayout({
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>

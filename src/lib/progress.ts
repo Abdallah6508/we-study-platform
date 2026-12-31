@@ -46,18 +46,75 @@ const DEFAULT_PROGRESS: StudyProgress = {
   mistakesResetVersion: MISTAKES_RESET_VERSION,
 };
 
+function sanitizeMistakesMap(raw: unknown): Record<string, MistakeEntry> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const clean: Record<string, MistakeEntry> = Object.create(null);
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (k === "__proto__" || k === "constructor" || k === "prototype") continue;
+    if (!v || typeof v !== "object" || Array.isArray(v)) continue;
+    const entry = v as Partial<MistakeEntry>;
+    if (
+      typeof entry.questionId === "string" &&
+      typeof entry.subjectId === "string" &&
+      typeof entry.lessonId === "string"
+    ) {
+      clean[k] = {
+        questionId: entry.questionId,
+        subjectId: entry.subjectId,
+        unitNumber: typeof entry.unitNumber === "number" ? entry.unitNumber : 0,
+        lessonId: entry.lessonId,
+        missedCount: typeof entry.missedCount === "number" ? entry.missedCount : 1,
+        lastMissedAt:
+          typeof entry.lastMissedAt === "string"
+            ? entry.lastMissedAt
+            : new Date().toISOString(),
+      };
+    }
+  }
+  return { ...clean };
+}
+
 function loadProgress(): StudyProgress {
   if (typeof window === "undefined") return DEFAULT_PROGRESS;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
     const rawParsed = JSON.parse(raw) as Partial<StudyProgress> | null;
-    if (!rawParsed || typeof rawParsed !== "object") return DEFAULT_PROGRESS;
+    if (!rawParsed || typeof rawParsed !== "object" || Array.isArray(rawParsed)) {
+      return DEFAULT_PROGRESS;
+    }
     const prevResetVer =
       typeof rawParsed.mistakesResetVersion === "number"
         ? rawParsed.mistakesResetVersion
         : 0;
-    const parsed: StudyProgress = { ...DEFAULT_PROGRESS, ...rawParsed };
+    const lastVisited =
+      rawParsed.lastVisited &&
+      typeof rawParsed.lastVisited === "object" &&
+      typeof rawParsed.lastVisited.subjectId === "string" &&
+      typeof rawParsed.lastVisited.lessonId === "string"
+        ? rawParsed.lastVisited
+        : null;
+    const parsed: StudyProgress = {
+      completedLessons: Array.isArray(rawParsed.completedLessons)
+        ? rawParsed.completedLessons.filter((x): x is string => typeof x === "string")
+        : [],
+      mistakes: sanitizeMistakesMap(rawParsed.mistakes),
+      lastVisited,
+      quizAttempts:
+        typeof rawParsed.quizAttempts === "number" && Number.isFinite(rawParsed.quizAttempts)
+          ? rawParsed.quizAttempts
+          : 0,
+      correctAnswersTotal:
+        typeof rawParsed.correctAnswersTotal === "number" &&
+        Number.isFinite(rawParsed.correctAnswersTotal)
+          ? rawParsed.correctAnswersTotal
+          : 0,
+      answeredTotal:
+        typeof rawParsed.answeredTotal === "number" && Number.isFinite(rawParsed.answeredTotal)
+          ? rawParsed.answeredTotal
+          : 0,
+      mistakesResetVersion: prevResetVer,
+    };
     if (prevResetVer < MISTAKES_RESET_VERSION) {
       const migrated: StudyProgress = {
         ...parsed,
@@ -67,7 +124,7 @@ function loadProgress(): StudyProgress {
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
       } catch {
-        // ignore quota errors
+        // ignore storage quota errors
       }
       return migrated;
     }
@@ -224,24 +281,40 @@ export function useStudyProgress() {
 
 export function getStoredGeminiKey(): string {
   if (typeof window === "undefined") return "";
-  return window.localStorage.getItem(API_KEY_STORAGE) || "";
+  try {
+    return window.localStorage.getItem(API_KEY_STORAGE) || "";
+  } catch {
+    return "";
+  }
 }
 
 export function setStoredGeminiKey(key: string): void {
   if (typeof window === "undefined") return;
-  if (key.trim()) {
-    window.localStorage.setItem(API_KEY_STORAGE, key.trim());
-  } else {
-    window.localStorage.removeItem(API_KEY_STORAGE);
+  try {
+    if (key.trim()) {
+      window.localStorage.setItem(API_KEY_STORAGE, key.trim());
+    } else {
+      window.localStorage.removeItem(API_KEY_STORAGE);
+    }
+  } catch {
+    // ignore storage access errors in restricted modes
   }
 }
 
 export function getStoredTheme(): "light" | "dark" {
   if (typeof window === "undefined") return "light";
-  return window.localStorage.getItem(THEME_STORAGE) === "dark" ? "dark" : "light";
+  try {
+    return window.localStorage.getItem(THEME_STORAGE) === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
 }
 
 export function setStoredTheme(theme: "light" | "dark"): void {
   if (typeof window === "undefined") return;
-  window.localStorage.setItem(THEME_STORAGE, theme);
+  try {
+    window.localStorage.setItem(THEME_STORAGE, theme);
+  } catch {
+    // ignore storage access errors in restricted modes
+  }
 }

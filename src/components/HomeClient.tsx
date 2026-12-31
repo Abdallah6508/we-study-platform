@@ -9,20 +9,17 @@ import {
   BookOpen,
   Bot,
   Calculator,
-  CheckCircle2,
   ClipboardCheck,
   Clock,
   Code2,
+  FlaskConical,
   Globe,
-  GraduationCap,
   Languages,
-  Layers,
   Moon,
   PlayCircle,
   Radio,
   Shield,
   TrendingUp,
-  Video,
 } from "lucide-react";
 import type { SubjectSummary, TrackId } from "@/types/curriculum";
 import { useStudyProgress } from "@/lib/progress";
@@ -70,7 +67,6 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
   const { track, trackInfo, hydrated: trackHydrated, setTrack } = useSelectedTrack();
   const { openTutor, openTrackSwitcher } = useAppShell();
 
-  // Prevent flash before localStorage hydrates
   if (!trackHydrated) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-16 text-center text-sm text-[var(--text-muted)]">
@@ -83,23 +79,20 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
   if (!track || !trackInfo) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--bg-accent-soft)] text-[var(--accent)]">
-            <GraduationCap className="h-7 w-7" />
-          </div>
-          <span className="inline-block rounded-lg bg-[var(--bg-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
-            <BidiText text="مدارس WE للتكنولوجيا التطبيقية • الصف الثالث" />
-          </span>
-          <h1 className="mt-3 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-            أهلاً بيك! اختار قسمك عشان نجهّزلك موادك
+        <div className="max-w-2xl border-b border-[var(--border-soft)] pb-6">
+          <p className="text-xs font-semibold tracking-wide text-[var(--accent)]">
+            <BidiText text="مدارس WE للتكنولوجيا التطبيقية — الصف الثالث" />
+          </p>
+          <h1 className="mt-2 text-2xl font-bold leading-snug text-[var(--text-primary)] sm:text-3xl">
+            اختر قسمك الدراسي لفتح موادك
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            أول ما تختار قسمك، المنصة هتفتحلك كل المواد المشتركة (فيزياء، ماث، عربي، إنجليزي، دراسات، اقتصاد، دين) + مادة تخصصك فقط، وهتخفي باقي التخصصات تلقائياً. وتقدر تغيّر القسم في أي وقت.
+            تظهر لك المواد المشتركة السبع (فيزياء، رياضيات، عربي، إنجليزي، دراسات، اقتصاد، تربية دينية) مع مادة تخصصك فقط، ويمكنك تبديل القسم في أي وقت من الشريط العلوي.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {TRACKS.map((t) => {
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {TRACKS.map((t, idx) => {
             const specSub = subjects.find((s) => s.id === t.specialtySubjectId);
             const readyUnits = specSub?.unitCount || 0;
             const readyLessons = specSub?.lessonCount || 0;
@@ -110,19 +103,21 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
                 key={t.id}
                 type="button"
                 onClick={() => setTrack(t.id)}
-                className="calm-card group flex flex-col justify-between p-6 text-right transition hover:border-[var(--accent)]"
+                className={`calm-card group flex flex-col justify-between p-6 text-start transition hover:border-[var(--accent)] ${
+                  idx === 0 ? "md:border-[var(--accent)]/45" : ""
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-accent-soft)] text-[var(--accent)] transition group-hover:scale-105">
-                      <TrackIcon id={t.id} className="h-6 w-6" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--bg-accent-soft)] text-[var(--accent)]">
+                      <TrackIcon id={t.id} className="h-5 w-5" />
                     </div>
                     {readyUnits > 0 ? (
-                      <span className="rounded-lg bg-[var(--success-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--success)]">
-                        مادة التخصص جاهزة
+                      <span className="rounded-md bg-[var(--success-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--success)]">
+                        جاهز للمذاكرة
                       </span>
                     ) : (
-                      <span className="calm-pill rounded-lg px-2.5 py-1 text-[11px]">
+                      <span className="calm-pill rounded-md px-2 py-0.5 text-[11px]">
                         قيد الإضافة
                       </span>
                     )}
@@ -140,14 +135,14 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
                   </p>
 
                   {readyUnits > 0 && (
-                    <div className="mt-4 rounded-xl bg-[var(--bg-subtle)] px-3 py-2 text-[11px] text-[var(--text-secondary)]">
-                      {readyUnits} وحدات • {readyLessons} درس • {readyQuestions} سؤال
-                    </div>
+                    <p className="mt-4 border-t border-[var(--border-soft)] pt-3 text-xs tabular-nums text-[var(--text-muted)]">
+                      {readyUnits} وحدات • {readyLessons} درساً • {readyQuestions} سؤالاً
+                    </p>
                   )}
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[var(--border-soft)] pt-4 text-xs font-semibold text-[var(--accent)]">
-                  <span>دخول {t.shortAr}</span>
+                <div className="mt-5 flex items-center justify-between text-xs font-semibold text-[var(--accent)]">
+                  <span>دخول قسم {t.shortAr}</span>
                   <ArrowLeft className="h-4 w-4 transition group-hover:-translate-x-1" />
                 </div>
               </button>
@@ -167,6 +162,7 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
 
   const visibleSubjectIds = new Set(visibleSubjects.map((s) => s.id));
   const totalLessonsAll = visibleSubjects.reduce((a, s) => a + s.lessonCount, 0);
+  const totalQuestionsAll = visibleSubjects.reduce((a, s) => a + s.questionCount, 0);
   const completedCount = hydrated
     ? progress.completedLessons.filter((k) => visibleSubjectIds.has(k.split(":")[0])).length
     : 0;
@@ -180,213 +176,76 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
       ? Math.round((progress.correctAnswersTotal / progress.answeredTotal) * 100)
       : null;
 
-  const renderSubjectCard = (sub: SubjectSummary, isSpecialty = false) => {
-    const hasContent = sub.unitCount > 0;
-    const subCompleted = hydrated
-      ? progress.completedLessons.filter((k) => k.startsWith(`${sub.id}:`)).length
+  const specCompleted =
+    specialtySubject && hydrated
+      ? progress.completedLessons.filter((k) => k.startsWith(`${specialtySubject.id}:`)).length
       : 0;
-    const pct =
-      sub.lessonCount > 0 ? Math.round((subCompleted / sub.lessonCount) * 100) : 0;
-
-    return (
-      <div
-        key={sub.id}
-        className={`calm-card flex flex-col justify-between p-5 ${
-          isSpecialty ? "border-[var(--accent)]/40" : ""
-        }`}
-      >
-        <div>
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--bg-accent-soft)] text-[var(--accent)]">
-                <SubjectIcon icon={sub.icon} className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-[var(--text-primary)]">
-                  {sub.nameAr}
-                </h3>
-                <p dir="ltr" className="text-left text-xs text-[var(--text-muted)]">
-                  {sub.nameEn}
-                </p>
-              </div>
-            </div>
-
-            {isSpecialty ? (
-              <span className="rounded-lg bg-[var(--bg-accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent)]">
-                مادة التخصص
-              </span>
-            ) : hasContent ? (
-              <span className="rounded-lg bg-[var(--success-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--success)]">
-                جاهزة
-              </span>
-            ) : (
-              <span className="calm-pill inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px]">
-                <Clock className="h-3 w-3" />
-                جاري التجهيز
-              </span>
-            )}
-          </div>
-
-          <p className="mt-3 text-xs leading-6 text-[var(--text-secondary)]">
-            <BidiText text={sub.descriptionAr} />
-          </p>
-
-          {hasContent && (
-            <>
-              <div className="mt-3.5 flex flex-wrap gap-1.5 text-[11px]">
-                <span className="calm-pill inline-flex items-center gap-1 rounded-lg px-2 py-1">
-                  <BookOpen className="h-3 w-3 text-[var(--accent)]" />
-                  {sub.unitCount} وحدات • {sub.lessonCount} درس
-                </span>
-                <span className="calm-pill inline-flex items-center gap-1 rounded-lg px-2 py-1">
-                  <ClipboardCheck className="h-3 w-3 text-[var(--accent)]" />
-                  {sub.questionCount} سؤال
-                </span>
-                {sub.videoCount > 0 && (
-                  <span className="calm-pill inline-flex items-center gap-1 rounded-lg px-2 py-1">
-                    <Video className="h-3 w-3 text-[var(--accent)]" />
-                    {sub.videoCount}/{sub.lessonCount} فيديو
-                  </span>
-                )}
-              </div>
-
-              <div className="mt-3.5">
-                <div className="mb-1 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                  <span>تقدّمك</span>
-                  <span>
-                    {subCompleted}/{sub.lessonCount} ({pct}%)
-                  </span>
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
-                  <div
-                    className="h-full rounded-full bg-[var(--accent)] transition-all"
-                    style={{ width: `${pct}%` }}
-                  />
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border-soft)] pt-3.5">
-          {hasContent ? (
-            <>
-              <Link
-                href={`/subjects/${sub.id}`}
-                className="btn-primary inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
-              >
-                <span>فتح الدروس</span>
-                <ArrowLeft className="h-3.5 w-3.5" />
-              </Link>
-              <Link
-                href={`/subjects/${sub.id}/quiz`}
-                className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium"
-              >
-                <ClipboardCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
-                <span>اختبارات</span>
-              </Link>
-            </>
-          ) : (
-            <Link
-              href={`/subjects/${sub.id}`}
-              className="btn-secondary inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium"
-            >
-              <span>
-                <BidiText text="جاري استخراج وتجهيز كتب المادة من Drive..." />
-              </span>
-            </Link>
-          )}
-        </div>
-      </div>
-    );
-  };
+  const specPct =
+    specialtySubject && specialtySubject.lessonCount > 0
+      ? Math.round((specCompleted / specialtySubject.lessonCount) * 100)
+      : 0;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      {/* Calm Hero */}
-      <section className="calm-card p-6 sm:p-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+    <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6">
+      {/* Editorial Top Header + Inline Metric Bar (Zero nested card-in-card clutter) */}
+      <section className="border-b border-[var(--border-soft)] pb-6">
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
-                <Layers className="h-3.5 w-3.5" />
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
+              <span className="font-semibold text-[var(--accent)]">
                 {trackInfo.nameAr}
               </span>
+              <span className="text-[var(--border-strong)]">|</span>
               <button
                 type="button"
                 onClick={openTrackSwitcher}
-                className="text-xs font-medium text-[var(--text-muted)] underline hover:text-[var(--accent)]"
+                className="font-medium text-[var(--text-muted)] underline-offset-4 hover:text-[var(--accent)] hover:underline"
               >
                 تغيير القسم
               </button>
             </div>
 
-            <h1 className="mt-3 text-2xl font-bold leading-snug text-[var(--text-primary)] sm:text-3xl">
-              موادك الدراسية جاهزة في مكان واحد هادي
+            <h1 className="mt-2 text-2xl font-bold leading-snug text-[var(--text-primary)] sm:text-3xl">
+              مكتبة ومذاكرة الصف الثالث
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-              معروضلك دلوقتي الـ 7 مواد المشتركة + مادة تخصص{" "}
-              <strong className="text-[var(--text-primary)]">{trackInfo.shortAr}</strong>{" "}
-              فقط — بشرح مبسّط 100% من الكتب، تقسيم الشاشة مع الكتاب الأصلي، اختبارات شاملة، وبوت ذكي مجاني.
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              معروض لك حالياً {visibleSubjects.length} مواد ({totalLessonsAll} درساً و{" "}
+              {totalQuestionsAll.toLocaleString("en-US")} سؤال من الكتب الرسمية وبنوك الأسئلة).
             </p>
-            <div className="mt-5 flex flex-wrap gap-2.5">
-              {specialtySubject && specialtySubject.unitCount > 0 && (
-                <Link
-                  href={`/subjects/${specialtySubject.id}`}
-                  className="btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
-                >
-                  <span>ابدأ {specialtySubject.nameAr}</span>
-                  <ArrowLeft className="h-4 w-4" />
-                </Link>
-              )}
-              <button
-                type="button"
-                onClick={() => openTutor(undefined)}
-                className="btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium"
-              >
-                <Bot className="h-4 w-4 text-[var(--accent)]" />
-                <span>اسأل بوت المنهج في مواد قسمك</span>
-              </button>
-            </div>
           </div>
 
-          {/* Quick Stats */}
-          <div className="grid grid-cols-2 gap-3 sm:min-w-[260px]">
-            <div className="rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-page)] p-3.5">
-              <span className="text-[11px] text-[var(--text-muted)]">الدروس المنجزة</span>
-              <p className="mt-1 text-lg font-bold text-[var(--text-primary)]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[var(--border-soft)] pt-4 lg:border-t-0 lg:pt-0">
+            <div>
+              <span className="block text-[11px] text-[var(--text-muted)]">الدروس المنجزة</span>
+              <span className="text-lg font-bold tabular-nums text-[var(--text-primary)]">
                 {completedCount} / {totalLessonsAll}
-              </p>
+              </span>
             </div>
-            <div className="rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-page)] p-3.5">
-              <span className="text-[11px] text-[var(--text-muted)]">دقة إجاباتك</span>
-              <p className="mt-1 text-lg font-bold text-[var(--success)]">
+            <div className="h-7 w-px bg-[var(--border-soft)]" />
+            <div>
+              <span className="block text-[11px] text-[var(--text-muted)]">دقة الإجابات</span>
+              <span className="text-lg font-bold tabular-nums text-[var(--success)]">
                 {accuracyPct !== null ? `${accuracyPct}%` : "—"}
-              </p>
+              </span>
             </div>
-            <div className="rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-page)] p-3.5">
-              <span className="text-[11px] text-[var(--text-muted)]">بنك الأخطاء</span>
-              <p className="mt-1 text-lg font-bold text-[var(--danger)]">
+            <div className="h-7 w-px bg-[var(--border-soft)]" />
+            <div>
+              <span className="block text-[11px] text-[var(--text-muted)]">بنك الأخطاء</span>
+              <span className="text-lg font-bold tabular-nums text-[var(--danger)]">
                 {mistakesCount}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-page)] p-3.5">
-              <span className="text-[11px] text-[var(--text-muted)]">مواد قسمك</span>
-              <p className="mt-1 text-lg font-bold text-[var(--accent)]">
-                {visibleSubjects.length} مواد
-              </p>
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Resume Last Lesson Banner */}
+        {/* Resume Last Lesson Bar */}
         {hydrated &&
           progress.lastVisited &&
           visibleSubjectIds.has(progress.lastVisited.subjectId) && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-subtle)] px-4 py-3">
-              <div className="flex items-center gap-2.5 text-xs">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-surface)] px-4 py-2.5">
+              <div className="flex items-center gap-2 text-xs">
                 <PlayCircle className="h-4 w-4 shrink-0 text-[var(--accent)]" />
-                <span className="text-[var(--text-secondary)]">آخر درس كنت بتذاكره:</span>
+                <span className="text-[var(--text-muted)]">آخر درس مفتوح:</span>
                 <strong className="text-[var(--text-primary)]">
                   <BidiText
                     text={`${progress.lastVisited.unitTitleAr} — ${progress.lastVisited.lessonTitleAr}`}
@@ -397,68 +256,242 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
                 href={`/subjects/${progress.lastVisited.subjectId}/units/${progress.lastVisited.unitId}/lessons/${progress.lastVisited.lessonId}`}
                 className="text-xs font-semibold text-[var(--accent)] hover:underline"
               >
-                كمّل من حيث وقفت ←
+                متابعة المذاكرة ←
               </Link>
             </div>
           )}
       </section>
 
-      {/* Specialty Subject Section */}
+      {/* Featured Asymmetric Specialty Subject Band */}
       {specialtySubject && (
-        <section className="mt-8">
+        <section className="mt-7">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-base font-bold text-[var(--text-primary)]">
-              مادة التخصص ({trackInfo.shortAr})
+            <h2 className="text-sm font-bold text-[var(--text-primary)]">
+              مادة التخصص — {trackInfo.shortAr}
             </h2>
+            {specialtySubject.unitCount > 0 && (
+              <span className="text-xs tabular-nums text-[var(--text-muted)]">
+                {specialtySubject.unitCount} وحدات • {specialtySubject.lessonCount} درساً •{" "}
+                {specialtySubject.questionCount} سؤالاً
+              </span>
+            )}
           </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {renderSubjectCard(specialtySubject, true)}
+
+          <div className="calm-card grid grid-cols-1 overflow-hidden border-[var(--accent)]/35 lg:grid-cols-12">
+            <div className="flex flex-col justify-between p-6 lg:col-span-8">
+              <div>
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-white">
+                    <SubjectIcon icon={specialtySubject.icon} className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-[var(--text-primary)]">
+                      {specialtySubject.nameAr}
+                    </h3>
+                    <p dir="ltr" className="text-left text-xs text-[var(--text-muted)]">
+                      {specialtySubject.nameEn}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <BidiText text={specialtySubject.descriptionAr} />
+                </p>
+              </div>
+
+              {specialtySubject.unitCount > 0 && (
+                <div className="mt-5">
+                  <div className="mb-1.5 flex items-center justify-between text-xs text-[var(--text-muted)]">
+                    <span>تقدّمك في مادة التخصص</span>
+                    <span className="tabular-nums">
+                      {specCompleted} / {specialtySubject.lessonCount} ({specPct}%)
+                    </span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                    <div
+                      className="h-full rounded-full bg-[var(--accent)] transition-all"
+                      style={{ width: `${specPct}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-col justify-center gap-2.5 border-t border-[var(--border-soft)] bg-[var(--bg-page)]/70 p-5 lg:col-span-4 lg:border-s lg:border-t-0">
+              {specialtySubject.unitCount > 0 ? (
+                <>
+                  <Link
+                    href={`/subjects/${specialtySubject.id}`}
+                    className="btn-primary inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold"
+                  >
+                    <span>فتح دروس التخصص</span>
+                    <ArrowLeft className="h-4 w-4" />
+                  </Link>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      href={`/subjects/${specialtySubject.id}/quiz`}
+                      className="btn-secondary inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium"
+                    >
+                      <ClipboardCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
+                      <span>الاختبارات</span>
+                    </Link>
+                    {specialtySubject.id === "networks-cybersecurity" ? (
+                      <Link
+                        href="/subjects/networks-cybersecurity/labs"
+                        className="btn-secondary inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium"
+                      >
+                        <FlaskConical className="h-3.5 w-3.5 text-[var(--accent)]" />
+                        <span>العملي واللابات</span>
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => openTutor(specialtySubject.id)}
+                        className="btn-secondary inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium"
+                      >
+                        <Bot className="h-3.5 w-3.5 text-[var(--accent)]" />
+                        <span>اسأل البوت</span>
+                      </button>
+                    )}
+                  </div>
+                  {specialtySubject.id === "networks-cybersecurity" && (
+                    <button
+                      type="button"
+                      onClick={() => openTutor(specialtySubject.id)}
+                      className="btn-secondary inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium"
+                    >
+                      <Bot className="h-3.5 w-3.5 text-[var(--accent)]" />
+                      <span>اسأل البوت في منهج التخصص</span>
+                    </button>
+                  )}
+                </>
+              ) : (
+                <Link
+                  href={`/subjects/${specialtySubject.id}`}
+                  className="btn-secondary inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium"
+                >
+                  <Clock className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                  <span>صفحة المادة قيد الإعداد</span>
+                </Link>
+              )}
+            </div>
           </div>
         </section>
       )}
 
-      {/* 7 Common Subjects Section */}
-      <section className="mt-8">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-base font-bold text-[var(--text-primary)]">
-            المواد المشتركة ({commonSubjects.length} مواد)
-          </h2>
-          <span className="text-xs text-[var(--text-muted)]">
-            مشتركة لجميع الشعب
-          </span>
-        </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {commonSubjects.map((sub) => renderSubjectCard(sub, false))}
-        </div>
-      </section>
-
-      {/* Mistakes Bank Callout */}
+      {/* Mistakes Bank Callout (Only shown when mistakes exist) */}
       {mistakesCount > 0 && specialtySubject && (
-        <section className="mt-6">
+        <section className="mt-5">
           <Link
             href={`/subjects/${specialtySubject.id}/quiz?scope=mistakes`}
-            className="calm-card flex flex-wrap items-center justify-between gap-3 p-4 transition hover:border-[var(--danger)]"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--danger)]/35 bg-[var(--danger-soft)]/70 px-4 py-3 transition hover:border-[var(--danger)]"
           >
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--danger-soft)] text-[var(--danger)]">
-                <AlertCircle className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-[var(--text-primary)]">
-                  عندك {mistakesCount} سؤال في بنك الأخطاء
-                </p>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  راجعهم دلوقتي عشان تثبّت الإجابات الصح قبل الامتحان.
-                </p>
-              </div>
+            <div className="flex items-center gap-2.5">
+              <AlertCircle className="h-4 w-4 shrink-0 text-[var(--danger)]" />
+              <p className="text-xs font-semibold text-[var(--text-primary)] sm:text-sm">
+                لديك {mistakesCount} سؤالاً في بنك الأخطاء بحاجة للمراجعة قبل الامتحان
+              </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--danger)]">
-              <CheckCircle2 className="h-4 w-4" />
-              مراجعة بنك الأخطاء ←
+            <span className="text-xs font-semibold text-[var(--danger)]">
+              بدء المراجعة ←
             </span>
           </Link>
         </section>
       )}
+
+      {/* 7 Common Subjects — Clean 2-Column Editorial Grid */}
+      <section className="mt-8">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-sm font-bold text-[var(--text-primary)]">
+            المواد المشتركة ({commonSubjects.length} مواد)
+          </h2>
+          <span className="text-xs text-[var(--text-muted)]">
+            مقررة على جميع الشعب
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {commonSubjects.map((sub) => {
+            const hasContent = sub.unitCount > 0;
+            const subCompleted = hydrated
+              ? progress.completedLessons.filter((k) => k.startsWith(`${sub.id}:`)).length
+              : 0;
+            const pct =
+              sub.lessonCount > 0 ? Math.round((subCompleted / sub.lessonCount) * 100) : 0;
+
+            return (
+              <div
+                key={sub.id}
+                className="calm-card flex flex-col justify-between p-5 transition hover:border-[var(--border-strong)]"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-accent-soft)] text-[var(--accent)]">
+                        <SubjectIcon icon={sub.icon} className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h3 className="text-base font-bold text-[var(--text-primary)]">
+                          {sub.nameAr}
+                        </h3>
+                        <p dir="ltr" className="text-left text-xs text-[var(--text-muted)]">
+                          {sub.nameEn}
+                        </p>
+                      </div>
+                    </div>
+
+                    {hasContent && (
+                      <span className="text-xs font-medium tabular-nums text-[var(--text-muted)]">
+                        {sub.questionCount} سؤال
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="mt-2.5 text-xs leading-6 text-[var(--text-secondary)]">
+                    <BidiText text={sub.descriptionAr} />
+                  </p>
+
+                  {hasContent && (
+                    <div className="mt-3.5">
+                      <div className="mb-1 flex items-center justify-between text-[11px] tabular-nums text-[var(--text-muted)]">
+                        <span>
+                          {sub.unitCount} وحدات • {sub.lessonCount} درساً
+                        </span>
+                        <span>
+                          أنجزت {subCompleted}/{sub.lessonCount} ({pct}%)
+                        </span>
+                      </div>
+                      <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                        <div
+                          className="h-full rounded-full bg-[var(--accent)] transition-all"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-4 flex items-center gap-2 border-t border-[var(--border-soft)] pt-3.5">
+                  <Link
+                    href={`/subjects/${sub.id}`}
+                    className="btn-primary inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold"
+                  >
+                    <span>فتح الدروس</span>
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    href={`/subjects/${sub.id}/quiz`}
+                    className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium"
+                  >
+                    <ClipboardCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
+                    <span>اختبارات</span>
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }

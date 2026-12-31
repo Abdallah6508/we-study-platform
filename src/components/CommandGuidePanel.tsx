@@ -32,8 +32,8 @@ const CATEGORY_BADGE_STYLES: Record<CommandCategory, string> = {
   verify: "border-cyan-500/25 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
   troubleshoot: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
   recon: "border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-300",
-  automation: "border-violet-500/25 bg-violet-500/10 text-violet-700 dark:text-violet-300",
-  gui: "border-indigo-500/25 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
+  automation: "border-teal-500/25 bg-teal-500/10 text-teal-700 dark:text-teal-300",
+  gui: "border-slate-500/25 bg-slate-500/10 text-slate-700 dark:text-slate-300",
 };
 
 export interface CommandGuidePanelProps {
@@ -346,7 +346,7 @@ export function CommandGuidePanel({
         {cmd.parts && cmd.parts.length > 0 && (
           <div className="mt-3 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-subtle)]/40 p-3">
             <span className="mb-2 block text-[11px] font-bold text-[var(--accent)]">
-              🔎 تفكيك أجزاء الأمر ومعنى كل كلمة:
+              تفكيك أجزاء الأمر ومعنى كل كلمة:
             </span>
             <div className="grid gap-1.5 sm:grid-cols-2">
               {cmd.parts.map((pt, pIdx) => (
@@ -395,7 +395,7 @@ export function CommandGuidePanel({
           <div className="mt-2.5 rounded-xl border border-[var(--success)]/25 bg-[var(--success-soft)]/30 px-3 py-2 text-xs">
             {cmd.expectedOutputAr && (
               <p className="font-medium text-[var(--text-primary)]">
-                ✅ <strong className="text-[var(--success)]">الناتج / التأثير المتوقع:</strong>{" "}
+                <strong className="text-[var(--success)]">الناتج / التأثير المتوقع:</strong>{" "}
                 <BidiText text={cmd.expectedOutputAr} />
               </p>
             )}
@@ -413,7 +413,7 @@ export function CommandGuidePanel({
         {/* Exam Tip */}
         {cmd.examTipAr && (
           <p className="mt-2 rounded-lg bg-[var(--warn-soft)]/70 px-3 py-1.5 text-xs font-medium text-[var(--warn)]">
-            ⚡ تركاية امتحان: <BidiText text={cmd.examTipAr} />
+            ملاحظة امتحان: <BidiText text={cmd.examTipAr} />
           </p>
         )}
       </div>
@@ -491,14 +491,14 @@ export function CommandGuidePanel({
         <div className="space-y-2.5 border-b border-[var(--border-soft)] bg-[var(--bg-page)]/60 px-5 py-3.5">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+              <Search className="pointer-events-none absolute start-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="text"
                 dir="auto"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="ابحث داخل الأوامر أو الشرح (مثلاً: sticky, trust, overload, isakmp, nmap)..."
-                className="w-full rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] py-2 pr-8 pl-3 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
+                placeholder="ابحث داخل الأوامر أو الشرح (مثلاً: sticky، trust، overload، isakmp، nmap)..."
+                className="w-full rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] py-2 ps-8 pe-3 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
               />
             </div>
 
@@ -678,7 +678,7 @@ export function CommandGuidePanel({
             </p>
             {activeCmd.examTipAr && (
               <p className="mt-2 text-xs text-[var(--text-secondary)]">
-                💡 تلميح: <BidiText text={activeCmd.examTipAr} />
+                تلميح: <BidiText text={activeCmd.examTipAr} />
               </p>
             )}
 
@@ -742,7 +742,7 @@ export function CommandGuidePanel({
               <div className="mt-3 space-y-2 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] p-3">
                 <span
                   dir="rtl"
-                  className="block text-right text-[11px] font-bold text-[var(--accent)]"
+                  className="block text-start text-[11px] font-bold text-[var(--accent)]"
                 >
                   الصيغة والمثال من الكتاب (ص {activeCmd.pageRef || "—"})
                 </span>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Maximize2, Network, Table2, X } from "lucide-react";
 import { BidiText } from "@/components/BidiText";
 import type {
@@ -59,7 +59,7 @@ function DeviceIconSvg({ kind }: { kind: TopologyDeviceKind }) {
     case "l3switch":
       return (
         <g>
-          <rect x={-22} y={-14} width={44} height={28} rx={5} fill={kind === "l3switch" ? "#4f46e5" : "#0f766e"} stroke="#99f6e4" strokeWidth={1.8} />
+          <rect x={-22} y={-14} width={44} height={28} rx={5} fill={kind === "l3switch" ? "#0369a1" : "#0f766e"} stroke="#99f6e4" strokeWidth={1.8} />
           <path d="M-14 -5 L10 -5 M6 -8 L10 -5 L6 -2 M14 5 L-10 5 M-6 2 L-10 5 L-6 8" stroke="#ffffff" strokeWidth={1.9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
           {kind === "l3switch" && (
             <circle cx={0} cy={0} r={4} fill="#fde047" />
@@ -121,7 +121,7 @@ function DeviceIconSvg({ kind }: { kind: TopologyDeviceKind }) {
     case "controller":
       return (
         <g>
-          <polygon points="0,-21 20,-10 20,10 0,21 -20,10 -20,-10" fill="#6d28d9" stroke="#c4b5fd" strokeWidth={2} />
+          <polygon points="0,-21 20,-10 20,10 0,21 -20,10 -20,-10" fill="#0f766e" stroke="#99f6e4" strokeWidth={2} />
           <text x={0} y={4} textAnchor="middle" fill="#ffffff" fontSize={9.5} fontWeight="bold">
             SDN
           </text>
@@ -225,7 +225,7 @@ function TopologySvgCanvas({ topology }: { topology: TopologySpec }) {
           stroke = "#d97706";
           strokeWidth = 2.5;
         } else if (lk.style === "tunnel") {
-          stroke = "#7c3aed";
+          stroke = "#0d9488";
           strokeWidth = 3;
           dash = "8 5";
         } else if (lk.style === "dashed") {
@@ -373,7 +373,7 @@ function TopologySvgCanvas({ topology }: { topology: TopologySpec }) {
         let stroke = "#64748b";
         if (lk.style === "trusted") stroke = "#10b981";
         else if (lk.style === "wan") stroke = "#d97706";
-        else if (lk.style === "tunnel") stroke = "#7c3aed";
+        else if (lk.style === "tunnel") stroke = "#0d9488";
         else if (lk.style === "dashed") stroke = "#3b82f6";
         else if (lk.style === "danger") stroke = "#ef4444";
 
@@ -506,6 +506,15 @@ export function TopologyDiagram({
   const [expanded, setExpanded] = useState(false);
   const [showTable, setShowTable] = useState(defaultShowTable && !compact);
 
+  useEffect(() => {
+    if (!expanded) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExpanded(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [expanded]);
+
   return (
     <div className="overflow-hidden rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-surface)]">
       {/* Header */}
@@ -580,7 +589,7 @@ export function TopologyDiagram({
       {showTable && addressingTable && addressingTable.length > 0 && (
         <div className="border-t border-[var(--border-soft)]">
           <div className="bg-[var(--bg-subtle)]/40 px-3.5 py-2 text-[11px] font-bold text-[var(--text-primary)]">
-            <BidiText text="📋 جدول العناوين (IP Addressing Table)" />
+            <BidiText text="جدول العناوين (IP Addressing Table)" />
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs" dir="ltr">
@@ -611,16 +620,21 @@ export function TopologyDiagram({
         </div>
       )}
 
-      {/* Fullscreen Zoom Modal */}
+      {/* Fullscreen Zoom Dialog */}
       {expanded && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
-          onClick={() => setExpanded(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={topology.titleAr}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
         >
-          <div
-            className="calm-card max-h-[92vh] w-full max-w-6xl overflow-y-auto p-4 sm:p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <button
+            type="button"
+            aria-label="إغلاق عرض التوبولوجي بملء الشاشة"
+            onClick={() => setExpanded(false)}
+            className="fixed inset-0 bg-black/55"
+          />
+          <div className="calm-card relative z-10 max-h-[92vh] w-full max-w-6xl overflow-y-auto p-4 sm:p-6">
             <div className="mb-3 flex items-center justify-between border-b border-[var(--border-soft)] pb-3">
               <div>
                 <h3 className="text-base font-bold text-[var(--text-primary)]">

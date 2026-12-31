@@ -79,8 +79,8 @@ function BilingualExplanationBox({
       <div className="mt-2 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-accent-soft)]/50 px-3 py-2.5 text-xs leading-6 text-[var(--text-secondary)]">
         <p className="mb-1.5 font-bold text-[var(--text-primary)]">
           {hasEn
-            ? "💡 ليه الإجابة كده؟ (الشرح من الكتاب — EN & عربي):"
-            : "💡 ليه الإجابة كده؟ (الشرح من الكتاب):"}
+            ? "ليه الإجابة كده؟ (الشرح من الكتاب — EN وعربي):"
+            : "ليه الإجابة كده؟ (الشرح من الكتاب):"}
         </p>
         {hasEn ? (
           <div className="space-y-2">
@@ -118,8 +118,8 @@ function BilingualExplanationBox({
         <div className="min-w-0 flex-1">
           <p className="mb-1.5 text-xs font-bold text-[var(--accent)]">
             {hasEn
-              ? "💡 ليه الإجابة كده؟ (الشرح من الكتاب — EN & عربي):"
-              : "💡 ليه الإجابة كده؟ (الشرح من الكتاب):"}
+              ? "ليه الإجابة كده؟ (الشرح من الكتاب — EN وعربي):"
+              : "ليه الإجابة كده؟ (الشرح من الكتاب):"}
           </p>
           {hasEn ? (
             <div className="space-y-2.5">
@@ -891,7 +891,7 @@ export function QuizEngine({
                 <button
                   type="button"
                   onClick={() => setMode("practice")}
-                  className={`rounded-xl border p-3 text-right transition ${
+                  className={`rounded-xl border p-3 text-start transition ${
                     mode === "practice"
                       ? "border-[var(--accent)] bg-[var(--bg-accent-soft)]"
                       : "border-[var(--border-soft)] bg-[var(--bg-page)]"
@@ -907,7 +907,7 @@ export function QuizEngine({
                 <button
                   type="button"
                   onClick={() => setMode("exam")}
-                  className={`rounded-xl border p-3 text-right transition ${
+                  className={`rounded-xl border p-3 text-start transition ${
                     mode === "exam"
                       ? "border-[var(--accent)] bg-[var(--bg-accent-soft)]"
                       : "border-[var(--border-soft)] bg-[var(--bg-page)]"

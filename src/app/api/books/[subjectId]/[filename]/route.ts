@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "node:fs";
+import fsp from "node:fs/promises";
 import path from "node:path";
 
 export const dynamic = "force-dynamic";
@@ -12,23 +13,24 @@ export async function GET(
   const safeSubject = subjectId.replace(/[^a-zA-Z0-9_-]/g, "");
   const safeFile = path.basename(filename).replace(/[^a-zA-Z0-9_.-]/g, "");
 
-  if (!safeFile.toLowerCase().endsWith(".pdf")) {
-    return new NextResponse("Only PDF files are served here", { status: 400 });
+  if (!safeSubject || !safeFile || safeFile.includes("..") || !safeFile.toLowerCase().endsWith(".pdf")) {
+    return new NextResponse("Invalid PDF path", { status: 400 });
   }
 
-  const filePath = path.join(
-    process.cwd(),
-    "public",
-    "books",
-    safeSubject,
-    safeFile
-  );
+  const baseDir = path.resolve(process.cwd(), "public", "books");
+  const filePath = path.resolve(baseDir, safeSubject, safeFile);
+  if (!filePath.startsWith(baseDir + path.sep)) {
+    return new NextResponse("Forbidden", { status: 403 });
+  }
 
-  if (!fs.existsSync(filePath)) {
+  let stat: fs.Stats;
+  try {
+    stat = await fsp.stat(filePath);
+    if (!stat.isFile()) return new NextResponse("PDF not found", { status: 404 });
+  } catch {
     return new NextResponse("PDF not found", { status: 404 });
   }
 
-  const stat = fs.statSync(filePath);
   const nodeStream = fs.createReadStream(filePath);
   const webStream = new ReadableStream({
     start(controller) {
@@ -47,6 +49,7 @@ export async function GET(
       "Content-Type": "application/pdf",
       "Content-Length": String(stat.size),
       "Content-Disposition": `inline; filename="${safeFile}"`,
+      "X-Content-Type-Options": "nosniff",
       "Cache-Control": "public, max-age=3600",
     },
   });

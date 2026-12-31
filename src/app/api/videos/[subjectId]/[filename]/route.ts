@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "node:fs";
+import fsp from "node:fs/promises";
 import path from "node:path";
 
 export const dynamic = "force-dynamic";
@@ -19,23 +20,24 @@ export async function GET(
   const safeFile = path.basename(filename).replace(/[^a-zA-Z0-9_.-]/g, "");
   const ext = path.extname(safeFile).toLowerCase();
 
-  if (!MIME_MAP[ext]) {
+  if (!safeSubject || !safeFile || safeFile.includes("..") || !MIME_MAP[ext]) {
     return new NextResponse("Unsupported media type", { status: 400 });
   }
 
-  const filePath = path.join(
-    process.cwd(),
-    "public",
-    "videos",
-    safeSubject,
-    safeFile
-  );
+  const baseDir = path.resolve(process.cwd(), "public", "videos");
+  const filePath = path.resolve(baseDir, safeSubject, safeFile);
+  if (!filePath.startsWith(baseDir + path.sep)) {
+    return new NextResponse("Forbidden", { status: 403 });
+  }
 
-  if (!fs.existsSync(filePath)) {
+  let stat: fs.Stats;
+  try {
+    stat = await fsp.stat(filePath);
+    if (!stat.isFile()) return new NextResponse("Video not found", { status: 404 });
+  } catch {
     return new NextResponse("Video not found", { status: 404 });
   }
 
-  const stat = fs.statSync(filePath);
   const fileSize = stat.size;
   const contentType = MIME_MAP[ext];
   const range = req.headers.get("range");
@@ -77,6 +79,7 @@ export async function GET(
         "Accept-Ranges": "bytes",
         "Content-Length": String(chunkSize),
         "Content-Type": contentType,
+        "X-Content-Type-Options": "nosniff",
         "Cache-Control": "public, max-age=3600",
       },
     });
@@ -100,6 +103,7 @@ export async function GET(
       "Accept-Ranges": "bytes",
       "Content-Length": String(fileSize),
       "Content-Type": contentType,
+      "X-Content-Type-Options": "nosniff",
       "Cache-Control": "public, max-age=3600",
     },
   });

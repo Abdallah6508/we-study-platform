@@ -1,43 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #f7f8fa;
+  --bg-page: #f6f4ef;
   --bg-surface: #ffffff;
-  --bg-subtle: #f0f2f6;
-  --bg-accent-soft: #eef0f9;
-  --border-soft: #e3e7ef;
-  --border-strong: #cfd6e3;
-  --text-primary: #1d2433;
-  --text-secondary: #525d73;
-  --text-muted: #7b869c;
-  --accent: #4c5b9e;
-  --accent-hover: #3f4c87;
-  --success: #2f7d63;
-  --success-soft: #eaf5f0;
-  --danger: #b84a48;
+  --bg-subtle: #edeae2;
+  --bg-accent-soft: #e6f2ef;
+  --border-soft: #e2ddd3;
+  --border-strong: #cbc4b6;
+  --text-primary: #182026;
+  --text-secondary: #4a5560;
+  --text-muted: #69747f;
+  --accent: #0f6b63;
+  --accent-hover: #0b544e;
+  --success: #1f7a55;
+  --success-soft: #e7f4ee;
+  --danger: #b53f3c;
   --danger-soft: #fbeeed;
-  --warn: #9a6b25;
-  --warn-soft: #fbf4e6;
+  --warn: #9f5f16;
+  --warn-soft: #fbf3e4;
 }
 
 .dark {
-  --bg-page: #111621;
-  --bg-surface: #181f2e;
-  --bg-subtle: #20293c;
-  --bg-accent-soft: #232b45;
-  --border-soft: #283247;
-  --border-strong: #37435d;
-  --text-primary: #e7ecf4;
-  --text-secondary: #b0bad0;
-  --text-muted: #7f8ca8;
-  --accent: #8293e0;
-  --accent-hover: #9aa8ea;
-  --success: #52b794;
-  --success-soft: #172e29;
-  --danger: #e27c7a;
-  --danger-soft: #311d20;
-  --warn: #ddb05c;
-  --warn-soft: #302719;
+  --bg-page: #121516;
+  --bg-surface: #191d1f;
+  --bg-subtle: #22282b;
+  --bg-accent-soft: #152b2a;
+  --border-soft: #2b3236;
+  --border-strong: #3d474d;
+  --text-primary: #edf0ee;
+  --text-secondary: #b4bfbd;
+  --text-muted: #849290;
+  --accent: #3eb4a7;
+  --accent-hover: #5ac7bb;
+  --success: #45b887;
+  --success-soft: #142c24;
+  --danger: #e27876;
+  --danger-soft: #311d1f;
+  --warn: #e0ad54;
+  --warn-soft: #2e2516;
 }
 
 html {
@@ -47,12 +47,15 @@ html {
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-code, pre, .font-mono {
+code,
+pre,
+.font-mono {
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -78,11 +81,16 @@ bdi {
   unicode-bidi: isolate;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .calm-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-soft);
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(24, 32, 38, 0.04);
 }
 
 .calm-pill {
@@ -113,20 +121,20 @@ bdi {
   border-color: var(--border-strong);
 }
 
-/* Subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
   border-radius: 999px;
 }
 
-/* Custom Book Reader page-flip transitions */
 @keyframes bookFlipNext {
   from {
     opacity: 0.45;

@@ -7,6 +7,7 @@ import {
   AlertCircle,
   BookOpen,
   Bot,
+  ClipboardCheck,
   Code2,
   FlaskConical,
   GraduationCap,
@@ -73,6 +74,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.toggle("dark", t === "dark");
   }, []);
 
+  useEffect(() => {
+    if (!switcherOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSwitcherOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [switcherOpen]);
+
   const toggleTheme = () => {
     setTheme((prev) => {
       const next = prev === "light" ? "dark" : "light";
@@ -102,8 +112,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const activeSubjectId =
     subjectMatch?.[1] || trackInfo?.specialtySubjectId || "networks-cybersecurity";
   const mistakesCount = hydrated ? Object.keys(progress.mistakes).length : 0;
+  const showLabsLink =
+    activeSubjectId === "networks-cybersecurity" ||
+    trackInfo?.specialtySubjectId === "networks-cybersecurity";
 
-  // Silently warm up the active subject's tiny tutor shard in the background so replies are instant (<5ms)
   useEffect(() => {
     if (!IS_STATIC || !activeSubjectId) return;
     const timer = window.setTimeout(() => {
@@ -115,7 +127,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   function handleSelectTrack(next: TrackId) {
     setTrack(next);
     setSwitcherOpen(false);
-    // If currently inside another track's specialty subject, return to home
     const otherSpecialties = TRACKS.filter((t) => t.id !== next).map(
       (t) => t.specialtySubjectId
     );
@@ -134,12 +145,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       }}
     >
       <div className="flex min-h-screen flex-col">
-        {/* Calm Sticky Navbar */}
-        <header className="sticky top-0 z-30 border-b border-[var(--border-soft)] bg-[var(--bg-surface)]/95 backdrop-blur-sm">
+        <header className="sticky top-0 z-30 border-b border-[var(--border-soft)] bg-[var(--bg-surface)]">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-5">
               <Link href="/" className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--bg-accent-soft)] text-[var(--accent)]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent)] text-white">
                   <GraduationCap className="h-5 w-5" />
                 </div>
                 <div>
@@ -152,7 +162,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
               </Link>
 
-              <nav className="hidden items-center gap-1 md:flex">
+              <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-1 md:flex">
                 <Link
                   href="/"
                   className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
@@ -183,8 +193,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   الاختبارات
                 </Link>
-                {(activeSubjectId === "networks-cybersecurity" ||
-                  trackInfo?.specialtySubjectId === "networks-cybersecurity") && (
+                {showLabsLink && (
                   <Link
                     href="/subjects/networks-cybersecurity/labs"
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
@@ -215,24 +224,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setSwitcherOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:opacity-90"
-                  title="اضغط لتغيير القسم / الشعبة"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-accent-soft)] px-2.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)]"
+                  title="اضغط لتغيير القسم أو الشعبة"
                 >
                   <Layers className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">{trackInfo.shortAr}</span>
-                  <span className="text-[10px] opacity-75">تغيير</span>
+                  <span className="text-[10px] opacity-80">تغيير</span>
                 </button>
               )}
 
               {mistakesCount > 0 && (
                 <Link
                   href={`/subjects/${activeSubjectId}/quiz?scope=mistakes`}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-soft)] bg-[var(--danger-soft)] px-3 py-1.5 text-xs font-medium text-[var(--danger)] transition hover:opacity-90"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-soft)] bg-[var(--danger-soft)] px-2.5 py-1.5 text-xs font-medium text-[var(--danger)] transition hover:opacity-90"
                   title="راجع الأسئلة اللي غلطت فيها"
                 >
                   <AlertCircle className="h-3.5 w-3.5" />
                   <span className="hidden lg:inline">بنك الأخطاء</span>
-                  <span className="rounded-full bg-[var(--danger)] px-1.5 py-0.5 text-[10px] text-white">
+                  <span className="rounded-full bg-[var(--danger)] px-1.5 py-0.5 text-[10px] tabular-nums text-white">
                     {mistakesCount}
                   </span>
                 </Link>
@@ -244,7 +253,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   if (IS_STATIC) prefetchSubjectIndex(BASE_PATH, activeSubjectId);
                 }}
                 onClick={() => openTutor(subjectMatch?.[1])}
-                className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium sm:text-sm"
+                className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium sm:text-sm"
+                aria-label="افتح بوت المنهج"
               >
                 <Bot className="h-4 w-4 text-[var(--accent)]" />
                 <span className="hidden sm:inline">اسأل البوت</span>
@@ -253,9 +263,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-xl"
+                className="btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-lg"
                 aria-label="تبديل الوضع الليلي والنهاري"
-                title={theme === "light" ? "الوضع الليلي الهادئ" : "الوضع النهاري"}
+                title={theme === "light" ? "الوضع الليلي" : "الوضع النهاري"}
               >
                 {theme === "light" ? (
                   <Moon className="h-4 w-4 text-[var(--text-secondary)]" />
@@ -265,6 +275,69 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </button>
             </div>
           </div>
+
+          {/* Mobile Compact Nav Strip (prevents dead navigation on 375px viewports) */}
+          <nav
+            aria-label="التنقل على الموبايل"
+            className="flex items-center gap-1 overflow-x-auto border-t border-[var(--border-soft)] bg-[var(--bg-page)]/80 px-3 py-1.5 text-xs md:hidden"
+          >
+            <Link
+              href="/"
+              className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
+                pathname === "/"
+                  ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>المواد</span>
+            </Link>
+            <Link
+              href={`/subjects/${activeSubjectId}`}
+              className={`shrink-0 rounded-md px-2.5 py-1 font-medium ${
+                pathname === `/subjects/${activeSubjectId}`
+                  ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              التخصص
+            </Link>
+            <Link
+              href={`/subjects/${activeSubjectId}/quiz`}
+              className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
+                pathname?.includes("/quiz")
+                  ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <ClipboardCheck className="h-3.5 w-3.5" />
+              <span>الاختبارات</span>
+            </Link>
+            {showLabsLink && (
+              <Link
+                href="/subjects/networks-cybersecurity/labs"
+                className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
+                  pathname?.includes("/labs")
+                    ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
+                    : "text-[var(--text-secondary)]"
+                }`}
+              >
+                <FlaskConical className="h-3.5 w-3.5" />
+                <span>العملي</span>
+              </Link>
+            )}
+            <Link
+              href={`/subjects/${activeSubjectId}/tutor`}
+              className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
+                pathname?.includes("/tutor")
+                  ? "bg-[var(--bg-accent-soft)] text-[var(--accent)]"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <Bot className="h-3.5 w-3.5" />
+              <span>البوت</span>
+            </Link>
+          </nav>
         </header>
 
         <main className="flex-1">{children}</main>
@@ -274,29 +347,44 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-2">
               <BookOpen className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>
-                <BidiText text="جميع الشروحات والأسئلة مستخرجة 100% من الكتب الرسمية للمنهج" />
+                <BidiText text="الشروحات والأسئلة مستخرجة من الكتب الرسمية لمنهج الصف الثالث" />
               </span>
             </div>
-            <span>يدعم شعب: شبكات وأمن معلومات • برمجة • اتصالات</span>
+            <span>الشعب المدعومة: شبكات وأمن معلومات • برمجة • اتصالات</span>
           </div>
         </footer>
       </div>
 
-      {/* Track Switcher Modal */}
+      {/* Track Switcher Dialog */}
       {switcherOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-[1px]">
-          <div className="calm-card w-full max-w-lg p-6 shadow-xl">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="track-switcher-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+        >
+          <button
+            type="button"
+            aria-label="إغلاق نافذة تغيير القسم"
+            onClick={() => setSwitcherOpen(false)}
+            className="fixed inset-0 bg-black/40"
+          />
+          <div className="calm-card relative z-10 w-full max-w-lg p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-[var(--text-primary)]">
-                  تغيير القسم / الشعبة
+                <h2
+                  id="track-switcher-title"
+                  className="text-base font-bold text-[var(--text-primary)]"
+                >
+                  تغيير القسم أو الشعبة
                 </h2>
                 <p className="text-xs text-[var(--text-muted)]">
-                  كل قسم بيظهرلك المواد المشتركة الـ 7 + مادة تخصصه بس
+                  كل قسم يعرض المواد المشتركة السبع بالإضافة إلى مادة تخصصه فقط
                 </p>
               </div>
               <button
                 type="button"
+                aria-label="إغلاق"
                 onClick={() => setSwitcherOpen(false)}
                 className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
               >
@@ -312,17 +400,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     key={t.id}
                     type="button"
                     onClick={() => handleSelectTrack(t.id)}
-                    className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-right transition ${
+                    className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-start transition ${
                       active
                         ? "border-[var(--accent)] bg-[var(--bg-accent-soft)]"
                         : "border-[var(--border-soft)] bg-[var(--bg-page)] hover:border-[var(--accent)]"
                     }`}
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--accent)]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-surface)] text-[var(--accent)]">
                       <TrackIcon id={t.id} className="h-5 w-5" />
                     </div>
                     <div className="flex-1">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-bold text-[var(--text-primary)]">
                           {t.nameAr}
                         </span>
