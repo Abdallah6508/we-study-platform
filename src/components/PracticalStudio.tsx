@@ -351,7 +351,7 @@ export function PracticalStudio({
             onClick={() => setActiveTab("labs")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
               activeTab === "labs"
-                ? "bg-[var(--accent)] text-white shadow-xs"
+                ? "bg-[var(--accent)] text-[var(--on-accent)] shadow-xs"
                 : "bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -364,7 +364,7 @@ export function PracticalStudio({
             onClick={() => setActiveTab("exams")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
               activeTab === "exams"
-                ? "bg-[var(--accent)] text-white shadow-xs"
+                ? "bg-[var(--accent)] text-[var(--on-accent)] shadow-xs"
                 : "bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -377,7 +377,7 @@ export function PracticalStudio({
             onClick={() => setActiveTab("commands")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
               activeTab === "commands"
-                ? "bg-[var(--accent)] text-white shadow-xs"
+                ? "bg-[var(--accent)] text-[var(--on-accent)] shadow-xs"
                 : "bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -576,7 +576,7 @@ export function PracticalStudio({
                   {activeLabUnitCommands.length > 0 && (
                     <a
                       href="#unit-commands-guide"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--accent)]/40 bg-[var(--bg-accent-soft)] px-3 py-1.5 text-xs font-bold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-white"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--accent)]/40 bg-[var(--bg-accent-soft)] px-3 py-1.5 text-xs font-bold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[var(--on-accent)]"
                     >
                       <Terminal className="h-3.5 w-3.5" />
                       <span>
@@ -905,7 +905,7 @@ export function PracticalStudio({
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-lg bg-[var(--accent)] px-2.5 py-0.5 font-bold text-white">
+                  <span className="rounded-lg bg-[var(--accent)] px-2.5 py-0.5 font-bold text-[var(--on-accent)]">
                     {activeExam.totalPoints} درجة
                   </span>
                   <span className="calm-pill rounded-lg px-2.5 py-0.5 font-semibold">
@@ -992,7 +992,7 @@ export function PracticalStudio({
                 <div key={task.id} className="calm-card overflow-hidden">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-soft)] bg-[var(--bg-subtle)]/50 px-5 py-3.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-xs font-extrabold text-white">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-xs font-extrabold text-[var(--on-accent)]">
                         {task.number}
                       </span>
                       <h3 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">

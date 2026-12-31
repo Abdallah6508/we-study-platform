@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --bg-page: #f6f4ef;
   --bg-surface: #ffffff;
   --bg-subtle: #edeae2;
@@ -9,18 +10,24 @@
   --border-strong: #cbc4b6;
   --text-primary: #182026;
   --text-secondary: #4a5560;
-  --text-muted: #69747f;
+  --text-muted: #54606b;
   --accent: #0f6b63;
   --accent-hover: #0b544e;
+  --on-accent: #ffffff;
   --success: #1f7a55;
   --success-soft: #e7f4ee;
   --danger: #b53f3c;
   --danger-soft: #fbeeed;
-  --warn: #9f5f16;
+  --warn: #8a5110;
   --warn-soft: #fbf3e4;
+  --scrollbar-thumb: #7b848c;
+  --scrollbar-track: #edeae2;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
 }
 
 .dark {
+  color-scheme: dark;
   --bg-page: #121516;
   --bg-surface: #191d1f;
   --bg-subtle: #22282b;
@@ -29,19 +36,23 @@
   --border-strong: #3d474d;
   --text-primary: #edf0ee;
   --text-secondary: #b4bfbd;
-  --text-muted: #849290;
+  --text-muted: #8b9a98;
   --accent: #3eb4a7;
   --accent-hover: #5ac7bb;
+  --on-accent: #0d1414;
   --success: #45b887;
   --success-soft: #142c24;
   --danger: #e27876;
   --danger-soft: #311d1f;
   --warn: #e0ad54;
   --warn-soft: #2e2516;
+  --scrollbar-thumb: #6f7c82;
+  --scrollbar-track: #191d1f;
 }
 
 html {
   scroll-behavior: smooth;
+  accent-color: var(--accent);
 }
 
 body {
@@ -49,6 +60,7 @@ body {
   color: var(--text-primary);
   font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
   line-height: 1.75;
+  caret-color: var(--accent);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -58,6 +70,16 @@ h2,
 h3 {
   font-family: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
   letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background-color: var(--bg-accent-soft);
+  color: var(--text-primary);
 }
 
 code,
@@ -108,8 +130,8 @@ bdi {
 
 .btn-primary {
   background-color: var(--accent);
-  color: #ffffff;
-  transition: background-color 150ms ease, opacity 150ms ease;
+  color: var(--on-accent);
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
 }
 
 .btn-primary:hover {
@@ -128,18 +150,24 @@ bdi {
   border-color: var(--border-strong);
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+@supports not (scrollbar-color: auto) {
+  :root {
+    scrollbar-width: auto;
+  }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
 }
 
 @keyframes bookFlipNext {
@@ -164,10 +192,30 @@ bdi {
   }
 }
 
+@keyframes bookFadeOnly {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .book-flip-next {
   animation: bookFlipNext 210ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .book-flip-prev {
   animation: bookFlipPrev 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .book-flip-next,
+  .book-flip-prev {
+    animation: bookFadeOnly 140ms ease-out;
+  }
 }

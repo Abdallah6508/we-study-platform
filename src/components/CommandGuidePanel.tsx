@@ -174,7 +174,7 @@ export function CommandGuidePanel({
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-soft)] bg-[var(--bg-accent-soft)]/50 px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-white">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--on-accent)]">
             <Terminal className="h-4.5 w-4.5" />
           </div>
           <div>
@@ -194,7 +194,7 @@ export function CommandGuidePanel({
               onClick={() => setTab("list")}
               className={`rounded-md px-3 py-1.5 font-semibold transition ${
                 tab === "list"
-                  ? "bg-[var(--accent)] text-white shadow-xs"
+                  ? "bg-[var(--accent)] text-[var(--on-accent)] shadow-xs"
                   : "text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
               }`}
             >
@@ -205,7 +205,7 @@ export function CommandGuidePanel({
               onClick={() => setTab("drill")}
               className={`rounded-md px-3 py-1.5 font-semibold transition ${
                 tab === "drill"
-                  ? "bg-[var(--accent)] text-white shadow-xs"
+                  ? "bg-[var(--accent)] text-[var(--on-accent)] shadow-xs"
                   : "text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
               }`}
             >
@@ -343,7 +343,7 @@ export function CommandGuidePanel({
                       <div className="flex flex-wrap items-center gap-2">
                         <span
                           dir="ltr"
-                          className="bidi-ltr rounded-md bg-[var(--accent)] px-2 py-0.5 text-[11px] font-bold text-white"
+                          className="bidi-ltr rounded-md bg-[var(--accent)] px-2 py-0.5 text-[11px] font-bold text-[var(--on-accent)]"
                         >
                           Unit {grp.unitNumber} • L{grp.lessonNumber}
                         </span>

@@ -88,7 +88,7 @@ export function TrackSwitcherModal({
                       {t.nameAr}
                     </span>
                     {active && (
-                      <span className="rounded-md bg-[var(--accent)] px-2 py-0.5 text-[10px] font-semibold text-white">
+                      <span className="rounded-md bg-[var(--accent)] px-2 py-0.5 text-[10px] font-semibold text-[var(--on-accent)]">
                         الحالي
                       </span>
                     )}

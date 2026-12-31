@@ -1442,7 +1442,7 @@ export function QuizEngine({
                     <span
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border text-xs font-bold ${
                         selected
-                          ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                          ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
                           : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
                       }`}
                     >

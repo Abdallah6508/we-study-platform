@@ -590,7 +590,7 @@ export function TutorChatPanel({
             <a
               href="https://aistudio.google.com/apikey"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[var(--accent)] underline"
             >
               <BidiText text="احصل عليه مجاناً من Google AI Studio" />
@@ -637,7 +637,7 @@ export function TutorChatPanel({
             <div
               className={`max-w-[92%] rounded-2xl px-4 py-3 text-sm ${
                 m.role === "user"
-                  ? "bg-[var(--accent)] text-white"
+                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
                   : "border border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
               }`}
             >
@@ -672,7 +672,7 @@ export function TutorChatPanel({
                       key={chip}
                       type="button"
                       onClick={() => ask(chip)}
-                      className="rounded-lg border border-[var(--accent)]/30 bg-[var(--bg-accent-soft)]/60 px-2.5 py-1 text-[11px] font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-white"
+                      className="rounded-lg border border-[var(--accent)]/30 bg-[var(--bg-accent-soft)]/60 px-2.5 py-1 text-[11px] font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[var(--on-accent)]"
                     >
                       {chip}
                     </button>

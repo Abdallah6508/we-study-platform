@@ -17,13 +17,13 @@ export function TrackSelectionView({
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="max-w-2xl border-b border-[var(--border-soft)] pb-6">
-        <p className="text-xs font-semibold tracking-wide text-[var(--accent)]">
-          <BidiText text="مدارس WE للتكنولوجيا التطبيقية — الصف الثالث" />
-        </p>
-        <h1 className="mt-2 text-2xl font-bold leading-snug text-[var(--text-primary)] sm:text-3xl">
+        <h1 className="text-2xl font-bold leading-snug text-[var(--text-primary)] sm:text-3xl">
           اختر قسمك الدراسي لفتح موادك
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-1.5 text-xs font-semibold text-[var(--accent)]">
+          <BidiText text="مدارس WE للتكنولوجيا التطبيقية — الصف الثالث" />
+        </p>
+        <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
           تظهر لك المواد المشتركة السبع (فيزياء، رياضيات، عربي، إنجليزي، دراسات، اقتصاد، تربية دينية) مع مادة تخصصك فقط، ويمكنك تبديل القسم في أي وقت من الشريط العلوي.
         </p>
       </div>

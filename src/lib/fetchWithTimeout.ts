@@ -5,6 +5,10 @@ export async function fetchWithTimeout(
   init: RequestInit = {},
   timeoutMs = 15_000
 ): Promise<Response> {
+  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+    throw new RangeError("fetchWithTimeout requires a positive finite timeoutMs");
+  }
+  const safeTimeoutMs = Math.min(timeoutMs, 120_000);
   const controller = new AbortController();
   const externalSignal = init.signal;
 
@@ -17,7 +21,7 @@ export async function fetchWithTimeout(
     }
   }
 
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const timer = setTimeout(() => controller.abort(), safeTimeoutMs);
   try {
     return await fetch(input, { ...init, signal: controller.signal });
   } finally {

@@ -160,7 +160,7 @@ export function HomeClient({ subjects }: { subjects: SubjectSummary[] }) {
             <div className="flex flex-col justify-between p-6 lg:col-span-8">
               <div>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--on-accent)]">
                     <SubjectIcon icon={specialtySubject.icon} className="h-5 w-5" />
                   </div>
                   <div>

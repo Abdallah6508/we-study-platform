@@ -158,11 +158,13 @@ export function LessonStudio({
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("pointerup", onUp);
         window.removeEventListener("pointercancel", onUp);
+        window.removeEventListener("blur", onUp);
       };
 
       window.addEventListener("pointermove", onMove);
       window.addEventListener("pointerup", onUp);
       window.addEventListener("pointercancel", onUp);
+      window.addEventListener("blur", onUp);
     },
     [updateBookWidthPct]
   );
@@ -296,7 +298,7 @@ export function LessonStudio({
                 onClick={() => updateBookWidthPct(35)}
                 className={`rounded-lg px-2 py-1 font-semibold transition ${
                   bookWidthPct <= 40
-                    ? "bg-[var(--accent)] text-white"
+                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
                 }`}
                 title="تكبير مساحة الشرح (65% شرح / 35% كتاب)"
@@ -308,7 +310,7 @@ export function LessonStudio({
                 onClick={() => updateBookWidthPct(50)}
                 className={`rounded-lg px-2 py-1 font-mono font-semibold transition ${
                   bookWidthPct > 40 && bookWidthPct < 60
-                    ? "bg-[var(--accent)] text-white"
+                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
                 }`}
                 title="تقسيم متساوي 50 / 50"
@@ -320,7 +322,7 @@ export function LessonStudio({
                 onClick={() => updateBookWidthPct(65)}
                 className={`rounded-lg px-2 py-1 font-semibold transition ${
                   bookWidthPct >= 60
-                    ? "bg-[var(--accent)] text-white"
+                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
                 }`}
                 title="تكبير مساحة الكتاب (65% كتاب / 35% شرح)"
@@ -595,7 +597,7 @@ export function LessonStudio({
               }
             }}
             title="اسحب يمين أو شمال لتغيير العرض • ضغطتين للرجوع 50/50"
-            className="group relative hidden w-5 shrink-0 cursor-col-resize select-none items-center justify-center lg:sticky lg:top-20 lg:flex lg:h-[calc(100vh-6rem)]"
+            className="group relative hidden w-5 shrink-0 cursor-col-resize touch-none select-none items-center justify-center lg:sticky lg:top-20 lg:flex lg:h-[calc(100vh-6rem)]"
           >
             {/* Full-height subtle vertical divider rail */}
             <div
@@ -610,7 +612,7 @@ export function LessonStudio({
             <div
               className={`absolute flex h-14 w-5 items-center justify-center rounded-full border shadow-sm transition ${
                 isResizing
-                  ? "scale-110 border-[var(--accent)] bg-[var(--accent)] text-white"
+                  ? "scale-110 border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
                   : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-muted)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]"
               }`}
             >

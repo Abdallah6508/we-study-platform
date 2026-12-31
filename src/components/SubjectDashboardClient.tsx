@@ -417,7 +417,7 @@ export function SubjectDashboardClient({
                   <div className="mt-4 flex flex-col justify-between gap-4 rounded-xl border border-[var(--accent)]/30 bg-[var(--bg-accent-soft)]/55 p-4 sm:flex-row sm:items-center">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-white">
+                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--on-accent)]">
                           <ClipboardCheck className="h-4 w-4" />
                         </span>
                         <h3 className="text-sm font-bold text-[var(--text-primary)]">
